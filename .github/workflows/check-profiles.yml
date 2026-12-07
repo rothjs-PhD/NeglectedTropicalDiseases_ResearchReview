@@ -29,6 +29,7 @@ jobs:
           python -m py_compile scripts/enrich_atlas.py
           python scripts/build_site.py
           python scripts/enrich_atlas.py
+          python scripts/build_dashboard.py
       - name: Validate profile links and DOI evidence
         run: |
           python - <<'PY'
@@ -41,6 +42,11 @@ jobs:
           assert "id=\"capability-matrix\"" in text
           assert 'href="#profile-schistosoma-mansoni"' in text
           assert "Not assessed" in text
+          assert 'id="dashboard"' in text
+          assert 'id="heatmap-table"' in text
+          assert 'id="publication-explorer"' in text
+          assert "Publication explorer" in text
+          assert "Schistosoma mansoni" in text
           assert text.count("class=\"tip-profile-link\"") >= 50
           for row in data:
               assert row["taxon"] in text, row["taxon"]
