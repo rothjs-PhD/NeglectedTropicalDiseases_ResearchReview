@@ -88,8 +88,10 @@ build_panel <- function(panel) {
   tracks$maturity <- factor(tracks$maturity, levels=order_levels)
 
   p <- ggtree::ggtree(tr, layout="rectangular", branch.length="none",
-                      linewidth=0.55, color="#333333") +
-    ggtree::geom_tippoint(data=metadata, mapping=ggplot2::aes(shape=status),
+                      linewidth=0.55, color="#333333")
+  p <- ggtree::`%<+%`(p, metadata)
+  p <- p +
+    ggtree::geom_tippoint(mapping=ggplot2::aes(shape=status),
                           size=2.0, color="#222222") +
     ggtree::geom_tiplab(size=2.9, family="Arial", align=TRUE, offset=0.5) +
     ggplot2::scale_shape_manual(values=c("WHO NTD"=16,"Context"=1,
@@ -117,7 +119,7 @@ build_panel <- function(panel) {
   ggplot2::ggsave(paste0("outputs/", stem, ".png"), plot=p,
                   width=17, height=height, dpi=220, limitsize=FALSE)
   ggplot2::ggsave(paste0("outputs/", stem, ".pdf"), plot=p,
-                  width=17, height=height, limitsize=FALSE)
+                  device=grDevices::cairo_pdf, width=17, height=height, limitsize=FALSE)
   ggplot2::ggsave(paste0("docs/figures/", stem, ".svg"), plot=p,
                   width=17, height=height, limitsize=FALSE)
   message("Saved validated synthetic topology: ", stem)
