@@ -19,7 +19,9 @@ CATEGORIES = {
     "models": '("animal model" OR "organoid" OR "in vitro" OR "infection model" OR "cell culture" OR "in vivo")',
     "screening": '("genome-wide" OR "pooled screen" OR "functional genomics" OR essentiality OR "transposon sequencing")',
     "drug_discovery": '(drug OR inhibitor OR compound OR molecule) AND (lead OR discovery OR preclinical OR activity)',
-    "drug_development": '("clinical trial" OR "phase 1" OR "phase 2" OR "phase 3" OR pharmacokinetics OR "drug candidate")'
+    "drug_development": '("clinical trial" OR "phase 1" OR "phase 2" OR "phase 3" OR pharmacokinetics OR "drug candidate")',
+    "biochemical_assays": '("enzyme assay" OR "biochemical screening" OR "purified enzyme" OR "recombinant protein" OR "kinase assay" OR "target-based")',
+    "phenotypic_assays": '("high-content" OR "high-throughput screening" OR "phenotypic screen" OR "compound screen" OR "motility assay")'
 }
 BASE = "https://www.ebi.ac.uk/europepmc/webservices/rest/search"
 FIELDS = ["taxon","topic","query","title","year","doi","pmid","source",
@@ -56,7 +58,7 @@ def run(limit, pause, output):
             # A taxon name match in the abstract/title is necessary but insufficient.
             # Clinical trials are often indexed by syndrome rather than species.
             disease = organism["disease"].split(" / ")[0].strip()
-            if topic in ("drug_discovery", "drug_development") and disease != taxon:
+            if topic in ("drug_discovery", "drug_development", "biochemical_assays", "phenotypic_assays") and disease != taxon:
                 query = f'(TITLE_ABS:"{taxon}" OR TITLE_ABS:"{disease}") AND ({terms})'
             else:
                 query = f'TITLE_ABS:"{taxon}" AND ({terms})'
