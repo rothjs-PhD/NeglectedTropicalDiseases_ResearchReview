@@ -9,6 +9,12 @@ on:
       - "scripts/restructure_portal.py"
       - "scripts/add_clinical_pipeline.py"
       - "scripts/add_screening_dataset_links.py"
+      - "scripts/build_publication_dashboard.py"
+      - "scripts/build_researcher_profiles.py"
+      - "scripts/enrich_publication_matrix.py"
+      - "data/publications/**"
+      - "data/ntd_researcher_seeds.csv"
+      - "data/ntd_neglect_inputs.csv"
       - "data/ntd_pipeline_enrichment.csv"
       - "data/ntd_molecular_resistance.csv"
       - "data/ntd_assays.csv"
@@ -39,12 +45,15 @@ jobs:
         run: python -m pip install "cairosvg==2.7.1"
       - name: Build stand-alone Atlas and organism pages
         run: |
-          python -m py_compile scripts/build_site.py scripts/build_portal.py scripts/restructure_portal.py scripts/add_clinical_pipeline.py scripts/add_screening_dataset_links.py
+          python -m py_compile scripts/build_site.py scripts/build_portal.py scripts/restructure_portal.py scripts/add_clinical_pipeline.py scripts/add_screening_dataset_links.py scripts/build_researcher_profiles.py scripts/build_publication_dashboard.py scripts/enrich_publication_matrix.py
           python scripts/build_site.py
           python scripts/build_portal.py
           python scripts/restructure_portal.py
           python scripts/add_clinical_pipeline.py
           python scripts/add_screening_dataset_links.py
+          python scripts/build_researcher_profiles.py
+          python scripts/build_publication_dashboard.py
+          python scripts/enrich_publication_matrix.py
       - name: Validate pages, tree links and paper citations
         run: |
           python - <<'PY'
@@ -52,9 +61,17 @@ jobs:
           from pathlib import Path
           files=list(Path("docs/organisms").glob("*.html"))
           assert len(files)==51
+          assert Path("docs/publications/index.html").exists()
+          assert Path("docs/researchers/index.html").exists()
+          assert len(list(Path("docs/researchers").glob("*.html")))>=7
           main=Path("docs/index.html").read_text()
           assert 'class="organism-tip"' in main
           assert 'id="matrix"' in main
+          assert 'id="research-publications"' in main
+          assert '<option value="neglect">' in main
+          assert "NTD Research Publications" in Path("docs/publications/index.html").read_text()
+          researcher=Path("docs/researchers/wesley-van-voorhis.html").read_text()
+          assert "University of Washington" in researcher and "Research-history publication map" in researcher
           assert 'id="directory"' in main
           assert 'id="literature"' not in main
           assert main.index('id="phylogeny"') < main.index('id="capabilities"') < main.index('id="directory"')
