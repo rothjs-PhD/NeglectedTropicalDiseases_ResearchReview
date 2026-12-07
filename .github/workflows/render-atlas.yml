@@ -67,6 +67,7 @@ jobs:
           assert "id=\"diagnostics\"" in content and "id=\"therapy\"" in content
           assert "id=\"development-pipeline\"" in content
           assert "Praziquantel" in content
+          assert 'id="diagnostics"' not in content
           assert "#phylogeny .tree-frame{height:auto" in html
           assert "LXE408" in (root/"organisms"/"leishmania-donovani.html").read_text()
           assert "DNDI-6899" in (root/"organisms"/"leishmania-infantum.html").read_text()
@@ -97,7 +98,14 @@ jobs:
             git commit -m "Publish NTD research dashboard and organism pages [skip ci]"
             # Branch might have advanced since checkout (e.g. a README edit).
             # Rebase the generated commit on current main rather than rejecting it.
-            git fetch origin main
-            git rebase origin/main
-            git push origin HEAD:main
+            for attempt in 1 2 3; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then
+                exit 0
+              fi
+              echo "Branch advanced while publishing; retrying ($attempt/3)"
+            done
+            echo "Could not publish after retries" >&2
+            exit 1
           fi
