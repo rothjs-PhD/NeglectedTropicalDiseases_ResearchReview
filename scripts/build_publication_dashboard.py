@@ -32,7 +32,7 @@ h1{font-size:clamp(28px,4vw,42px)}h2{font-size:23px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
 .bar{display:grid;grid-template-columns:155px 1fr 60px;align-items:center;gap:10px;padding:7px 0;font-size:12px}
 .track{background:#edf1ef;height:11px;border-radius:6px}.fill{height:100%;background:#278273;border-radius:6px}
-.note{color:#647975;font-size:12px}select{border:1px solid #b0c6bf;border-radius:7px;padding:9px;background:white}
+.note{color:#647975;font-size:12px}select,input{border:1px solid #b0c6bf;border-radius:7px;padding:9px;background:white;max-width:100%}
 svg{display:block;width:100%;height:270px}
 @media(max-width:850px){.grid{grid-template-columns:1fr}}
 """
@@ -58,6 +58,13 @@ function render(){
   key+' — cross-journal keyword search, 2000–2026 (not a complete disease bibliography)';
 }
 opt.addEventListener('input',render);render();
+ document.querySelectorAll('[data-rank]').forEach(group=>{
+  const input=group.querySelector('input');
+  input.addEventListener('input',()=>{
+   const text=input.value.toLowerCase().trim();
+   group.querySelectorAll('.bar').forEach(row=>{row.hidden=!row.textContent.toLowerCase().includes(text)});
+  });
+ });
 })();
 """
 series={"plos":annual,"diseases":diseases}
@@ -72,8 +79,8 @@ body+='cross-journal disease-keyword counts extend to 2000 and do not constitute
 body+='<section class="card"><h2>Annual research activity</h2><p class="note">Source retrieved (Europe PMC counts or OpenAlex metadata): '+E(S.get("as_of") or "No dated snapshot imported")+'</p>'
 body+='<p><strong>PLOS journal indexed records:</strong> '+E(count if count is not None else "Not collected")+'</p>'
 body+='<select id="pub-select">'+options+'</select><p id="chart-sub" class="note"></p><div id="pub-chart"></div></section>'
-body+='<div class="grid"><section class="card"><h2>Top publishing authors</h2><p class="note">Unique full-counted journal works per OpenAlex author ID; not fractional credit.</p>'+rank(authors)+'</section>'
-body+='<section class="card"><h2>Top institutions</h2><p class="note">Full-counted journal-paper affiliations; not locations of field studies.</p>'+rank(institutions)+'</section></div>'
+body+='<div class="grid"><section class="card"><h2>Top publishing authors</h2><p class="note">Unique full-counted journal works per OpenAlex author ID; not fractional credit.</p>'+'<div data-rank="author"><input aria-label="Filter authors" placeholder="Filter author names" type="search">'+rank(authors)+'</div></section>'
+body+='<section class="card"><h2>Top institutions</h2><p class="note">Full-counted journal-paper affiliations; not locations of field studies.</p>'+'<div data-rank="institution"><input aria-label="Filter institution names" placeholder="Filter institutions" type="search">'+rank(institutions)+'</div></section></div>'
 body+='<section class="card"><h2>Researcher profiles and histories</h2>'
 body+='<p>Initial institutional profiles plus publication-ranked authors if the bibliometric snapshot is available.</p>'
 body+='<p><a href="../researchers/index.html"><strong>Explore researcher directory and research-history maps →</strong></a></p></section>'
