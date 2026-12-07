@@ -9,6 +9,9 @@ on:
       - "scripts/restructure_portal.py"
       - "scripts/add_clinical_pipeline.py"
       - "data/ntd_pipeline_enrichment.csv"
+      - "data/ntd_molecular_resistance.csv"
+      - "data/ntd_assays.csv"
+      - "data/ntd_assay_coverage.csv"
       - ".github/workflows/render-atlas.yml"
   push:
     branches: [main]
@@ -64,6 +67,10 @@ jobs:
           assert 'id="phylogeny-context"' in content
           assert 'id="selected-capabilities"' not in content
           assert "Experimental capabilities" in content
+          assert 'id="organism-assays"' in content
+          assert "SmTGR" in content and "Sm.TRPM_PZQ" in content
+          assert len(list(csv.DictReader(open("data/ntd_assay_coverage.csv"))))==50
+          assert len(list(csv.DictReader(open("data/ntd_molecular_resistance.csv"))))==len(list(csv.DictReader(open("data/ntd_pipeline_enrichment.csv"))))
           assert content.index('id="phylogeny-context"') < content.index('class="profile-grid"')
           assert "10.1038/s41467-026-76465-9" in content
           assert content.count("Return to organism tree") >= 2
