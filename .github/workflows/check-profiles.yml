@@ -8,6 +8,7 @@ on:
       - "scripts/build_portal.py"
       - "scripts/restructure_portal.py"
       - "scripts/add_clinical_pipeline.py"
+      - "scripts/add_screening_dataset_links.py"
       - "data/ntd_pipeline_enrichment.csv"
       - "data/ntd_molecular_resistance.csv"
       - "data/ntd_assays.csv"
@@ -21,6 +22,7 @@ on:
       - "scripts/build_portal.py"
       - "scripts/restructure_portal.py"
       - "scripts/add_clinical_pipeline.py"
+      - "scripts/add_screening_dataset_links.py"
       - "data/ntd_pipeline_enrichment.csv"
       - ".github/workflows/check-profiles.yml"
 permissions:
@@ -37,11 +39,12 @@ jobs:
         run: python -m pip install "cairosvg==2.7.1"
       - name: Build stand-alone Atlas and organism pages
         run: |
-          python -m py_compile scripts/build_site.py scripts/build_portal.py scripts/restructure_portal.py scripts/add_clinical_pipeline.py
+          python -m py_compile scripts/build_site.py scripts/build_portal.py scripts/restructure_portal.py scripts/add_clinical_pipeline.py scripts/add_screening_dataset_links.py
           python scripts/build_site.py
           python scripts/build_portal.py
           python scripts/restructure_portal.py
           python scripts/add_clinical_pipeline.py
+          python scripts/add_screening_dataset_links.py
       - name: Validate pages, tree links and paper citations
         run: |
           python - <<'PY'
@@ -63,6 +66,15 @@ jobs:
           assert 'id="organism-assays"' in selected
           assert "SmTGR" in selected
           assert "Sm.TRPM_PZQ" in selected
+          assert 'id="screening-datasets"' in selected
+          assert "PubChem BioAssay" in selected
+          assert "GSE185247" in Path("docs/organisms/cryptosporidium-parvum.html").read_text()
+          assert "GSE98227" in Path("docs/organisms/toxoplasma-gondii.html").read_text()
+          assert "AID 1964107" in Path("docs/organisms/chikungunya-virus.html").read_text()
+          assert "GSE284379" in Path("docs/organisms/dengue-virus.html").read_text()
+          assert "No direct public screen dataset curated" in Path("docs/organisms/fasciola-hepatica.html").read_text()
+          assert len(list(csv.DictReader(open("data/ntd_screening_coverage.csv"))))==50
+          assert "max-height:none!important" in main
           assert "Resistance mechanism" in selected
           assert "Original experimental publication" in selected
           assay_coverage=list(csv.DictReader(open("data/ntd_assay_coverage.csv")))
