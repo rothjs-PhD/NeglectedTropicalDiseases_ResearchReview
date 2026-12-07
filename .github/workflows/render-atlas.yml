@@ -40,6 +40,8 @@ jobs:
         run: Rscript scripts/build_opentree.R
       - name: Generate HTML profiles and viral taxonomy
         run: python scripts/build_site.py
+      - name: Link SVG tree tips to evidence profiles and build capability matrix
+        run: python scripts/enrich_atlas.py
       - name: Validate three published formats
         run: |
           python - <<'PY'
@@ -56,6 +58,9 @@ jobs:
           assert "ntd_eukaryota_opentree.svg" in site
           assert "ntd_bacteria_opentree.svg" in site
           assert "10.1038/nature14651" in site
+          assert "id=\"capability-matrix\"" in site
+          assert 'href="#profile-schistosoma-mansoni"' in site
+          assert site.count("class=\"tip-profile-link\"") >= 25
           PY
       - name: Upload reviewable website and figures
         uses: actions/upload-artifact@v4

@@ -97,7 +97,7 @@ build_panel <- function(panel) {
     ggplot2::scale_shape_manual(values=c("WHO NTD"=16,"Context"=1,
                               "Candidate / context"=2), drop=FALSE) +
     ggtreeExtra::geom_fruit(
-      data=tracks, geom=ggplot2::geom_tile,
+      data=tracks, geom=geom_tile,
       mapping=ggplot2::aes(y=label, x=metric, fill=maturity),
       offset=0.15, pwidth=0.2) +
     ggplot2::scale_fill_manual(

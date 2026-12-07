@@ -4,7 +4,7 @@ on:
   pull_request:
     paths:
       - "data/**"
-      - "scripts/build_site.py"
+      - "scripts/**"
       - ".github/workflows/check-profiles.yml"
   push:
     branches: [main]
@@ -25,7 +25,10 @@ jobs:
       - name: Install SVG/PNG/PDF renderer
         run: python -m pip install "cairosvg==2.7.1"
       - name: Build 50 searchable organism profiles
-        run: python scripts/build_site.py
+        run: |
+          python -m py_compile scripts/enrich_atlas.py
+          python scripts/build_site.py
+          python scripts/enrich_atlas.py
       - name: Validate profile links and DOI evidence
         run: |
           python - <<'PY'
@@ -35,6 +38,10 @@ jobs:
           data=list(csv.DictReader(open("data/ntd_taxa.csv")))
           text=Path("docs/index.html").read_text(encoding="utf-8")
           assert sum('class="profile"' in chunk for chunk in text.split("<article")) >= 50
+          assert "id=\"capability-matrix\"" in text
+          assert 'href="#profile-schistosoma-mansoni"' in text
+          assert "Not assessed" in text
+          assert text.count("class=\"tip-profile-link\"") >= 50
           for row in data:
               assert row["taxon"] in text, row["taxon"]
           for r in csv.DictReader(open("data/ntd_references.csv")):
