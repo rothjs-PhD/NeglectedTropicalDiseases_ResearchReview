@@ -126,6 +126,9 @@ build_panel <- function(panel) {
   invisible(tr)
 }
 for (panel in c("Eukaryota", "Bacteria")) build_panel(panel)
+about <- rotl::tol_about()
+about_report <- capture.output(str(about, max.level=2))
+writeLines(about_report, "outputs/opentree_synthesis_metadata.txt")
 writeLines(c("Open Tree of Life synthetic topology generated with rotl.",
              paste("Retrieved:", format(Sys.time(), tz="UTC", usetz=TRUE)),
              paste("R version:", R.version.string),
