@@ -13,4 +13,5 @@ Imports:
     ggplot2,
     readr,
     dplyr,
-    tidyr
+    tidyr,
+    svglite
