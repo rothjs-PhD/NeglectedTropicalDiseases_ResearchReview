@@ -41,7 +41,7 @@ assert len({r["taxon"] for r in clinical})==len(clinical)
 assert all(r["stage"] in STAGES+["Phase II"] for r in pipeline)
 assert all(r["source_url"].startswith("https://") for r in pipeline)
 assert all(r["therapeutic_source_url"].startswith("https://") for r in clinical)
-assert all(r["program_type"] in ("Investigational","Established treatment") for r in pipeline)
+assert all(r["program_type"] in ("Investigational","Established treatment","Research lead") for r in pipeline)
 clinical_by={r["taxon"]:r for r in clinical}
 pipeline_by=defaultdict(list)
 for r in pipeline:
@@ -80,6 +80,7 @@ css="""
 .pipeline-pill{font-size:11px;font-weight:750;padding:4px 9px;border-radius:20px;
  background:#e5f1ed;color:#265c52;display:inline-block}
 .pipeline-pill.established{background:#e5edf4;color:#315a7c}
+.pipeline-pill.research-lead{background:#f5ebd8;color:#665324}
 .pipeline-scope{font-size:12px;background:#f4f7f6;border-radius:6px;padding:10px;margin:9px 0}
 .pipeline-legend{font-size:12px;color:var(--muted)}
 .pipeline-stage-scroll{overflow-x:auto;max-width:100%;padding:5px 0}
@@ -184,13 +185,15 @@ def development(name):
             metadata=extra[(name,r["molecule"])]
             established=r["program_type"]=="Established treatment"
             status=metadata["program_status"]
-            pill="Approved treatment benchmark" if established else "Investigational program"
+            pill=("Approved treatment benchmark" if established else
+                  "Laboratory / research lead (not a clinical program)"
+                  if r["program_type"]=="Research lead" else "Investigational program")
             statusclass=" terminated" if status.casefold()=="terminated" else ""
             content+=(
                 '<article class="pipeline-candidate">'
                 f'<h3>{E(r["molecule"])} '
                 f'<span class="pipeline-status{statusclass}">{E(status)}</span></h3>'
-                f'<span class="pipeline-pill{" established" if established else ""}">{pill}</span>'
+                f'<span class="pipeline-pill{" established" if established else " research-lead" if r["program_type"]=="Research lead" else ""}">{pill}</span>'
                 f'<p><strong>Indication/program:</strong> {E(r["indication"])}</p>'
                 +timeline(metadata["stage_detail"])
                 +'<div class="molecule-detail"><div>'
@@ -217,7 +220,7 @@ def development(name):
         '</div></div>'
         +content+
         '<p class="pipeline-legend">The marker is the last documented milestone, not proof '
-        'that every earlier milestone was completed. Phase II without explicit IIa/IIb '
+        'that every earlier milestone was completed. Research leads may be far from candidate nomination. Phase II without explicit IIa/IIb '
         'designation is shown across the IIa–IIb region as unspecified, not two completed '
         'trials. Status (active, terminated, approved, etc.) is tracked separately. '
         'Approval depends on jurisdiction and indication, and disease-wide programs do '
