@@ -4,14 +4,14 @@ A browsable, version-controlled research resource for neglected tropical disease
 
 ## Open the interactive research website
 
-### **[View the NTD Research Atlas website](https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/)**
+### **<a href="https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/" target="_blank" rel="noopener noreferrer"><strong>View the NTD Research Atlas website</strong></a>**
 
 Browse the interactive organism tree, compare DOI-linked experimental capabilities, and open a dedicated evidence-linked profile for each organism.
 
-- [**Interactive organism tree**](https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/#phylogeny)
-- [**Capability evidence matrix**](https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/#capabilities)
-- [**Organism directory**](https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/#directory)
-- [**Example: Schistosoma mansoni profile**](https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/organisms/schistosoma-mansoni.html)
+- <a href="https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/#phylogeny" target="_blank" rel="noopener noreferrer"><strong>Interactive organism tree</strong></a>
+- <a href="https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/#capabilities" target="_blank" rel="noopener noreferrer"><strong>Capability evidence matrix</strong></a>
+- <a href="https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/#directory" target="_blank" rel="noopener noreferrer"><strong>Organism directory</strong></a>
+- <a href="https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/organisms/schistosoma-mansoni.html" target="_blank" rel="noopener noreferrer"><strong>Example: Schistosoma mansoni profile</strong></a>
 
 If the published site hasn't updated after a merge, inspect [GitHub Actions](https://github.com/rothjs-PhD/NeglectedTropicalDiseases_ResearchReview/actions) and confirm the publishing workflow passed. GitHub Pages should deploy from **main /docs**, configured in [Pages settings](https://github.com/rothjs-PhD/NeglectedTropicalDiseases_ResearchReview/settings/pages).
 
