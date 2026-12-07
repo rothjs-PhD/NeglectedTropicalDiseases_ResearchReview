@@ -8,6 +8,7 @@ on:
       - "scripts/build_portal.py"
       - "scripts/restructure_portal.py"
       - "scripts/add_clinical_pipeline.py"
+      - "data/ntd_pipeline_enrichment.csv"
       - ".github/workflows/render-atlas.yml"
   push:
     branches: [main]
@@ -17,6 +18,7 @@ on:
       - "scripts/build_portal.py"
       - "scripts/restructure_portal.py"
       - "scripts/add_clinical_pipeline.py"
+      - "data/ntd_pipeline_enrichment.csv"
       - ".github/workflows/render-atlas.yml"
 permissions:
   contents: write
@@ -67,6 +69,11 @@ jobs:
           assert "id=\"diagnostics\"" not in content and "id=\"therapy\"" in content
           assert "id=\"development-pipeline\"" in content
           assert "Praziquantel" in content
+          assert "PubChem compound CID 4891" in content
+          assert "AR102" in content
+          assert "Phase IIa" in content and "Phase IIb" in content
+          assert "NCT05593666" in (root/"organisms"/"leishmania-donovani.html").read_text()
+          assert "NCT03087955" in (root/"organisms"/"trypanosoma-brucei.html").read_text()
           assert 'id="diagnostics"' not in content
           assert "#phylogeny .tree-frame{height:auto" in html
           assert "LXE408" in (root/"organisms"/"leishmania-donovani.html").read_text()
