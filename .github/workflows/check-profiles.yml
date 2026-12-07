@@ -6,6 +6,8 @@ on:
       - "data/**"
       - "scripts/build_site.py"
       - "scripts/build_portal.py"
+      - "scripts/restructure_portal.py"
+      - "scripts/add_clinical_pipeline.py"
       - ".github/workflows/check-profiles.yml"
   push:
     branches: [main]
@@ -13,6 +15,8 @@ on:
       - "data/**"
       - "scripts/build_site.py"
       - "scripts/build_portal.py"
+      - "scripts/restructure_portal.py"
+      - "scripts/add_clinical_pipeline.py"
       - ".github/workflows/check-profiles.yml"
 permissions:
   contents: read
@@ -28,9 +32,11 @@ jobs:
         run: python -m pip install "cairosvg==2.7.1"
       - name: Build stand-alone Atlas and organism pages
         run: |
-          python -m py_compile scripts/build_site.py scripts/build_portal.py
+          python -m py_compile scripts/build_site.py scripts/build_portal.py scripts/restructure_portal.py scripts/add_clinical_pipeline.py
           python scripts/build_site.py
           python scripts/build_portal.py
+          python scripts/restructure_portal.py
+          python scripts/add_clinical_pipeline.py
       - name: Validate pages, tree links and paper citations
         run: |
           python - <<'PY'
@@ -41,7 +47,28 @@ jobs:
           main=Path("docs/index.html").read_text()
           assert 'class="organism-tip"' in main
           assert 'id="matrix"' in main
+          assert 'id="directory"' in main
+          assert 'id="literature"' not in main
+          assert main.index('id="phylogeny"') < main.index('id="capabilities"') < main.index('id="directory"')
+          selected=Path("docs/organisms/schistosoma-mansoni.html").read_text()
+          assert 'class="organism-tip selected-tip"' in selected
+          assert 'id="phylogeny-context"' in selected
+          assert 'id="selected-capabilities"' in selected
+          assert selected.index('id="phylogeny-context"') < selected.index('id="selected-capabilities"') < selected.index('class="profile-grid"')
+          assert "10.1038/s41467-026-76465-9" in selected
+          assert selected.count("Return to organism tree") >= 2
+          for fragment in ("id=\"diagnostics\"","id=\"therapy\"","id=\"development-pipeline\""):
+              assert fragment in selected,fragment
+          assert all(stage in selected for stage in ("Lab","Preclinical","Phase I","Phase II","Phase III","Approved"))
+          assert "Praziquantel" in selected
+          unknown=Path("docs/organisms/sarcoptes-scabiei.html").read_text()
+          assert "Not yet curated" in unknown
+          for name in ("leishmania-donovani","leishmania-infantum"):
+              example=Path("docs/organisms",name+".html").read_text()
+              assert "LXE408" in example and "DNDI-6899" in example
           assert "Schistosoma mansoni" in main
+          assert "#phylogeny .tree-frame{height:auto" in main
+          assert "id=\"literature\"" not in main
           for r in csv.DictReader(open("data/ntd_taxa.csv")):
               name=r["taxon"]
               assert any(name in f.read_text() for f in files if f.name!="index.html"),name
