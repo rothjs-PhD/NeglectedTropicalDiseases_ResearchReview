@@ -91,7 +91,7 @@ css="""
 #phylogeny{max-width:1580px;width:min(1580px,calc(100vw - 28px));position:relative;
 left:50%;transform:translateX(-50%)}
 #phylogeny .tree-frame{max-height:none!important;height:auto!important;overflow:visible!important}
-#phylogeny .tree-frame svg{width:100%!important;height:auto!important;max-height:none!important;min-width:0!important}
+#phylogeny .tree-frame svg{width:100%;height:auto!important;max-height:none!important;min-width:0!important}
 #phylogeny .tree-tabs{margin-bottom:15px}
 #phylogeny .tree-note{font-size:13px}
 @media(max-width:650px){#phylogeny{width:calc(100vw - 20px)}}
