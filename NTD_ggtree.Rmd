@@ -1,0 +1,149 @@
+---
+title: "Phylogenetic context of neglected tropical diseases"
+subtitle: "Reproducible, taxonomy-driven research atlas"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+params:
+  use_open_tree: true
+  font_family: "Arial"
+---
+
+This notebook separates cellular organisms from viruses and noninfectious conditions. It uses the **Open Tree of Life synthetic topology**, which is not a time-scaled molecular phylogeny. The scientific annotations in the CSV are preliminary and require literature verification before publication.
+
+## Packages
+
+Install CRAN packages `ape`, `rotl`, `ggplot2`, `dplyr`, `readr`, `knitr`, `rmarkdown`, and Bioconductor packages `ggtree`, `ggtreeExtra`. See `README.md`.
+
+```{r setup, message=FALSE}
+knitr::opts_chunk$set(echo=TRUE, warning=FALSE, message=FALSE)
+required <- c("ape", "rotl", "ggplot2", "ggtree", "ggtreeExtra", "dplyr", "readr")
+missing <- required[!vapply(required, requireNamespace, logical(1), quietly=TRUE)]
+if (length(missing)) stop("Missing R packages: ", paste(missing, collapse=", "))
+library(ape)
+library(ggplot2)
+library(ggtree)
+library(ggtreeExtra)
+library(dplyr)
+library(readr)
+```
+
+## Read and validate the source table
+
+```{r load-data}
+dat <- readr::read_csv("data/ntd_taxa.csv", show_col_types=FALSE)
+needed <- c("panel", "lineage", "subgroup", "disease", "taxon",
+            "status", "genetic_tools", "model_system", "note", "include")
+stopifnot(all(needed %in% names(dat)))
+dat <- dat %>% dplyr::filter(tolower(include) == "yes")
+stopifnot(!anyDuplicated(dat$taxon))
+stopifnot(all(dat$panel %in% c("Eukaryota", "Bacteria", "Viruses")))
+stopifnot(all(dat$status %in% c("WHO NTD", "Context", "Candidate / context")))
+stopifnot(all(dat$genetic_tools %in%
+  c("Established", "Developing", "Partial", "Limited", "Not applicable")))
+stopifnot(all(dat$model_system %in% c("Established", "Partial", "Limited")))
+knitr::kable(dat %>% dplyr::count(panel, status))
+```
+
+## Retrieve an auditable cellular topology
+
+Taxonomy names are submitted to Open Tree. Resolve exact names and review `outputs/taxon_resolution_*.csv` for failed/approximate matches; a tree is not generated with ambiguous names. A successful Newick topology is cached under `outputs/` for reproducible subsequent runs.
+
+```{r get-topology}
+dir.create("outputs", showWarnings=FALSE)
+retrieve_panel <- function(panel) {
+  rows <- dat %>% dplyr::filter(.data$panel == panel)
+  safe <- tolower(panel)
+  cache <- file.path("outputs", paste0("opentree_", safe, ".nwk"))
+  if (file.exists(cache)) return(ape::read.tree(cache))
+  if (!isTRUE(params$use_open_tree)) {
+    stop("No cached Open Tree topology for ", panel,
+         ". Enable use_open_tree on a networked computer.")
+  }
+  resolved <- rotl::tnrs_match_names(rows$taxon, do_approximate_matching=FALSE)
+  required_fields <- c("search_string", "unique_name", "ott_id")
+  stopifnot(all(required_fields %in% names(resolved)))
+  readr::write_csv(resolved, file.path("outputs", paste0("taxon_resolution_", safe, ".csv")))
+  bad <- is.na(resolved$ott_id) | duplicated(resolved$search_string)
+  if (any(bad) || nrow(resolved) != nrow(rows)) {
+    stop("Review taxon_resolution_", safe, ".csv; not all names resolved uniquely.")
+  }
+  ids <- as.integer(resolved$ott_id[match(rows$taxon, resolved$search_string)])
+  if (anyNA(ids) || anyDuplicated(ids)) stop("Ambiguous Open Tree taxon IDs for ", panel)
+  in_tree <- rotl::is_in_tree(ids)
+  if (any(is.na(in_tree) | !in_tree)) {
+    stop("Some ", panel, " taxa are not in Open Tree's synthetic tree.")
+  }
+  tree <- rotl::tol_induced_subtree(ott_ids=ids, label_format="id")
+  ape::write.tree(tree, file=cache)
+  tree
+}
+```
+
+## Render minimalist tree panels
+
+The Open Tree topology has no meaningful evolutionary branch lengths; `branch.length = "none"` gives equal-length diagrammatic placement. WHO NTD taxa are black, comparison taxa gray and candidate taxa outlined.
+
+```{r plot-trees}
+make_panel <- function(panel) {
+  rows <- dat %>% dplyr::filter(.data$panel == panel)
+  tree <- retrieve_panel(panel)
+  tree$edge.length <- NULL
+  # Label by stable OTT ID, not by potentially inconsistent API-supplied names.
+  # Open Tree uses tip labels such as 'ott1234' in label_format='id'.
+  ids <- as.character(rotl::ott_id(rotl::tnrs_match_names(
+    rows$taxon, do_approximate_matching=FALSE)))
+  # If the provider changes the ID label convention, stop instead of mislabeling.
+  tip_ids <- gsub("[^0-9]", "", tree$tip.label)
+  new_labels <- rows$taxon[match(tip_ids, ids)]
+  if (anyNA(new_labels)) stop("Cannot safely map Open Tree tip IDs to taxon names")
+  tree$tip.label <- new_labels
+  ann <- rows %>%
+    dplyr::transmute(label=.data$taxon, status=.data$status,
+                     genetics=.data$genetic_tools,
+                     model=.data$model_system)
+  p <- ggtree::ggtree(tree, branch.length="none", linewidth=0.45) %<+% ann +
+    ggtree::geom_tippoint(aes(shape=status), size=2.4,
+                          fill="white", color="black") +
+    ggtree::geom_tiplab(aes(label=label), family=params$font_family,
+                        size=3.1, offset=0.25, align=TRUE) +
+    ggplot2::scale_shape_manual(
+      values=c("WHO NTD"=16, "Context"=1, "Candidate / context"=2)) +
+    ggplot2::ggtitle(paste(panel, "— NTDs and comparative organisms")) +
+    ggplot2::theme_tree2() +
+    ggplot2::theme(text=element_text(family=params$font_family),
+      plot.title=element_text(face="bold", size=15),
+      legend.position="bottom")
+  p
+}
+for (panel in c("Eukaryota", "Bacteria")) {
+  p <- make_panel(panel)
+  fname <- paste0("outputs/NTD_", tolower(panel))
+  ggplot2::ggsave(paste0(fname, ".png"), p, width=15,
+                  height=if (panel=="Eukaryota") 14 else 8, dpi=300)
+  ggplot2::ggsave(paste0(fname, ".pdf"), p, width=15,
+                  height=if (panel=="Eukaryota") 14 else 8)
+  print(p)
+}
+```
+
+## Viruses and etiological exceptions
+
+Viruses are classified by family and RNA genome type rather than inserted into the cellular evolutionary tree. Noma is a polymicrobial syndrome; podoconiosis is noninfectious.
+
+```{r viruses-and-exceptions}
+vir <- dat %>% dplyr::filter(panel == "Viruses") %>%
+  dplyr::select(disease, taxon, lineage, subgroup, status)
+knitr::kable(vir)
+exceptions <- readr::read_csv("data/ntd_exceptions.csv", show_col_types=FALSE)
+knitr::kable(exceptions)
+```
+
+## Provenance
+
+For manuscript-ready figures, record the Open Tree synthetic-tree version, API retrieval date, selected taxonomic matches, R version, and package versions. The first GitHub PR intentionally treats its genetic-tool annotations as **provisional**, not independently verified evidence grades.
+
+```{r provenance}
+sessionInfo()
+```
