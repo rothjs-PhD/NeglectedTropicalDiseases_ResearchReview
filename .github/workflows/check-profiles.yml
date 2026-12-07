@@ -46,6 +46,8 @@ jobs:
           python-version: "3.11"
       - name: Install figure renderer
         run: python -m pip install "cairosvg==2.7.1"
+      - name: Verify bibliometric source selectors against Europe PMC
+        run: python scripts/collect_ntd_publications_epmc.py --smoke-test
       - name: Build stand-alone Atlas and organism pages
         run: |
           python -m py_compile scripts/build_site.py scripts/build_portal.py scripts/restructure_portal.py scripts/add_clinical_pipeline.py scripts/add_screening_dataset_links.py scripts/build_researcher_profiles.py scripts/build_publication_dashboard.py scripts/enrich_publication_matrix.py scripts/collect_ntd_publications.py scripts/collect_ntd_publications_epmc.py
