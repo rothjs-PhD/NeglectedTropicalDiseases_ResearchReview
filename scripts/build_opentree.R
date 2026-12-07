@@ -30,7 +30,7 @@ build_panel <- function(panel) {
   names_available <- !is.na(res$ott_id) & !duplicated(res$search_string) &
     !duplicated(res$search_string, fromLast=TRUE)
   res <- res[names_available, , drop=FALSE]
-  matched <- match(rows$taxon, res$search_string)
+  matched <- match(tolower(trimws(rows$taxon)), tolower(trimws(res$search_string)))
   good <- !is.na(matched)
   if (!all(good)) message("No exact unique taxonomic match: ",
                          paste(rows$taxon[!good], collapse="; "))
