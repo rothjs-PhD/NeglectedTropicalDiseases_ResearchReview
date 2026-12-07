@@ -216,10 +216,10 @@ dt{color:#777}dd{margin:0}li{margin-bottom:9px;font-size:13px}
 .nav{border-top:1px solid #ddd;padding-top:10px;margin-top:16px}
 """
 
-html = f"""<!doctype html><html lang="en"><head><meta charset="utf-8">
+html = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NTD Research Atlas — organism profiles and phylogeny</title>
-<style>{style}</style></head><body>
+<style>__ATLAS_STYLE__</style></head><body>
 <header><h1>NTD Research Atlas</h1>
 <p>Phylogenetic context · genetic tools · experimental models · primary literature</p>
 <p class="note"><strong>Scientific interpretation:</strong> Open Tree of Life panels are synthetic phylogenetic
@@ -229,7 +229,7 @@ are presented separately. Exploratory genetic-tool and model-system ratings are 
 <div class="nav"><a href="#figures">Phylogenies</a> · <a href="#directory">Species directory</a> ·
 <a href="#profiles">Evidence-linked profiles</a> ·
 <a href="https://github.com/rothjs-PhD/NeglectedTropicalDiseases_ResearchReview">Source and data</a></div></header>
-<div id="figures">{''.join(sections)}</div>
+<div id="figures">__ATLAS_SECTIONS__</div>
 <section id="directory"><h2>Organism directory</h2>
 <p>Select a scientific name to open its profile. Search or filter the directory and profiles.</p>
 <div class="controls">
@@ -241,9 +241,9 @@ are presented separately. Exploratory genetic-tool and model-system ratings are 
 </div>
 <p class="note" id="count"></p>
 <div class="table-container"><table><thead><tr><th>Domain</th><th>Scientific name</th><th>Disease</th>
-<th>Status</th><th>Genetic tools*</th><th>Models*</th></tr></thead><tbody>{''.join(rows)}</tbody></table></div>
+<th>Status</th><th>Genetic tools*</th><th>Models*</th></tr></thead><tbody>__ATLAS_ROWS__</tbody></table></div>
 <p class="note">*Provisional assessment; the curated DOI-linked studies below are separate, individually documented evidence.</p>
-</section><h2 id="profiles">Organism profiles</h2><div class="profiles">{''.join(cards)}</div>
+</section><h2 id="profiles">Organism profiles</h2><div class="profiles">__ATLAS_CARDS__</div>
 <section><h2>Provenance and limitations</h2>
 <p>All displayed organisms derive from <code>data/ntd_taxa.csv</code>.
 Primary literature entries derive from <code>data/ntd_references.csv</code> and include DOI links.
@@ -273,5 +273,9 @@ function filter(){
 [q,d,s].forEach(e=>e.addEventListener("input",filter));
 filter();
 </script></body></html>"""
+html = (html.replace("__ATLAS_STYLE__", style)
+            .replace("__ATLAS_SECTIONS__", "".join(sections))
+            .replace("__ATLAS_ROWS__", "".join(rows))
+            .replace("__ATLAS_CARDS__", "".join(cards)))
 (DOCS/"index.html").write_text(html, encoding="utf-8")
 print(f"Built {len(data)} profiles, {len(references)} DOI-linked studies and 3 figure panels.")
