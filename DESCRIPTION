@@ -1,0 +1,16 @@
+Package: ntdatlas
+Title: Reproducible NTD Research Atlas
+Version: 0.2.0
+Authors@R: person("NTD Atlas", "Contributors", email="maintainer@example.org", role=c("aut","cre"))
+Description: Research data and workflows for taxonomic phylogeny, methods literature and visualization of neglected tropical disease pathogens.
+License: MIT
+Encoding: UTF-8
+Imports:
+    ape,
+    rotl,
+    ggtree,
+    ggtreeExtra,
+    ggplot2,
+    readr,
+    dplyr,
+    tidyr
