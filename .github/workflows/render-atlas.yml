@@ -9,6 +9,9 @@ on:
       - "scripts/restructure_portal.py"
       - "scripts/add_clinical_pipeline.py"
       - "data/ntd_pipeline_enrichment.csv"
+      - "data/ntd_molecular_resistance.csv"
+      - "data/ntd_assays.csv"
+      - "data/ntd_assay_coverage.csv"
       - ".github/workflows/render-atlas.yml"
   push:
     branches: [main]
@@ -62,8 +65,13 @@ jobs:
           assert "Schistosoma mansoni" in content
           assert 'class="organism-tip selected-tip"' in content
           assert 'id="phylogeny-context"' in content
-          assert 'id="selected-capabilities"' in content
-          assert content.index('id="phylogeny-context"') < content.index('id="selected-capabilities"') < content.index('class="profile-grid"')
+          assert 'id="selected-capabilities"' not in content
+          assert "Experimental capabilities" in content
+          assert 'id="organism-assays"' in content
+          assert "SmTGR" in content and "Sm.TRPM_PZQ" in content
+          assert len(list(csv.DictReader(open("data/ntd_assay_coverage.csv"))))==50
+          assert len(list(csv.DictReader(open("data/ntd_molecular_resistance.csv"))))==len(list(csv.DictReader(open("data/ntd_pipeline_enrichment.csv"))))
+          assert content.index('id="phylogeny-context"') < content.index('class="profile-grid"')
           assert "10.1038/s41467-026-76465-9" in content
           assert content.count("Return to organism tree") >= 2
           assert "id=\"diagnostics\"" not in content and "id=\"therapy\"" in content
@@ -75,6 +83,11 @@ jobs:
           assert "NCT05593666" in (root/"organisms"/"leishmania-donovani.html").read_text()
           assert "NCT03087955" in (root/"organisms"/"trypanosoma-brucei.html").read_text()
           assert 'id="diagnostics"' not in content
+          coverage=list(csv.DictReader(open("data/ntd_pipeline_coverage.csv")))
+          assert len(coverage)==50
+          assert "NCT07249463" in (root/"organisms"/"cryptosporidium-parvum.html").read_text()
+          assert "NCT06481163" in (root/"organisms"/"mycobacterium-ulcerans.html").read_text()
+          assert "NCT06006559" in (root/"organisms"/"dengue-virus.html").read_text()
           assert "#phylogeny .tree-frame{height:auto" in html
           assert "LXE408" in (root/"organisms"/"leishmania-donovani.html").read_text()
           assert "DNDI-6899" in (root/"organisms"/"leishmania-infantum.html").read_text()

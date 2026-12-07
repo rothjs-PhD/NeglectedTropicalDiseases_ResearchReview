@@ -102,29 +102,6 @@ def selected_svg(name, panel):
         raise ValueError(f"Expected one highlighted tree tip for {name}; got {selected}")
     return ET.tostring(root, encoding="unicode")
 
-def selected_row(name):
-    method_cells = []
-    for category, label in CAPS:
-        items = evidence.get((name, category), [])
-        if not items:
-            method_cells.append('<td class="unassessed" title="Not assessed">—</td>')
-        else:
-            cites = " · ".join(
-                f'<a href="https://doi.org/{E(r["doi"])}" target="_blank" rel="noopener noreferrer" '
-                f'title="{E(r["evidence_note"])}">✓ <span class="sr-only">DOI {E(r["doi"])}</span></a>'
-                for r in items
-            )
-            method_cells.append(f'<td class="demonstrated">{cites}</td>')
-    heads = "".join(f'<th scope="col" title="{E(full)}">{E(label)}</th>' for full, label in CAPS)
-    return ('<section class="card" id="selected-capabilities"><div class="card-header"><div>'
-            '<span class="eyebrow">Experimental evidence</span>'
-            '<h2>Capability evidence matrix — selected organism</h2>'
-            '<p>This is the same six-method comparison shown on the dashboard. '
-            'Filled cells link to the supporting primary research; — means unassessed.</p>'
-            '</div></div><div class="single-row"><table><thead><tr><th scope="col">Organism</th>'
-            f'{heads}</tr></thead><tbody><tr><th scope="row"><em>{E(name)}</em></th>'
-            + "".join(method_cells) + '</tr></tbody></table></div></section>')
-
 # Main page: remove publication section, preserve existing matrix, add organism directory after it.
 index = DOCS / "index.html"
 site = index.read_text(encoding="utf-8")
@@ -163,8 +140,8 @@ site = re.sub(
 site = insert_css(site)
 index.write_text(site, encoding="utf-8")
 
-# Individual organism pages: highlighted context tree FIRST, selected heatmap row SECOND,
-# then preserve the evidence-linked profile, publications and related organisms.
+# Individual organism pages: highlighted context tree, followed by evidence-linked
+# experimental capability cards and organism profile (no duplicate heatmap row).
 for name, row in by_name.items():
     page_path = PAGES / f"{slug(name)}.html"
     page = page_path.read_text(encoding="utf-8")
@@ -185,7 +162,7 @@ for name, row in by_name.items():
     existing = '<div class="profile-grid">'
     if existing not in page:
         raise ValueError(f"Missing evidence profile layout: {name}")
-    page = page.replace(existing, tree + selected_row(name) + existing, 1)
+    page = page.replace(existing, tree + existing, 1)
     # Highlight row on load and vertically center within scrollable tree panel.
     adjust = """<script>
 (function(){

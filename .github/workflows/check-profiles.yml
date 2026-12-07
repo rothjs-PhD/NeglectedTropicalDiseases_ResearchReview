@@ -9,6 +9,9 @@ on:
       - "scripts/restructure_portal.py"
       - "scripts/add_clinical_pipeline.py"
       - "data/ntd_pipeline_enrichment.csv"
+      - "data/ntd_molecular_resistance.csv"
+      - "data/ntd_assays.csv"
+      - "data/ntd_assay_coverage.csv"
       - ".github/workflows/check-profiles.yml"
   push:
     branches: [main]
@@ -55,8 +58,20 @@ jobs:
           selected=Path("docs/organisms/schistosoma-mansoni.html").read_text()
           assert 'class="organism-tip selected-tip"' in selected
           assert 'id="phylogeny-context"' in selected
-          assert 'id="selected-capabilities"' in selected
-          assert selected.index('id="phylogeny-context"') < selected.index('id="selected-capabilities"') < selected.index('class="profile-grid"')
+          assert 'id="selected-capabilities"' not in selected
+          assert "Experimental capabilities" in selected
+          assert 'id="organism-assays"' in selected
+          assert "SmTGR" in selected
+          assert "Sm.TRPM_PZQ" in selected
+          assert "Resistance mechanism" in selected
+          assert "Original experimental publication" in selected
+          assay_coverage=list(csv.DictReader(open("data/ntd_assay_coverage.csv")))
+          assert len(assay_coverage)==50
+          cruzi=Path("docs/organisms/trypanosoma-cruzi.html").read_text()
+          assert "TcNTR" in cruzi and "Intracellular amastigote" in cruzi
+          crypt=Path("docs/organisms/cryptosporidium-parvum.html").read_text()
+          assert "Recombinant CpPI4K" in crypt and "Y705A" in crypt
+          assert selected.index('id="phylogeny-context"') < selected.index('class="profile-grid"')
           assert "10.1038/s41467-026-76465-9" in selected
           assert selected.count("Return to organism tree") >= 2
           for fragment in ("id=\"therapy\"","id=\"development-pipeline\""):
@@ -72,6 +87,14 @@ jobs:
           assert "2D chemical structure" in Path("docs/organisms/leishmania-donovani.html").read_text()
           assert "NCT03087955" in Path("docs/organisms/trypanosoma-brucei.html").read_text()
           assert 'id="diagnostics"' not in selected
+          coverage=list(csv.DictReader(open("data/ntd_pipeline_coverage.csv")))
+          assert len(coverage)==50
+          assert sum(r["curated_entries"]!="0" for r in coverage)>=20
+          assert "Laboratory / research lead" in Path("docs/organisms/chikungunya-virus.html").read_text()
+          assert "NCT07249463" in Path("docs/organisms/cryptosporidium-parvum.html").read_text()
+          assert "NCT06481163" in Path("docs/organisms/mycobacterium-ulcerans.html").read_text()
+          assert "NCT06006559" in Path("docs/organisms/dengue-virus.html").read_text()
+          assert "NCT06800248" in Path("docs/organisms/trichuris-trichiura.html").read_text()
           unknown=Path("docs/organisms/sarcoptes-scabiei.html").read_text()
           assert "Not yet curated" in unknown
           for name in ("leishmania-donovani","leishmania-infantum"):

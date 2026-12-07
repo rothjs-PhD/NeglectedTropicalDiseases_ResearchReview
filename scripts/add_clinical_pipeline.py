@@ -29,6 +29,16 @@ taxa=[r for r in readcsv("ntd_taxa.csv") if r["include"].casefold()=="yes"]
 clinical=readcsv("ntd_clinical_evidence.csv")
 pipeline=readcsv("ntd_therapeutic_pipeline.csv")
 enrichment=readcsv("ntd_pipeline_enrichment.csv")
+molecular=readcsv("ntd_molecular_resistance.csv")
+assays=readcsv("ntd_assays.csv")
+molecular_by={(r["taxon"],r["molecule"]):r for r in molecular}
+assert len(molecular_by)==len(molecular)==len(enrichment)
+assert set(molecular_by)=={(r["taxon"],r["molecule"]) for r in enrichment}
+assert all(r["assay_type"] in ("Biochemical","Phenotypic") for r in assays)
+assert all(r["source_url"].startswith("https://") and r["taxon"] in {t["taxon"] for t in readcsv("ntd_taxa.csv")} for r in assays)
+assays_by=defaultdict(list)
+for record in assays:
+    assays_by[record["taxon"]].append(record)
 extra={(r["taxon"],r["molecule"]):r for r in enrichment}
 assert len(extra)==len(enrichment),"Duplicate molecule/organism metadata rows"
 assert set(extra)=={(r["taxon"],r["molecule"]) for r in pipeline},"Every curated pipeline program needs an enrichment record"
@@ -41,7 +51,7 @@ assert len({r["taxon"] for r in clinical})==len(clinical)
 assert all(r["stage"] in STAGES+["Phase II"] for r in pipeline)
 assert all(r["source_url"].startswith("https://") for r in pipeline)
 assert all(r["therapeutic_source_url"].startswith("https://") for r in clinical)
-assert all(r["program_type"] in ("Investigational","Established treatment") for r in pipeline)
+assert all(r["program_type"] in ("Investigational","Established treatment","Research lead") for r in pipeline)
 clinical_by={r["taxon"]:r for r in clinical}
 pipeline_by=defaultdict(list)
 for r in pipeline:
@@ -80,6 +90,7 @@ css="""
 .pipeline-pill{font-size:11px;font-weight:750;padding:4px 9px;border-radius:20px;
  background:#e5f1ed;color:#265c52;display:inline-block}
 .pipeline-pill.established{background:#e5edf4;color:#315a7c}
+.pipeline-pill.research-lead{background:#f5ebd8;color:#665324}
 .pipeline-scope{font-size:12px;background:#f4f7f6;border-radius:6px;padding:10px;margin:9px 0}
 .pipeline-legend{font-size:12px;color:var(--muted)}
 .pipeline-stage-scroll{overflow-x:auto;max-width:100%;padding:5px 0}
@@ -95,6 +106,17 @@ css="""
 .pipeline-meta dt{font-weight:700;color:var(--muted)}.pipeline-meta dd{margin:0;overflow-wrap:anywhere}
 .pipeline-status{display:inline-block;font-size:11px;background:#e9f2f0;border-radius:20px;padding:3px 9px;margin-left:7px}
 .pipeline-status.terminated{background:#fae5e3;color:#883a31}
+.experimental-assays{border-top:1px solid var(--edge);margin-top:18px;padding-top:18px}
+.experimental-assays h3{font-size:17px;margin:14px 0 10px}
+.experimental-assays .assay{padding:12px;background:#f7faf9;border:1px solid var(--edge);border-radius:8px;margin:9px 0}
+.experimental-assays .assay strong{font-size:13px}
+.experimental-assays .assay p{font-size:12px;margin:5px 0}
+.assay-kind{font-size:10px;font-weight:700;color:#27736a;text-transform:uppercase;letter-spacing:.05em}
+.resistance-detail{background:#f6f8f8;border:1px solid var(--edge);border-radius:8px;padding:12px;margin:12px 0}
+.resistance-detail h4{margin:0 0 7px;font-size:14px}
+.resistance-detail p{margin:7px 0;font-size:12px;line-height:1.5}
+.resistance-detail small{display:block;color:var(--muted);font-size:11px}
+.resistance-detail a{font-size:11px}
 @media(max-width:650px){.molecule-detail{grid-template-columns:1fr}.molecule-structure{max-width:250px}}
 @media(max-width:820px){
  .clinical-grid{grid-template-columns:1fr}
@@ -171,6 +193,49 @@ def clinical_trials(record):
     return " · ".join(links)
 
 
+def assay_panel(name):
+    """Source-backed assay examples belong to the organism, not generic method score."""
+    examples=assays_by.get(name,[])
+    groups={"Biochemical":[],"Phenotypic":[]}
+    for a in examples:
+        groups[a["assay_type"]].append(a)
+    out='<div class="experimental-assays" id="organism-assays">'
+    out+='<h3>Available biochemical assays and phenotypic screens</h3>'
+    out+='<p class="subtitle">Source-backed examples, with experimental stage and readout. '
+    out+='Not yet curated means no conclusion about availability.</p>'
+    for kind,heading in (("Biochemical","Biochemical and target-functional assays"),
+                         ("Phenotypic","Phenotypic screening and susceptibility assays")):
+        out+='<h3>'+heading+'</h3>'
+        if not groups[kind]:
+            out+='<p class="subtitle">No '+kind.lower()+' assay curated for this species yet.</p>'
+        for r in groups[kind]:
+            out+='<div class="assay"><span class="assay-kind">'+E(r["assay_type"])+'</span>'
+            out+='<p><strong>'+E(r["assay_name"])+'</strong></p>'
+            out+='<p><strong>System:</strong> '+E(r["experimental_system"])+'</p>'
+            out+='<p><strong>Readout:</strong> '+E(r["readout"])+'</p>'
+            out+='<p><strong>Throughput:</strong> '+E(r["screening_scale"])+'</p>'
+            out+='<p><strong>Scope:</strong> '+E(r["evidence_scope"])+'</p>'
+            out+='<a class="doi" href="'+E(r["source_url"])+'" target="_blank" '
+            out+='rel="noopener noreferrer">Original experimental publication</a></div>'
+    return out+'</div>'
+
+
+def molecular_panel(name,molecule):
+    m=molecular_by[(name,molecule)]
+    out='<div class="resistance-detail"><h4>Target and drug-resistance evidence</h4>'
+    for k,title in (("molecular_target","Molecular target"),("mechanism_of_action","Mechanism of action"),
+                    ("resistance_mechanism","Resistance mechanism")):
+        out+='<p><strong>'+title+':</strong> '+E(m[k])+'</p>'
+    out+='<p><strong>Target evidence:</strong> '+E(m["target_evidence_level"])
+    if m["target_source_url"]:
+        out+=' · <a href="'+E(m["target_source_url"])+'" target="_blank" rel="noopener noreferrer">Target study</a>'
+    out+='</p><p><strong>Resistance evidence:</strong> '+E(m["resistance_evidence_level"])
+    if m["resistance_source_url"]:
+        out+=' · <a href="'+E(m["resistance_source_url"])+'" target="_blank" rel="noopener noreferrer">Resistance study</a>'
+    out+='</p><small>'+E(m["limitations"])+'</small></div>'
+    return out
+
+
 def development(name):
     items=pipeline_by.get(name,[])
     if not items:
@@ -184,13 +249,15 @@ def development(name):
             metadata=extra[(name,r["molecule"])]
             established=r["program_type"]=="Established treatment"
             status=metadata["program_status"]
-            pill="Approved treatment benchmark" if established else "Investigational program"
+            pill=("Approved treatment benchmark" if established else
+                  "Laboratory / research lead (not a clinical program)"
+                  if r["program_type"]=="Research lead" else "Investigational program")
             statusclass=" terminated" if status.casefold()=="terminated" else ""
             content+=(
                 '<article class="pipeline-candidate">'
                 f'<h3>{E(r["molecule"])} '
                 f'<span class="pipeline-status{statusclass}">{E(status)}</span></h3>'
-                f'<span class="pipeline-pill{" established" if established else ""}">{pill}</span>'
+                f'<span class="pipeline-pill{" established" if established else " research-lead" if r["program_type"]=="Research lead" else ""}">{pill}</span>'
                 f'<p><strong>Indication/program:</strong> {E(r["indication"])}</p>'
                 +timeline(metadata["stage_detail"])
                 +'<div class="molecule-detail"><div>'
@@ -200,7 +267,8 @@ def development(name):
                 f'<dt>Program status</dt><dd>{E(status)}</dd>'
                 f'<dt>Reviewed</dt><dd>{E(metadata["checked_on"])}</dd>'
                 '</dl>'
-                f'<p class="pipeline-scope">{E(r["evidence_scope_notes"])}</p>'
+                +molecular_panel(name,r["molecule"])
+                +f'<p class="pipeline-scope">{E(r["evidence_scope_notes"])}</p>'
                 f'<p class="pipeline-scope">{E(metadata["curator_note"])}</p>'
                 f'<p class="source"><a href="{E(metadata["evidence_source"])}" target="_blank" '
                 'rel="noopener noreferrer">Program stage and trial source</a>'
@@ -217,7 +285,7 @@ def development(name):
         '</div></div>'
         +content+
         '<p class="pipeline-legend">The marker is the last documented milestone, not proof '
-        'that every earlier milestone was completed. Phase II without explicit IIa/IIb '
+        'that every earlier milestone was completed. Research leads may be far from candidate nomination. Phase II without explicit IIa/IIb '
         'designation is shown across the IIa–IIb region as unspecified, not two completed '
         'trials. Status (active, terminated, approved, etc.) is tracked separately. '
         'Approval depends on jurisdiction and indication, and disease-wide programs do '
@@ -241,8 +309,8 @@ for r in taxa:
     name=r["taxon"]
     path=PAGES/(slug(name)+".html")
     source=path.read_text(encoding="utf-8")
-    if 'id="phylogeny-context"' not in source or 'id="selected-capabilities"' not in source:
-        raise RuntimeError(f"Expected highlighted tree and evidence row for {name}")
+    if 'id="phylogeny-context"' not in source or 'id="selected-capabilities"' in source or "Experimental capabilities" not in source:
+        raise RuntimeError(f"Expected highlighted tree and detailed experimental capabilities, without duplicate matrix, for {name}")
     opening='<div class="profile-header">'
     if opening not in source:
         raise RuntimeError(f"Missing top profile section: {name}")
@@ -254,6 +322,10 @@ for r in taxa:
     anchor='<section class="card"><h2>Primary literature and experimental systems</h2>'
     if anchor not in source:
         raise RuntimeError(f"Missing reference section for {name}")
+    # Append assay evidence within the existing Experimental capabilities card.
+    exp=source.index('<h2>Experimental capabilities</h2>')
+    exp_end=source.index('</section></div>',exp)
+    source=source[:exp_end]+assay_panel(name)+source[exp_end:]
     source=source.replace(anchor,panels(name)+development(name)+anchor,1)
     if "← Return to organism tree" not in source:
         raise RuntimeError(f"Lost bottom return link for {name}")
