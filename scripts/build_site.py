@@ -117,8 +117,8 @@ for panel, title in PANELS:
     sections.append(f"""<section><h2>{esc(title)}</h2>
        <div class="scroll"><img src="figures/{fname}.svg" alt="{esc(title)}"></div>
        <p><a href="figures/{fname}.svg">Open scalable SVG</a> ·
-       <a href="../outputs/{fname}.png">PNG in repository</a> ·
-       <a href="../outputs/{fname}.pdf">PDF in repository</a></p></section>""")
+       <a href="https://github.com/rothjs-PhD/NeglectedTropicalDiseases_ResearchReview/blob/main/outputs/{fname}.png">PNG in repository</a> ·
+       <a href="https://github.com/rothjs-PhD/NeglectedTropicalDiseases_ResearchReview/blob/main/outputs/{fname}.pdf">PDF in repository</a></p></section>""")
 html = """<!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>NTD Research Atlas — Phylogenetic context</title>
