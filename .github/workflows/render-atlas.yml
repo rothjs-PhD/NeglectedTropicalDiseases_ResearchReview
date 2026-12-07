@@ -8,6 +8,7 @@ on:
       - "scripts/build_portal.py"
       - "scripts/restructure_portal.py"
       - "scripts/add_clinical_pipeline.py"
+      - "scripts/add_screening_dataset_links.py"
       - "data/ntd_pipeline_enrichment.csv"
       - "data/ntd_molecular_resistance.csv"
       - "data/ntd_assays.csv"
@@ -21,6 +22,7 @@ on:
       - "scripts/build_portal.py"
       - "scripts/restructure_portal.py"
       - "scripts/add_clinical_pipeline.py"
+      - "scripts/add_screening_dataset_links.py"
       - "data/ntd_pipeline_enrichment.csv"
       - ".github/workflows/render-atlas.yml"
 permissions:
@@ -42,6 +44,7 @@ jobs:
           python scripts/build_portal.py
           python scripts/restructure_portal.py
           python scripts/add_clinical_pipeline.py
+          python scripts/add_screening_dataset_links.py
       - name: Check navigation, evidence integrity, and outputs
         run: |
           python - <<'PY'
@@ -69,6 +72,13 @@ jobs:
           assert "Experimental capabilities" in content
           assert 'id="organism-assays"' in content
           assert "SmTGR" in content and "Sm.TRPM_PZQ" in content
+          assert 'id="screening-datasets"' in content
+          assert "AID 485364" in content
+          assert "GSE98227" in (root/"organisms"/"toxoplasma-gondii.html").read_text()
+          assert "GSE284379" in (root/"organisms"/"dengue-virus.html").read_text()
+          assert "AID 1964107" in (root/"organisms"/"chikungunya-virus.html").read_text()
+          assert "max-height:none!important" in html
+          assert len(list(csv.DictReader(open("data/ntd_screening_coverage.csv"))))==50
           assert len(list(csv.DictReader(open("data/ntd_assay_coverage.csv"))))==50
           assert len(list(csv.DictReader(open("data/ntd_molecular_resistance.csv"))))==len(list(csv.DictReader(open("data/ntd_pipeline_enrichment.csv"))))
           assert content.index('id="phylogeny-context"') < content.index('class="profile-grid"')
