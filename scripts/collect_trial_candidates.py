@@ -90,7 +90,7 @@ def main(limit,pause,output):
                     title=prot.get("identificationModule",{}).get("briefTitle",""),
                     phase=";".join(design.get("phases",[])),
                     study_status=status.get("overallStatus",""),
-                    last_updated=status.get("studyFirstPostDateStruct",{}).get("date",""),
+                    last_updated=status.get("studyLastUpdatePostDateStruct",{}).get("date",""),
                     intervention_type=t,
                     intervention=intervention.get("name",""),
                     trial_link="https://clinicaltrials.gov/study/"+nct,
