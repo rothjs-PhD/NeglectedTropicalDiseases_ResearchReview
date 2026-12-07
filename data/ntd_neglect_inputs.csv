@@ -1,0 +1,51 @@
+taxon,disease,burden_dalys,burden_year,burden_source_url,annual_rd_funding_usd,funding_year,funding_source_url,notes
+Cryptosporidium parvum,Cryptosporidiosis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Cryptosporidium hominis,Cryptosporidiosis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Plasmodium falciparum,Malaria,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Toxoplasma gondii,Toxoplasmosis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Trypanosoma cruzi,Chagas disease,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Trypanosoma brucei,Human African trypanosomiasis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Leishmania donovani,Leishmaniasis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Leishmania infantum,Leishmaniasis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Leishmania major,Leishmaniasis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Giardia duodenalis,Giardiasis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Entamoeba histolytica,Amoebiasis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Madurella mycetomatis,Eumycetoma,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Fonsecaea pedrosoi,Chromoblastomycosis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Sporothrix schenckii,Sporotrichosis / deep mycoses,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Saccharomyces cerevisiae,Yeast reference,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Schistosoma mansoni,Schistosomiasis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Schistosoma haematobium,Schistosomiasis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Fasciola hepatica,Foodborne trematodiases,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Clonorchis sinensis,Foodborne trematodiases,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Echinococcus granulosus,Echinococcosis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Echinococcus multilocularis,Echinococcosis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Taenia solium,Taeniasis / cysticercosis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Brugia malayi,Lymphatic filariasis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Wuchereria bancrofti,Lymphatic filariasis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Onchocerca volvulus,Onchocerciasis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Dracunculus medinensis,Dracunculiasis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Ascaris lumbricoides,Soil-transmitted helminthiases,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Trichuris trichiura,Soil-transmitted helminthiases,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Necator americanus,Soil-transmitted helminthiases,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Strongyloides stercoralis,Soil-transmitted helminthiases,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Caenorhabditis elegans,Roundworm reference,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Sarcoptes scabiei,Scabies,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Tunga penetrans,Tungiasis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Naja naja,Snakebite envenoming,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Homo sapiens,Human host reference,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Mycobacterium ulcerans,Buruli ulcer,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Mycobacterium leprae,Leprosy,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Mycobacterium tuberculosis,Tuberculosis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Actinomadura madurae,Actinomycetoma,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Nocardia brasiliensis,Actinomycetoma,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Chlamydia trachomatis,Trachoma,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Treponema pallidum,Yaws,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Burkholderia pseudomallei,Melioidosis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Leptospira interrogans,Leptospirosis,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Bacillus subtilis,Bacterial reference,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Escherichia coli,Bacterial reference,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Dengue virus,Dengue,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Chikungunya virus,Chikungunya,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Rabies lyssavirus,Rabies,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
+Yellow fever virus,Yellow fever,,,,,,,Awaiting harmonized disease-level WHO/GBD burden and G-FINDER funding values
