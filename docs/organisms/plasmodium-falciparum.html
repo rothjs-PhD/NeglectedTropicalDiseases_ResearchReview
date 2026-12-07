@@ -1,0 +1,64 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--paper:#f5f7f6;--card:#fff;--ink:#172526;--muted:#687879;--edge:#dce5e3;--accent:#17726c;--soft:#e1f2ed;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;line-height:1.5}
+a{color:#116b65;text-underline-offset:3px}a:hover{color:#0b4944}
+.shell{max-width:1380px;margin:auto;padding:0 24px 80px}
+.topbar{background:white;border-bottom:1px solid var(--edge)}
+.topbar-inner{max-width:1380px;margin:auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:-.03em;font-size:19px;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--accent)}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+nav a{color:#526866;text-decoration:none;font-weight:650}nav a:hover{text-decoration:underline}
+.hero{padding:45px 0 26px}.eyebrow{font-size:11px;text-transform:uppercase;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+h1{font-size:clamp(2rem,3.6vw,3.4rem);line-height:1.06;letter-spacing:-.045em;margin:10px 0 17px}
+h2{font-size:25px;letter-spacing:-.03em;margin:0 0 8px}h3{margin:0 0 10px;font-size:16px}
+.lead{color:var(--muted);font-size:16px;max-width:830px;margin:0 0 18px}
+.subtitle{color:var(--muted);font-size:13px}.tag{display:inline-block;background:var(--soft);border:1px solid #bdded4;color:#245950;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700}
+.card{border:1px solid var(--edge);background:var(--card);border-radius:12px;padding:22px;margin:22px 0;box-shadow:0 4px 16px #1c48420a}
+.card-header{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin-bottom:13px}
+.card-header p{margin:0;font-size:13px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.metric{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:19px}
+.metric strong{display:block;color:#205751;font-size:32px;line-height:1.2}.metric span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+input,select,button{font:inherit}input,select{background:white;border:1px solid #b9c8c5;border-radius:7px;padding:10px 12px;color:var(--ink)}
+input[type="search"]{flex:2;min-width:230px}select{flex:1;min-width:165px}
+button{cursor:pointer;border:1px solid #b7cbc6;border-radius:7px;padding:7px 12px;color:#245e58;background:white}
+button:hover{background:var(--soft)}
+.tree-tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tree-tabs button[aria-pressed="true"]{color:white;background:#226f66;border-color:#226f66}
+.tree-frame{overflow:auto;border:1px solid var(--edge);border-radius:8px;background:#fff;height:min(70vh,720px);min-height:370px}
+.tree-frame svg{display:block;height:auto;width:100%;min-width:850px}
+.tree-frame svg a text{cursor:pointer;fill:#0d6b60;text-decoration:underline}
+.tree-frame svg a:hover text{fill:#075046;font-weight:bold}
+.tree-frame svg a:focus{outline:2px solid #1c756c}
+.tree-note{font-size:12px;color:var(--muted);margin:12px 0 0}
+.view[hidden]{display:none!important}
+.table-wrap{overflow:auto;max-height:680px;border:1px solid var(--edge);border-radius:8px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px}
+thead th{background:#edf3f1;position:sticky;top:0;z-index:1;text-align:left;font-size:11px}
+th,td{padding:10px;border-bottom:1px solid #e7eeec;vertical-align:middle}
+tbody tr:hover{background:#f4faf8}tbody th{text-align:left;font-weight:650;min-width:185px}
+tbody th small{display:block;color:var(--muted);font-weight:400}
+.matrix td.method{text-align:center;min-width:92px}
+.matrix td.yes{background:#d9eee6}
+.matrix td.yes a{display:block;font-weight:750;color:#145f51;text-decoration:none}
+.matrix td.unknown{background:#f5f7f6;color:#a2aca9}
+.sr-only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);white-space:nowrap;overflow:hidden}
+.papers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.paper{background:white;border:1px solid var(--edge);border-radius:9px;padding:16px}
+.paper h3{margin:6px 0 7px;font-size:15px}.paper p{font-size:12px;color:#495a59;margin:6px 0}
+.paper small{color:var(--muted)}.paper a.doi{display:inline-block;margin-top:6px;font-size:12px;overflow-wrap:anywhere}
+.dot{display:inline-block;background:#d9f0e6;padding:3px 8px;border-radius:7px;font-size:11px;color:#25665a;font-weight:700}
+.profile-header{padding:30px 0 4px}.breadcrumb{font-size:13px;color:#677a77}.breadcrumb a{color:var(--muted)}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.detail{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;font-size:14px}
+.detail dt{color:var(--muted)}.detail dd{margin:0;overflow-wrap:anywhere}
+.cap-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.cap{border:1px solid var(--edge);padding:13px;border-radius:8px;background:#f8faf9}
+.cap strong{font-size:13px}.cap small{display:block;color:var(--muted);margin-top:5px}
+.cap.yes{border-color:#badcd3;background:#eaf7f2}.cap .doi{display:block;font-size:11px;margin-top:6px}
+.related{display:flex;gap:8px;flex-wrap:wrap}.related a{padding:6px 10px;border:1px solid var(--edge);border-radius:6px;font-size:12px;text-decoration:none}
+.footer{border-top:1px solid var(--edge);padding:20px 0;margin-top:32px;color:var(--muted);font-size:12px}
+@media(max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}.profile-grid{grid-template-columns:1fr}.papers{grid-template-columns:1fr}}
+@media(max-width:600px){.shell{padding:0 14px 55px}.topbar-inner{padding:14px}.hero{padding:25px 0 14px}.card{padding:15px}.cap-list{grid-template-columns:1fr}.detail{grid-template-columns:105px minmax(0,1fr)}}
+</style><title>Plasmodium falciparum | NTD Research Atlas</title></head><body><header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html">NTD<span> Research Atlas</span></a><nav><a href="../index.html#phylogeny">Organism tree</a><a href="../index.html#capabilities">Genetics matrix</a><a href="../index.html#literature">Publications</a><a href="../organisms/index.html">All organisms</a></nav></div></header><main class="shell"><div class="profile-header"><p class="breadcrumb"><a href="../index.html">Atlas</a> / <a href="index.html">Organisms</a> / Plasmodium falciparum</p><span class="eyebrow">Context</span><h1><em>Plasmodium falciparum</em></h1><p class="lead">Malaria · SAR / Alveolata</p><span class="tag">1 publication records</span></div><div class="profile-grid"><section class="card"><h2>Organism overview</h2><dl class="detail"><dt>Associated disease</dt><dd>Malaria</dd><dt>NTD classification</dt><dd>Context</dd><dt>Organism group</dt><dd>Eukaryota</dd><dt>Lineage</dt><dd>SAR / Alveolata</dd><dt>Clade / subgroup</dt><dd>Apicomplexa</dd><dt>Genetic tool maturity</dt><dd>Established (provisional)</dd><dt>Model system maturity</dt><dd>Established (provisional)</dd><dt>Existing curator note</dt><dd>Comparator: apicomplexan, not WHO NTD</dd></dl></section><section class="card"><h2>Experimental capabilities</h2><p class="subtitle">Claims below require a DOI-linked demonstration. Unassessed does not imply a method is impossible or unavailable.</p><div class="cap-list"><div class="cap"><strong>Targeted editing</strong><small>Not yet assessed</small></div><div class="cap"><strong>Stable transgenesis</strong><small>Not yet assessed</small></div><div class="cap"><strong>RNAi / CRISPRi</strong><small>Not yet assessed</small></div><div class="cap"><strong>Pooled screening</strong><small>Not yet assessed</small></div><div class="cap yes"><strong>Genome-scale screening</strong><small>Demonstrated in catalogued study</small><a class="doi" href="https://doi.org/10.1126/science.aap7847" target="_blank" rel="noopener noreferrer">Supporting DOI: 10.1126/science.aap7847</a></div><div class="cap"><strong>Infection model</strong><small>Not yet assessed</small></div></div></section></div><section class="card"><h2>Primary literature and experimental systems</h2><p class="subtitle">Curated working references, not a comprehensive systematic review.</p><div class="papers"><article class="paper"><small>2018 · Primary publication verified from title and abstract</small><h3>Genome-saturating transposon mutagenesis</h3><p>Large piggyBac insertion library defines gene mutability and fitness costs</p><p><strong>Experimental system:</strong> Erythrocytic blood-stage culture</p><a class="doi" href="https://doi.org/10.1126/science.aap7847" target="_blank" rel="noopener noreferrer">View primary publication — 10.1126/science.aap7847</a></article></div></section><section class="card"><h2>Related organisms in this atlas</h2><div class="related"><a href="cryptosporidium-parvum.html"><em>Cryptosporidium parvum</em></a><a href="cryptosporidium-hominis.html"><em>Cryptosporidium hominis</em></a><a href="toxoplasma-gondii.html"><em>Toxoplasma gondii</em></a></div></section><p><a href="../index.html#phylogeny">← Return to organism tree</a></p><footer class="footer">Research atlas sourced from version-controlled CSV datasets. Listed papers are a non-exhaustive working evidence library; unreviewed means unknown, not absent. Taxonomic diagrams are not sequence-inferred phylogenies. <a href="https://github.com/rothjs-PhD/NeglectedTropicalDiseases_ResearchReview">GitHub sources</a> · <a href="../index.html">Dashboard</a></footer></main></body></html>

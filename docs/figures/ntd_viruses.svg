@@ -1,4 +1,3 @@
-<?xml version='1.0' encoding='utf-8'?>
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 323" width="1600" height="323" role="img" aria-label="Viral families and genome classes — classification only">
 <rect width="100%" height="100%" fill="white" />
 <text x="44" y="45" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="bold" fill="#1b1b1b">Viral families and genome classes — classification only</text>
@@ -8,19 +7,19 @@
 <line x1="35" y1="108" x2="1550" y2="108" stroke="#b0b0b0" />
 <line x1="270" y1="125" x2="364" y2="125" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="125" r="5.5" fill="#222" />
-<a href="../index.html#profile-rabies-lyssavirus" aria-label="Open Rabies lyssavirus research profile" class="tip-profile-link"><title>Open research profile: Rabies lyssavirus</title><text x="391" y="130" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b">Rabies lyssavirus</text>
+<a href="../organisms/rabies-lyssavirus.html" class="organism-tip" aria-label="Research profile: Rabies lyssavirus"><title>Open Rabies lyssavirus research profile</title><text x="391" y="130" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b">Rabies lyssavirus</text>
 </a><text x="1060" y="130" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#666">Rabies</text>
 <line x1="270" y1="152" x2="364" y2="152" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="152" r="5.5" fill="#222" />
-<a href="../index.html#profile-dengue-virus" aria-label="Open Dengue virus research profile" class="tip-profile-link"><title>Open research profile: Dengue virus</title><text x="391" y="157" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b">Dengue virus</text>
+<a href="../organisms/dengue-virus.html" class="organism-tip" aria-label="Research profile: Dengue virus"><title>Open Dengue virus research profile</title><text x="391" y="157" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b">Dengue virus</text>
 </a><text x="1060" y="157" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#666">Dengue</text>
 <line x1="270" y1="179" x2="364" y2="179" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="179" r="5.5" fill="white" stroke="#999" stroke-width="1.5" />
-<a href="../index.html#profile-yellow-fever-virus" aria-label="Open Yellow fever virus research profile" class="tip-profile-link"><title>Open research profile: Yellow fever virus</title><text x="391" y="184" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#1b1b1b">Yellow fever virus</text>
+<a href="../organisms/yellow-fever-virus.html" class="organism-tip" aria-label="Research profile: Yellow fever virus"><title>Open Yellow fever virus research profile</title><text x="391" y="184" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="normal" fill="#1b1b1b">Yellow fever virus</text>
 </a><text x="1060" y="184" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#666">Yellow fever</text>
 <line x1="270" y1="206" x2="364" y2="206" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="206" r="5.5" fill="#222" />
-<a href="../index.html#profile-chikungunya-virus" aria-label="Open Chikungunya virus research profile" class="tip-profile-link"><title>Open research profile: Chikungunya virus</title><text x="391" y="211" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b">Chikungunya virus</text>
+<a href="../organisms/chikungunya-virus.html" class="organism-tip" aria-label="Research profile: Chikungunya virus"><title>Open Chikungunya virus research profile</title><text x="391" y="211" font-family="Arial, Helvetica, sans-serif" font-size="15" font-weight="bold" fill="#1b1b1b">Chikungunya virus</text>
 </a><text x="1060" y="211" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#666">Chikungunya</text>
 <path d="M180 125.0 H210 V125 M210 125 V125" fill="none" stroke="#666" stroke-width="1.3" />
 <text x="220" y="121.0" font-family="Arial, Helvetica, sans-serif" font-size="10" font-weight="normal" fill="#555">Rhabdoviridae</text>
