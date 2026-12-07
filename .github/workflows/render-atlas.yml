@@ -64,7 +64,7 @@ jobs:
           assert content.index('id="phylogeny-context"') < content.index('id="selected-capabilities"') < content.index('class="profile-grid"')
           assert "10.1038/s41467-026-76465-9" in content
           assert content.count("Return to organism tree") >= 2
-          assert "id=\"diagnostics\"" in content and "id=\"therapy\"" in content
+          assert "id=\"diagnostics\"" not in content and "id=\"therapy\"" in content
           assert "id=\"development-pipeline\"" in content
           assert "Praziquantel" in content
           assert 'id="diagnostics"' not in content
