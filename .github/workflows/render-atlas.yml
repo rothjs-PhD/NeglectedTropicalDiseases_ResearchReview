@@ -7,6 +7,7 @@ on:
       - "scripts/build_site.py"
       - "scripts/build_portal.py"
       - "scripts/restructure_portal.py"
+      - "scripts/add_clinical_pipeline.py"
       - ".github/workflows/render-atlas.yml"
   push:
     branches: [main]
@@ -15,6 +16,7 @@ on:
       - "scripts/build_site.py"
       - "scripts/build_portal.py"
       - "scripts/restructure_portal.py"
+      - "scripts/add_clinical_pipeline.py"
       - ".github/workflows/render-atlas.yml"
 permissions:
   contents: write
@@ -34,6 +36,7 @@ jobs:
           python scripts/build_site.py
           python scripts/build_portal.py
           python scripts/restructure_portal.py
+          python scripts/add_clinical_pipeline.py
       - name: Check navigation, evidence integrity, and outputs
         run: |
           python - <<'PY'
@@ -60,6 +63,13 @@ jobs:
           assert 'id="selected-capabilities"' in content
           assert content.index('id="phylogeny-context"') < content.index('id="selected-capabilities"') < content.index('class="profile-grid"')
           assert "10.1038/s41467-026-76465-9" in content
+          assert content.count("Return to organism tree") >= 2
+          assert "id=\"diagnostics\"" in content and "id=\"therapy\"" in content
+          assert "id=\"development-pipeline\"" in content
+          assert "Praziquantel" in content
+          assert "#phylogeny .tree-frame{height:auto" in html
+          assert "LXE408" in (root/"organisms"/"leishmania-donovani.html").read_text()
+          assert "DNDI-6899" in (root/"organisms"/"leishmania-infantum.html").read_text()
           for panel in ("eukaryota","bacteria","viruses"):
               f=root/"figures"/f"ntd_{panel}.svg"
               assert f.exists() and 'organisms/' in f.read_text()
