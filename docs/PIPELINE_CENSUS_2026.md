@@ -4,8 +4,8 @@
 
 - **Dashboard:** retains full 50-organism Capability Evidence Matrix.
 - **Individual organism pages:** remove duplicate selected-organism heatmap row while preserving highlighted organism tree and detailed **Experimental capabilities** evidence cards.
-- **Therapeutic pipeline:** expand the curated molecule–organism register from **17** to **49** records across **28** of 50 organisms. A program may be duplicated by pathogen for navigation, but is not an independent program in each species.
-- **Coverage file:** `data/ntd_pipeline_coverage.csv` contains exactly one row for each organism; **22 entries have no curated named candidate**. This is a literature/inventory gap, **not evidence that the organism lacks drug research**.
+- **Therapeutic pipeline:** expand the curated molecule–organism register from **17** to **52** records across **31** of 50 organisms. A program may be duplicated by pathogen for navigation, but is not an independent program in each species.
+- **Coverage file:** `data/ntd_pipeline_coverage.csv` contains exactly one row for each organism; **19 entries have no curated named candidate**. This is a literature/inventory gap, **not evidence that the organism lacks drug research**.
 - **Discovery queue:** the monthly Europe PMC candidate-harvester now adds therapeutic discovery and development queries in addition to genetics, model systems, and genome screening. New hits are *unreviewed leads* and are never automatically promoted to the validated drug table.
 
 ## Triage results (newly curated source-linked examples)
@@ -27,6 +27,9 @@
 | Neurocysticercosis (T. solium) | Oxfendazole | Combined Phase II/III protocol | NCT06565507 is a combined-phase study; the current 13-stage UI shows undifferentiated Phase II with a scope note | https://clinicaltrials.gov/study/NCT06565507 |
 | Dengue | EYU688 | Phase II | NCT06006559 | https://www.novartis.com/clinicaltrials/study/nct06006559 |
 | Dengue | Mosnodenvir (JNJ-1802) | **Terminated** Phase II program | Historical entry; Janssen discontinued field trial in October 2024 | https://www.jnj.com/media-center/press-releases/johnson-johnson-to-discontinue-phase-2-field-study-evaluating-investigational-antiviral-for-the-prevention-of-dengue |
+| Toxoplasmosis (T. gondii) | TgCDPK1 inhibitor 16c | Published preclinical candidate | 2026 J Med Chem lead-optimization work; no human trial evidence | https://pubmed.ncbi.nlm.nih.gov/42231809/ |
+| Amoebiasis (E. histolytica) | Auranofin | Historic Phase I repurposing | Rheumatoid arthritis approval is **not** amoebiasis approval | https://pmc.ncbi.nlm.nih.gov/articles/PMC5192119/ |
+| Melioidosis (B. pseudomallei) | Epetraborole | Mouse efficacy | 2026 preclinical protection; no verified human melioidosis trial | https://pubmed.ncbi.nlm.nih.gov/42748203/ |
 | Chikungunya | SGC-NSP2PRO-1 | Hit discovery | Research probe, **not** a nominated clinical/preclinical development candidate | https://www.thesgc.org/chemical-probes/sgc-nsp2pro-1 |
 | E. multilocularis | Isoalantolactone | Hit discovery | Laboratory efficacy reported 2026; no human therapeutic program substantiated | https://pubmed.ncbi.nlm.nih.gov/42909281/ |
 | Giardiasis | Thienopyrrole carboxamide series | Hit discovery | In-vitro selective chemotype series, no nominated molecule or unique PubChem CID | https://pubmed.ncbi.nlm.nih.gov/37776606/ |
