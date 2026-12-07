@@ -54,4 +54,15 @@ def main():
  out.parent.mkdir(parents=True,exist_ok=True)
  out.write_text(json.dumps(payload,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
  print("Wrote",out)
-if __name__=="__main__":main()
+if __name__=="__main__":
+ import argparse
+ p=argparse.ArgumentParser()
+ p.add_argument("--smoke-test",action="store_true")
+ args=p.parse_args()
+ if args.smoke_test:
+  journal=count(f"ISSN:{PLOS_ISSN} AND PUB_YEAR:2020")
+  disease=count("TITLE_ABS:schistosomiasis AND PUB_YEAR:2020")
+  if not journal or not disease:
+   raise RuntimeError(f"Unexpected empty Europe PMC source query: journal={journal}, disease={disease}")
+  print("Europe PMC query smoke test passed",journal,disease)
+ else:main()
