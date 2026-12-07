@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1550 313" width="1550" height="313" role="img"><rect width="100%" height="100%" fill="white"/>
+<text x="40" y="44" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="bold" fill="#1f1f1f">Viruses (genome type and family only)</text>
+<text x="40" y="72" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="normal" fill="#666">● WHO NTD       ○ Related organism       △ Possible future NTD</text>
+<text x="375" y="103" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="bold" fill="#1f1f1f">SCIENTIFIC NAME</text>
+<text x="1055" y="103" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="bold" fill="#1f1f1f">DISEASE / CONTEXT</text>
+<path d="M40 110H1500" stroke="#ddd"/>
+<path d="M270 125H365" stroke="#777" stroke-width="1.4"/>
+<circle cx="376" cy="125" r="5.5" fill="#222"/>
+<text x="390" y="129" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="bold" fill="#1f1f1f">Rabies lyssavirus</text>
+<text x="1055" y="129" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="normal" fill="#666">Rabies</text>
+<path d="M270 152H365" stroke="#777" stroke-width="1.4"/>
+<circle cx="376" cy="152" r="5.5" fill="#222"/>
+<text x="390" y="156" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="bold" fill="#1f1f1f">Dengue virus</text>
+<text x="1055" y="156" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="normal" fill="#666">Dengue</text>
+<path d="M270 179H365" stroke="#777" stroke-width="1.4"/>
+<circle cx="376" cy="179" r="5.5" fill="white" stroke="#999" stroke-width="1.5"/>
+<text x="390" y="183" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="normal" fill="#1f1f1f">Yellow fever virus</text>
+<text x="1055" y="183" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="normal" fill="#666">Yellow fever</text>
+<path d="M270 206H365" stroke="#777" stroke-width="1.4"/>
+<circle cx="376" cy="206" r="5.5" fill="#222"/>
+<text x="390" y="210" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="bold" fill="#1f1f1f">Chikungunya virus</text>
+<text x="1055" y="210" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="normal" fill="#666">Chikungunya</text>
+<path d="M180 125H210V125M210 125V125" stroke="#666" fill="none" stroke-width="1.3"/>
+<text x="220" y="119" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" fill="#666">Rhabdoviridae</text>
+<path d="M210 125H270" stroke="#666"/>
+<path d="M40 125H125V125M125 125V125" stroke="#444" fill="none" stroke-width="1.6"/>
+<text x="51" y="115" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="bold" fill="#1f1f1f">Negative-sense RNA</text>
+<path d="M125 125H180" stroke="#777"/>
+<path d="M180 165.5H210V152M210 152V179" stroke="#666" fill="none" stroke-width="1.3"/>
+<text x="220" y="159.5" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" fill="#666">Flaviviridae</text>
+<path d="M210 152H270" stroke="#666"/>
+<path d="M210 179H270" stroke="#666"/>
+<path d="M180 206H210V206M210 206V206" stroke="#666" fill="none" stroke-width="1.3"/>
+<text x="220" y="200" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" fill="#666">Togaviridae</text>
+<path d="M210 206H270" stroke="#666"/>
+<path d="M40 185.75H125V165.5M125 165.5V206" stroke="#444" fill="none" stroke-width="1.6"/>
+<text x="51" y="175.75" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="bold" fill="#1f1f1f">Positive-sense RNA</text>
+<path d="M125 165.5H180" stroke="#777"/>
+<path d="M125 206H180" stroke="#777"/>
+<path d="M40 258H1500" stroke="#ddd"/>
+<text x="40" y="287" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="normal" fill="#666">Curated categorical taxonomy · not a molecular phylogeny or time-scaled tree.</text>
+</svg>

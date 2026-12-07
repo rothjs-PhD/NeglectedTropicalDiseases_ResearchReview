@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1550 502" width="1550" height="502" role="img"><rect width="100%" height="100%" fill="white"/>
+<text x="40" y="44" font-family="Arial,Helvetica,sans-serif" font-size="26" font-weight="bold" fill="#1f1f1f">Bacterial pathogens and comparison organisms</text>
+<text x="40" y="72" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="normal" fill="#666">● WHO NTD       ○ Related organism       △ Possible future NTD</text>
+<text x="375" y="103" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="bold" fill="#1f1f1f">SCIENTIFIC NAME</text>
+<text x="1055" y="103" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="bold" fill="#1f1f1f">DISEASE / CONTEXT</text>
+<path d="M40 110H1500" stroke="#ddd"/>
+<path d="M270 125H365" stroke="#777" stroke-width="1.4"/>
+<circle cx="376" cy="125" r="5.5" fill="#222"/>
+<text x="390" y="129" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="bold" fill="#1f1f1f">Actinomadura madurae</text>
+<text x="1055" y="129" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="normal" fill="#666">Actinomycetoma</text>
+<path d="M270 152H365" stroke="#777" stroke-width="1.4"/>
+<circle cx="376" cy="152" r="5.5" fill="#222"/>
+<text x="390" y="156" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="bold" fill="#1f1f1f">Nocardia brasiliensis</text>
+<text x="1055" y="156" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="normal" fill="#666">Actinomycetoma</text>
+<path d="M270 179H365" stroke="#777" stroke-width="1.4"/>
+<circle cx="376" cy="179" r="5.5" fill="#222"/>
+<text x="390" y="183" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="bold" fill="#1f1f1f">Mycobacterium leprae</text>
+<text x="1055" y="183" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="normal" fill="#666">Leprosy</text>
+<path d="M270 206H365" stroke="#777" stroke-width="1.4"/>
+<circle cx="376" cy="206" r="5.5" fill="white" stroke="#999" stroke-width="1.5"/>
+<text x="390" y="210" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="normal" fill="#1f1f1f">Mycobacterium tuberculosis</text>
+<text x="1055" y="210" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="normal" fill="#666">Tuberculosis</text>
+<path d="M270 233H365" stroke="#777" stroke-width="1.4"/>
+<circle cx="376" cy="233" r="5.5" fill="#222"/>
+<text x="390" y="237" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="bold" fill="#1f1f1f">Mycobacterium ulcerans</text>
+<text x="1055" y="237" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="normal" fill="#666">Buruli ulcer</text>
+<path d="M270 260H365" stroke="#777" stroke-width="1.4"/>
+<circle cx="376" cy="260" r="5.5" fill="white" stroke="#999" stroke-width="1.5"/>
+<text x="390" y="264" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="normal" fill="#1f1f1f">Bacillus subtilis</text>
+<text x="1055" y="264" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="normal" fill="#666">Bacterial reference</text>
+<path d="M270 287H365" stroke="#777" stroke-width="1.4"/>
+<circle cx="376" cy="287" r="5.5" fill="#222"/>
+<text x="390" y="291" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="bold" fill="#1f1f1f">Chlamydia trachomatis</text>
+<text x="1055" y="291" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="normal" fill="#666">Trachoma</text>
+<path d="M270 314H365" stroke="#777" stroke-width="1.4"/>
+<path d="M376 308L382 319L370 319Z" stroke="#666" fill="white"/>
+<text x="390" y="318" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="normal" fill="#1f1f1f">Burkholderia pseudomallei</text>
+<text x="1055" y="318" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="normal" fill="#666">Melioidosis</text>
+<path d="M270 341H365" stroke="#777" stroke-width="1.4"/>
+<circle cx="376" cy="341" r="5.5" fill="white" stroke="#999" stroke-width="1.5"/>
+<text x="390" y="345" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="normal" fill="#1f1f1f">Escherichia coli</text>
+<text x="1055" y="345" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="normal" fill="#666">Bacterial reference</text>
+<path d="M270 368H365" stroke="#777" stroke-width="1.4"/>
+<path d="M376 362L382 373L370 373Z" stroke="#666" fill="white"/>
+<text x="390" y="372" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="normal" fill="#1f1f1f">Leptospira interrogans</text>
+<text x="1055" y="372" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="normal" fill="#666">Leptospirosis</text>
+<path d="M270 395H365" stroke="#777" stroke-width="1.4"/>
+<circle cx="376" cy="395" r="5.5" fill="#222"/>
+<text x="390" y="399" font-family="Arial,Helvetica,sans-serif" font-size="15" font-weight="bold" fill="#1f1f1f">Treponema pallidum</text>
+<text x="1055" y="399" font-family="Arial,Helvetica,sans-serif" font-size="13" font-weight="normal" fill="#666">Yaws</text>
+<path d="M180 138.5H210V125M210 125V152" stroke="#666" fill="none" stroke-width="1.3"/>
+<text x="220" y="132.5" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" fill="#666">Actinomycetales</text>
+<path d="M210 125H270" stroke="#666"/>
+<path d="M210 152H270" stroke="#666"/>
+<path d="M180 206H210V179M210 179V233" stroke="#666" fill="none" stroke-width="1.3"/>
+<text x="220" y="200" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" fill="#666">Mycobacterium</text>
+<path d="M210 179H270" stroke="#666"/>
+<path d="M210 206H270" stroke="#666"/>
+<path d="M210 233H270" stroke="#666"/>
+<path d="M40 172.25H125V138.5M125 138.5V206" stroke="#444" fill="none" stroke-width="1.6"/>
+<text x="51" y="162.25" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="bold" fill="#1f1f1f">Actinomycetota</text>
+<path d="M125 138.5H180" stroke="#777"/>
+<path d="M125 206H180" stroke="#777"/>
+<path d="M180 260H210V260M210 260V260" stroke="#666" fill="none" stroke-width="1.3"/>
+<text x="220" y="254" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" fill="#666">Bacillus</text>
+<path d="M210 260H270" stroke="#666"/>
+<path d="M40 260H125V260M125 260V260" stroke="#444" fill="none" stroke-width="1.6"/>
+<text x="51" y="250" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="bold" fill="#1f1f1f">Bacillota</text>
+<path d="M125 260H180" stroke="#777"/>
+<path d="M180 287H210V287M210 287V287" stroke="#666" fill="none" stroke-width="1.3"/>
+<text x="220" y="281" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" fill="#666">Chlamydia</text>
+<path d="M210 287H270" stroke="#666"/>
+<path d="M40 287H125V287M125 287V287" stroke="#444" fill="none" stroke-width="1.6"/>
+<text x="51" y="277" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="bold" fill="#1f1f1f">Chlamydiota</text>
+<path d="M125 287H180" stroke="#777"/>
+<path d="M180 314H210V314M210 314V314" stroke="#666" fill="none" stroke-width="1.3"/>
+<text x="220" y="308" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" fill="#666">Burkholderia</text>
+<path d="M210 314H270" stroke="#666"/>
+<path d="M180 341H210V341M210 341V341" stroke="#666" fill="none" stroke-width="1.3"/>
+<text x="220" y="335" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" fill="#666">Escherichia</text>
+<path d="M210 341H270" stroke="#666"/>
+<path d="M40 327.5H125V314M125 314V341" stroke="#444" fill="none" stroke-width="1.6"/>
+<text x="51" y="317.5" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="bold" fill="#1f1f1f">Pseudomonadota</text>
+<path d="M125 314H180" stroke="#777"/>
+<path d="M125 341H180" stroke="#777"/>
+<path d="M180 368H210V368M210 368V368" stroke="#666" fill="none" stroke-width="1.3"/>
+<text x="220" y="362" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" fill="#666">Leptospira</text>
+<path d="M210 368H270" stroke="#666"/>
+<path d="M180 395H210V395M210 395V395" stroke="#666" fill="none" stroke-width="1.3"/>
+<text x="220" y="389" font-family="Arial,Helvetica,sans-serif" font-size="10" font-weight="normal" fill="#666">Treponema</text>
+<path d="M210 395H270" stroke="#666"/>
+<path d="M40 381.5H125V368M125 368V395" stroke="#444" fill="none" stroke-width="1.6"/>
+<text x="51" y="371.5" font-family="Arial,Helvetica,sans-serif" font-size="11" font-weight="bold" fill="#1f1f1f">Spirochaetota</text>
+<path d="M125 368H180" stroke="#777"/>
+<path d="M125 395H180" stroke="#777"/>
+<path d="M40 447H1500" stroke="#ddd"/>
+<text x="40" y="476" font-family="Arial,Helvetica,sans-serif" font-size="12" font-weight="normal" fill="#666">Curated categorical taxonomy · not a molecular phylogeny or time-scaled tree.</text>
+</svg>
