@@ -32,7 +32,7 @@ assert all(r["taxon"] in names for r in clinical+pipeline)
 assert len({r["taxon"] for r in clinical})==len(clinical)
 assert all(r["stage"] in STAGES for r in pipeline)
 assert all(r["source_url"].startswith("https://") for r in pipeline)
-assert all(r["diagnostic_source_url"].startswith("https://") and r["therapeutic_source_url"].startswith("https://") for r in clinical)
+assert all(r["therapeutic_source_url"].startswith("https://") for r in clinical)
 assert all(r["program_type"] in ("Investigational","Established treatment") for r in pipeline)
 clinical_by={r["taxon"]:r for r in clinical}
 pipeline_by=defaultdict(list)
@@ -81,29 +81,25 @@ css="""
 }
 """
 def panels(name):
-    item=clinical_by.get(name)
+    """Treatment guidance only; diagnostic information is intentionally omitted."""
+    item = clinical_by.get(name)
     if item:
-        diag=(
-            f'<p>{E(item["diagnosis"])}</p>'
-            f'<p class="source"><a href="{E(item["diagnostic_source_url"])}" target="_blank" rel="noopener noreferrer">Diagnostic guidance and source</a></p>'
-            f'<p class="review-date">Reviewed in atlas: {E(item["reviewed_on"])}</p>')
-        care=(
+        care = (
             f'<p>{E(item["first_line_therapy"])}</p>'
             f'<div class="pipeline-scope">{E(item["clinical_notes"])}</div>'
-            f'<p class="source"><a href="{E(item["therapeutic_source_url"])}" target="_blank" rel="noopener noreferrer">Treatment guidance and source</a></p>')
+            f'<p class="source"><a href="{E(item["therapeutic_source_url"])}" '
+            'target="_blank" rel="noopener noreferrer">Treatment guidance and source</a></p>'
+            f'<p class="review-date">Reviewed in atlas: {E(item["reviewed_on"])}</p>'
+        )
     else:
-        diag=('<p class="clinical-empty">Not yet curated for this organism. '
-              'No diagnostic algorithm is inferred from related species.</p>')
-        care=('<p class="clinical-empty">Not yet curated for this organism. '
-              'First-line therapy depends on disease form, setting, and host; '
-              'no treatment is assigned without a clinical source.</p>')
+        care = ('<p class="clinical-empty">Not yet curated for this organism. '
+                'First-line treatment is not assigned without a clinical reference.</p>')
     return (
-        '<div class="clinical-grid" id="clinical-pathway">'
-        '<section class="clinical-panel" id="diagnostics"><span class="eyebrow">Clinical pathway</span>'
-        '<h2>Diagnosis</h2>'+diag+'</section>'
-        '<section class="clinical-panel" id="therapy"><span class="eyebrow">Clinical management</span>'
-        '<h2>First-line therapy</h2>'+care+'</section></div>'
+        '<section class="clinical-panel" id="therapy">'
+        '<span class="eyebrow">Clinical management</span>'
+        '<h2>First-line therapy</h2>' + care + '</section>'
     )
+
 
 def timeline(stage):
     return (

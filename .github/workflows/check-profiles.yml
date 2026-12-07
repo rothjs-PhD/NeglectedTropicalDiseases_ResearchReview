@@ -57,10 +57,11 @@ jobs:
           assert selected.index('id="phylogeny-context"') < selected.index('id="selected-capabilities"') < selected.index('class="profile-grid"')
           assert "10.1038/s41467-026-76465-9" in selected
           assert selected.count("Return to organism tree") >= 2
-          for fragment in ("id=\"diagnostics\"","id=\"therapy\"","id=\"development-pipeline\""):
+          for fragment in ("id=\"therapy\"","id=\"development-pipeline\""):
               assert fragment in selected,fragment
           assert all(stage in selected for stage in ("Lab","Preclinical","Phase I","Phase II","Phase III","Approved"))
           assert "Praziquantel" in selected
+          assert 'id="diagnostics"' not in selected
           unknown=Path("docs/organisms/sarcoptes-scabiei.html").read_text()
           assert "Not yet curated" in unknown
           for name in ("leishmania-donovani","leishmania-infantum"):
