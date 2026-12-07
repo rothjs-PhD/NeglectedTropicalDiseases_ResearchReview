@@ -15,6 +15,7 @@ snap=json.loads(f.read_text(encoding="utf-8")) if f.exists() else {}
 counts={r["id"]:r["count"] for r in snap.get("plos",{}).get("authors",[])}
 person_data={r["slug"]:r for r in snap.get("researcher_publications",[])}
 people=[];programs=read("ntd_therapeutic_pipeline.csv");taxa={r["taxon"] for r in read("ntd_taxa.csv")}
+milestones=read("ntd_researcher_milestones.csv")
 for seed in read("ntd_researcher_seeds.csv"):
  d=person_data.get(seed["slug"],{})
  people.append({**seed,"author_id":d.get("author_id") or "","works":d.get("works") or [],
@@ -52,11 +53,16 @@ for p in people:
  sites=" · ".join(filter(None,[a("Institution",p.get("institution_url")),
   a("Research laboratory",p.get("lab_url")),a("Personal webpage",p.get("personal_url")),
   a("OpenAlex author record",p.get("author_id"))]))
- works=p["works"]; periods=[]
+ works=p["works"]; curated=[m for m in milestones if m["researcher_slug"]==p["slug"]]
+ # Use dated curated publications even before OpenAlex ID resolution; annotate scope.
+ # Do not double-count these papers as OpenAlex journal articles.
+ periods=[]
  for lo,hi in [(2000,2004),(2005,2009),(2010,2014),(2015,2019),(2020,2024),(2025,2026)]:
   chosen=[w for w in works if lo<=int(w.get("year") or 0)<=hi]
   chosen=sorted(chosen,key=lambda w:-int(w.get("cited_by_count") or 0))[:3]
-  paper_links="".join('<li>'+a(str(w.get("year"))+" · "+w.get("title",""),w.get("doi") or w.get("id"))+'</li>' for w in chosen)
+  selected=[m for m in curated if lo<=int(m["year"])<=hi]
+  paper_links="".join('<li>'+a(str(m["year"])+" · "+m["publication_or_milestone"]+" — "+m["research_theme"],m["source_url"])+'</li>' for m in selected)
+  paper_links+="".join('<li>'+a(str(w.get("year"))+" · "+w.get("title",""),w.get("doi") or w.get("id"))+'</li>' for w in chosen)
   periods.append('<div class="era"><strong>'+str(lo)+'–'+str(hi)+'</strong>'+('<ul>'+paper_links+'</ul>' if paper_links else '<p class="note">Not yet collected</p>')+'</div>')
  species_links=" · ".join('<a href="../organisms/'+slug(t)+'.html">'+E(t)+'</a>' for t in species)
  body='<h1>'+E(name)+'</h1><p>'+E(p.get("institution"))+'</p>'
@@ -68,9 +74,12 @@ for p in people:
  body+='<p>'+E(", ".join(drugs) or "No linked programs curated")+'</p>'
  body+='<p class="note">These are organism-associated compounds, not claims that the researcher discovered them.</p></section>'
  body+='<section class="card"><h2>Research-history publication map</h2>'
- body+='<p class="note">Dated, selected publication titles; not an inferred career history.</p>'
- body+=('<div class="history">'+''.join(periods)+'</div>' if works else '<p class="note">Awaiting verified author-specific publication metadata.</p>')+'</section>'
- body+='<section class="card"><h2>Retrieved publications</h2>'
+ body+='<p class="note">Curated examples of dated author publications plus available OpenAlex records, not a complete career bibliography. Milestones do not establish unique senior authorship or project leadership.</p>'
+ body+=('<div class="history">'+''.join(periods)+'</div>' if works or curated else '<p class="note">Awaiting verified author-specific publication metadata.</p>')+'</section>'
+ body+='<section class="card"><h2>Verified representative publications</h2>'
+ for m in curated:
+  body+='<p><small>'+E(m['year'])+' · '+E(m['organism'])+'</small> '+a(m['publication_or_milestone'],m['source_url'])+'</p>'
+ body+='<h3>Additional OpenAlex publications (if available)</h3>'
  for w in sorted(works,key=lambda w:-int(w.get("year") or 0))[:15]:
   body+='<p><small>'+E(w.get("year"))+'</small> '+a(w.get("title",""),w.get("doi") or w.get("id"))+'</p>'
  body+='</section>'
