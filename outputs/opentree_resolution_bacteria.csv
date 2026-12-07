@@ -1,0 +1,12 @@
+search_string,unique_name,approximate_match,score,ott_id,is_synonym,flags,number_matches
+mycobacterium ulcerans,Mycobacterium ulcerans,FALSE,1,975829,FALSE,sibling_higher,1
+mycobacterium leprae,Mycobacterium leprae,FALSE,1,310506,FALSE,"sibling_higher, merged",1
+mycobacterium tuberculosis,Mycobacterium tuberculosis,FALSE,1,604112,FALSE,sibling_higher,1
+actinomadura madurae,Actinomadura madurae,FALSE,1,829817,FALSE,,1
+nocardia brasiliensis,Nocardia brasiliensis,FALSE,1,259215,FALSE,,1
+chlamydia trachomatis,Chlamydia trachomatis,FALSE,1,41358,FALSE,,1
+treponema pallidum,Treponema pallidum,FALSE,1,403115,FALSE,,1
+burkholderia pseudomallei,Burkholderia pseudomallei,FALSE,1,421898,FALSE,sibling_higher,1
+leptospira interrogans,Leptospira interrogans,FALSE,1,979379,FALSE,,1
+bacillus subtilis,Bacillus subtilis,FALSE,1,1084928,FALSE,sibling_higher,1
+escherichia coli,Escherichia coli,FALSE,1,474506,FALSE,sibling_higher,1

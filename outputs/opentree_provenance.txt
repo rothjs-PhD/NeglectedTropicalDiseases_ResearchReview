@@ -1,0 +1,6 @@
+Open Tree of Life synthetic topology generated with rotl.
+Retrieved: 2026-12-07 18:02:46 UTC
+R version: R version 4.6.2 (2026-10-29)
+rotl version: 3.1.1
+ggtree version: 4.2.1
+ggtreeExtra version: 1.22.1

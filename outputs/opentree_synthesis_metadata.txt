@@ -1,0 +1,23 @@
+List of 7
+ $ date_created      : chr "2025-12-20 00:55:58"
+ $ filtered_flags    :List of 11
+  ..$ : chr "barren"
+  ..$ : chr "environmental"
+  ..$ : chr "hidden"
+  ..$ : chr "hybrid"
+  ..$ : chr "inconsistent"
+  ..$ : chr "major_rank_conflict"
+  ..$ : chr "major_rank_conflict_inherited"
+  ..$ : chr "merged"
+  ..$ : chr "not_otu"
+  ..$ : chr "viral"
+  ..$ : chr "was_container"
+ $ num_source_studies: int 1931
+ $ num_source_trees  : int 2064
+ $ root              :List of 3
+  ..$ node_id : chr "ott93302"
+  ..$ num_tips: int 2385875
+  ..$ taxon   :List of 5
+ $ synth_id          : chr "opentree16.1"
+ $ taxonomy_version  : chr "3.7draft3"
+ - attr(*, "class")= chr [1:2] "tol_summary" "list"

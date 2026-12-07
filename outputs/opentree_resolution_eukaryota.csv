@@ -1,0 +1,36 @@
+search_string,unique_name,approximate_match,score,ott_id,is_synonym,flags,number_matches
+cryptosporidium parvum,Cryptosporidium parvum,FALSE,1,775251,FALSE,,1
+cryptosporidium hominis,Cryptosporidium hominis,FALSE,1,976206,FALSE,,1
+plasmodium falciparum,Plasmodium falciparum (species in subkingdom SAR),FALSE,1,201128,FALSE,,2
+toxoplasma gondii,Toxoplasma gondii,FALSE,1,252145,FALSE,,1
+trypanosoma cruzi,Trypanosoma cruzi,FALSE,1,779555,FALSE,,1
+trypanosoma brucei,Trypanosoma brucei,FALSE,1,494245,FALSE,,1
+leishmania donovani,Leishmania donovani,FALSE,1,766598,FALSE,,1
+leishmania infantum,Leishmania infantum,FALSE,1,243214,FALSE,,1
+leishmania major,Leishmania major,FALSE,1,766613,FALSE,,1
+giardia duodenalis,Giardia intestinalis,FALSE,1,694358,TRUE,,1
+entamoeba histolytica,Entamoeba histolytica,FALSE,1,120250,FALSE,,1
+madurella mycetomatis,Madurella mycetomatis,FALSE,1,534516,FALSE,major_rank_conflict_inherited,1
+fonsecaea pedrosoi,Fonsecaea pedrosoi,FALSE,1,64522,FALSE,,1
+sporothrix schenckii,Sporothrix schenckii,FALSE,1,170043,FALSE,sibling_higher,1
+saccharomyces cerevisiae,Saccharomyces cerevisiae,FALSE,1,356221,FALSE,,1
+schistosoma mansoni,Schistosoma mansoni,FALSE,1,191483,FALSE,,1
+schistosoma haematobium,Schistosoma haematobium,FALSE,1,191481,FALSE,,1
+fasciola hepatica,Fasciola hepatica,FALSE,1,194953,FALSE,,1
+clonorchis sinensis,Clonorchis sinensis,FALSE,1,903245,FALSE,,1
+echinococcus granulosus,Echinococcus granulosus,FALSE,1,481594,FALSE,,1
+echinococcus multilocularis,Echinococcus multilocularis,FALSE,1,481593,FALSE,sibling_higher,1
+taenia solium,Taenia solium,FALSE,1,1021812,FALSE,,1
+brugia malayi,Brugia malayi,FALSE,1,295367,FALSE,,1
+wuchereria bancrofti,Wuchereria bancrofti,FALSE,1,245091,FALSE,,1
+onchocerca volvulus,Onchocerca volvulus,FALSE,1,819809,FALSE,,1
+dracunculus medinensis,Dracunculus medinensis,FALSE,1,560721,FALSE,,1
+ascaris lumbricoides,Ascaris lumbricoides,FALSE,1,345760,FALSE,,1
+trichuris trichiura,Trichuris trichiura,FALSE,1,206556,FALSE,,1
+necator americanus,Necator americanus,FALSE,1,856981,FALSE,,1
+strongyloides stercoralis,Strongyloides stercoralis,FALSE,1,920941,FALSE,,1
+caenorhabditis elegans,Caenorhabditis elegans,FALSE,1,395048,FALSE,,1
+sarcoptes scabiei,Sarcoptes scabiei,FALSE,1,64848,FALSE,,1
+tunga penetrans,Tunga penetrans,FALSE,1,33079,FALSE,,1
+naja naja,Naja naja,FALSE,1,217478,FALSE,,1
+homo sapiens,Homo sapiens,FALSE,1,770315,FALSE,"extinct, sibling_higher",1

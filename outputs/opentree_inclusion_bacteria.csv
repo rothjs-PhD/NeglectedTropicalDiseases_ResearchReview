@@ -1,0 +1,12 @@
+taxon,matched,ott_id,in_synthetic_tree
+Mycobacterium ulcerans,TRUE,975829,TRUE
+Mycobacterium leprae,TRUE,310506,FALSE
+Mycobacterium tuberculosis,TRUE,604112,FALSE
+Actinomadura madurae,TRUE,829817,TRUE
+Nocardia brasiliensis,TRUE,259215,TRUE
+Chlamydia trachomatis,TRUE,41358,FALSE
+Treponema pallidum,TRUE,403115,TRUE
+Burkholderia pseudomallei,TRUE,421898,FALSE
+Leptospira interrogans,TRUE,979379,TRUE
+Bacillus subtilis,TRUE,1084928,TRUE
+Escherichia coli,TRUE,474506,FALSE
