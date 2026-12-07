@@ -9,6 +9,9 @@ on:
       - "scripts/restructure_portal.py"
       - "scripts/add_clinical_pipeline.py"
       - "data/ntd_pipeline_enrichment.csv"
+      - "data/ntd_molecular_resistance.csv"
+      - "data/ntd_assays.csv"
+      - "data/ntd_assay_coverage.csv"
       - ".github/workflows/check-profiles.yml"
   push:
     branches: [main]
@@ -57,6 +60,17 @@ jobs:
           assert 'id="phylogeny-context"' in selected
           assert 'id="selected-capabilities"' not in selected
           assert "Experimental capabilities" in selected
+          assert 'id="organism-assays"' in selected
+          assert "SmTGR" in selected
+          assert "Sm.TRPM_PZQ" in selected
+          assert "Resistance mechanism" in selected
+          assert "Original experimental publication" in selected
+          assay_coverage=list(csv.DictReader(open("data/ntd_assay_coverage.csv")))
+          assert len(assay_coverage)==50
+          cruzi=Path("docs/organisms/trypanosoma-cruzi.html").read_text()
+          assert "TcNTR" in cruzi and "Intracellular amastigote" in cruzi
+          crypt=Path("docs/organisms/cryptosporidium-parvum.html").read_text()
+          assert "Recombinant CpPI4K" in crypt and "Y705A" in crypt
           assert selected.index('id="phylogeny-context"') < selected.index('class="profile-grid"')
           assert "10.1038/s41467-026-76465-9" in selected
           assert selected.count("Return to organism tree") >= 2
