@@ -2,14 +2,14 @@ taxon,disease,atlas_category,curated_entries,evidence_status,remaining_work,revi
 Cryptosporidium parvum,Cryptosporidiosis,Candidate / context,4,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Cryptosporidium hominis,Cryptosporidiosis,Candidate / context,3,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Plasmodium falciparum,Malaria,Context,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Toxoplasma gondii,Toxoplasmosis,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
+Toxoplasma gondii,Toxoplasmosis,Context,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Trypanosoma cruzi,Chagas disease,WHO NTD,4,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Trypanosoma brucei,Human African trypanosomiasis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Leishmania donovani,Leishmaniasis,WHO NTD,4,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Leishmania infantum,Leishmaniasis,WHO NTD,3,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Leishmania major,Leishmaniasis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Giardia duodenalis,Giardiasis,Candidate / context,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Entamoeba histolytica,Amoebiasis,Candidate / context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
+Entamoeba histolytica,Amoebiasis,Candidate / context,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Madurella mycetomatis,Eumycetoma,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Fonsecaea pedrosoi,Chromoblastomycosis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Sporothrix schenckii,Sporotrichosis / deep mycoses,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
@@ -41,7 +41,7 @@ Actinomadura madurae,Actinomycetoma,WHO NTD,0,No named candidate curated yet,Tar
 Nocardia brasiliensis,Actinomycetoma,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Chlamydia trachomatis,Trachoma,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Treponema pallidum,Yaws,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
-Burkholderia pseudomallei,Melioidosis,Candidate / context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
+Burkholderia pseudomallei,Melioidosis,Candidate / context,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Leptospira interrogans,Leptospirosis,Candidate / context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Bacillus subtilis,Bacterial reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Escherichia coli,Bacterial reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
