@@ -22,6 +22,8 @@ taxa=read("ntd_taxa.csv")
 scores={r["taxon"]:r for r in read("ntd_neglect_inputs.csv")}
 count=Counter(r["taxon"] for r in read("ntd_therapeutic_pipeline.csv"))
 snapshot=ROOT/"data/publications/openalex_snapshot.json"
+if not snapshot.exists():
+ snapshot=ROOT/"data/publications/europepmc_counts.json"
 pub=json.loads(snapshot.read_text(encoding="utf-8")).get("cross_journal_keyword_counts",{}) if snapshot.exists() else {}
 assert len(taxa)==len(scores)==50
 html=SITE.read_text(encoding="utf-8")
