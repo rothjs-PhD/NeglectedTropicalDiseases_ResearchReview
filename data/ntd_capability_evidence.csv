@@ -1,0 +1,23 @@
+taxon,capability,assessment,doi,evidence_note
+Cryptosporidium parvum,Targeted editing,Demonstrated in cited study,10.1038/nature14651,CRISPR/Cas9 genetically modified parasite lines
+Cryptosporidium parvum,Host infection model,Demonstrated in cited study,10.1038/nature14651,In vivo propagation and selection in mouse infection
+Cryptosporidium parvum,Pooled screening,Demonstrated in cited study,10.1038/s41467-025-63012-1,Targeted pooled knockout screen recovered from infected intestine
+Brugia malayi,Targeted editing,Demonstrated in cited study,10.1371/journal.pntd.0008627,CRISPR-mediated reporter integration
+Schistosoma mansoni,Stable transgenesis / transformation,Demonstrated in cited study,10.1038/s41467-026-76465-9,Heritable targeted germline insertion
+Schistosoma mansoni,Host infection model,Demonstrated in cited study,10.1038/s41467-026-76465-9,Snail and mouse passage of transgenic parasite
+Schistosoma mansoni,RNAi or CRISPRi,Demonstrated in cited study,10.1016/S0166-6851(03)00078-1,dsRNA knockdown in primary sporocysts
+Madurella mycetomatis,Stable transgenesis / transformation,Demonstrated in cited study,10.1371/journal.pntd.0012092,Protoplast-mediated stable hygromycin-resistant transformation
+Leishmania infantum,Genome-scale screening,Demonstrated in cited study,10.1128/mbio.00477-24,CRISPR Cas9 drug resistance screen
+Leishmania donovani,Targeted editing,Demonstrated in cited study,10.1128/mBio.00861-15,CRISPR targeted gene disruption
+Leishmania major,Targeted editing,Demonstrated in cited study,10.1128/mSphere.00340-16,CRISPR editing and multi-gene family disruption
+Trypanosoma cruzi,Targeted editing,Demonstrated in cited study,10.1128/mBio.01012-15,CRISPR Cas9 gene disruption
+Trypanosoma brucei,Genome-scale screening,Demonstrated in cited study,10.1038/nature10771,Genome-scale RNAi target sequencing screen
+Toxoplasma gondii,Genome-scale screening,Demonstrated in cited study,10.1016/j.cell.2016.08.019,Pooled genome-wide CRISPR loss-of-function screen
+Toxoplasma gondii,Pooled screening,Demonstrated in cited study,10.1016/j.cell.2016.08.019,CRISPR pooled loss-of-function infection screen
+Plasmodium falciparum,Genome-scale screening,Demonstrated in cited study,10.1126/science.aap7847,Saturation mutagenesis with piggyBac
+Giardia duodenalis,RNAi or CRISPRi,Demonstrated in cited study,10.1091/mbc.E18-09-0605,Stable dCas9-based repression in Giardia
+Chlamydia trachomatis,Stable transgenesis / transformation,Demonstrated in cited study,10.1371/journal.ppat.1002258,Plasmid shuttle-vector transformation
+Caenorhabditis elegans,Genome-scale screening,Demonstrated in cited study,10.1038/nature01278,Genome-wide systematic RNAi interference screen
+Saccharomyces cerevisiae,Genome-scale screening,Demonstrated in cited study,10.1038/nature00935,Genome-scale barcoded deletion collection
+Mycobacterium tuberculosis,Genome-scale screening,Demonstrated in cited study,10.1128/mBio.02133-16,Saturating transposon insertion sequencing
+Strongyloides stercoralis,Stable transgenesis / transformation,Demonstrated in cited study,10.1016/j.ijpara.2005.12.007,Heritable transgene expression in progeny
