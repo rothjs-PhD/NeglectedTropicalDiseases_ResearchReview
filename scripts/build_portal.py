@@ -229,7 +229,9 @@ def link_tree(panel):
     tree = ET.parse(path)
     root = tree.getroot()
     hits = set()
-    for parent in root.iter():
+    # Snapshot parents before inserting SVG anchors; otherwise .iter() revisits
+    # newly inserted anchors and repeatedly wraps the same label forever.
+    for parent in list(root.iter()):
         for node in list(parent):
             if node.tag != '{' + SVG_NS + '}text':
                 continue
