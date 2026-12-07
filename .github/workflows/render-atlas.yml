@@ -1,88 +1,79 @@
-name: Render NTD atlas and Open Tree phylogenies
+name: Build and publish NTD Research Atlas
 on:
   workflow_dispatch:
   pull_request:
     paths:
       - "data/**"
-      - "scripts/**"
-      - "DESCRIPTION"
+      - "scripts/build_site.py"
+      - "scripts/build_portal.py"
       - ".github/workflows/render-atlas.yml"
   push:
     branches: [main]
     paths:
       - "data/**"
-      - "scripts/**"
-      - "DESCRIPTION"
+      - "scripts/build_site.py"
+      - "scripts/build_portal.py"
       - ".github/workflows/render-atlas.yml"
 permissions:
   contents: write
 jobs:
-  atlas:
+  site:
     runs-on: ubuntu-latest
-    timeout-minutes: 50
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
-      - uses: r-lib/actions/setup-r@v2
-        with:
-          use-public-rspm: true
-      - uses: r-lib/actions/setup-r-dependencies@v2
-        with:
-          cache-version: 1
-          packages: deps::., any::sessioninfo
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install deterministic PDF and PNG renderer
+      - name: Install image/PDF renderer
         run: python -m pip install "cairosvg==2.7.1"
-      - name: Validate organism source table
-        run: Rscript scripts/check_data.R
-      - name: Retrieve Open Tree of Life and draw phylogeny with R
-        run: Rscript scripts/build_opentree.R
-      - name: Generate HTML profiles and viral taxonomy
-        run: python scripts/build_site.py
-      - name: Link SVG tree tips to evidence profiles and build capability matrix
+      - name: Generate curated diagrams, figures, research dashboard, and species pages
         run: |
-          python scripts/enrich_atlas.py
-          python scripts/build_dashboard.py
-      - name: Validate three published formats
+          python scripts/build_site.py
+          python scripts/build_portal.py
+      - name: Check navigation, evidence integrity, and outputs
         run: |
           python - <<'PY'
+          import csv
           from pathlib import Path
-          for panel in ("eukaryota", "bacteria"):
-              for ext in ("svg","png","pdf"):
-                  path = (Path("docs/figures") if ext=="svg" else Path("outputs")) / f"ntd_{panel}_opentree.{ext}"
-                  assert path.exists() and path.stat().st_size > 1500, path
-              assert (Path("outputs")/f"opentree_{panel}.nwk").exists()
-              assert (Path("outputs")/f"opentree_inclusion_{panel}.csv").exists()
-          assert (Path("outputs")/"opentree_provenance.txt").exists()
-          assert Path("docs/index.html").stat().st_size > 10000
-          site = Path("docs/index.html").read_text()
-          assert "ntd_eukaryota_opentree.svg" in site
-          assert "ntd_bacteria_opentree.svg" in site
-          assert "10.1038/nature14651" in site
-          assert "id=\"capability-matrix\"" in site
-          assert 'href="#profile-schistosoma-mansoni"' in site
-          assert 'id="dashboard"' in site
-          assert 'id="heatmap-table"' in site
-          assert 'id="publication-explorer"' in site
-          assert site.count("class=\"tip-profile-link\"") >= 25
+          from html.parser import HTMLParser
+          root=Path("docs")
+          taxa=list(csv.DictReader(open("data/ntd_taxa.csv")))
+          assert len(taxa)==50
+          html=(root/"index.html").read_text()
+          assert "Interactive organism tree" in html and 'id="matrix"' in html
+          assert "Primary-literature summaries" in html
+          assert "organisms/schistosoma-mansoni.html" in html
+          assert 'class="organism-tip"' in html
+          pages=list((root/"organisms").glob("*.html"))
+          assert len(pages)==51, len(pages)
+          content=(root/"organisms"/"schistosoma-mansoni.html").read_text()
+          assert "Schistosoma mansoni" in content
+          assert "10.1038/s41467-026-76465-9" in content
+          for panel in ("eukaryota","bacteria","viruses"):
+              f=root/"figures"/f"ntd_{panel}.svg"
+              assert f.exists() and 'organisms/' in f.read_text()
+              for ext in ("png","pdf"):
+                  img=Path("outputs")/f"ntd_{panel}.{ext}"
+                  assert img.exists() and img.stat().st_size>1000, img
+          print("Dashboard, 50 organism pages, live SVG links and 6 figure exports validated.")
           PY
-      - name: Upload reviewable website and figures
+      - name: Upload preview for pull request
         uses: actions/upload-artifact@v4
         with:
-          name: ntd-atlas-phylogeny-and-profiles
+          name: ntd-research-atlas-website
           path: |
-            outputs/
-            docs/index.html
-            docs/figures/
+            docs/
+            outputs/*.png
+            outputs/*.pdf
           retention-days: 30
-      - name: Publish validated outputs on main
+      - name: Publish validated website and figures on main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f outputs/* docs/index.html docs/figures/*.svg
+          git add -f outputs/*.png outputs/*.pdf docs/index.html docs/figures/*.svg docs/organisms/
           if ! git diff --cached --quiet; then
-            git commit -m "Publish Open Tree phylogenies and organism profiles [skip ci]"
+            git commit -m "Publish NTD research dashboard and organism pages [skip ci]"
             git push
           fi
