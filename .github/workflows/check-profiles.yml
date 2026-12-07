@@ -68,7 +68,7 @@ jobs:
           assert "Sm.TRPM_PZQ" in selected
           assert 'id="screening-datasets"' in selected
           assert "PubChem BioAssay" in selected
-          assert "Genome-wide host" in Path("docs/organisms/cryptosporidium-parvum.html").read_text()
+          assert "GSE185247" in Path("docs/organisms/cryptosporidium-parvum.html").read_text()
           assert "GSE98227" in Path("docs/organisms/toxoplasma-gondii.html").read_text()
           assert "AID 1964107" in Path("docs/organisms/chikungunya-virus.html").read_text()
           assert "GSE284379" in Path("docs/organisms/dengue-virus.html").read_text()
