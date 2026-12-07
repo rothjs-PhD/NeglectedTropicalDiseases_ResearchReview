@@ -1,64 +1,78 @@
-name: Render NTD atlas figures
+name: Render NTD atlas and Open Tree phylogenies
 on:
   workflow_dispatch:
   pull_request:
     paths:
       - "data/**"
-      - "scripts/build_site.py"
-      - "scripts/check_data.R"
+      - "scripts/**"
+      - "DESCRIPTION"
       - ".github/workflows/render-atlas.yml"
   push:
     branches: [main]
     paths:
       - "data/**"
-      - "scripts/build_site.py"
+      - "scripts/**"
+      - "DESCRIPTION"
       - ".github/workflows/render-atlas.yml"
 permissions:
   contents: write
 jobs:
-  figures:
+  atlas:
     runs-on: ubuntu-latest
+    timeout-minutes: 50
     steps:
       - uses: actions/checkout@v4
+      - uses: r-lib/actions/setup-r@v2
         with:
-          persist-credentials: true
+          use-public-rspm: true
+      - uses: r-lib/actions/setup-r-dependencies@v2
+        with:
+          cache-version: 1
+          packages: deps::., any::sessioninfo
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install figure-rendering dependencies
+      - name: Install deterministic PDF and PNG renderer
         run: python -m pip install "cairosvg==2.7.1"
-      - name: Generate HTML, SVG, PNG and PDF
+      - name: Validate organism source table
+        run: Rscript scripts/check_data.R
+      - name: Retrieve Open Tree of Life and draw phylogeny with R
+        run: Rscript scripts/build_opentree.R
+      - name: Generate HTML profiles and viral taxonomy
         run: python scripts/build_site.py
-      - name: Check generated figures
+      - name: Validate three published formats
         run: |
           python - <<'PY'
           from pathlib import Path
-          for group in ("eukaryota", "bacteria", "viruses"):
-              for extension in ("png", "pdf"):
-                  p = Path("outputs") / f"ntd_{group}.{extension}"
-                  assert p.exists() and p.stat().st_size > 1000, p
-              p = Path("docs/figures") / f"ntd_{group}.svg"
-              assert p.exists() and p.stat().st_size > 1000, p
-          assert Path("docs/index.html").stat().st_size > 1000
+          for panel in ("eukaryota", "bacteria"):
+              for ext in ("svg","png","pdf"):
+                  path = (Path("docs/figures") if ext=="svg" else Path("outputs")) / f"ntd_{panel}_opentree.{ext}"
+                  assert path.exists() and path.stat().st_size > 1500, path
+              assert (Path("outputs")/f"opentree_{panel}.nwk").exists()
+              assert (Path("outputs")/f"opentree_inclusion_{panel}.csv").exists()
+          assert (Path("outputs")/"opentree_provenance.txt").exists()
+          assert Path("docs/index.html").stat().st_size > 10000
+          site = Path("docs/index.html").read_text()
+          assert "ntd_eukaryota_opentree.svg" in site
+          assert "ntd_bacteria_opentree.svg" in site
+          assert "10.1038/nature14651" in site
           PY
-      - name: Upload preview artifacts
+      - name: Upload reviewable website and figures
         uses: actions/upload-artifact@v4
         with:
-          name: ntd-atlas-figures
+          name: ntd-atlas-phylogeny-and-profiles
           path: |
-            outputs/*.png
-            outputs/*.pdf
+            outputs/
             docs/index.html
-            docs/figures/*.svg
+            docs/figures/
           retention-days: 30
-      - name: Commit outputs on main
+      - name: Publish validated outputs on main
         if: github.event_name == 'push' && github.ref == 'refs/heads/main'
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f outputs/*.png outputs/*.pdf
-          git add docs/index.html docs/figures/*.svg
+          git add -f outputs/* docs/index.html docs/figures/*.svg
           if ! git diff --cached --quiet; then
-            git commit -m "Render NTD atlas outputs [skip ci]"
+            git commit -m "Publish Open Tree phylogenies and organism profiles [skip ci]"
             git push
           fi
