@@ -44,11 +44,11 @@ def tree_svg(panel, title):
                for lineage, subgroups in groups.items()
                for subgroup, rows in subgroups.items()
                for row in rows]
-    step = 27
+    step = 34
     top = 115
     height = top + step * len(ordered) + 100
     width = 1600
-    def t(x, y, s, size=14, weight="normal", fill="#1b1b1b"):
+    def t(x, y, s, size=17, weight="normal", fill="#1b1b1b"):
         return (f'<text x="{x}" y="{y}" font-family="Arial, Helvetica, sans-serif" '
                 f'font-size="{size}" font-weight="{weight}" fill="{fill}">'
                 f'{xml.escape(str(s))}</text>')
@@ -74,8 +74,8 @@ def tree_svg(panel, title):
         else:
             mark = f'<path d="M375 {y-6} L381 {y+5} L369 {y+5} Z" fill="white" stroke="#777" stroke-width="1.5"/>'
         svg.append(mark)
-        svg.append(t(391, y+5, r["taxon"], 15, "bold" if stat=="WHO NTD" else "normal"))
-        svg.append(t(1060, y+5, r["disease"], 13, fill="#666"))
+        svg.append(t(391, y+5, r["taxon"], 19, "bold" if stat=="WHO NTD" else "normal"))
+        svg.append(t(1060, y+5, r["disease"], 16, fill="#666"))
     # Draw the categorical hierarchy (not a branch-length-calibrated phylogeny).
     for li, (lineage, subgroups) in enumerate(groups.items()):
         sub_ys = []
@@ -84,13 +84,13 @@ def tree_svg(panel, title):
             mid = (ys[0] + ys[-1]) / 2
             sub_ys.append(mid)
             svg.append(f'<path d="M180 {mid:.1f} H210 V{ys[0]} M210 {ys[0]} V{ys[-1]}" fill="none" stroke="#666" stroke-width="1.3"/>')
-            svg.append(t(220, mid-4, subgroup, 10, fill="#555"))
+            svg.append(t(220, mid-4, subgroup, 12, fill="#555"))
             for y in ys:
                 svg.append(f'<line x1="210" y1="{y}" x2="270" y2="{y}" stroke="#777" stroke-width="1.3"/>')
         if sub_ys:
             y_mid = (sub_ys[0]+sub_ys[-1])/2
             svg.append(f'<path d="M54 {y_mid:.1f} H125 V{sub_ys[0]:.1f} M125 {sub_ys[0]:.1f} V{sub_ys[-1]:.1f}" fill="none" stroke="#444" stroke-width="1.7"/>')
-            svg.append(t(63, y_mid-8, lineage, 11, "bold"))
+            svg.append(t(63, y_mid-8, lineage, 13, "bold"))
             for y in sub_ys:
                 svg.append(f'<line x1="125" y1="{y:.1f}" x2="180" y2="{y:.1f}" stroke="#666" stroke-width="1.3"/>')
     svg += [
