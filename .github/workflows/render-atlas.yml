@@ -6,6 +6,7 @@ on:
       - "data/**"
       - "scripts/build_site.py"
       - "scripts/build_portal.py"
+      - "scripts/restructure_portal.py"
       - ".github/workflows/render-atlas.yml"
   push:
     branches: [main]
@@ -13,6 +14,7 @@ on:
       - "data/**"
       - "scripts/build_site.py"
       - "scripts/build_portal.py"
+      - "scripts/restructure_portal.py"
       - ".github/workflows/render-atlas.yml"
 permissions:
   contents: write
@@ -31,6 +33,7 @@ jobs:
         run: |
           python scripts/build_site.py
           python scripts/build_portal.py
+          python scripts/restructure_portal.py
       - name: Check navigation, evidence integrity, and outputs
         run: |
           python - <<'PY'
@@ -42,13 +45,20 @@ jobs:
           assert len(taxa)==50
           html=(root/"index.html").read_text()
           assert "Interactive organism tree" in html and 'id="matrix"' in html
-          assert "Primary-literature summaries" in html
+          assert "Capability evidence matrix" in html
+          assert 'id="literature"' not in html
+          assert 'id="directory"' in html
+          assert html.index('id="phylogeny"') < html.index('id="capabilities"') < html.index('id="directory"')
           assert "organisms/schistosoma-mansoni.html" in html
           assert 'class="organism-tip"' in html
           pages=list((root/"organisms").glob("*.html"))
           assert len(pages)==51, len(pages)
           content=(root/"organisms"/"schistosoma-mansoni.html").read_text()
           assert "Schistosoma mansoni" in content
+          assert 'class="organism-tip selected-tip"' in content
+          assert 'id="phylogeny-context"' in content
+          assert 'id="selected-capabilities"' in content
+          assert content.index('id="phylogeny-context"') < content.index('id="selected-capabilities"') < content.index('class="profile-grid"')
           assert "10.1038/s41467-026-76465-9" in content
           for panel in ("eukaryota","bacteria","viruses"):
               f=root/"figures"/f"ntd_{panel}.svg"
