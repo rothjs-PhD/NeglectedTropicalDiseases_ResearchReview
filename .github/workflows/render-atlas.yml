@@ -41,7 +41,9 @@ jobs:
       - name: Generate HTML profiles and viral taxonomy
         run: python scripts/build_site.py
       - name: Link SVG tree tips to evidence profiles and build capability matrix
-        run: python scripts/enrich_atlas.py
+        run: |
+          python scripts/enrich_atlas.py
+          python scripts/build_dashboard.py
       - name: Validate three published formats
         run: |
           python - <<'PY'
@@ -60,6 +62,9 @@ jobs:
           assert "10.1038/nature14651" in site
           assert "id=\"capability-matrix\"" in site
           assert 'href="#profile-schistosoma-mansoni"' in site
+          assert 'id="dashboard"' in site
+          assert 'id="heatmap-table"' in site
+          assert 'id="publication-explorer"' in site
           assert site.count("class=\"tip-profile-link\"") >= 25
           PY
       - name: Upload reviewable website and figures
