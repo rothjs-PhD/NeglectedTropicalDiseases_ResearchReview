@@ -12,6 +12,9 @@ on:
       - "scripts/build_publication_dashboard.py"
       - "scripts/build_researcher_profiles.py"
       - "scripts/enrich_publication_matrix.py"
+      - "scripts/collect_ntd_publications.py"
+      - "scripts/collect_ntd_publications_epmc.py"
+      - "data/ntd_researcher_milestones.csv"
       - "data/publications/**"
       - "data/ntd_researcher_seeds.csv"
       - "data/ntd_neglect_inputs.csv"
@@ -72,6 +75,8 @@ jobs:
           assert Path("docs/researchers/index.html").exists()
           assert Path("docs/researchers/kip-guy.html").exists()
           assert "Research-history publication map" in Path("docs/researchers/wesley-van-voorhis.html").read_text()
+          assert "Selective TgCDPK1" in Path("docs/researchers/wesley-van-voorhis.html").read_text()
+          assert len(list(csv.DictReader(open("data/ntd_researcher_milestones.csv"))))>=19
           assert 'id="literature"' not in html
           assert 'id="directory"' in html
           assert html.index('id="phylogeny"') < html.index('id="capabilities"') < html.index('id="directory"')
