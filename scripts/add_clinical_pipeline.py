@@ -14,7 +14,9 @@ import re
 ROOT=Path(__file__).resolve().parents[1]
 DOCS=ROOT/"docs"
 PAGES=DOCS/"organisms"
-STAGES=["Lab","Preclinical","Phase I","Phase II","Phase III","Approved"]
+STAGES=["Target validation","Hit discovery","Hit-to-lead","Lead optimization",
+        "Candidate nomination","Preclinical","Phase I","Phase IIa","Phase IIb",
+        "Phase III","Regulatory review","Approved","Access"]
 
 def readcsv(name):
     with (ROOT/"data"/name).open(encoding="utf-8",newline="") as handle:
@@ -26,11 +28,17 @@ def slug(text):
 taxa=[r for r in readcsv("ntd_taxa.csv") if r["include"].casefold()=="yes"]
 clinical=readcsv("ntd_clinical_evidence.csv")
 pipeline=readcsv("ntd_therapeutic_pipeline.csv")
+enrichment=readcsv("ntd_pipeline_enrichment.csv")
+extra={(r["taxon"],r["molecule"]):r for r in enrichment}
+assert len(extra)==len(enrichment),"Duplicate molecule/organism metadata rows"
+assert set(extra)=={(r["taxon"],r["molecule"]) for r in pipeline},"Every curated pipeline program needs an enrichment record"
+assert all(not r["pubchem_cid"] or r["pubchem_cid"].isdigit() for r in enrichment)
+assert all(r["stage_detail"] in STAGES+["Phase II"] for r in enrichment)
 names={r["taxon"] for r in taxa}
 assert len(names)==len(taxa)==50
 assert all(r["taxon"] in names for r in clinical+pipeline)
 assert len({r["taxon"] for r in clinical})==len(clinical)
-assert all(r["stage"] in STAGES for r in pipeline)
+assert all(r["stage"] in STAGES+["Phase II"] for r in pipeline)
 assert all(r["source_url"].startswith("https://") for r in pipeline)
 assert all(r["therapeutic_source_url"].startswith("https://") for r in clinical)
 assert all(r["program_type"] in ("Investigational","Established treatment") for r in pipeline)
@@ -74,6 +82,20 @@ css="""
 .pipeline-pill.established{background:#e5edf4;color:#315a7c}
 .pipeline-scope{font-size:12px;background:#f4f7f6;border-radius:6px;padding:10px;margin:9px 0}
 .pipeline-legend{font-size:12px;color:var(--muted)}
+.pipeline-stage-scroll{overflow-x:auto;max-width:100%;padding:5px 0}
+.pipeline-stages{grid-template-columns:repeat(13,minmax(82px,1fr));min-width:1090px}
+.pipeline-stage.undifferentiated{background:#d9e5f1;color:#275671;border:1px dashed #5682a2}
+.pipeline-stage{font-size:10px;padding:12px 6px;white-space:normal}
+.molecule-detail{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;margin:14px 0}
+.molecule-structure{border:1px solid var(--edge);border-radius:9px;padding:10px;text-align:center;align-self:start;background:#fff}
+.molecule-structure img{width:100%;height:auto;max-width:190px;aspect-ratio:1;object-fit:contain}
+.molecule-structure a{font-size:11px;overflow-wrap:anywhere}
+.molecule-structure small{font-size:10px;display:block;color:var(--muted)}
+.pipeline-meta{display:grid;grid-template-columns:110px 1fr;gap:7px;font-size:12px;line-height:1.55}
+.pipeline-meta dt{font-weight:700;color:var(--muted)}.pipeline-meta dd{margin:0;overflow-wrap:anywhere}
+.pipeline-status{display:inline-block;font-size:11px;background:#e9f2f0;border-radius:20px;padding:3px 9px;margin-left:7px}
+.pipeline-status.terminated{background:#fae5e3;color:#883a31}
+@media(max-width:650px){.molecule-detail{grid-template-columns:1fr}.molecule-structure{max-width:250px}}
 @media(max-width:820px){
  .clinical-grid{grid-template-columns:1fr}
  .pipeline-panel,.clinical-panel{padding:15px}
@@ -102,55 +124,106 @@ def panels(name):
 
 
 def timeline(stage):
-    return (
-        '<div class="pipeline-stages" role="img" aria-label="Development timeline: '
-        +E(stage)+'; other stages are not asserted">'
-        +''.join(
-            f'<div class="pipeline-stage{" current" if st==stage else ""}{" approved" if st=="Approved" else ""}">'
-            f'{E(st)}</div>' for st in STAGES
-        )+'</div>'
-    )
+    # Undifferentiated Phase II occupies the IIa/IIb region without falsely
+    # asserting that either subphase was completed or separately conducted.
+    cells=[]
+    for st in STAGES:
+        uncertain=stage=="Phase II" and st in ("Phase IIa","Phase IIb")
+        current=st==stage
+        cls=(" current" if current else "")+(" undifferentiated" if uncertain else "")
+        cls+=(" approved" if st=="Approved" else "")
+        cells.append(f'<div class="pipeline-stage{cls}">{E(st)}</div>')
+    hint=("Phase II (IIa versus IIb not reported)" if stage=="Phase II" else stage)
+    return (f'<div class="stage-note">Reported milestone: <strong>{E(hint)}</strong></div>'
+            '<div class="pipeline-stage-scroll"><div class="pipeline-stages" '
+            f'role="img" aria-label="Reported development stage: {E(hint)}">'
+            +"".join(cells)+'</div></div>')
+
+
+def chemical_card(record):
+    cid=record["pubchem_cid"]
+    if not cid:
+        return ('<div class="molecule-structure"><small>Public chemical structure not '
+                'yet independently verified for this development code.</small></div>')
+    url=f'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/{cid}/PNG?image_size=300x300'
+    return ('<div class="molecule-structure">'
+            f'<img src="{url}" width="190" height="190" loading="lazy" '
+            f'alt="2D chemical structure from PubChem CID {E(cid)}">'
+            f'<a href="https://pubchem.ncbi.nlm.nih.gov/compound/{E(cid)}" '
+            'target="_blank" rel="noopener noreferrer">'
+            f'View verified PubChem compound CID {E(cid)}</a>'
+            '<small>2D structure supplied by PubChem; compound identifiers '
+            'must match the reported chemical form.</small></div>')
+
+
+def clinical_trials(record):
+    raw=record["trial_ids"].strip()
+    if not raw:
+        return 'No registry identifier curated for this program.'
+    links=[]
+    for tid in raw.split(";"):
+        tid=tid.strip()
+        if tid.startswith("NCT") and len(tid)==11 and tid[3:].isdigit():
+            links.append(f'<a href="https://clinicaltrials.gov/study/{E(tid)}" '
+                         'target="_blank" rel="noopener noreferrer">'+E(tid)+'</a>')
+        else:
+            links.append(E(tid))
+    return " · ".join(links)
+
 
 def development(name):
     items=pipeline_by.get(name,[])
     if not items:
         content=(
             '<div class="clinical-empty">No pipeline molecules have been curated for this organism yet. '
-            'This does not establish an absence of ongoing drug development. '
-            'Stage assignment requires a source and a dated evidence review.</div>'
-            +timeline("not-assessed")
+            'This does not establish an absence of ongoing drug development.</div>'
         )
     else:
         content=''
         for r in items:
+            metadata=extra[(name,r["molecule"])]
             established=r["program_type"]=="Established treatment"
+            status=metadata["program_status"]
             pill="Approved treatment benchmark" if established else "Investigational program"
+            statusclass=" terminated" if status.casefold()=="terminated" else ""
             content+=(
                 '<article class="pipeline-candidate">'
-                f'<h3>{E(r["molecule"])}</h3>'
+                f'<h3>{E(r["molecule"])} '
+                f'<span class="pipeline-status{statusclass}">{E(status)}</span></h3>'
                 f'<span class="pipeline-pill{" established" if established else ""}">{pill}</span>'
                 f'<p><strong>Indication/program:</strong> {E(r["indication"])}</p>'
-                +timeline(r["stage"])
-                +f'<p><strong>Current catalogued milestone:</strong> {E(r["stage"])}</p>'
-                f'<div class="pipeline-scope">{E(r["evidence_scope_notes"])}</div>'
-                f'<p class="source"><a href="{E(r["source_url"])}" target="_blank" rel="noopener noreferrer">'
-                'View stage evidence or program source</a>'
-                f' · <span class="review-date">Stage checked {E(r["status_checked_on"])}</span></p>'
+                +timeline(metadata["stage_detail"])
+                +'<div class="molecule-detail"><div>'
+                '<dl class="pipeline-meta">'
+                f'<dt>Trial IDs</dt><dd>{clinical_trials(metadata)}</dd>'
+                f'<dt>Target / MOA</dt><dd>{E(metadata["mechanism"])}</dd>'
+                f'<dt>Program status</dt><dd>{E(status)}</dd>'
+                f'<dt>Reviewed</dt><dd>{E(metadata["checked_on"])}</dd>'
+                '</dl>'
+                f'<p class="pipeline-scope">{E(r["evidence_scope_notes"])}</p>'
+                f'<p class="pipeline-scope">{E(metadata["curator_note"])}</p>'
+                f'<p class="source"><a href="{E(metadata["evidence_source"])}" target="_blank" '
+                'rel="noopener noreferrer">Program stage and trial source</a>'
+                ' · <a href="'+E(r["source_url"])+'" target="_blank" rel="noopener noreferrer">'
+                'Original program record</a></p>'
+                '</div>'+chemical_card(metadata)+'</div>'
                 '</article>'
             )
     return (
         '<section class="pipeline-panel" id="development-pipeline">'
         '<div class="pipeline-head"><div><span class="eyebrow">Research and development</span>'
         '<h2>Therapeutic development pipeline</h2>'
-        '<p class="subtitle">Molecules mapped to the most recently documented stage in our curated source set.</p>'
+        '<p class="subtitle">Evidence-linked molecular programs, chemical structures, and trial registry IDs.</p>'
         '</div></div>'
         +content+
-        '<p class="pipeline-legend">Stages indicate the reported program milestone, '
-        'not a guarantee that preceding stages were successfully completed. '
-        'An approved medicine is a treatment benchmark, not necessarily an active new drug program. '
-        'Disease-wide programs do not imply demonstrated efficacy against every named species.</p>'
-        '</section>'
+        '<p class="pipeline-legend">The marker is the last documented milestone, not proof '
+        'that every earlier milestone was completed. Phase II without explicit IIa/IIb '
+        'designation is shown across the IIa–IIb region as unspecified, not two completed '
+        'trials. Status (active, terminated, approved, etc.) is tracked separately. '
+        'Approval depends on jurisdiction and indication, and disease-wide programs do '
+        'not imply species-specific clinical efficacy.</p></section>'
     )
+
 
 # Main page: no internal scroll, entire tree visible at the fitted default zoom.
 index=DOCS/"index.html"

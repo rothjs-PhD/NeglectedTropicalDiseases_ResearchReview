@@ -8,6 +8,7 @@ on:
       - "scripts/build_portal.py"
       - "scripts/restructure_portal.py"
       - "scripts/add_clinical_pipeline.py"
+      - "data/ntd_pipeline_enrichment.csv"
       - ".github/workflows/check-profiles.yml"
   push:
     branches: [main]
@@ -17,6 +18,7 @@ on:
       - "scripts/build_portal.py"
       - "scripts/restructure_portal.py"
       - "scripts/add_clinical_pipeline.py"
+      - "data/ntd_pipeline_enrichment.csv"
       - ".github/workflows/check-profiles.yml"
 permissions:
   contents: read
@@ -59,8 +61,16 @@ jobs:
           assert selected.count("Return to organism tree") >= 2
           for fragment in ("id=\"therapy\"","id=\"development-pipeline\""):
               assert fragment in selected,fragment
-          assert all(stage in selected for stage in ("Lab","Preclinical","Phase I","Phase II","Phase III","Approved"))
+          assert all(stage in selected for stage in ("Hit discovery","Hit-to-lead","Lead optimization","Preclinical","Phase I","Phase IIa","Phase IIb","Phase III","Approved","Access"))
           assert "Praziquantel" in selected
+          assert "PubChem compound CID 4891" in selected
+          assert "Preclinical / IND-enabling" not in selected or "Preclinical" in selected
+          assert "AR102" in selected
+          assert "Phase IIa" in selected and "Phase IIb" in selected
+          assert "Terminated" in Path("docs/organisms/leishmania-donovani.html").read_text()
+          assert "NCT05593666" in Path("docs/organisms/leishmania-donovani.html").read_text()
+          assert "2D chemical structure" in Path("docs/organisms/leishmania-donovani.html").read_text()
+          assert "NCT03087955" in Path("docs/organisms/trypanosoma-brucei.html").read_text()
           assert 'id="diagnostics"' not in selected
           unknown=Path("docs/organisms/sarcoptes-scabiei.html").read_text()
           assert "Not yet curated" in unknown
