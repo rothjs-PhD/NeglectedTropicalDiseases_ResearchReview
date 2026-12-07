@@ -1,0 +1,403 @@
+#!/usr/bin/env python3
+"""Build a navigable static NTD research portal from versioned CSVs.
+
+The existing curated classification figures are intentionally used as navigation
+diagrams. They are NOT molecular trees or validated Open Tree subtrees.
+
+Run after build_site.py, which regenerates source SVGs and PNG/PDF exports.
+No JavaScript frameworks, external APIs, or network calls are required.
+"""
+import csv
+import html
+import re
+from collections import Counter, defaultdict
+from pathlib import Path
+import xml.etree.ElementTree as ET
+
+ROOT = Path(__file__).resolve().parents[1]
+DOCS = ROOT / "docs"
+FIGS = DOCS / "figures"
+PAGES = DOCS / "organisms"
+PAGES.mkdir(parents=True, exist_ok=True)
+SVG_NS = "http://www.w3.org/2000/svg"
+ET.register_namespace("", SVG_NS)
+REPO = "https://github.com/rothjs-PhD/NeglectedTropicalDiseases_ResearchReview"
+CATEGORIES = [
+    ("Targeted editing", "Targeted editing"),
+    ("Stable transgenesis / transformation", "Stable transgenesis"),
+    ("RNAi or CRISPRi", "RNAi / CRISPRi"),
+    ("Pooled screening", "Pooled screening"),
+    ("Genome-scale screening", "Genome-scale screening"),
+    ("Host infection model", "Infection model"),
+]
+PANELS = [
+    ("eukaryota", "Eukaryotic organisms"),
+    ("bacteria", "Bacterial organisms"),
+    ("viruses", "Viral classification"),
+]
+
+def rows(name):
+    with (ROOT / "data" / name).open(newline="", encoding="utf-8") as f:
+        return list(csv.DictReader(f))
+
+taxa = [r for r in rows("ntd_taxa.csv") if r["include"].lower() == "yes"]
+papers = rows("ntd_references.csv")
+methods = rows("ntd_capability_evidence.csv")
+coverage = rows("ntd_evidence_coverage.csv")
+taxon_index = {r["taxon"]: r for r in taxa}
+assert len(taxon_index) == len(taxa) == 50
+assert set(r["taxon"] for r in coverage) == set(taxon_index)
+assert all(r["taxon"] in taxon_index for r in papers + methods)
+assert {r["capability"] for r in methods}.issubset({c[0] for c in CATEGORIES})
+for r in methods:
+    assert any(p["taxon"] == r["taxon"] and p["doi"].casefold() == r["doi"].casefold() for p in papers)
+
+def E(x):
+    return html.escape(str(x or ""), quote=True)
+def slug(x):
+    return re.sub(r"[^a-z0-9]+", "-", x.casefold()).strip("-")
+slugs = {name: slug(name) for name in taxon_index}
+assert len(set(slugs.values())) == len(slugs)
+
+paper_by = defaultdict(list)
+method_by = defaultdict(list)
+for r in papers:
+    paper_by[r["taxon"]].append(r)
+for r in methods:
+    method_by[r["taxon"]].append(r)
+
+def profile_href(name, root=False):
+    path = "organisms/" if root else ""
+    return path + slugs[name] + ".html"
+
+SITE_CSS = r"""
+:root{--paper:#f5f7f6;--card:#fff;--ink:#172526;--muted:#687879;--edge:#dce5e3;--accent:#17726c;--soft:#e1f2ed;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;line-height:1.5}
+a{color:#116b65;text-underline-offset:3px}a:hover{color:#0b4944}
+.shell{max-width:1380px;margin:auto;padding:0 24px 80px}
+.topbar{background:white;border-bottom:1px solid var(--edge)}
+.topbar-inner{max-width:1380px;margin:auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:-.03em;font-size:19px;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--accent)}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+nav a{color:#526866;text-decoration:none;font-weight:650}nav a:hover{text-decoration:underline}
+.hero{padding:45px 0 26px}.eyebrow{font-size:11px;text-transform:uppercase;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+h1{font-size:clamp(2rem,3.6vw,3.4rem);line-height:1.06;letter-spacing:-.045em;margin:10px 0 17px}
+h2{font-size:25px;letter-spacing:-.03em;margin:0 0 8px}h3{margin:0 0 10px;font-size:16px}
+.lead{color:var(--muted);font-size:16px;max-width:830px;margin:0 0 18px}
+.subtitle{color:var(--muted);font-size:13px}.tag{display:inline-block;background:var(--soft);border:1px solid #bdded4;color:#245950;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700}
+.card{border:1px solid var(--edge);background:var(--card);border-radius:12px;padding:22px;margin:22px 0;box-shadow:0 4px 16px #1c48420a}
+.card-header{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin-bottom:13px}
+.card-header p{margin:0;font-size:13px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.metric{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:19px}
+.metric strong{display:block;color:#205751;font-size:32px;line-height:1.2}.metric span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+input,select,button{font:inherit}input,select{background:white;border:1px solid #b9c8c5;border-radius:7px;padding:10px 12px;color:var(--ink)}
+input[type="search"]{flex:2;min-width:230px}select{flex:1;min-width:165px}
+button{cursor:pointer;border:1px solid #b7cbc6;border-radius:7px;padding:7px 12px;color:#245e58;background:white}
+button:hover{background:var(--soft)}
+.tree-tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tree-tabs button[aria-pressed="true"]{color:white;background:#226f66;border-color:#226f66}
+.tree-frame{overflow:auto;border:1px solid var(--edge);border-radius:8px;background:#fff;height:min(70vh,720px);min-height:370px}
+.tree-frame svg{display:block;height:auto;width:100%;min-width:850px}
+.tree-frame svg a text{cursor:pointer;fill:#0d6b60;text-decoration:underline}
+.tree-frame svg a:hover text{fill:#075046;font-weight:bold}
+.tree-frame svg a:focus{outline:2px solid #1c756c}
+.tree-note{font-size:12px;color:var(--muted);margin:12px 0 0}
+.view[hidden]{display:none!important}
+.table-wrap{overflow:auto;max-height:680px;border:1px solid var(--edge);border-radius:8px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px}
+thead th{background:#edf3f1;position:sticky;top:0;z-index:1;text-align:left;font-size:11px}
+th,td{padding:10px;border-bottom:1px solid #e7eeec;vertical-align:middle}
+tbody tr:hover{background:#f4faf8}tbody th{text-align:left;font-weight:650;min-width:185px}
+tbody th small{display:block;color:var(--muted);font-weight:400}
+.matrix td.method{text-align:center;min-width:92px}
+.matrix td.yes{background:#d9eee6}
+.matrix td.yes a{display:block;font-weight:750;color:#145f51;text-decoration:none}
+.matrix td.unknown{background:#f5f7f6;color:#a2aca9}
+.sr-only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);white-space:nowrap;overflow:hidden}
+.papers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.paper{background:white;border:1px solid var(--edge);border-radius:9px;padding:16px}
+.paper h3{margin:6px 0 7px;font-size:15px}.paper p{font-size:12px;color:#495a59;margin:6px 0}
+.paper small{color:var(--muted)}.paper a.doi{display:inline-block;margin-top:6px;font-size:12px;overflow-wrap:anywhere}
+.dot{display:inline-block;background:#d9f0e6;padding:3px 8px;border-radius:7px;font-size:11px;color:#25665a;font-weight:700}
+.profile-header{padding:30px 0 4px}.breadcrumb{font-size:13px;color:#677a77}.breadcrumb a{color:var(--muted)}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.detail{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;font-size:14px}
+.detail dt{color:var(--muted)}.detail dd{margin:0;overflow-wrap:anywhere}
+.cap-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.cap{border:1px solid var(--edge);padding:13px;border-radius:8px;background:#f8faf9}
+.cap strong{font-size:13px}.cap small{display:block;color:var(--muted);margin-top:5px}
+.cap.yes{border-color:#badcd3;background:#eaf7f2}.cap .doi{display:block;font-size:11px;margin-top:6px}
+.related{display:flex;gap:8px;flex-wrap:wrap}.related a{padding:6px 10px;border:1px solid var(--edge);border-radius:6px;font-size:12px;text-decoration:none}
+.footer{border-top:1px solid var(--edge);padding:20px 0;margin-top:32px;color:var(--muted);font-size:12px}
+@media(max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}.profile-grid{grid-template-columns:1fr}.papers{grid-template-columns:1fr}}
+@media(max-width:600px){.shell{padding:0 14px 55px}.topbar-inner{padding:14px}.hero{padding:25px 0 14px}.card{padding:15px}.cap-list{grid-template-columns:1fr}.detail{grid-template-columns:105px minmax(0,1fr)}}
+"""
+HEADER = '<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>' + SITE_CSS + '</style>'
+
+def navbar(root=True):
+    prefix = "" if root else "../"
+    return (f'<header class="topbar"><div class="topbar-inner">'
+            f'<a class="brand" href="{prefix}index.html">NTD<span> Research Atlas</span></a>'
+            f'<nav><a href="{prefix}index.html#phylogeny">Organism tree</a>'
+            f'<a href="{prefix}index.html#capabilities">Genetics matrix</a>'
+            f'<a href="{prefix}index.html#literature">Publications</a>'
+            f'<a href="{prefix}organisms/index.html">All organisms</a></nav></div></header>')
+
+def footer(root=True):
+    prefix = "" if root else "../"
+    return (f'<footer class="footer">Research atlas sourced from version-controlled CSV datasets. '
+            f'Listed papers are a non-exhaustive working evidence library; unreviewed means unknown, not absent. '
+            f'Taxonomic diagrams are not sequence-inferred phylogenies. '
+            f'<a href="{E(REPO)}">GitHub sources</a> · '
+            f'<a href="{prefix}index.html">Dashboard</a></footer>')
+
+def html_doc(title, body):
+    return '<!doctype html><html lang="en"><head>' + HEADER + f'<title>{E(title)}</title></head><body>' + body + '</body></html>'
+
+def evidence_section(name):
+    entries = method_by.get(name, [])
+    groups = defaultdict(list)
+    for r in entries:
+        groups[r["capability"]].append(r)
+    cells = []
+    for capability, short in CATEGORIES:
+        e = groups.get(capability, [])
+        if not e:
+            cells.append(f'<div class="cap"><strong>{E(short)}</strong><small>Not yet assessed</small></div>')
+        else:
+            links = ''.join(f'<a class="doi" href="https://doi.org/{E(row["doi"])}" target="_blank" rel="noopener noreferrer">Supporting DOI: {E(row["doi"])}</a>' for row in e)
+            cells.append(f'<div class="cap yes"><strong>{E(short)}</strong><small>Demonstrated in catalogued study</small>{links}</div>')
+    return '<div class="cap-list">' + ''.join(cells) + '</div>'
+
+def papers_section(items):
+    if not items:
+        return '<p class="subtitle">No primary studies are curated for this organism yet. This is a literature coverage gap, not a statement that the organism lacks experimental methods.</p>'
+    out = []
+    for r in sorted(items, key=lambda q:q["year"], reverse=True):
+        out.append(
+            f'<article class="paper"><small>{E(r["year"])} · {E(r["evidence_status"])}</small>'
+            f'<h3>{E(r["method"])}</h3><p>{E(r["finding"])}</p>'
+            f'<p><strong>Experimental system:</strong> {E(r["experimental_model"])}</p>'
+            f'<a class="doi" href="https://doi.org/{E(r["doi"])}" target="_blank" rel="noopener noreferrer">View primary publication — {E(r["doi"])}</a></article>')
+    return '<div class="papers">' + ''.join(out) + '</div>'
+
+# Each organism gets its own stable, linkable research page.
+for name, r in taxon_index.items():
+    related = [x for x in taxa if x["taxon"] != name and (
+        x["subgroup"] == r["subgroup"] or x["disease"] == r["disease"])]
+    related = related[:10]
+    linked = '<div class="related">' + ''.join(
+        f'<a href="{profile_href(x["taxon"])}"><em>{E(x["taxon"])}</em></a>'
+        for x in related) + '</div>' if related else '<p class="subtitle">No closely related atlas entries yet.</p>'
+    detail = [
+        ("Associated disease", r["disease"]),
+        ("NTD classification", r["status"]),
+        ("Organism group", r["panel"]),
+        ("Lineage", r["lineage"]),
+        ("Clade / subgroup", r["subgroup"]),
+        ("Genetic tool maturity", r["genetic_tools"] + " (provisional)"),
+        ("Model system maturity", r["model_system"] + " (provisional)"),
+        ("Existing curator note", r["note"] or "Not yet curated")
+    ]
+    dl = ''.join(f'<dt>{E(k)}</dt><dd>{E(v)}</dd>' for k, v in detail)
+    body = navbar(False) + '<main class="shell">' + (
+        '<div class="profile-header"><p class="breadcrumb"><a href="../index.html">Atlas</a> / '
+        f'<a href="index.html">Organisms</a> / {E(name)}</p>'
+        f'<span class="eyebrow">{E(r["status"])}</span><h1><em>{E(name)}</em></h1>'
+        f'<p class="lead">{E(r["disease"])} · {E(r["lineage"])}</p>'
+        f'<span class="tag">{len(paper_by.get(name, []))} publication records</span></div>'
+        '<div class="profile-grid"><section class="card"><h2>Organism overview</h2>'
+        f'<dl class="detail">{dl}</dl></section>'
+        '<section class="card"><h2>Experimental capabilities</h2>'
+        '<p class="subtitle">Claims below require a DOI-linked demonstration. '
+        'Unassessed does not imply a method is impossible or unavailable.</p>'
+        + evidence_section(name) + '</section></div>'
+        '<section class="card"><h2>Primary literature and experimental systems</h2>'
+        '<p class="subtitle">Curated working references, not a comprehensive systematic review.</p>'
+        + papers_section(paper_by.get(name, [])) + '</section>'
+        '<section class="card"><h2>Related organisms in this atlas</h2>' + linked + '</section>'
+        f'<p><a href="../index.html#phylogeny">← Return to organism tree</a></p>'
+        + footer(False) + '</main>'
+    )
+    (PAGES / f'{slugs[name]}.html').write_text(html_doc(name + " | NTD Research Atlas", body), encoding="utf-8")
+
+def link_tree(panel):
+    """Write standalone clickable SVG and return inline source using page-relative links."""
+    path = FIGS / f"ntd_{panel}.svg"
+    tree = ET.parse(path)
+    root = tree.getroot()
+    hits = set()
+    # Snapshot parents before inserting SVG anchors; otherwise .iter() revisits
+    # newly inserted anchors and repeatedly wraps the same label forever.
+    for parent in list(root.iter()):
+        for node in list(parent):
+            if node.tag != '{' + SVG_NS + '}text':
+                continue
+            name = ''.join(node.itertext()).strip()
+            if name not in taxon_index:
+                continue
+            idx = list(parent).index(node)
+            link = ET.Element('{' + SVG_NS + '}a', {
+                "href": "../organisms/" + slugs[name] + ".html",
+                "class": "organism-tip",
+                "aria-label": "Research profile: " + name
+            })
+            tiptitle = ET.SubElement(link, '{' + SVG_NS + '}title')
+            tiptitle.text = "Open " + name + " research profile"
+            parent.remove(node)
+            link.append(node)
+            parent.insert(idx, link)
+            hits.add(name)
+    expected = {r["taxon"] for r in taxa if r["panel"].casefold() == panel}
+    if hits != expected:
+        raise RuntimeError("Missing clickable SVG names in " + panel + ": " + repr(expected-hits))
+    tree.write(path, encoding="unicode", xml_declaration=False)
+    markup = ET.tostring(root, encoding="unicode")
+    return markup.replace('href="../organisms/', 'href="organisms/')
+
+svgs = {p: link_tree(p) for p, _ in PANELS}
+
+def tree_views():
+    tabs = ''.join(f'<button type="button" data-tree="{p}" aria-pressed="{str(i==0).lower()}">{E(label)}</button>'
+                   for i, (p, label) in enumerate(PANELS))
+    views = ''.join(f'<div class="view" id="view-{p}" {"hidden" if i else ""}>'
+                    f'<div class="tree-frame" id="frame-{p}">{svgs[p]}</div></div>'
+                    for i, (p, _) in enumerate(PANELS))
+    return f'<div class="tree-tabs" role="group" aria-label="Choose organism group">{tabs}</div>' + views
+
+cap_rows = []
+for name in sorted(taxon_index, key=str.casefold):
+    r = taxon_index[name]
+    checks = []
+    for cat, _ in CATEGORIES:
+        evidence = [x for x in method_by.get(name, []) if x["capability"] == cat]
+        if evidence:
+            doi = evidence[0]["doi"]
+            checks.append(f'<td class="method yes"><a href="https://doi.org/{E(doi)}" title="{E(evidence[0]["evidence_note"])}" target="_blank" rel="noopener noreferrer">✓<span class="sr-only">Demonstrated</span></a></td>')
+        else:
+            checks.append('<td class="method unknown" title="Not assessed">—</td>')
+    n = sum(bool([x for x in method_by.get(name, []) if x["capability"] == cat]) for cat, _ in CATEGORIES)
+    cap_rows.append(f'<tr data-name="{E(name.casefold())}" data-group="{E(r["panel"])}" data-papers="{len(paper_by.get(name,[]))}" data-score="{n}">'
+                    f'<th><a href="{profile_href(name,True)}"><em>{E(name)}</em></a><small>{E(r["disease"])}</small></th>'
+                    f'<td>{E(r["panel"])}</td>{"".join(checks)}'
+                    f'<td>{n}/{len(CATEGORIES)}</td><td>{len(paper_by.get(name,[]))}</td></tr>')
+
+all_papers = sorted(papers, key=lambda q: (q["year"],q["taxon"]), reverse=True)
+pubcards = ''.join(
+    f'<article class="paper" data-query="{E((" ".join(r.values())).casefold())}">'
+    f'<small>{E(r["year"])} · <a href="{profile_href(r["taxon"],True)}">{E(r["taxon"])}</a></small>'
+    f'<h3>{E(r["method"])}</h3><p>{E(r["finding"])}</p>'
+    f'<p><strong>Model:</strong> {E(r["experimental_model"])}</p>'
+    f'<a class="doi" href="https://doi.org/{E(r["doi"])}" target="_blank" rel="noopener noreferrer">Primary-paper DOI: {E(r["doi"])}</a></article>'
+    for r in all_papers)
+
+metrics = [
+    (len(taxa), "Organisms catalogued"),
+    (len({r["taxon"] for r in papers}), "With curated publication records"),
+    (len(all_papers), "Organism–paper records"),
+    (len(methods), "DOI-backed method observations")
+]
+metric_html = ''.join(f'<div class="metric"><strong>{v}</strong><span>{E(label)}</span></div>' for v, label in metrics)
+thead = ''.join(f'<th title="{E(full)}">{E(short)}</th>' for full, short in CATEGORIES)
+data_note = ('The diagram shows curated taxonomic groupings, not a sequence-inferred molecular '
+             'phylogeny or calibrated evolutionary distances. Every scientific-name label opens '
+             'a dedicated research page. Genetics maturity ratings are provisional; '
+             'the heatmap only marks DOI-linked experimental demonstrations.')
+content = navbar() + '<main class="shell">' + (
+    '<section class="hero"><span class="eyebrow">Organism biology · Genetic tools · Model systems</span>'
+    '<h1>Explore neglected tropical disease research.</h1>'
+    '<p class="lead">Browse an organism tree, open dedicated species profiles, and compare'
+    ' experimentally demonstrated genetics and infection models. Published evidence remains linked to its source.</p>'
+    '<span class="tag">Research atlas — curated working dataset</span></section>'
+    f'<section aria-label="Atlas summary" class="metrics">{metric_html}</section>'
+    '<section class="card" id="phylogeny"><div class="card-header"><div><span class="eyebrow">Explore organisms</span>'
+    '<h2>Interactive organism tree</h2><p>Click any scientific-name tip to open its research profile.</p></div>'
+    '<div><button id="zoom-out" type="button">− Zoom</button> '
+    '<button id="zoom-reset" type="button">Reset</button> '
+    '<button id="zoom-in" type="button">+ Zoom</button></div></div>'
+    + tree_views() + f'<p class="tree-note">{E(data_note)}</p></section>'
+    '<section class="card" id="capabilities"><div class="card-header"><div>'
+    '<span class="eyebrow">Comparative biology</span><h2>Genetic & experimental methods</h2>'
+    '<p>Search, filter, sort, and click evidence cells for supporting DOI records.</p></div>'
+    '<span class="tag">— = not assessed, not absent</span></div>'
+    '<div class="toolbar"><input id="species-search" type="search" placeholder="Search organism or disease" aria-label="Search organism matrix">'
+    '<select id="group-filter" aria-label="Filter organism group"><option value="">All organism groups</option>'
+    '<option>Eukaryota</option><option>Bacteria</option><option>Viruses</option></select>'
+    '<select id="sort-matrix" aria-label="Sort organism matrix">'
+    '<option value="name">Alphabetical</option><option value="score">Most demonstrated methods</option>'
+    '<option value="papers">Most publications</option><option value="group">Organism group</option></select></div>'
+    '<p id="matrix-count" class="subtitle" aria-live="polite"></p>'
+    '<div class="table-wrap"><table class="matrix" id="matrix"><thead><tr><th>Organism</th><th>Group</th>'
+    + thead + '<th>Methods</th><th>Papers</th></tr></thead><tbody>'
+    + ''.join(cap_rows) + '</tbody></table></div>'
+    '<p class="tree-note">Source: DOI-linked method-specific records. Unassessed cells are not negative evidence.'
+    ' Species and developmental-stage differences matter when interpreting results.</p></section>'
+    '<section class="card" id="literature"><div class="card-header"><div>'
+    '<span class="eyebrow">Publication library</span><h2>Primary-literature summaries</h2>'
+    '<p>Reported methods and experimental systems, with source links.</p></div></div>'
+    '<div class="toolbar"><input type="search" id="paper-search" placeholder="Search publication summaries, organisms or DOI" aria-label="Search papers">'
+    '</div><p class="subtitle" id="paper-count" aria-live="polite"></p>'
+    '<div class="papers" id="papers">' + pubcards + '</div></section>'
+    + footer() + '</main>'
+)
+JS = r"""
+(()=> {
+  const tabs=[...document.querySelectorAll('[data-tree]')];
+  let current='eukaryota', zoom=1;
+  const updateView=()=>{
+    document.querySelectorAll('.view').forEach(v=>{v.hidden=(v.id!=='view-'+current)});
+    tabs.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.tree===current)));
+    const svg=document.querySelector('#view-'+current+' svg');
+    if(svg)svg.style.width=(zoom*100)+'%';
+  };
+  tabs.forEach(b=>b.addEventListener('click',()=>{current=b.dataset.tree;zoom=1;updateView()}));
+  const adjust=d=>{zoom=Math.max(1,Math.min(3,Math.round((zoom+d)*10)/10));updateView()};
+  document.getElementById('zoom-in').addEventListener('click',()=>adjust(0.25));
+  document.getElementById('zoom-out').addEventListener('click',()=>adjust(-0.25));
+  document.getElementById('zoom-reset').addEventListener('click',()=>{zoom=1;updateView()});
+  updateView();
+  const tbody=document.querySelector('#matrix tbody'),rows=[...tbody.rows];
+  const search=document.getElementById('species-search'),group=document.getElementById('group-filter'),
+    sorter=document.getElementById('sort-matrix'),counter=document.getElementById('matrix-count');
+  const filter=()=>{
+    const value=search.value.toLowerCase().trim(),g=group.value;
+    const sorted=[...rows].sort((a,b)=>{
+      const by=sorter.value;
+      if(by==='score')return Number(b.dataset.score)-Number(a.dataset.score)||a.dataset.name.localeCompare(b.dataset.name);
+      if(by==='papers')return Number(b.dataset.papers)-Number(a.dataset.papers)||a.dataset.name.localeCompare(b.dataset.name);
+      if(by==='group')return a.dataset.group.localeCompare(b.dataset.group)||a.dataset.name.localeCompare(b.dataset.name);
+      return a.dataset.name.localeCompare(b.dataset.name);
+    });
+    let shown=0;
+    for(const r of sorted){
+      const ok=(!value||r.textContent.toLowerCase().includes(value))&&(!g||r.dataset.group===g);
+      r.hidden=!ok;tbody.appendChild(r);if(ok)shown++;
+    }
+    counter.textContent=shown+' of '+rows.length+' organisms';
+  };
+  [search,group,sorter].forEach(x=>x.addEventListener('input',filter));
+  filter();
+  const paperSearch=document.getElementById('paper-search'),
+    cards=[...document.querySelectorAll('#papers .paper')],pc=document.getElementById('paper-count');
+  const filterPapers=()=>{
+    const term=paperSearch.value.toLowerCase().trim();let n=0;
+    for(const p of cards){const show=!term||p.dataset.query.includes(term);p.hidden=!show;if(show)n++}
+    pc.textContent=n+' of '+cards.length+' organism–paper records';
+  };
+  paperSearch.addEventListener('input',filterPapers);filterPapers();
+})();
+"""
+content=content.replace('</main>', '<script>'+JS+'</script></main>')
+(DOCS/"index.html").write_text(html_doc("NTD Research Atlas — Dashboard",content),encoding="utf-8")
+
+# A compact alphabetical directory allows navigating all species without the tree.
+organism_links=''.join(
+    f'<li><a href="{profile_href(name)}"><em>{E(name)}</em></a>'
+    f' <span class="subtitle">— {E(taxon_index[name]["disease"])}</span></li>'
+    for name in sorted(taxon_index, key=str.casefold)
+)
+directory=navbar(False)+'<main class="shell"><section class="hero"><span class="eyebrow">Species directory</span><h1>All organisms</h1><p class="lead">Browse all 50 species and comparators. Each entry opens a dedicated research profile.</p></section><section class="card"><ul>'+organism_links+'</ul></section>'+footer(False)+'</main>'
+(PAGES/"index.html").write_text(html_doc("All organisms | NTD Research Atlas",directory),encoding="utf-8")
+print(f"Generated dashboard, clickable taxonomy panels, and {len(taxa)} organism pages.")
