@@ -9,6 +9,15 @@ on:
       - "scripts/restructure_portal.py"
       - "scripts/add_clinical_pipeline.py"
       - "scripts/add_screening_dataset_links.py"
+      - "scripts/build_publication_dashboard.py"
+      - "scripts/build_researcher_profiles.py"
+      - "scripts/enrich_publication_matrix.py"
+      - "scripts/collect_ntd_publications.py"
+      - "scripts/collect_ntd_publications_epmc.py"
+      - "data/ntd_researcher_milestones.csv"
+      - "data/publications/**"
+      - "data/ntd_researcher_seeds.csv"
+      - "data/ntd_neglect_inputs.csv"
       - "data/ntd_pipeline_enrichment.csv"
       - "data/ntd_molecular_resistance.csv"
       - "data/ntd_assays.csv"
@@ -45,6 +54,9 @@ jobs:
           python scripts/restructure_portal.py
           python scripts/add_clinical_pipeline.py
           python scripts/add_screening_dataset_links.py
+          python scripts/build_researcher_profiles.py
+          python scripts/build_publication_dashboard.py
+          python scripts/enrich_publication_matrix.py
       - name: Check navigation, evidence integrity, and outputs
         run: |
           python - <<'PY'
@@ -57,6 +69,14 @@ jobs:
           html=(root/"index.html").read_text()
           assert "Interactive organism tree" in html and 'id="matrix"' in html
           assert "Capability evidence matrix" in html
+          assert 'id="research-publications"' in html
+          assert '<option value="neglect">' in html
+          assert Path("docs/publications/index.html").exists()
+          assert Path("docs/researchers/index.html").exists()
+          assert Path("docs/researchers/kip-guy.html").exists()
+          assert "Research-history publication map" in Path("docs/researchers/wesley-van-voorhis.html").read_text()
+          assert "Selective TgCDPK1" in Path("docs/researchers/wesley-van-voorhis.html").read_text()
+          assert len(list(csv.DictReader(open("data/ntd_researcher_milestones.csv"))))>=19
           assert 'id="literature"' not in html
           assert 'id="directory"' in html
           assert html.index('id="phylogeny"') < html.index('id="capabilities"') < html.index('id="directory"')
@@ -123,7 +143,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f outputs/*.png outputs/*.pdf docs/index.html docs/figures/*.svg docs/organisms/
+          git add -f outputs/*.png outputs/*.pdf docs/index.html docs/figures/*.svg docs/organisms/ docs/publications/ docs/researchers/
           if ! git diff --cached --quiet; then
             git commit -m "Publish NTD research dashboard and organism pages [skip ci]"
             # Branch might have advanced since checkout (e.g. a README edit).
