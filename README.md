@@ -10,6 +10,8 @@ Browse the interactive organism tree, compare DOI-linked experimental capabiliti
 
 - <a href="https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/#phylogeny" target="_blank" rel="noopener noreferrer"><strong>Interactive organism tree</strong></a>
 - <a href="https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/#capabilities" target="_blank" rel="noopener noreferrer"><strong>Capability evidence matrix</strong></a>
+- <a href="https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/publications/index.html" target="_blank" rel="noopener noreferrer"><strong>NTD Research Publications — 2000 onward</strong></a>
+- <a href="https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/researchers/index.html" target="_blank" rel="noopener noreferrer"><strong>NTD researcher profiles and research-history maps</strong></a>
 - <a href="https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/#directory" target="_blank" rel="noopener noreferrer"><strong>Organism directory</strong></a>
 - <a href="https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/organisms/schistosoma-mansoni.html" target="_blank" rel="noopener noreferrer"><strong>Example: Schistosoma mansoni profile</strong></a>
 
@@ -25,9 +27,15 @@ python scripts/build_site.py
 python scripts/build_portal.py
 python scripts/restructure_portal.py
 python scripts/add_clinical_pipeline.py
+python scripts/add_screening_dataset_links.py
+python scripts/build_researcher_profiles.py
+python scripts/build_publication_dashboard.py
+python scripts/enrich_publication_matrix.py
 ```
 
-The generated website is saved to `docs/index.html`, and each organism page is at `docs/organisms/<scientific-name>.html`. Static figures are generated to `outputs/`.
+The generated homepage is saved to `docs/index.html`, organism pages are at `docs/organisms/<scientific-name>.html`, publication analytics at `docs/publications/index.html`, and researcher pages at `docs/researchers/`. Static figures are generated to `outputs/`.
+
+Publication counts can be refreshed from **Actions → Refresh NTD bibliometric source snapshot**. Europe PMC counts are key-free; OpenAlex author and institution rankings require the repository secret `OPENALEX_API_KEY`. See [publication methods](docs/RESEARCH_PUBLICATIONS.md).
 
 ## Scientific review policy
 
