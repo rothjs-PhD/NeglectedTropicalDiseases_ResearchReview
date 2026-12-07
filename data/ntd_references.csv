@@ -1,0 +1,5 @@
+taxon,method,experimental_model,finding,doi,year,evidence_status
+Cryptosporidium parvum,CRISPR/Cas9 transfection and selection,Mouse model for recovery of transgenics,Stable genetically modified lines established,10.1038/nature14651,2015,Primary publication reviewed
+Brugia malayi,CRISPR-mediated knock-in,Parasitic nematode L3 and microfilariae,Targeted insertion demonstrated following piggyBac-method adaptation,10.1371/journal.pntd.0008627,2020,Primary publication reviewed
+Schistosoma mansoni,CRISPR knock-in and heritable transgenesis,Eggs snails and mammalian hosts,Stable heritable transgenic schistosome lines demonstrated,10.1038/s41467-026-76465-9,2026,Primary publication reviewed
+Madurella mycetomatis,Protoplast-mediated transformation,Hygromycin-selected fungal cultures,Stable GFP-expressing fungal transformants demonstrated,10.1371/journal.pntd.0012092,2024,Primary publication reviewed
