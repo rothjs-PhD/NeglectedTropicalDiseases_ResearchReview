@@ -20,7 +20,7 @@ Fasciola hepatica,Foodborne trematodiases,WHO NTD,0,No named candidate curated y
 Clonorchis sinensis,Foodborne trematodiases,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Echinococcus granulosus,Echinococcosis,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Echinococcus multilocularis,Echinococcosis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Taenia solium,Taeniasis / cysticercosis,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
+Taenia solium,Taeniasis / cysticercosis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Brugia malayi,Lymphatic filariasis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Wuchereria bancrofti,Lymphatic filariasis,WHO NTD,2,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Onchocerca volvulus,Onchocerciasis,WHO NTD,3,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
@@ -30,7 +30,7 @@ Trichuris trichiura,Soil-transmitted helminthiases,WHO NTD,2,Selective source-re
 Necator americanus,Soil-transmitted helminthiases,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Strongyloides stercoralis,Soil-transmitted helminthiases,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Caenorhabditis elegans,Roundworm reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
-Sarcoptes scabiei,Scabies,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
+Sarcoptes scabiei,Scabies,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Tunga penetrans,Tungiasis,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Naja naja,Snakebite envenoming,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Homo sapiens,Human host reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
