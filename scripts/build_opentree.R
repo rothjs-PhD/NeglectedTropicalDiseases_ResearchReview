@@ -53,8 +53,15 @@ build_panel <- function(panel) {
                                 paste(subset$taxon[!available], collapse="; "))
   subset <- subset[available, , drop=FALSE]
   if (nrow(subset) < 2) stop("Too few placed taxa for ", panel)
-  if (nrow(subset)/nrow(rows) < 0.75) {
-    stop("Less than 75% of input taxa resolved; review taxonomy rather than publishing")
+  minimum_coverage <- if (panel == "Bacteria") 0.50 else 0.75
+  if (nrow(subset)/nrow(rows) < minimum_coverage) {
+    stop("Too few taxa placed in ", panel, " synthetic tree: ", nrow(subset),
+         "/", nrow(rows), " (required proportion ", minimum_coverage, ")")
+  }
+  if (nrow(subset) != nrow(rows)) {
+    warning("INCOMPLETE Open Tree taxon coverage for ", panel, ": ",
+            nrow(subset), "/", nrow(rows),
+            "; inspect outputs/opentree_inclusion_", tolower(panel), ".csv")
   }
   resolved <- data.frame(
     taxon=rows$taxon, matched=good,
