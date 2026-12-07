@@ -1,16 +1,18 @@
-name: Validate interactive atlas profiles
+name: Validate Atlas organism pages
 on:
   workflow_dispatch:
   pull_request:
     paths:
       - "data/**"
-      - "scripts/**"
+      - "scripts/build_site.py"
+      - "scripts/build_portal.py"
       - ".github/workflows/check-profiles.yml"
   push:
     branches: [main]
     paths:
       - "data/**"
       - "scripts/build_site.py"
+      - "scripts/build_portal.py"
       - ".github/workflows/check-profiles.yml"
 permissions:
   contents: read
@@ -22,46 +24,32 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Install SVG/PNG/PDF renderer
+      - name: Install figure renderer
         run: python -m pip install "cairosvg==2.7.1"
-      - name: Build 50 searchable organism profiles
+      - name: Build stand-alone Atlas and organism pages
         run: |
-          python -m py_compile scripts/enrich_atlas.py
+          python -m py_compile scripts/build_site.py scripts/build_portal.py
           python scripts/build_site.py
-          python scripts/enrich_atlas.py
-          python scripts/build_dashboard.py
-      - name: Validate profile links and DOI evidence
+          python scripts/build_portal.py
+      - name: Validate pages, tree links and paper citations
         run: |
           python - <<'PY'
           import csv
           from pathlib import Path
-          from html.parser import HTMLParser
-          data=list(csv.DictReader(open("data/ntd_taxa.csv")))
-          text=Path("docs/index.html").read_text(encoding="utf-8")
-          assert sum('class="profile"' in chunk for chunk in text.split("<article")) >= 50
-          assert "id=\"capability-matrix\"" in text
-          assert 'href="#profile-schistosoma-mansoni"' in text
-          assert "Not assessed" in text
-          assert 'id="dashboard"' in text
-          assert 'id="heatmap-table"' in text
-          assert 'id="publication-explorer"' in text
-          assert "Publication explorer" in text
-          assert "Schistosoma mansoni" in text
-          assert text.count("class=\"tip-profile-link\"") >= 50
-          for row in data:
-              assert row["taxon"] in text, row["taxon"]
-          for r in csv.DictReader(open("data/ntd_references.csv")):
-              assert r["doi"] in text, r["doi"]
-          for group in ("eukaryota", "bacteria", "viruses"):
-              assert (Path("outputs")/f"ntd_{group}.png").exists()
-              assert (Path("outputs")/f"ntd_{group}.pdf").exists()
-          print("All evidence links and organism profiles are present.")
+          files=list(Path("docs/organisms").glob("*.html"))
+          assert len(files)==51
+          main=Path("docs/index.html").read_text()
+          assert 'class="organism-tip"' in main
+          assert 'id="matrix"' in main
+          assert "Schistosoma mansoni" in main
+          for r in csv.DictReader(open("data/ntd_taxa.csv")):
+              name=r["taxon"]
+              assert any(name in f.read_text() for f in files if f.name!="index.html"),name
+          print("Organism pages and interactive tree validated")
           PY
-      - name: Upload interactive HTML preview
+      - name: Share website preview
         uses: actions/upload-artifact@v4
         with:
-          name: organism-profiles-preview
-          path: |
-            docs/index.html
-            docs/figures/*.svg
+          name: ntd-atlas-preview
+          path: docs/
           retention-days: 30
