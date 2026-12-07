@@ -5,6 +5,8 @@ from pathlib import Path
 from html import escape
 R=Path(__file__).resolve().parents[1]; OUT=R/"docs"/"publications";OUT.mkdir(parents=True,exist_ok=True)
 source=R/"data/publications/openalex_snapshot.json"
+if not source.exists():
+ source=R/"data/publications/europepmc_counts.json"
 S=json.loads(source.read_text(encoding="utf-8")) if source.exists() else {}
 if S and not S.get("as_of"):raise ValueError("Snapshot requires retrieval timestamp")
 cohort=S.get("plos",{})
@@ -67,7 +69,7 @@ body='<nav><a href="../index.html">← NTD Research Atlas</a> · <a href="../res
 body+='<h1>NTD Research Publications</h1><p>Explore scientific publications, authors, affiliations and organism research trends from 2000 onward.</p>'
 body+='<div class="warn"><strong>Important cohort distinction:</strong> PLOS Neglected Tropical Diseases began publication in 2007; '
 body+='cross-journal disease-keyword counts extend to 2000 and do not constitute an exhaustive disease bibliography. These series must not be combined.</div>'
-body+='<section class="card"><h2>Annual research activity</h2><p class="note">Source retrieved: '+E(S.get("as_of") or "No dated snapshot imported")+'</p>'
+body+='<section class="card"><h2>Annual research activity</h2><p class="note">Source retrieved (Europe PMC counts or OpenAlex metadata): '+E(S.get("as_of") or "No dated snapshot imported")+'</p>'
 body+='<p><strong>PLOS journal indexed records:</strong> '+E(count if count is not None else "Not collected")+'</p>'
 body+='<select id="pub-select">'+options+'</select><p id="chart-sub" class="note"></p><div id="pub-chart"></div></section>'
 body+='<div class="grid"><section class="card"><h2>Top publishing authors</h2><p class="note">Unique full-counted journal works per OpenAlex author ID; not fractional credit.</p>'+rank(authors)+'</section>'
