@@ -61,7 +61,7 @@ jobs:
           assert selected.count("Return to organism tree") >= 2
           for fragment in ("id=\"therapy\"","id=\"development-pipeline\""):
               assert fragment in selected,fragment
-          assert all(stage in selected for stage in ("Lab","Preclinical","Phase I","Phase II","Phase III","Approved"))
+          assert all(stage in selected for stage in ("Hit discovery","Hit-to-lead","Lead optimization","Preclinical","Phase I","Phase IIa","Phase IIb","Phase III","Approved","Access"))
           assert "Praziquantel" in selected
           assert "PubChem compound CID 4891" in selected
           assert "Preclinical / IND-enabling" not in selected or "Preclinical" in selected
