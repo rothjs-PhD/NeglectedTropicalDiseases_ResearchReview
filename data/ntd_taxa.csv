@@ -1,0 +1,51 @@
+panel,lineage,subgroup,disease,taxon,status,genetic_tools,model_system,note,include
+Eukaryota,SAR / Alveolata,Apicomplexa,Cryptosporidiosis,Cryptosporidium parvum,Candidate / context,Developing,Partial,Not currently a WHO NTD; CRISPR and intestinal culture models exist,yes
+Eukaryota,SAR / Alveolata,Apicomplexa,Cryptosporidiosis,Cryptosporidium hominis,Candidate / context,Developing,Limited,Human-associated species,yes
+Eukaryota,SAR / Alveolata,Apicomplexa,Malaria,Plasmodium falciparum,Context,Established,Established,"Comparator: apicomplexan, not WHO NTD",yes
+Eukaryota,SAR / Alveolata,Apicomplexa,Toxoplasmosis,Toxoplasma gondii,Context,Established,Established,Comparator: apicomplexan,yes
+Eukaryota,Discoba / Euglenozoa,Kinetoplastida,Chagas disease,Trypanosoma cruzi,WHO NTD,Established,Established,,yes
+Eukaryota,Discoba / Euglenozoa,Kinetoplastida,Human African trypanosomiasis,Trypanosoma brucei,WHO NTD,Established,Established,T. b. gambiense and T. b. rhodesiense cause HAT,yes
+Eukaryota,Discoba / Euglenozoa,Kinetoplastida,Leishmaniasis,Leishmania donovani,WHO NTD,Established,Established,,yes
+Eukaryota,Discoba / Euglenozoa,Kinetoplastida,Leishmaniasis,Leishmania infantum,WHO NTD,Established,Established,,yes
+Eukaryota,Discoba / Euglenozoa,Kinetoplastida,Leishmaniasis,Leishmania major,WHO NTD,Established,Established,,yes
+Eukaryota,Metamonada,Diplomonadida,Giardiasis,Giardia duodenalis,Candidate / context,Established,Established,Outside WHO NTD portfolio,yes
+Eukaryota,Amoebozoa,Archamoebae,Amoebiasis,Entamoeba histolytica,Candidate / context,Partial,Established,Outside WHO NTD portfolio,yes
+Eukaryota,Opisthokonta / Fungi,Ascomycota,Eumycetoma,Madurella mycetomatis,WHO NTD,Developing,Established,,yes
+Eukaryota,Opisthokonta / Fungi,Ascomycota,Chromoblastomycosis,Fonsecaea pedrosoi,WHO NTD,Partial,Established,,yes
+Eukaryota,Opisthokonta / Fungi,Ascomycota,Sporotrichosis / deep mycoses,Sporothrix schenckii,WHO NTD,Established,Established,,yes
+Eukaryota,Opisthokonta / Fungi,Ascomycota,Yeast reference,Saccharomyces cerevisiae,Context,Established,Established,,yes
+Eukaryota,Opisthokonta / Animalia,Platyhelminthes / Trematoda,Schistosomiasis,Schistosoma mansoni,WHO NTD,Developing,Established,Heritable transgenesis recently reported,yes
+Eukaryota,Opisthokonta / Animalia,Platyhelminthes / Trematoda,Schistosomiasis,Schistosoma haematobium,WHO NTD,Partial,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Platyhelminthes / Trematoda,Foodborne trematodiases,Fasciola hepatica,WHO NTD,Partial,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Platyhelminthes / Trematoda,Foodborne trematodiases,Clonorchis sinensis,WHO NTD,Partial,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Platyhelminthes / Cestoda,Echinococcosis,Echinococcus granulosus,WHO NTD,Partial,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Platyhelminthes / Cestoda,Echinococcosis,Echinococcus multilocularis,WHO NTD,Partial,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Platyhelminthes / Cestoda,Taeniasis / cysticercosis,Taenia solium,WHO NTD,Limited,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Lymphatic filariasis,Brugia malayi,WHO NTD,Developing,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Lymphatic filariasis,Wuchereria bancrofti,WHO NTD,Limited,Limited,,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Onchocerciasis,Onchocerca volvulus,WHO NTD,Limited,Limited,,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Dracunculiasis,Dracunculus medinensis,WHO NTD,Limited,Limited,,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Soil-transmitted helminthiases,Ascaris lumbricoides,WHO NTD,Limited,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Soil-transmitted helminthiases,Trichuris trichiura,WHO NTD,Limited,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Soil-transmitted helminthiases,Necator americanus,WHO NTD,Limited,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Soil-transmitted helminthiases,Strongyloides stercoralis,WHO NTD,Partial,Partial,Also included within WHO STH control frameworks,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Roundworm reference,Caenorhabditis elegans,Context,Established,Established,,yes
+Eukaryota,Opisthokonta / Animalia,Arthropoda / Acari,Scabies,Sarcoptes scabiei,WHO NTD,Limited,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Arthropoda / Insecta,Tungiasis,Tunga penetrans,WHO NTD,Limited,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Chordata / Reptilia,Snakebite envenoming,Naja naja,WHO NTD,Not applicable,Established,Source of venom; not a pathogen,yes
+Eukaryota,Opisthokonta / Animalia,Chordata / Mammalia,Human host reference,Homo sapiens,Context,Established,Established,,yes
+Bacteria,Actinomycetota,Mycobacterium,Buruli ulcer,Mycobacterium ulcerans,WHO NTD,Partial,Partial,,yes
+Bacteria,Actinomycetota,Mycobacterium,Leprosy,Mycobacterium leprae,WHO NTD,Limited,Limited,No axenic growth; phage reporters exist,yes
+Bacteria,Actinomycetota,Mycobacterium,Tuberculosis,Mycobacterium tuberculosis,Context,Established,Established,,yes
+Bacteria,Actinomycetota,Actinomycetales,Actinomycetoma,Actinomadura madurae,WHO NTD,Partial,Established,,yes
+Bacteria,Actinomycetota,Actinomycetales,Actinomycetoma,Nocardia brasiliensis,WHO NTD,Partial,Established,,yes
+Bacteria,Chlamydiota,Chlamydia,Trachoma,Chlamydia trachomatis,WHO NTD,Developing,Established,,yes
+Bacteria,Spirochaetota,Treponema,Yaws,Treponema pallidum,WHO NTD,Partial,Partial,Yaws caused by subspecies pertenue; taxon listed at species for Open Tree matching,yes
+Bacteria,Pseudomonadota,Burkholderia,Melioidosis,Burkholderia pseudomallei,Candidate / context,Established,Established,,yes
+Bacteria,Spirochaetota,Leptospira,Leptospirosis,Leptospira interrogans,Candidate / context,Partial,Established,,yes
+Bacteria,Bacillota,Bacillus,Bacterial reference,Bacillus subtilis,Context,Established,Established,,yes
+Bacteria,Pseudomonadota,Escherichia,Bacterial reference,Escherichia coli,Context,Established,Established,,yes
+Viruses,Positive-sense RNA,Flaviviridae,Dengue,Dengue virus,WHO NTD,Established,Established,DENV 1–4,yes
+Viruses,Positive-sense RNA,Togaviridae,Chikungunya,Chikungunya virus,WHO NTD,Established,Established,,yes
+Viruses,Negative-sense RNA,Rhabdoviridae,Rabies,Rabies lyssavirus,WHO NTD,Established,Established,,yes
+Viruses,Positive-sense RNA,Flaviviridae,Yellow fever,Yellow fever virus,Context,Established,Established,,yes

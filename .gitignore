@@ -1,0 +1,6 @@
+outputs/
+.Rproj.user/
+.Rhistory
+.RData
+*_cache/
+.DS_Store
