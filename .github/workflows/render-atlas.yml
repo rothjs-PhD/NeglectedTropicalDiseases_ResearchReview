@@ -95,5 +95,9 @@ jobs:
           git add -f outputs/*.png outputs/*.pdf docs/index.html docs/figures/*.svg docs/organisms/
           if ! git diff --cached --quiet; then
             git commit -m "Publish NTD research dashboard and organism pages [skip ci]"
-            git push
+            # Branch might have advanced since checkout (e.g. a README edit).
+            # Rebase the generated commit on current main rather than rejecting it.
+            git fetch origin main
+            git rebase origin/main
+            git push origin HEAD:main
           fi
