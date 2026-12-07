@@ -244,8 +244,8 @@ for r in taxa:
     name=r["taxon"]
     path=PAGES/(slug(name)+".html")
     source=path.read_text(encoding="utf-8")
-    if 'id="phylogeny-context"' not in source or 'id="selected-capabilities"' not in source:
-        raise RuntimeError(f"Expected highlighted tree and evidence row for {name}")
+    if 'id="phylogeny-context"' not in source or 'id="selected-capabilities"' in source or "Experimental capabilities" not in source:
+        raise RuntimeError(f"Expected highlighted tree and detailed experimental capabilities, without duplicate matrix, for {name}")
     opening='<div class="profile-header">'
     if opening not in source:
         raise RuntimeError(f"Missing top profile section: {name}")
