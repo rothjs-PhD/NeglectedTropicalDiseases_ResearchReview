@@ -14,6 +14,8 @@ on:
       - "scripts/build_research_dashboard.py"
       - "scripts/build_organism_research.py"
       - "scripts/rank_organism_researchers.py"
+      - "scripts/collect_plos_author_roles.py"
+      - "docs/publications/organism-author-roles.json.gz"
       - "docs/publications/organism-author-rankings.json"
       - "scripts/add_research_genealogy.py"
       - "data/ntd_research_genealogy.csv"

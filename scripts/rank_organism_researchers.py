@@ -16,6 +16,7 @@ ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "docs/publications/corpus-index.json"
 RANKINGS = ROOT / "docs/publications/organism-author-rankings.json"
 EXCLUSIONS = ROOT / "data/ntd_organism_paper_exclusions.csv"
+AUTHOR_ROLES = CORPUS.parent / "organism-author-roles.json.gz"
 RESEARCH_ARTICLE = "Research Article"
 REVIEW_TITLE = re.compile(r"\bsystematic review\b|\bmeta[- ]analysis\b|\bscoping review\b", re.I)
 ORCID = re.compile(r"\d{4}-\d{4}-\d{4}-\d{3}[\dX]")
@@ -129,7 +130,16 @@ def normalized_date(value, year):
     return day.isoformat() if day.year == year else ""
 
 
-def build(corpus, taxa, crossref, dates, openalex_ranking, exclusions=frozenset()):
+def matching_taxa(work, by_taxon, exclusions):
+    if work["k"] != RESEARCH_ARTICLE or not work["y"] or REVIEW_TITLE.search(work["t"]):
+        return []
+    doi, title = work["d"], work["t"]
+    abstract = evidence_text(work["x"])
+    return [taxon for taxon, pattern in by_taxon.items()
+            if (taxon, doi) not in exclusions and (pattern.search(title) or pattern.search(abstract))]
+
+
+def build(corpus, taxa, crossref, dates, openalex_ranking, roles, exclusions=frozenset()):
     all_works = corpus["records"]
     by_taxon = patterns(taxa)
     all_names = defaultdict(Counter)
@@ -162,8 +172,21 @@ def build(corpus, taxa, crossref, dates, openalex_ranking, exclusions=frozenset(
                 per_work_orcids[(doi, key)] = same_work
                 orcids_by_name[key].update(same_work)
 
+    # Role-specific ORCIDs are direct source evidence for name variants.
+    for doi, entries in roles.items():
+        for entry in entries:
+            identifier = entry.get("orcid") or ""
+            if not ORCID.fullmatch(identifier):
+                continue
+            work = by_doi.get(doi)
+            byline = byline_match(entry["name"], work["a"]) if work else None
+            key = name_key(byline or entry["name"])
+            per_work_orcids.setdefault((doi, key), set()).add(identifier)
+            orcids_by_name[key].add(identifier)
+
     authored = defaultdict(lambda: defaultdict(list))
     org_counts = Counter()
+    role_coverage = Counter()
     date_count = 0
     latest_year = max(row["y"] for row in all_works if row["y"])
     snapshot_date = datetime.fromisoformat(corpus["status"]["as_of"]).astimezone(
@@ -171,17 +194,14 @@ def build(corpus, taxa, crossref, dates, openalex_ranking, exclusions=frozenset(
     start_day = 28 if (snapshot_date.month, snapshot_date.day) == (2, 29) else snapshot_date.day
     recent_start = snapshot_date.replace(year=snapshot_date.year - 5, day=start_day)
     for work in all_works:
-        if work["k"] != RESEARCH_ARTICLE or not work["y"]:
-            continue
-        title, doi, year = work["t"], work["d"], work["y"]
-        if REVIEW_TITLE.search(title):
-            continue
-        research_text = evidence_text(work["x"])
-        matches = [taxon for taxon, pattern in by_taxon.items()
-                   if (taxon, doi) not in exclusions and
-                   (pattern.search(title) or pattern.search(research_text))]
+        matches = matching_taxa(work, by_taxon, exclusions)
         if not matches:
             continue
+        org_counts.update(matches)
+        title, doi, year = work["t"], work["d"], work["y"]
+        if doi not in roles:
+            continue
+        role_coverage.update(matches)
         publication_date = normalized_date(dates.get(doi), year)
         if not publication_date:
             parts = crossref.get(doi, {}).get("published", {}).get("date-parts", [[]])[0]
@@ -189,21 +209,28 @@ def build(corpus, taxa, crossref, dates, openalex_ranking, exclusions=frozenset(
                 publication_date = f"{parts[0]:04}-{parts[1]:02}-{parts[2]:02}"
         date_count += bool(publication_date)
         article = {"doi": doi, "title": title, "year": year, "date": publication_date}
-        byline = set()
-        for name in work["a"]:
+        byline = defaultdict(set)
+        for entry in roles[doi]:
+            role_names = set()
+            if entry["co_first"]:
+                role_names.add("Co-first author")
+            if entry["corresponding"]:
+                role_names.add("Corresponding author")
+            name = byline_match(entry["name"], work["a"]) or entry["name"]
             key = name_key(name)
-            if not key:
+            if not key or not role_names:
                 continue
-            identifiers = per_work_orcids.get((doi, key)) or orcids_by_name.get(key, set())
+            identifier = entry.get("orcid") or ""
+            identifiers = ({identifier} if ORCID.fullmatch(identifier) else
+                           per_work_orcids.get((doi, key)) or orcids_by_name.get(key, set()))
             if len(identifiers) > 1:
                 continue
             identity = next(iter(identifiers)) if identifiers else key
-            byline.add(identity)
+            byline[identity].update(role_names)
             all_names[identity][name] += 1
         for taxon in matches:
-            org_counts[taxon] += 1
-            for identity in byline:
-                authored[taxon][identity].append(article)
+            for identity, author_roles in byline.items():
+                authored[taxon][identity].append({**article, "roles": sorted(author_roles)})
 
     def limit(entries, start_date=None):
         ranking = []
@@ -227,7 +254,9 @@ def build(corpus, taxa, crossref, dates, openalex_ranking, exclusions=frozenset(
         "as_of": corpus["status"]["as_of"], "first_year": min(row["y"] for row in all_works if row["y"]),
         "latest_year": latest_year, "recent_start": recent_start.isoformat(), "snapshot_date": snapshot_date.isoformat(),
         "crossref_matches": sum(row["d"] in crossref for row in all_works), "dated_matched_articles": date_count,
-        "organisms": {taxon: {"count": org_counts[taxon], "all_time": limit(authored[taxon]),
+        "ranking_basis": "documented_co_first_or_corresponding",
+        "organisms": {taxon: {"count": org_counts[taxon], "role_coverage": role_coverage[taxon],
+                              "all_time": limit(authored[taxon]),
                               "recent": limit(authored[taxon], recent_start)} for taxon in by_taxon},
     }
 
@@ -250,8 +279,13 @@ def main():
         openalex = json.load(file)
     with EXCLUSIONS.open(encoding="utf-8", newline="") as file:
         exclusions = {(row["taxon"], row["doi"]) for row in csv.DictReader(file)}
-    result = build(json.loads(CORPUS.read_text(encoding="utf-8")), taxa, crossref,
-                   json.loads(args.publisher_dates.read_text(encoding="utf-8")), openalex, exclusions)
+    corpus = json.loads(CORPUS.read_text(encoding="utf-8"))
+    with gzip.open(AUTHOR_ROLES, "rt", encoding="utf-8") as file:
+        roles = json.load(file)
+    if roles["corpus_as_of"] != corpus["status"]["as_of"]:
+        raise SystemExit("Refresh the role metadata for this PLOS NTD corpus before ranking.")
+    result = build(corpus, taxa, crossref, json.loads(args.publisher_dates.read_text(encoding="utf-8")),
+                   openalex, roles["records"], exclusions)
     RANKINGS.write_text(json.dumps(result, ensure_ascii=False, separators=(",", ":")) + "\n", encoding="utf-8")
     print({key: value for key, value in result.items() if key != "organisms"})
 
