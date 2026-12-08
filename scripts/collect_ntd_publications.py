@@ -11,7 +11,8 @@ Exports aggregated counts and selected real bibliographic metadata, never
 fabricated rankings. Set OPENALEX_API_KEY to run; no key -> exit cleanly with
 a clear configuration error. Output is a provenance-dated JSON snapshot.
 """
-import argparse,csv,datetime,json,os,time,urllib.parse,urllib.request
+import argparse,csv,datetime,json,os,re,time,urllib.parse,urllib.request
+from collections import Counter,defaultdict
 from pathlib import Path
 ROOT=Path(__file__).resolve().parents[1]
 BASE="https://api.openalex.org"
@@ -80,6 +81,56 @@ def best_author(client,name):
  # Refuse ambiguous author matches: a wrong assignment is worse than no biography.
  if len(exact)!=1:return None,"Ambiguous OpenAlex author match; curation required"
  return exact[0],"Name match only; verify OpenAlex ID and affiliation before treating as identity-confirmed"
+# Transparent, conservative TITLE-only proxy. This is not a validated NLP classifier.
+DRUG_TITLE = re.compile(
+ r"\b(?:drug|drugs|inhibitor|inhibitors|antiparasitic|anthelmintic|medicinal chemistry|"
+ r"compound|compounds|small.molecule|lead optimization|target validation|"
+ r"drug discovery|drug resistance|chemotherapeutic|pharmacokinetic|"
+ r"high.throughput screening|phenotypic screening)\b", re.I)
+def journal_author_metrics(client, cohort_filter):
+ """Read the complete indexed journal corpus; count each work once per unique author ID.
+
+ Position is an authorship-order proxy, not corresponding author or independent PI status.
+ Drug relevance is a title keyword proxy, not a validated therapeutic article census.
+ Collaborations are repeated shared-paper coauthorships, not formal lab partnerships.
+ """
+ stats=defaultdict(Counter);names={};pairs=Counter()
+ cursor="*";observed=0
+ while cursor:
+  response=client.get("/works",filter=cohort_filter,per_page=200,cursor=cursor,
+      select="id,title,publication_year,authorships")
+  works=response.get("results",[])
+  for w in works:
+   observed+=1
+   title=w.get("title") or ""
+   drug=bool(DRUG_TITLE.search(title))
+   valid={}
+   for a in w.get("authorships") or []:
+    obj=a.get("author") or {};aid=obj.get("id")
+    if aid:valid[aid]=a;names[aid]=obj.get("display_name") or aid
+   for aid,a in valid.items():
+    st=stats[aid];st["total"]+=1
+    if a.get("author_position")=="first":st["first"]+=1
+    if a.get("author_position")=="last":st["last"]+=1
+    if drug:st["drug_title"]+=1
+   # Store collaboration edges for authors from the same indexed journal work.
+   ids=sorted(valid)
+   for i,aid in enumerate(ids):
+    for other in ids[i+1:]:
+     pairs[(aid,other)]+=1
+  cursor=(response.get("meta") or {}).get("next_cursor")
+  print(f"OpenAlex journal authorship scan: {observed} works",flush=True)
+ ranked=sorted(stats,key=lambda a:(-stats[a]["total"],a))[:200]
+ records=[{"id":a,"label":names[a],**dict(stats[a])} for a in ranked]
+ top=set(ranked)
+ edges=[{"author_a_id":a,"author_a":names[a],"author_b_id":b,"author_b":names[b],
+         "shared_works":n} for (a,b),n in pairs.items() if a in top and b in top and n>=2]
+ edges.sort(key=lambda x:(-x["shared_works"],x["author_a_id"],x["author_b_id"]))
+ return {"works_scanned":observed,"authors":records,"collaborations":edges[:200],
+   "classification":"Title keyword proxy; no abstract/full-text validation",
+   "authorship":"OpenAlex author_position first/last; neither corresponds necessarily to corresponding or senior author",
+   "collaboration":"Shared PLOS NTD journal papers; not evidence of formal collaborations"}
+
 def main(key,out):
  client=Client(key)
  # Locate exactly by ISSN; fail rather than silently selecting a different PLOS journal.
@@ -95,6 +146,7 @@ def main(key,out):
  years=grouping(filter=cohort_filter,group_by="publication_year")
  author_groups=grouping(filter=cohort_filter,group_by="authorships.author.id")
  institution_groups=grouping(filter=cohort_filter,group_by="authorships.institutions.id")
+ authorship_metrics=journal_author_metrics(client,cohort_filter)
  # Group_bys count works per unique author/institution ID; no fractional attribution.
  def pagination(filter_expr,limit=250):
   all_work=[];cursor="*"
@@ -130,6 +182,7 @@ def main(key,out):
   "source":{"id":source.get("id"),"name":source.get("display_name"),"issn":PLOS_ISSN},
   "plos":{"annual":[{"year":int(x["id"]),"count":x["count"]} for x in years if str(x["id"]).isdigit()],
           "authors":author_groups,"institutions":institution_groups,
+          "author_metrics":authorship_metrics,
           "top_cited_work_sample":top_journal},
   "cross_journal_keyword_counts":disease_counts,
   "researcher_publications":researchers,
@@ -137,7 +190,10 @@ def main(key,out):
     "Cross-journal title/abstract search is a keyword proxy, with synonyms, search false positives, and incomplete indexing.",
     "Groupings are full-counted, not fractional. Author and institution attribution depend on OpenAlex disambiguation.",
     "Seed researchers are editorial profiles, not bibliometrically ranked. Verify same-name author identity.",
-    "Cited-work sample is top-cited subset, NOT the whole PLOS article corpus."]}
+    "Cited-work sample is top-cited subset, NOT the whole PLOS article corpus.",
+    "Last-listed author is an authorship-order proxy, NOT a corresponding/senior author identification.",
+    "Drug-discovery classification uses title keywords only and has false positives and negatives.",
+    "Coauthorship counts shared PLOS journal papers, not formal collaborations."]}
  out.parent.mkdir(parents=True,exist_ok=True)
  out.write_text(json.dumps(result,indent=2,ensure_ascii=False)+"\n",encoding="utf-8")
  print(f"Wrote real OpenAlex metadata to {out}; API calls: {client.calls}")
