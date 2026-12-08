@@ -89,9 +89,9 @@ html=html.replace(needle,needle+"""
 """,1)
 card=('<section class="card" id="research-publications" style="border-left:4px solid #238172">'
  '<span class="eyebrow">Bibliometrics and research gaps</span>'
- '<h2>NTD Research Publications</h2><p>Explore 2000–present disease-specific publication trends, '
+ '<h2>NTD Research Review</h2><p>Explore research trends from the PLOS NTD journal census, '
  'PLOS journal author and institutional rankings, and researcher history maps.</p>'
- '<p><a href="publications/index.html"><strong>Explore publications →</strong></a> · '
+ '<p><a href="publications/landscape.html"><strong>Explore publications →</strong></a> · '
  '<a href="researchers/index.html">Researchers and research-history maps</a></p>'
  '<p class="tree-note">*Research publications are disease-level keyword search counts, '
  'not per-organism attribution. Funding, burden and combined neglect score remain '
@@ -100,7 +100,6 @@ anchor='<section class="card" id="phylogeny">'
 assert anchor in html
 html=html.replace(anchor,card+anchor,1)
 html=html.replace('<a href="index.html#directory">Organism directory</a>',
- '<a href="publications/index.html">NTD Research Publications</a> · '
  '<a href="researchers/index.html">Researchers</a> · '
  '<a href="index.html#directory">Organism directory</a>',1)
 SITE.write_text(html,encoding="utf-8")
