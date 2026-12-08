@@ -1,0 +1,67 @@
+name: Populate PLOS NTD article-level metadata corpus
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/bootstrap-plos-corpus.yml"
+  schedule:
+    - cron: "15 6 * * 1"
+permissions:
+  contents: write
+concurrency:
+  group: plos-ntd-metadata-bootstrap
+  cancel-in-progress: false
+jobs:
+  harvest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Test JATS importer on controlled fixtures
+        run: python -m unittest discover -s tests -p 'test_plos_corpus.py'
+      - name: Collect every current publisher-indexed PLOS NTD DOI and article metadata
+        run: python -u scripts/bootstrap_plos_metadata.py
+      - name: Export entire article-level corpus for GitHub Pages
+        run: python scripts/build_plos_corpus_dashboard.py
+      - name: Validate provenance and nonempty full journal inventory
+        run: |
+          python - <<'PY'
+          import json
+          from pathlib import Path
+          d=json.loads(Path('docs/publications/corpus-index.json').read_text())
+          s=d['status']
+          assert s['article_count'] >= 10000, s
+          assert s['publisher_inventory_count'] == s['article_count'], s
+          assert s['publisher_coverage_pct'] == 100.0, s
+          assert len(d['records']) == s['article_count'], s
+          assert all(x['d'].startswith('10.1371/journal.pntd.') for x in d['records'])
+          print('Verified',s['article_count'],'publisher DOI records')
+          PY
+      - name: Upload complete DOI catalog and static explorer
+        uses: actions/upload-artifact@v4
+        with:
+          name: plos-ntd-corpus-metadata
+          path: |
+            docs/publications/corpus-index.json
+            docs/publications/corpus.html
+          retention-days: 60
+      - name: Publish validated corpus into Pages source
+        if: github.ref == 'refs/heads/main'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add docs/publications/corpus-index.json docs/publications/corpus.html
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish verified PLOS NTD article metadata census [skip ci]"
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 3
+            done
+            exit 1
+          fi

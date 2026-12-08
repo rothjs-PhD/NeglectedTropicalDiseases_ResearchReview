@@ -17,6 +17,12 @@ Browse the interactive organism tree, compare DOI-linked experimental capabiliti
 
 If the published site hasn't updated after a merge, inspect [GitHub Actions](https://github.com/rothjs-PhD/NeglectedTropicalDiseases_ResearchReview/actions) and confirm the publishing workflow passed. GitHub Pages should deploy from **main /docs**, configured in [Pages settings](https://github.com/rothjs-PhD/NeglectedTropicalDiseases_ResearchReview/settings/pages).
 
+## Complete PLOS NTD journal corpus (2007–present)
+
+A new [article-level journal explorer](docs/publications/corpus.html) is generated from the publisher JATS XML database. Until ingestion is completed the page explicitly shows the missing data, not extrapolated counts.
+
+The [corpus acquisition and data model instructions](docs/PLOS_CORPUS.md) explain how to use the PLOS allofplos bulk archive, import JATS into a DOI-deduplicated SQLite database, audit it against the publisher DOI index, and regenerate the interactive article explorer. The historical aggregate Europe PMC/OpenAlex workflow is a separate, optional analysis and is **not** required for publisher XML ingestion.
+
 ## Rebuilding the website
 
 The primary website is built without R from version-controlled data. Run in this order:
@@ -30,6 +36,7 @@ python scripts/add_clinical_pipeline.py
 python scripts/add_screening_dataset_links.py
 python scripts/build_researcher_profiles.py
 python scripts/build_publication_dashboard.py
+python scripts/build_plos_corpus_dashboard.py
 python scripts/enrich_publication_matrix.py
 python scripts/build_research_dashboard.py
 python scripts/add_research_genealogy.py
