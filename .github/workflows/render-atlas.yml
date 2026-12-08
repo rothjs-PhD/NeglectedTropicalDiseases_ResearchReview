@@ -27,6 +27,8 @@ on:
       - "scripts/build_research_dashboard.py"
       - "scripts/build_organism_research.py"
       - "scripts/rank_organism_researchers.py"
+      - "scripts/collect_plos_author_roles.py"
+      - "docs/publications/organism-author-roles.json.gz"
       - "scripts/cache_plos_crossref.py"
       - "tests/test_organism_research_rankings.py"
       - "docs/publications/organism-author-rankings.json"
@@ -48,6 +50,7 @@ on:
     branches: [main]
     paths:
       - "data/**"
+      - "docs/publications/organism-author-rankings.json"
       - "scripts/build_site.py"
       - "scripts/build_portal.py"
       - "scripts/restructure_portal.py"
@@ -111,6 +114,7 @@ jobs:
               page=(root/"organisms"/filename).read_text()
               assert page.count('id="public-research-resources"')==1, filename
               assert page.count('id="plos-ntd-authors"')==1, filename
+              assert "Co-first and corresponding PLOS NTD authors" in page, filename
           assert 'id="opportunity-plot"' in html
           assert '<option value="neglect">' in html
           assert Path("docs/publications/index.html").exists()

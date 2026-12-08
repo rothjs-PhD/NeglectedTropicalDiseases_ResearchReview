@@ -21,12 +21,14 @@ def author_table(authors, title):
         article = author["latest"]
         year = article["year"]
         link = "https://doi.org/" + article["doi"]
+        roles = " · ".join(article["roles"])
         rows.append(
             f'<tr><th scope="row">{escape(author["name"])}</th><td>{author["count"]:,}</td>'
-            f'<td><a href="{escape(link)}">{escape(article["title"])}</a> ({year})</td></tr>'
+            f'<td><a href="{escape(link)}">{escape(article["title"])}</a> ({year})'
+            f'<br><small class="research-category">{escape(roles)}</small></td></tr>'
         )
     return (f'<h3>{escape(title)}</h3><div class="organism-ranking-scroll"><table>'
-            '<thead><tr><th scope="col">Researcher</th><th scope="col">Papers</th>'
+            '<thead><tr><th scope="col">Researcher</th><th scope="col">Qualifying papers</th>'
             '<th scope="col">Latest matching paper</th></tr></thead><tbody>'
             + "".join(rows) + '</tbody></table></div>')
 
@@ -36,14 +38,15 @@ def author_panel(taxon, snapshot):
     if record is None:
         return ""
     heading = ('<section class="card organism-research" id="plos-ntd-authors">'
-               '<h2>Leading PLOS NTD researchers</h2>')
+               '<h2>Co-first and corresponding PLOS NTD authors</h2>')
     if not record["count"]:
         return (heading + f'<p>The journal census yielded no original research papers '
                 f'matched to <i>{escape(taxon)}</i>.</p></section>')
     return (
         heading
-        + f'<p>{record["count"]:,} PLOS NTD original research papers matched to <i>{escape(taxon)}</i>. '
-          'Counts use distinct journal DOIs per author.</p>'
+        + f'<p>Article XML checked for {record["role_coverage"]:,} of {record["count"]:,} '
+          f'PLOS NTD original research papers matched to <i>{escape(taxon)}</i>. '
+          'Each paper counts once per qualifying author.</p>'
         + author_table(record["all_time"], f'Top 5 all time ({snapshot["first_year"]}–{snapshot["latest_year"]})')
         + author_table(record["recent"], f'Top 5 in the last five years ({snapshot["recent_start"]}–{snapshot["snapshot_date"]})')
         + '<p><a href="../publications/organism-research-methods.html">Ranking and identity methods</a></p></section>'
