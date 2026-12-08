@@ -13,6 +13,10 @@ cohort=S.get("plos",{})
 annual=sorted(cohort.get("annual",[]),key=lambda x:int(x["year"]))
 authors=sorted(cohort.get("authors",[]),key=lambda x:-int(x["count"]))
 institutions=sorted(cohort.get("institutions",[]),key=lambda x:-int(x["count"]))
+metrics=cohort.get("author_metrics",{})
+metric_authors=metrics.get("authors",[])
+collabs=metrics.get("collaborations",[])
+
 diseases=S.get("cross_journal_keyword_counts",{})
 def E(x):return escape(str(x if x is not None else ""),quote=True)
 def rank(items):
@@ -21,6 +25,23 @@ def rank(items):
  return ''.join('<div class="bar"><span title="'+E(r.get("label"))+'">'+E(r.get("label"))+'</span>'
   '<div class="track"><div class="fill" style="width:'+str(round(int(r["count"])/maxval*100))+'%"></div></div>'
   '<strong>'+str(r["count"])+'</strong></div>' for r in items[:30])
+def metric_rank(rows,key,label):
+ if not rows:return '<p class="warn">Awaiting full-corpus, source-resolved OpenAlex metrics.</p>'
+ positive=sorted((r for r in rows if int(r.get(key,0))>0),
+                 key=lambda r:(-int(r.get(key,0)),r.get("label","")))[:30]
+ if not positive:return '<p>No matching indexed publications in this cohort.</p>'
+ maxval=max(1,int(positive[0][key]))
+ return ''.join('<div class="bar"><a href="https://openalex.org/'+E(r["id"].rsplit("/",1)[-1])+
+  '" target="_blank" rel="noopener noreferrer">'+E(r.get("label"))+'</a>'+
+  '<div class="track"><div class="fill" style="width:'+str(round(int(r[key])/maxval*100))+
+  '%"></div></div><strong>'+E(r[key])+'</strong></div>' for r in positive)
+def collab_rank(rows):
+ if not rows:return '<p class="warn">Awaiting journal coauthorship network data.</p>'
+ return '<ol class="collabs">'+''.join('<li><a href="https://openalex.org/'+E(r["author_a_id"].rsplit("/",1)[-1])+'">'+
+  E(r["author_a"])+'</a> + <a href="https://openalex.org/'+E(r["author_b_id"].rsplit("/",1)[-1])+'">'+
+  E(r["author_b"])+'</a>: <strong>'+E(r["shared_works"])+'</strong> shared journal papers</li>'
+  for r in rows[:30])+'</ol>'
+
 people=[]
 with (R/"data/ntd_researcher_seeds.csv").open(encoding="utf-8",newline="") as f:people=list(csv.DictReader(f))
 css="""
@@ -32,7 +53,7 @@ h1{font-size:clamp(28px,4vw,42px)}h2{font-size:23px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
 .bar{display:grid;grid-template-columns:155px 1fr 60px;align-items:center;gap:10px;padding:7px 0;font-size:12px}
 .track{background:#edf1ef;height:11px;border-radius:6px}.fill{height:100%;background:#278273;border-radius:6px}
-.note{color:#647975;font-size:12px}select,input{border:1px solid #b0c6bf;border-radius:7px;padding:9px;background:white;max-width:100%}
+.note{color:#647975;font-size:12px}.collabs{padding-left:25px;line-height:1.9}.bar>a{overflow-wrap:anywhere}select,input{border:1px solid #b0c6bf;border-radius:7px;padding:9px;background:white;max-width:100%}
 svg{display:block;width:100%;height:270px}
 @media(max-width:850px){.grid{grid-template-columns:1fr}}
 """
@@ -81,6 +102,22 @@ body+='<p><strong>PLOS journal indexed records:</strong> '+E(count if count is n
 body+='<select id="pub-select">'+options+'</select><p id="chart-sub" class="note"></p><div id="pub-chart"></div></section>'
 body+='<div class="grid"><section class="card"><h2>Top publishing authors</h2><p class="note">Unique full-counted journal works per OpenAlex author ID; not fractional credit.</p>'+'<div data-rank="author"><input aria-label="Filter authors" placeholder="Filter author names" type="search">'+rank(authors)+'</div></section>'
 body+='<section class="card"><h2>Top institutions</h2><p class="note">Full-counted journal-paper affiliations; not locations of field studies.</p>'+'<div data-rank="institution"><input aria-label="Filter institution names" placeholder="Filter institutions" type="search">'+rank(institutions)+'</div></section></div>'
+body+='<section class="card" id="research-contributions"><h2>Who is publishing what?</h2>'
+body+='<p>Metrics refer exclusively to the OpenAlex-indexed <em>PLOS Neglected Tropical Diseases</em> journal cohort. '
+body+='Counts are based on unique indexed works, not citations, grants, intellectual leadership, or verified development programs.</p>'
+body+='<p class="note">Full-corpus works scanned: '+E(metrics.get("works_scanned") if metrics else "Not collected")+'. '
+body+='Author identities are OpenAlex-disambiguated but may still require manual validation. '
+body+='First/last positions are byline positions; last author is <strong>not</strong> equivalent to verified senior or corresponding author. '
+body+='Drug-development associated works are a transparent <strong>title keyword proxy</strong> and may contain false positives and negatives.</p>'
+body+='<div class="grid"><section><h3>First-listed author publications</h3>'+metric_rank(metric_authors,"first","first")+'</section>'
+body+='<section><h3>Last-listed author publications</h3>'+metric_rank(metric_authors,"last","last")+'</section>'
+body+='<section><h3>Drug-discovery title keyword publications</h3>'+metric_rank(metric_authors,"drug_title","drug_title")+'</section>'
+body+='<section><h3>Overall full-corpus author productivity</h3>'+metric_rank(metric_authors,"total","total")+'</section></div></section>'
+body+='<section class="card" id="research-collaborations"><h2>Research collaboration network</h2>'
+body+='<p class="note">Ranked pairs of OpenAlex author IDs appearing on at least two shared PLOS NTD journal papers. '
+body+='This is a coauthorship measure, not evidence of joint funding, direct laboratory collaboration or therapeutic-development partnership. '
+body+='The network is limited to the 200 most prolific cohort authors.</p>'
+body+=collab_rank(collabs)+'</section>'
 body+='<section class="card"><h2>Researcher profiles and histories</h2>'
 body+='<p>Initial institutional profiles plus publication-ranked authors if the bibliometric snapshot is available.</p>'
 body+='<p><a href="../researchers/index.html"><strong>Explore researcher directory and research-history maps →</strong></a></p></section>'
