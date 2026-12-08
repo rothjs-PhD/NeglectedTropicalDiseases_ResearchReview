@@ -54,7 +54,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/publications/corpus-index.json docs/publications/corpus.html
+          git add docs/publications/corpus-index.json docs/publications/corpus.html docs/publications/landscape-taxa.json
           if ! git diff --cached --quiet; then
             git commit -m "Publish verified PLOS NTD article metadata census [skip ci]"
             for attempt in 1 2 3 4 5; do

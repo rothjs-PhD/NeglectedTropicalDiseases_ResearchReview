@@ -13,6 +13,9 @@ on:
       - "scripts/plos_corpus.py"
       - "scripts/build_plos_corpus_dashboard.py"
       - "tests/test_plos_corpus.py"
+      - "tests/test_plos_landscape.mjs"
+      - "scripts/collect_plos_openalex.py"
+      - "docs/publications/landscape*"
       - "scripts/build_researcher_profiles.py"
       - "scripts/build_research_dashboard.py"
       - "scripts/add_research_genealogy.py"
@@ -68,6 +71,8 @@ jobs:
           python scripts/add_research_genealogy.py
       - name: Test JATS ingestion and idempotent DOI import
         run: python -m unittest discover -s tests -p "test_plos_corpus.py"
+      - name: Verify journal landscape rules against the corpus
+        run: node tests/test_plos_landscape.mjs
       - name: Check navigation, evidence integrity, and outputs
         run: |
           python - <<'PY'

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>PLOS NTD Research Landscape | Research Atlas</title>
+<style>
+:root{font:16px/1.55 system-ui,sans-serif;color:#22382f;background:#f4f7f5}
+*{box-sizing:border-box}
+main{max-width:1320px;margin:auto;padding:clamp(14px,3vw,36px)}
+a{color:#12675d}
+h1,h2,h3{line-height:1.2}
+h1{font-size:clamp(30px,4vw,48px)}
+section{background:white;border:1px solid #dbe8e1;border-radius:12px;padding:clamp(14px,2vw,24px);margin:18px 0}
+.filters{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+select,input,button{font:inherit;padding:8px;border:1px solid #a9c5b7;border-radius:6px;background:#fff}
+label select,label input{display:block;width:100%}
+button{cursor:pointer}
+.scroll{overflow:auto;max-height:560px}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{text-align:left;padding:7px 10px;border-bottom:1px solid #e3ece6}
+thead th{position:sticky;top:0;background:#eaf3ee;white-space:nowrap}
+.heat th:first-child{min-width:205px}
+.heat td{text-align:right;font-variant-numeric:tabular-nums}
+.heat tr[data-href]{cursor:pointer}
+.heat tr[data-href]:hover th{background:#e0f0e6}
+.meta{color:#4a6459;font-size:.91rem}
+li{margin:.4rem 0}
+</style>
+</head>
+<body><main>
+<nav><a href="../index.html">Atlas home</a> · <a href="corpus.html">Article explorer</a> · <a href="../PLOS_LANDSCAPE.md">Classification and validation methods</a></nav>
+<h1>PLOS NTD Research Landscape</h1>
+<p>Explore publication trends from 2007 onward using first-pass labels from titles and available abstract text.</p>
+<p id="load" role="status">Loading journal census…</p>
+<noscript>Enable JavaScript to filter the journal census.</noscript>
+<div id="dashboard" hidden>
+<section aria-labelledby="filters">
+<h2 id="filters">Filter the corpus</h2>
+<div class="filters">
+<label>Year<select id="year"></select></label>
+<label>Publisher article type<select id="type"></select></label>
+<label>Organism or group<select id="organism"></select></label>
+<label>Study method<select id="method"></select></label>
+<label>Research objective<select id="objective"></select></label>
+<label>Development stage<select id="stage"></select></label>
+<label>Institution / affiliation<select id="institution"></select></label>
+<label>Review flag<select id="review"></select></label>
+</div>
+<p id="coverage" class="meta"></p>
+<p id="enrichment-error" role="status"></p>
+<p id="summary" role="status"></p>
+</section>
+<section>
+<h2>Organism mentions by year</h2>
+<p class="meta">Counts reflect matching DOIs with each label. A publication can contribute to several rows. Click a linked row to open its organism profile.</p>
+<div id="heat" class="scroll"></div>
+</section>
+<section>
+<h2>Research methods, objectives, and development stages</h2>
+<p class="meta">Labels can overlap and may reflect context mentioned in an abstract. Select a label to filter the article list.</p>
+<div id="breakdown" class="scroll"></div>
+</section>
+<section>
+<h2>Matching publications</h2>
+<p id="article-page" class="meta" aria-live="polite"></p>
+<div id="articles" class="scroll"></div>
+<p><button id="prev">Previous</button> <button id="next">Next</button> <button id="download">Download matching labels as CSV</button></p>
+</section>
+<section>
+<h2>Author identity and publication counts</h2>
+<p class="meta" id="identity"></p>
+<div id="resolved" hidden>
+<h3>Most published researchers by OpenAlex author ID</h3>
+<p id="resolved-coverage" class="meta"></p>
+<div id="resolved-authors" class="scroll"></div>
+<div id="resolved-detail" aria-live="polite"></div>
+</div>
+<h3>Top 25 byline groups for identity review</h3>
+<p class="meta">Full-corpus counts ignore dashboard filters. Shared names can pool multiple people, and spelling variants or initials can split one person's record. Select a group to inspect its DOI list.</p>
+<div id="authors" class="scroll"></div>
+<div id="author-detail" aria-live="polite"></div>
+</section>
+</div>
+</main><script type="module" src="landscape.mjs"></script></body></html>
