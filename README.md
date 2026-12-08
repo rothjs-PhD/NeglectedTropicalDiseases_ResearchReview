@@ -9,7 +9,7 @@ A browsable, version-controlled research resource for neglected tropical disease
 Browse the interactive organism tree, compare DOI-linked experimental capabilities, and open a dedicated evidence-linked profile for each organism.
 
 - <a href="https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/#phylogeny" target="_blank" rel="noopener noreferrer"><strong>Interactive organism tree</strong></a>
-- <a href="https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/#capabilities" target="_blank" rel="noopener noreferrer"><strong>Capability evidence matrix</strong></a>
+- <a href="https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/#capabilities" target="_blank" rel="noopener noreferrer"><strong>NTD Review Heatmap</strong></a>
 - <a href="https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/publications/index.html" target="_blank" rel="noopener noreferrer"><strong>NTD Research Publications — 2000 onward</strong></a>
 - <a href="https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/researchers/index.html" target="_blank" rel="noopener noreferrer"><strong>NTD researcher profiles and research-history maps</strong></a>
 - <a href="https://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/#directory" target="_blank" rel="noopener noreferrer"><strong>Organism directory</strong></a>
@@ -31,11 +31,15 @@ python scripts/add_screening_dataset_links.py
 python scripts/build_researcher_profiles.py
 python scripts/build_publication_dashboard.py
 python scripts/enrich_publication_matrix.py
+python scripts/build_research_dashboard.py
+python scripts/add_research_genealogy.py
 ```
 
 The generated homepage is saved to `docs/index.html`, organism pages are at `docs/organisms/<scientific-name>.html`, publication analytics at `docs/publications/index.html`, and researcher pages at `docs/researchers/`. Static figures are generated to `outputs/`.
 
 Publication counts can be refreshed from **Actions → Refresh NTD bibliometric source snapshot**. Europe PMC counts are key-free; OpenAlex author and institution rankings require the repository secret `OPENALEX_API_KEY`. See [publication methods](docs/RESEARCH_PUBLICATIONS.md).
+
+The dashboard is organized as **NTD Review Heatmap → NTD Research Review → Interactive organism tree**. Click any heatmap organism row for its full source-linked evidence profile. Researcher pages contain publication genealogy diagrams with cited milestones and the most recently observed *published* endpoint; recent publication is not proof of an active program. See [research dashboard methods](docs/HEATMAP_RESEARCH_DASHBOARD.md).
 
 ## Scientific review policy
 

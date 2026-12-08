@@ -11,6 +11,9 @@ on:
       - "scripts/add_screening_dataset_links.py"
       - "scripts/build_publication_dashboard.py"
       - "scripts/build_researcher_profiles.py"
+      - "scripts/build_research_dashboard.py"
+      - "scripts/add_research_genealogy.py"
+      - "data/ntd_research_genealogy.csv"
       - "scripts/enrich_publication_matrix.py"
       - "scripts/collect_ntd_publications.py"
       - "scripts/collect_ntd_publications_epmc.py"
@@ -50,7 +53,7 @@ jobs:
         run: python scripts/collect_ntd_publications_epmc.py --smoke-test
       - name: Build stand-alone Atlas and organism pages
         run: |
-          python -m py_compile scripts/build_site.py scripts/build_portal.py scripts/restructure_portal.py scripts/add_clinical_pipeline.py scripts/add_screening_dataset_links.py scripts/build_researcher_profiles.py scripts/build_publication_dashboard.py scripts/enrich_publication_matrix.py scripts/collect_ntd_publications.py scripts/collect_ntd_publications_epmc.py
+          python -m py_compile scripts/build_site.py scripts/build_portal.py scripts/restructure_portal.py scripts/add_clinical_pipeline.py scripts/add_screening_dataset_links.py scripts/build_researcher_profiles.py scripts/build_publication_dashboard.py scripts/enrich_publication_matrix.py scripts/collect_ntd_publications.py scripts/collect_ntd_publications_epmc.py scripts/build_research_dashboard.py scripts/add_research_genealogy.py
           python scripts/build_site.py
           python scripts/build_portal.py
           python scripts/restructure_portal.py
@@ -59,6 +62,8 @@ jobs:
           python scripts/build_researcher_profiles.py
           python scripts/build_publication_dashboard.py
           python scripts/enrich_publication_matrix.py
+          python scripts/build_research_dashboard.py
+          python scripts/add_research_genealogy.py
       - name: Validate pages, tree links and paper citations
         run: |
           python - <<'PY'
@@ -76,13 +81,20 @@ jobs:
           assert '<option value="neglect">' in main
           assert "NTD Research Publications" in Path("docs/publications/index.html").read_text()
           researcher=Path("docs/researchers/wesley-van-voorhis.html").read_text()
-          assert "University of Washington" in researcher and "Research-history publication map" in researcher
+          assert "University of Washington" in researcher and "Research history and project lineages" in researcher
           assert "Selective TgCDPK1" in researcher
           assert "Chemical genetics" in Path("docs/researchers/kip-guy.html").read_text()
           assert "CRISPR/Cas9" in Path("docs/researchers/rick-tarleton.html").read_text()
           assert 'id="directory"' in main
           assert 'id="literature"' not in main
-          assert main.index('id="phylogeny"') < main.index('id="capabilities"') < main.index('id="directory"')
+          assert main.index('id="capabilities"') < main.index('id="research-publications"') < main.index('id="phylogeny"') < main.index('id="directory"')
+          assert "NTD Review Heatmap" in main
+          assert "Research neglect and scientific opportunity" in main
+          assert main.count('data-href="organisms/') == 50
+          assert 'id="min-method"' in main and 'id="research-stage-filter"' in main
+          assert 'id="opportunity-plot"' in main
+          assert 'id="research-genealogy"' in researcher
+          assert "LATEST OBSERVED ENDPOINT" in researcher
           selected=Path("docs/organisms/schistosoma-mansoni.html").read_text()
           assert 'class="organism-tip selected-tip"' in selected
           assert 'id="phylogeny-context"' in selected

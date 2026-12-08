@@ -11,6 +11,9 @@ on:
       - "scripts/add_screening_dataset_links.py"
       - "scripts/build_publication_dashboard.py"
       - "scripts/build_researcher_profiles.py"
+      - "scripts/build_research_dashboard.py"
+      - "scripts/add_research_genealogy.py"
+      - "data/ntd_research_genealogy.csv"
       - "scripts/enrich_publication_matrix.py"
       - "scripts/collect_ntd_publications.py"
       - "scripts/collect_ntd_publications_epmc.py"
@@ -57,6 +60,8 @@ jobs:
           python scripts/build_researcher_profiles.py
           python scripts/build_publication_dashboard.py
           python scripts/enrich_publication_matrix.py
+          python scripts/build_research_dashboard.py
+          python scripts/add_research_genealogy.py
       - name: Check navigation, evidence integrity, and outputs
         run: |
           python - <<'PY'
@@ -68,18 +73,24 @@ jobs:
           assert len(taxa)==50
           html=(root/"index.html").read_text()
           assert "Interactive organism tree" in html and 'id="matrix"' in html
-          assert "Capability evidence matrix" in html
+          assert "NTD Review Heatmap" in html
           assert 'id="research-publications"' in html
+          assert "NTD Review Heatmap" in html
+          assert html.index('id="capabilities"') < html.index('id="research-publications"') < html.index('id="phylogeny"')
+          assert html.count('data-href="organisms/')==50
+          assert 'id="opportunity-plot"' in html
           assert '<option value="neglect">' in html
           assert Path("docs/publications/index.html").exists()
           assert Path("docs/researchers/index.html").exists()
           assert Path("docs/researchers/kip-guy.html").exists()
-          assert "Research-history publication map" in Path("docs/researchers/wesley-van-voorhis.html").read_text()
+          assert "Research history and project lineages" in Path("docs/researchers/wesley-van-voorhis.html").read_text()
+          assert 'id="research-genealogy"' in Path("docs/researchers/wesley-van-voorhis.html").read_text()
+          assert "LATEST OBSERVED ENDPOINT" in Path("docs/researchers/wesley-van-voorhis.html").read_text()
           assert "Selective TgCDPK1" in Path("docs/researchers/wesley-van-voorhis.html").read_text()
           assert len(list(csv.DictReader(open("data/ntd_researcher_milestones.csv"))))>=19
           assert 'id="literature"' not in html
           assert 'id="directory"' in html
-          assert html.index('id="phylogeny"') < html.index('id="capabilities"') < html.index('id="directory"')
+          assert html.index('id="capabilities"') < html.index('id="research-publications"') < html.index('id="phylogeny"') < html.index('id="directory"')
           assert "organisms/schistosoma-mansoni.html" in html
           assert 'class="organism-tip"' in html
           pages=list((root/"organisms").glob("*.html"))
