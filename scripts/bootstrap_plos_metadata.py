@@ -8,6 +8,7 @@ a successful full publisher traversal; partial API failures abort publication.
 """
 import argparse
 import json
+import re
 import sqlite3
 import sys
 import time
@@ -44,7 +45,8 @@ def iterate(rows=400):
     count=0
     while True:
         params={"q":'journal:"PLOS Neglected Tropical Diseases"',
-          "fl":"id,title,publication_date,author,article_type,abstract",
+          "fq":"doc_type:full",
+          "fl":"id,title,title_display,publication_date,author,article_type,abstract",
           "rows":str(rows),"sort":"id asc","cursorMark":cursor,"wt":"json"}
         data=request(params)
         response=data.get("response",{})
@@ -71,13 +73,14 @@ def collect(db):
         for page in iterate():
             for item in page:
                 doi=norm_doi(item.get("id"))
-                if not doi.startswith("10.1371/journal.pntd."):
+                # Solr indexes partial documents too; only true article DOIs qualify.
+                if not re.fullmatch(r"10\.1371/journal\.pntd\.\d+",doi):
                     continue
                 if doi in seen:
                     continue
                 seen.add(doi)
                 published=date_string(item.get("publication_date"))
-                title=unpack(item.get("title"))
+                title=unpack(item.get("title")) or unpack(item.get("title_display"))
                 if not title:
                     raise ValueError(f"Missing publisher title: {doi}")
                 authors=item.get("author") or []

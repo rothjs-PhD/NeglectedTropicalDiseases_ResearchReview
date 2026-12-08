@@ -1,5 +1,6 @@
 """Small self-contained fixtures for the JATS importer (no network required)."""
 import importlib.util
+from unittest.mock import patch
 import tempfile
 import unittest
 from pathlib import Path
@@ -70,6 +71,26 @@ class CorpusTests(unittest.TestCase):
                 self.assertEqual(corpus.report(con)["publisher_coverage_pct"],100.0)
                 corpus.export(con,directory/"out.json")
                 self.assertTrue((directory/"out.json").exists())
+
+    def test_publisher_filter_rejects_partial_documents(self):
+        bootstrap_spec=importlib.util.spec_from_file_location("bootstrap_plos_metadata",ROOT/"scripts"/"bootstrap_plos_metadata.py")
+        import sys
+        sys.modules["plos_corpus"]=corpus
+        bootstrap=importlib.util.module_from_spec(bootstrap_spec)
+        bootstrap_spec.loader.exec_module(bootstrap)
+        def fake_request(params):
+            self.assertEqual(params["fq"],"doc_type:full")
+            return {"response":{"numFound":2,"docs":[
+              {"id":"10.1371/journal.pntd.0000001/abstract","title":"Not a real article"},
+              {"id":"10.1371/journal.pntd.0000001","title":"Full source article","publication_date":"2008-02-03","author":["Ada Example"]}]},
+              "nextCursorMark":params["cursorMark"]}
+        with tempfile.TemporaryDirectory() as d, patch.object(bootstrap,"request",side_effect=fake_request):
+            db=Path(d)/"db.sqlite"
+            self.assertEqual(bootstrap.collect(db),1)
+            with corpus.connect(db) as con:
+                self.assertEqual(con.execute("SELECT count(*) FROM articles").fetchone()[0],1)
+                self.assertEqual(con.execute("SELECT doi FROM articles").fetchone()[0],
+                                 "10.1371/journal.pntd.0000001")
 
 if __name__=="__main__":
     unittest.main()
