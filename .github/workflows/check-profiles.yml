@@ -81,7 +81,7 @@ jobs:
           assert '<option value="neglect">' in main
           assert "NTD Research Publications" in Path("docs/publications/index.html").read_text()
           researcher=Path("docs/researchers/wesley-van-voorhis.html").read_text()
-          assert "University of Washington" in researcher and "Research-history publication map" in researcher
+          assert "University of Washington" in researcher and "Research history and project lineages" in researcher
           assert "Selective TgCDPK1" in researcher
           assert "Chemical genetics" in Path("docs/researchers/kip-guy.html").read_text()
           assert "CRISPR/Cas9" in Path("docs/researchers/rick-tarleton.html").read_text()
