@@ -15,14 +15,17 @@ class OrganismRankingTests(unittest.TestCase):
                     "a": [author, "Uncredited Middle Author"], "x": abstract, "k": kind}
 
         records = [
-            work(1, 2007, "Cryptosporidium parvum", "Jean P. Rivera"),
-            work(2, 2021, "C. parvum", "Jean Rivera"),
-            work(3, 2021, "Cryptosporidium parvum", "Jean Rivera"),
+            work(1, 2007, "Genetic diversity of Cryptosporidium parvum", "Jean P. Rivera"),
+            work(2, 2021, "C. parvum pathogenesis and drug development", "Jean Rivera"),
+            work(3, 2021, "Cryptosporidium parvum treatment efficacy", "Jean Rivera"),
             work(4, 2024, "Cryptosporidiosis prevalence", "Jean Rivera"),
-            work(5, 2024, "C. hominis", "Jean Rivera"),
-            work(6, 2025, "C. parvum", "Jean Rivera", kind="Correction"),
+            work(5, 2024, "C. hominis genotype distribution", "Jean Rivera"),
+            work(6, 2025, "C. parvum pathogenesis", "Jean Rivera", kind="Correction"),
             work(7, 2026, "Cryptosporidiosis", "Jean Rivera",
-                 "Background: C. parvum is common. Results: C. hominis predominated."),
+                 "Background: C. parvum is common. Results: C. hominis genotype distribution varied."),
+            work(8, 2026, "Cryptosporidium parvum prevalence", "Jean Rivera"),
+            work(9, 2026, "C. parvum vaccine efficacy", "Jean Rivera"),
+            work(10, 2026, "Cryptosporidium parvum in a field report", "Jean Rivera"),
         ]
         dates = {record["d"]: f'{record["y"]}-07-01' for record in records}
         dates[records[1]["d"]] = "2021-12-07"
@@ -37,6 +40,7 @@ class OrganismRankingTests(unittest.TestCase):
                          taxa, {}, dates, affiliations, roles)
         parvum = snapshot["organisms"]["Cryptosporidium parvum"]
         hominis = snapshot["organisms"]["Cryptosporidium hominis"]
+        self.assertEqual(snapshot["matched_dois"], 5)
         self.assertEqual(parvum["count"], 3)
         self.assertEqual(hominis["count"], 2)
         self.assertEqual(len(parvum["all_time"]), 1)

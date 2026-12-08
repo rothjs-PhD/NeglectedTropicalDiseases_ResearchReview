@@ -29,7 +29,7 @@ def author_table(authors, title):
         )
     return (f'<h3>{escape(title)}</h3><div class="organism-ranking-scroll"><table>'
             '<thead><tr><th scope="col">Researcher</th><th scope="col">Qualifying papers</th>'
-            '<th scope="col">Latest matching paper</th></tr></thead><tbody>'
+            '<th scope="col">Latest qualifying paper</th></tr></thead><tbody>'
             + "".join(rows) + '</tbody></table></div>')
 
 
@@ -39,17 +39,19 @@ def author_panel(taxon, snapshot):
         return ""
     heading = ('<section class="card organism-research" id="plos-ntd-authors">'
                '<h2>Co-first and corresponding PLOS NTD authors</h2>')
+    objectives = ", ".join(snapshot["research_objectives"][:-1]) + ", or " + snapshot["research_objectives"][-1]
+    scope = (f'<p>Rankings use papers matched to <i>{escape(taxon)}</i> classified as '
+             f'<strong>{escape(objectives)}</strong> under Research Objective.</p>')
+    methods = '<p><a href="../publications/organism-research-methods.html">Ranking and identity methods</a></p>'
     if not record["count"]:
-        return (heading + f'<p>The journal census yielded no original research papers '
-                f'matched to <i>{escape(taxon)}</i>.</p></section>')
+        return heading + scope + '<p>No papers in the journal census met these criteria.</p>' + methods + '</section>'
     return (
-        heading
-        + f'<p>Article XML checked for {record["role_coverage"]:,} of {record["count"]:,} '
-          f'PLOS NTD original research papers matched to <i>{escape(taxon)}</i>. '
+        heading + scope
+        + f'<p>Article XML checked for {record["role_coverage"]:,} of {record["count"]:,} qualifying papers. '
           'Each paper counts once per qualifying author.</p>'
         + author_table(record["all_time"], f'Top 5 all time ({snapshot["first_year"]}–{snapshot["latest_year"]})')
         + author_table(record["recent"], f'Top 5 in the last five years ({snapshot["recent_start"]}–{snapshot["snapshot_date"]})')
-        + '<p><a href="../publications/organism-research-methods.html">Ranking and identity methods</a></p></section>'
+        + methods + '</section>'
     )
 
 

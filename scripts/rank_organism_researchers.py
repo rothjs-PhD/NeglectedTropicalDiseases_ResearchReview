@@ -12,12 +12,19 @@ import re
 import unicodedata
 from zoneinfo import ZoneInfo
 
+from plos_landscape_labels import journal_labels
+
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS = ROOT / "docs/publications/corpus-index.json"
 RANKINGS = ROOT / "docs/publications/organism-author-rankings.json"
 EXCLUSIONS = ROOT / "data/ntd_organism_paper_exclusions.csv"
 AUTHOR_ROLES = CORPUS.parent / "organism-author-roles.json.gz"
 RESEARCH_ARTICLE = "Research Article"
+RESEARCH_OBJECTIVES = (
+    "Descriptive molecular research",
+    "Mechanistic discovery",
+    "Therapeutic development or evaluation",
+)
 REVIEW_TITLE = re.compile(r"\bsystematic review\b|\bmeta[- ]analysis\b|\bscoping review\b", re.I)
 ORCID = re.compile(r"\d{4}-\d{4}-\d{4}-\d{3}[\dX]")
 DOI_PREFIX = "10.1371/journal.pntd."
@@ -142,6 +149,12 @@ def matching_taxa(work, by_taxon, exclusions):
 def build(corpus, taxa, crossref, dates, openalex_ranking, roles, exclusions=frozenset()):
     all_works = corpus["records"]
     by_taxon = patterns(taxa)
+    labels = journal_labels([
+        {key: work[key] for key in ("d", "t", "x", "k")}
+        for work in all_works if work["k"] == RESEARCH_ARTICLE
+    ])
+    selected = {doi for doi, tags in labels.items()
+                if any(objective in RESEARCH_OBJECTIVES for objective in tags["objectives"])}
     all_names = defaultdict(Counter)
     orcids_by_name = defaultdict(set)
     per_work_orcids = {}
@@ -187,6 +200,7 @@ def build(corpus, taxa, crossref, dates, openalex_ranking, roles, exclusions=fro
     authored = defaultdict(lambda: defaultdict(list))
     org_counts = Counter()
     role_coverage = Counter()
+    matched_dois = set()
     date_count = 0
     latest_year = max(row["y"] for row in all_works if row["y"])
     snapshot_date = datetime.fromisoformat(corpus["status"]["as_of"]).astimezone(
@@ -194,10 +208,13 @@ def build(corpus, taxa, crossref, dates, openalex_ranking, roles, exclusions=fro
     start_day = 28 if (snapshot_date.month, snapshot_date.day) == (2, 29) else snapshot_date.day
     recent_start = snapshot_date.replace(year=snapshot_date.year - 5, day=start_day)
     for work in all_works:
+        if work["d"] not in selected:
+            continue
         matches = matching_taxa(work, by_taxon, exclusions)
         if not matches:
             continue
         org_counts.update(matches)
+        matched_dois.add(work["d"])
         title, doi, year = work["t"], work["d"], work["y"]
         if doi not in roles:
             continue
@@ -255,6 +272,7 @@ def build(corpus, taxa, crossref, dates, openalex_ranking, roles, exclusions=fro
         "latest_year": latest_year, "recent_start": recent_start.isoformat(), "snapshot_date": snapshot_date.isoformat(),
         "crossref_matches": sum(row["d"] in crossref for row in all_works), "dated_matched_articles": date_count,
         "ranking_basis": "documented_co_first_or_corresponding",
+        "research_objectives": RESEARCH_OBJECTIVES, "matched_dois": len(matched_dois),
         "organisms": {taxon: {"count": org_counts[taxon], "role_coverage": role_coverage[taxon],
                               "all_time": limit(authored[taxon]),
                               "recent": limit(authored[taxon], recent_start)} for taxon in by_taxon},
