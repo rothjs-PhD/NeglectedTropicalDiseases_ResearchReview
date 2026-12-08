@@ -20,6 +20,14 @@ In this snapshot, 8,132 DOIs received organism labels, 5,313 method labels, 7,42
 
 ## Affiliations and researcher identity
 
-There are no publisher ORCIDs or affiliation strings in the current committed snapshot. The affiliation filter enables itself when source strings are present. These strings require institution reconciliation before they support institution-level rankings.
+The [OpenAlex authorship index](https://help.openalex.org/data/authorships/) supplies institution IDs and externally disambiguated author IDs. The collector queries ISSN 1935-2735 in year batches and joins on the exact publisher DOI. Each DOI contributes once to each institutional affiliation or author ID. A multi-institution paper can contribute to several institutions. The committed OpenAlex snapshot joined 13,489 of 13,513 census DOIs and supplied institution matches for 13,058. It includes 117,334 authorship records with valid OpenAlex author IDs, across 62,021 distinct IDs. These counts reflect OpenAlex coverage and grouping.
 
-The byline audit groups names by Unicode normalization, case, and spacing and counts distinct DOIs. Candidate groups can be split across people with the same name or fail to capture variants and aliases. ORCID grouping uses checksum-valid identifiers carried by publisher authorships and groups across name variants. Missing author identifiers still require corroboration using affiliations, coauthors, and publication histories. The dashboard displays the first 25 byline groups as an audit queue. Their journal bibliographies are a starting point for review. Disambiguated rankings and cross-journal research genealogies require additional evidence.
+The leaderboard ranks author IDs by distinct journal DOIs and includes ties at rank 25. Each result links to its OpenAlex record, available ORCIDs, and the observed PLOS NTD bibliography. Audit the cutoff and possible author splits or merges before using the order as a definitive ranking. The journal history and first and last observed dates cover this journal. A career genealogy requires cross-journal bibliographies and manual review of project continuity.
+
+The publisher export itself has no ORCIDs or affiliations. The accompanying byline audit groups names by Unicode normalization, case, and spacing to help surface discrepancies with OpenAlex. When source ORCIDs are present, the publisher identity summary counts checksum-valid identities. Missing identifiers still require corroboration using coauthors, affiliations, and publication histories.
+
+Refresh the OpenAlex snapshot against the current publisher census with a fresh cache directory. An optional `OPENALEX_API_KEY` increases the request budget.
+
+```bash
+python scripts/collect_plos_openalex.py --cache /tmp/plos-openalex-new
+```

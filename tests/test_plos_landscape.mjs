@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
+import {gunzipSync} from 'node:zlib';
 import {createClassifier, rankAuthors} from '../docs/publications/landscape-model.mjs';
 
 const read = path => JSON.parse(readFileSync(new URL('../' + path, import.meta.url), 'utf8'));
@@ -57,3 +58,20 @@ const totals = Object.fromEntries(['organisms', 'methods', 'objectives', 'stages
   [field, [...classified.values()].filter(result => result[field].length).length]));
 console.log(JSON.stringify({records: records.length, totals, pilotHits: pilot.length - misses.length,
   pilotLabels: pilot.length, misses}, null, 2));
+
+const enrichment = JSON.parse(gunzipSync(readFileSync(
+  new URL('../docs/publications/landscape-openalex.json.gz', import.meta.url))));
+assert.ok(enrichment.matched_dois / enrichment.publisher_dois >= 0.95);
+assert.equal(Object.keys(enrichment.doi_institutions).length, enrichment.matched_with_institution);
+assert.ok(enrichment.matched_with_institution <= enrichment.matched_dois);
+assert.ok(enrichment.top.length >= 25);
+const cutoff = enrichment.top[24].dois.length;
+for (const [index, author] of enrichment.top.entries()) {
+  assert.match(author.id, /^A[1-9]\d*$/);
+  assert.equal(author.dois.length, new Set(author.dois).size);
+  assert.ok(author.dois.length >= cutoff);
+  if (index) assert.ok(author.dois.length <= enrichment.top[index - 1].dois.length);
+}
+for (const ids of Object.values(enrichment.doi_institutions)) {
+  assert.ok(ids.every(id => Number.isInteger(id) && id >= 0 && id < enrichment.institutions.length));
+}

@@ -48,6 +48,7 @@ li{margin:.4rem 0}
 <label>Review flag<select id="review"></select></label>
 </div>
 <p id="coverage" class="meta"></p>
+<p id="enrichment-error" role="status"></p>
 <p id="summary" role="status"></p>
 </section>
 <section>
@@ -69,6 +70,12 @@ li{margin:.4rem 0}
 <section>
 <h2>Author identity and publication counts</h2>
 <p class="meta" id="identity"></p>
+<div id="resolved" hidden>
+<h3>Most published researchers by OpenAlex author ID</h3>
+<p id="resolved-coverage" class="meta"></p>
+<div id="resolved-authors" class="scroll"></div>
+<div id="resolved-detail" aria-live="polite"></div>
+</div>
 <h3>Top 25 byline groups for identity review</h3>
 <p class="meta">Full-corpus counts ignore dashboard filters. Shared names can pool multiple people, and spelling variants or initials can split one person's record. Select a group to inspect its DOI list.</p>
 <div id="authors" class="scroll"></div>
