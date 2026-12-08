@@ -12,7 +12,7 @@ permissions:
 jobs:
   openalex:
     runs-on: ubuntu-latest
-    timeout-minutes: 45
+    timeout-minutes: 90
     env:
       OPENALEX_API_KEY: ${{ secrets.OPENALEX_API_KEY }}
     steps:
@@ -20,37 +20,70 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Retrieve independently measured 2000+ publication counts from Europe PMC
-        run: python scripts/collect_ntd_publications_epmc.py
-      - name: Check configured OpenAlex access
+      - name: Validate OpenAlex access
         id: access
         run: |
           if [ -n "$OPENALEX_API_KEY" ]; then
             echo "ready=true" >> "$GITHUB_OUTPUT"
           else
-            echo "::warning::Set repository secret OPENALEX_API_KEY to populate measured bibliometrics"
+            echo "::warning::OPENALEX_API_KEY is absent. Add this Actions repository secret to enable author/institution rankings."
             echo "ready=false" >> "$GITHUB_OUTPUT"
           fi
-      - name: Fetch 2000+ literature and PLOS NTD author/institution metadata
+      - name: Retrieve disambiguated PLOS NTD bibliometrics and contribution proxies
         if: steps.access.outputs.ready == 'true'
-        run: python scripts/collect_ntd_publications.py
-      - name: Publish provenance-dated snapshots for review
+        run: python -u scripts/collect_ntd_publications.py
+      - name: Publish OpenAlex snapshot without waiting for Europe PMC
+        if: steps.access.outputs.ready == 'true'
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data/publications/openalex_snapshot.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Refresh OpenAlex author and institution bibliometrics"
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 2
+            done
+            exit 1
+          fi
+      - name: Archive OpenAlex snapshot
+        if: steps.access.outputs.ready == 'true'
+        uses: actions/upload-artifact@v4
+        with:
+          name: openalex-research-metrics
+          path: data/publications/openalex_snapshot.json
+          retention-days: 60
+
+  europepmc:
+    runs-on: ubuntu-latest
+    timeout-minutes: 180
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+      - name: Retrieve independent Europe PMC yearly bibliometrics
+        run: python -u scripts/collect_ntd_publications_epmc.py
+      - name: Publish Europe PMC snapshot independently
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add data/publications/europepmc_counts.json
-          if [ -f data/publications/openalex_snapshot.json ]; then
-            git add data/publications/openalex_snapshot.json
-          fi
           if ! git diff --cached --quiet; then
-            git commit -m "Refresh source-dated NTD publication metadata"
-            git fetch origin main
-            git rebase origin/main
-            git push origin HEAD:main
+            git commit -m "Refresh Europe PMC dated publication counts"
+            for attempt in 1 2 3 4 5; do
+              git fetch origin main
+              git rebase origin/main
+              if git push origin HEAD:main; then exit 0; fi
+              sleep 2
+            done
+            exit 1
           fi
-      - name: Archive measured bibliometric snapshots
+      - name: Archive Europe PMC snapshot
         uses: actions/upload-artifact@v4
         with:
-          name: ntd-publications-openalex-snapshot
-          path: data/publications/*.json
+          name: europepmc-yearly-counts
+          path: data/publications/europepmc_counts.json
           retention-days: 60
