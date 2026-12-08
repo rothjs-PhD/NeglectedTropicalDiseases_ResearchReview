@@ -291,7 +291,7 @@ def inventory(con, rows=500):
     seen = set()
     count = 0
     while True:
-        query = {"q":'journal:"PLOS Neglected Tropical Diseases"',"fl":"id,publication_date",
+        query = {"q":'journal:"PLOS Neglected Tropical Diseases"',"fq":"doc_type:full","fl":"id,publication_date",
                  "rows":str(rows),"sort":"id asc","cursorMark":cursor,"wt":"json"}
         url = API + "?" + urllib.parse.urlencode(query)
         with urllib.request.urlopen(urllib.request.Request(url,headers={"User-Agent":"NTD-Research-Atlas/1.0"}),timeout=90) as h:
@@ -300,7 +300,7 @@ def inventory(con, rows=500):
         with con:
             for d in docs:
                 doi = norm_doi(d.get("id"))
-                if not doi.startswith("10.1371/journal.pntd."):
+                if not re.fullmatch(r"10\.1371/journal\.pntd\.\d+", doi):
                     continue
                 date = d.get("publication_date")
                 con.execute("INSERT INTO publisher_inventory(doi,indexed_date,inventoried_at) VALUES(?,?,?) ON CONFLICT(doi) DO UPDATE SET indexed_date=excluded.indexed_date,inventoried_at=excluded.inventoried_at",
