@@ -86,6 +86,19 @@ function renderHeatmap(organismPages) {
   get('heat').innerHTML = rows.length ? table(['Organism or group', ...years], rows, 'heat') : 'No organism labels in this selection.';
 }
 
+function renderOverview() {
+  const metrics = [
+    ['Organism labeled', row => row.organisms.length],
+    ['Descriptive research', row => row.objectives.some(label => label.startsWith('Descriptive '))],
+    ['Mechanistic discovery', row => row.objectives.includes('Mechanistic discovery')],
+    ['Experimental screening', row => row.methods.includes('Experimental screening')],
+    ['Therapeutic development or evaluation', row => row.objectives.includes('Therapeutic development or evaluation')],
+    ['Clinical trial signal', row => row.methods.includes('Clinical trial')],
+  ];
+  get('research-overview').innerHTML = metrics.map(([label, matches]) =>
+    '<div><dt>' + escape(label) + '</dt><dd>' + format(matching.filter(matches).length) + '</dd></div>').join('');
+}
+
 function renderBreakdown() {
   const rows = Object.entries(breakdownFields).flatMap(([key, label]) =>
     counts(matching, fields[key]).map(([value, count]) => cells([
@@ -136,7 +149,11 @@ function renderResolvedAuthors(data, records) {
       if (author.dois.length !== previous) rank = index + 1;
       previous = author.dois.length;
       const orcids = author.orcids.filter(value => /^\d{4}-\d{4}-\d{4}-\d{3}[\dX]$/.test(value));
-      return cells([rank, '<button data-index="' + index + '">' + escape(author.name) + '</button>',
+      const profile = /^A[1-9]\d*$/.test(author.id)
+        ? '<a href="../researchers/oa-' + author.id.toLowerCase() + '.html">' + escape(author.name) + '</a>'
+        : escape(author.name);
+      return cells([rank, profile + ' <button data-index="' + index + '" aria-label="Journal bibliography for ' +
+        escape(author.name) + '">Bibliography</button>',
         format(author.dois.length), '<a href="https://openalex.org/' + encodeURIComponent(author.id) +
         '">OpenAlex</a>' + orcids.map(orcid => ' · <a href="https://orcid.org/' + orcid + '">ORCID</a>').join('')]);
     }));
@@ -224,6 +241,7 @@ async function main() {
     page = 0;
     get('summary').textContent = format(matching.length) + ' matching DOIs · ' +
       format(matching.filter(row => row.review.length).length) + ' flagged for review';
+    renderOverview();
     renderHeatmap(organismPages);
     renderBreakdown();
     renderArticles();

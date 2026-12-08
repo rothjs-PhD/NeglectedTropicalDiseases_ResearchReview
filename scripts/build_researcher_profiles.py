@@ -3,6 +3,7 @@
 import csv,json,re
 from pathlib import Path
 from html import escape
+from build_plos_career_profiles import PLOS_STYLE, build_ranked_profiles
 ROOT=Path(__file__).resolve().parents[1]; OUT=ROOT/"docs"/"researchers";OUT.mkdir(parents=True,exist_ok=True)
 def read(name):
  with (ROOT/"data"/name).open(encoding="utf-8",newline="") as f:return list(csv.DictReader(f))
@@ -21,17 +22,6 @@ for seed in read("ntd_researcher_seeds.csv"):
  people.append({**seed,"author_id":d.get("author_id") or "","works":d.get("works") or [],
    "identity_status":d.get("identity_status") or "Not yet author-verified",
    "selection":"Editorial profile — therapeutic-research relevance"})
-for r in snap.get("plos",{}).get("authors",[]):
- if len(people)>=31:break
- ident=r.get("id","")
- if not ident.startswith("https://openalex.org/A") or r.get("count",0)<10:continue
- if any(p["author_id"]==ident for p in people):continue
- people.append({"slug":"oa-"+ident.rsplit("/",1)[-1].lower(),"name":r.get("label",""),
-   "institution":"Institution requires manual verification","institution_url":"","lab_url":"",
-   "personal_url":"","research_focus":"Journal-leading author; specialty needs review",
-   "organisms":"","curation_status":"Automatically selected; identity not independently confirmed",
-   "author_id":ident,"works":[],"identity_status":"OpenAlex identifier; verify attribution",
-   "selection":"Journal cohort — at least 10 indexed works"})
 css="""
 body{font:14px/1.55 system-ui,Arial,sans-serif;background:#f5f7f6;color:#22342f;margin:0}
 main{max-width:1180px;margin:auto;padding:24px}a{color:#157065}
@@ -43,8 +33,8 @@ h1{font-size:35px}.card{border:1px solid #d7e4dd;border-radius:12px;background:w
 .directory a{background:white;border:1px solid #d7e4dd;padding:14px;border-radius:8px}
 @media(max-width:750px){.directory{grid-template-columns:1fr}}
 """
-def doc(title,body):
- return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+E(title)+'</title><style>'+css+'</style></head><body><main><nav><a href="../index.html">← Atlas</a> · <a href="../publications/index.html">NTD Publications</a> · <a href="index.html">Researchers</a></nav>'+body+'</main></body></html>'
+def doc(title,body,custom_css=""):
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+E(title)+'</title><style>'+css+custom_css+'</style></head><body><main><nav><a href="../index.html">← Atlas</a> · <a href="../publications/index.html">NTD Publications</a> · <a href="index.html">Researchers</a></nav>'+body+'</main></body></html>'
 directory=[]
 for p in people:
  name=p["name"]
@@ -85,7 +75,9 @@ for p in people:
  body+='</section>'
  (OUT/(p["slug"]+".html")).write_text(doc(name+" | NTD Researcher",body),encoding="utf-8")
  directory.append('<a href="'+E(p["slug"])+'.html">'+E(name)+'<div class="note">'+E(p.get("institution"))+'</div></a>')
-index='<h1>NTD Researcher Directory</h1><p class="note">Initial verified institutional cohort plus up to 25 top journal authors with at least 10 indexed publications when bibliometric data are available. Author identity must be confirmed.</p>'
-index+='<div class="directory">'+''.join(directory)+'</div>'
+ranked=build_ranked_profiles(OUT,lambda title,body:doc(title,body,PLOS_STYLE))
+index='<h1>NTD Researcher Directory</h1>'+ranked
+index+='<section class="card" id="featured"><h2>Featured therapeutic researchers</h2>'
+index+='<div class="directory">'+''.join(directory)+'</div></section>'
 (OUT/"index.html").write_text(doc("NTD Researchers",index),encoding="utf-8")
-print("Generated",len(people),"researcher pages; snapshot available:",bool(snap))
+print("Generated",len(people),"featured profiles; journal ranking available:",bool(ranked))
