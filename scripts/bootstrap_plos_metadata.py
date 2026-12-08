@@ -106,8 +106,11 @@ def collect(db):
                         name=str(name).strip()
                         if not name:
                             continue
-                        con.execute("INSERT OR IGNORE INTO authors(original_name,orcid) VALUES(?,NULL)",(name,))
-                        aid=con.execute("SELECT author_id FROM authors WHERE original_name=? AND orcid IS NULL",(name,)).fetchone()[0]
+                        row=con.execute("SELECT author_id FROM authors WHERE original_name=? AND orcid IS NULL",(name,)).fetchone()
+                        if row:
+                            aid=row[0]
+                        else:
+                            aid=con.execute("INSERT INTO authors(original_name,orcid) VALUES(?,NULL)",(name,)).lastrowid
                         con.execute("INSERT INTO authorships VALUES(?,?,?,NULL)",(doi,pos,aid))
                 con.execute("""INSERT INTO publisher_inventory VALUES(?,?,?)
                     ON CONFLICT(doi) DO UPDATE SET indexed_date=excluded.indexed_date,
