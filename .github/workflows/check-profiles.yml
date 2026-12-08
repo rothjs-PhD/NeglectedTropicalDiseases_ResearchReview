@@ -12,6 +12,9 @@ on:
       - "scripts/build_publication_dashboard.py"
       - "scripts/build_researcher_profiles.py"
       - "scripts/build_research_dashboard.py"
+      - "scripts/build_organism_research.py"
+      - "scripts/rank_organism_researchers.py"
+      - "docs/publications/organism-author-rankings.json"
       - "scripts/add_research_genealogy.py"
       - "data/ntd_research_genealogy.csv"
       - "scripts/enrich_publication_matrix.py"
@@ -63,6 +66,7 @@ jobs:
           python scripts/build_publication_dashboard.py
           python scripts/enrich_publication_matrix.py
           python scripts/build_research_dashboard.py
+          python scripts/build_organism_research.py
           python scripts/add_research_genealogy.py
       - name: Validate pages, tree links and paper citations
         run: |

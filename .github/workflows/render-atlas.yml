@@ -25,6 +25,11 @@ on:
       - "docs/publications/career-epmc.json.gz"
       - "scripts/collect_plos_career_epmc.py"
       - "scripts/build_research_dashboard.py"
+      - "scripts/build_organism_research.py"
+      - "scripts/rank_organism_researchers.py"
+      - "scripts/cache_plos_crossref.py"
+      - "tests/test_organism_research_rankings.py"
+      - "docs/publications/organism-author-rankings.json"
       - "scripts/add_research_genealogy.py"
       - "data/ntd_research_genealogy.csv"
       - "scripts/enrich_publication_matrix.py"
@@ -75,9 +80,12 @@ jobs:
           python scripts/build_researcher_profiles.py
           python scripts/enrich_publication_matrix.py
           python scripts/build_research_dashboard.py
+          python scripts/build_organism_research.py
           python scripts/add_research_genealogy.py
       - name: Test JATS ingestion and idempotent DOI import
         run: python -m unittest discover -s tests -p "test_plos_corpus.py"
+      - name: Check organism matching and author ranking dates
+        run: PYTHONPATH=scripts python -m unittest discover -s tests -p "test_organism_research_rankings.py"
       - name: Verify journal landscape rules against the corpus
         run: node tests/test_plos_landscape.mjs
       - name: Check navigation, evidence integrity, and outputs
@@ -96,6 +104,13 @@ jobs:
           assert "NTD Review Heatmap" in html
           assert html.index('id="capabilities"') < html.index('id="research-publications"') < html.index('id="phylogeny"')
           assert html.count('data-href="organisms/')==50
+          assert "NTD Research Publications" not in html
+          assert 'href="publications/index.html"' not in html
+          for organism in taxa:
+              filename=organism["taxon"].lower().replace(" ", "-")+".html"
+              page=(root/"organisms"/filename).read_text()
+              assert page.count('id="public-research-resources"')==1, filename
+              assert page.count('id="plos-ntd-authors"')==1, filename
           assert 'id="opportunity-plot"' in html
           assert '<option value="neglect">' in html
           assert Path("docs/publications/index.html").exists()

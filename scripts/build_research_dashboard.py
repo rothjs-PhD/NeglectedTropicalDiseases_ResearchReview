@@ -121,8 +121,7 @@ dashboard=( '<section class="card" id="research-publications">'
  '<div class="review-layout">'
  '<div class="review-block"><h3>Publication landscape</h3><p class="tree-note">Annual counts from the PLOS NTD publisher census.</p>'+journal_summary+
  '<div class="review-mini-chart" id="home-publications-chart" role="img" aria-label="Annual published NTD journal counts"></div>'
- '<a href="publications/landscape.html">Compare organisms, study types, and institutions →</a><br>'
- '<a href="publications/index.html">Browse annual counts and cross-journal metrics →</a></div>'
+ '<a href="publications/landscape.html">Compare organisms, study types, and institutions →</a></div>'
  '<div class="review-block"><h3>Therapeutic development</h3>'
  '<p class="tree-note">Source-linked programs by organism. Research leads and established therapies are not equivalent to active clinical trials.</p>'
  '<div class="review-drug-bars" id="home-pipeline-bars"></div>'
@@ -143,8 +142,7 @@ dashboard=( '<section class="card" id="research-publications">'
  '<label><input id="opp-label" type="checkbox"> Show labels</label></div>'
  '<div id="opportunity-plot"></div><p id="opportunity-detail" class="tree-note" aria-live="polite">'
  'Each point links to the organism evidence profile; point size indicates number of curated screening datasets.</p>'
- '<p class="tree-note">Research-neglect index: not calculated for organisms with missing funding, burden or comparable publications. '
- '<a href="publications/index.html">Data methods and source limitations</a>.</p></div>'
+ '<p class="tree-note">Research-neglect index: not calculated for organisms with missing funding, burden or comparable publications.</p></div>'
  '</section>')
 # Dashboard plotting dataset uses actual existing curated evidence inventory.
 pub_years=[{"year":year,"count":count} for year,count in sorted(journal_counts.items())]
