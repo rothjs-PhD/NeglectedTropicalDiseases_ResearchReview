@@ -95,7 +95,6 @@ jobs:
           assert 'id="opportunity-plot"' in main
           assert 'id="research-genealogy"' in researcher
           assert "LATEST OBSERVED ENDPOINT" in researcher
-          assert "Research evidence" in selected if False else True
           selected=Path("docs/organisms/schistosoma-mansoni.html").read_text()
           assert 'class="organism-tip selected-tip"' in selected
           assert 'id="phylogeny-context"' in selected
