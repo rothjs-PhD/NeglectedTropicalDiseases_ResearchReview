@@ -256,7 +256,7 @@ for(const col of numericCols){
  rows.forEach((r,i)=>{
   const td=r.cells[col.i],v=observations[i];if(!td)return;
   if(!Number.isFinite(v)){td.classList.add('evidence-missing');return}
-  const rank=max===min?.5:(v-min)/(max-min);
+  const rank=max===min ? 0.5 : (v-min)/(max-min);
   td.style.background=color(rank);td.style.color=rank>.75||rank<.15?'#fff':'#293b36';
   td.title=col.key+': '+v+'; relative to documented entries (not a unified evidence score)';
  });
