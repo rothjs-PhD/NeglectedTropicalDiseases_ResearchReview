@@ -58,6 +58,10 @@ matrix=matrix.replace('<p id="matrix-count"',(
  '<div class="heatmap-filters"><label for="min-method">Documented capabilities ≥ '
  '<output id="min-method-label">0</output></label><input type="range" min="0" max="6" value="0" id="min-method">'
  '<label for="min-pipeline">Pipeline records ≥</label><input id="min-pipeline" type="number" min="0" step="1" value="0">'
+ '<label for="heatmap-column-filter">Filter column</label><select id="heatmap-column-filter"><option value="">No column filter</option></select>'
+ '<label for="heatmap-value-state">Evidence state</label><select id="heatmap-value-state"><option value="all">Any</option><option value="documented">Documented</option><option value="unassessed">Unassessed</option></select>'
+ '<label for="heatmap-value-min">Min</label><input type="number" id="heatmap-value-min" step="any" placeholder="—" style="max-width:78px">'
+ '<label for="heatmap-value-max">Max</label><input type="number" id="heatmap-value-max" step="any" placeholder="—" style="max-width:78px">'
  '<label for="research-stage-filter">Research stage</label><select id="research-stage-filter"><option value="">All stages</option>'
  '<option value="active">Investigational programs present</option>'
  '<option value="screen">Public HTS or genetic-screen record present</option>'
@@ -127,7 +131,7 @@ dashboard=( '<section class="card" id="research-publications">'
  '<strong>curated therapeutic program activity</strong>, not actual disease burden or a scored neglect index.</p>'
  '<div class="opportunity-controls"><label for="opp-category">Organism group</label><select id="opp-category">'
  '<option value="">All groups</option><option>Eukaryota</option><option>Bacteria</option><option>Viruses</option></select>'
- '<label><input id="opp-label" type="checkbox" checked> Show labels</label></div>'
+ '<label><input id="opp-label" type="checkbox"> Show labels</label></div>'
  '<div id="opportunity-plot"></div><p id="opportunity-detail" class="tree-note" aria-live="polite">'
  'Each point links to the organism evidence profile; point size indicates number of curated screening datasets.</p>'
  '<p class="tree-note">Research-neglect index: not calculated for organisms with missing funding, burden or comparable publications. '
@@ -162,7 +166,10 @@ css=r"""
 .swatch.magenta{background:#a54387}.swatch.midpoint{background:#f3eef1}.swatch.green{background:#25836c}
 .swatch.missing{background:repeating-linear-gradient(135deg,#f0f2f1,#f0f2f1 4px,#d9e3df 4px,#d9e3df 8px)}
 .heatmap-filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#f4f8f6;padding:12px;border-radius:8px;margin:12px 0}
-.heatmap-filters label{font-size:12px;font-weight:650}.heatmap-filters input[type=number]{max-width:66px}
+.heatmap-filters label{font-size:12px;font-weight:650}
+#capabilities .matrix thead th[role=button]{cursor:pointer}
+#capabilities .matrix thead th[aria-sort=ascending]::after{content:' ▲';color:#155c50}
+#capabilities .matrix thead th[aria-sort=descending]::after{content:' ▼';color:#155c50}.heatmap-filters input[type=number]{max-width:66px}
 .review-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .review-block{padding:19px;border:1px solid var(--edge);border-radius:11px;margin:15px 0;background:#fafcfb}
 .review-block h3{font-size:18px;margin:3px 0 8px}
@@ -196,6 +203,38 @@ const sort=document.getElementById('sort-matrix'),counter=document.getElementByI
 const method=document.getElementById('min-method'),pl=document.getElementById('min-method-label');
 const minPipeline=document.getElementById('min-pipeline'),stage=document.getElementById('research-stage-filter');
 const rows=[...tbody.rows];
+const colFilter=document.getElementById('heatmap-column-filter'),
+ stateFilter=document.getElementById('heatmap-value-state'),
+ lowFilter=document.getElementById('heatmap-value-min'),
+ highFilter=document.getElementById('heatmap-value-max');
+const headings=[...table.tHead.rows[0].cells];
+let headerSort=null;
+function cellObservation(row,col){
+ const cell=row.cells[col];if(!cell)return null;
+ if(cell.classList.contains('method')){
+  return cell.classList.contains('yes')?1:null;
+ }
+ const v=cell.textContent.trim();
+ if(!v||v==='—'||v==='N/A')return null;
+ const n=Number(v.replace(/[,/$]/g,'').split('/')[0]);
+ return Number.isFinite(n)?n:null;
+}
+headings.forEach((h,i)=>{
+ if(i>0){
+  const option=document.createElement('option');option.value=String(i);
+  option.textContent=h.textContent.trim();colFilter.appendChild(option);
+ }
+ h.tabIndex=0;h.setAttribute('role','button');
+ h.title=(h.title?h.title+' · ':'')+'Click to sort ascending/descending';
+ function activate(){
+  headerSort={index:i,ascending:headerSort?.index===i?!headerSort.ascending:false};
+  headings.forEach(el=>el.setAttribute('aria-sort','none'));
+  h.setAttribute('aria-sort',headerSort.ascending?'ascending':'descending');
+  update();
+ }
+ h.addEventListener('click',activate);
+ h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}});
+});
 function openRow(row){if(row?.dataset.href)window.location.href=row.dataset.href}
 tbody.addEventListener('click',e=>{const row=e.target.closest('tr[data-href]');if(!row)return;
  e.preventDefault();e.stopImmediatePropagation();openRow(row)},true);
@@ -203,7 +242,7 @@ tbody.addEventListener('keydown',e=>{
  if((e.key==='Enter'||e.key===' ')&&e.target.closest('tr[data-href]')){
   e.preventDefault();openRow(e.target.closest('tr[data-href]'))
  }});
-const originalFilter=()=>{search.dispatchEvent(new Event('input'))};
+sort.addEventListener('change',()=>{headerSort=null;headings.forEach(h=>h.setAttribute('aria-sort','none'))});
 function update(){
  pl.value=method.value;
  const term=search.value.toLowerCase().trim(),g=group.value;
@@ -212,6 +251,15 @@ function update(){
  // numeric and categorical filters compose reliably.
  const sorted=[...rows].sort((a,b)=>{
   const attr=sort.value,an=a.dataset.name||'',bn=b.dataset.name||'';
+  if(headerSort){
+   const i=headerSort.index;
+   if(i===0)return (headerSort.ascending?1:-1)*an.localeCompare(bn);
+   if(i===1)return (headerSort.ascending?1:-1)*(a.dataset.group||'').localeCompare(b.dataset.group||'')||an.localeCompare(bn);
+   const av=cellObservation(a,i),bv=cellObservation(b,i);
+   if(av===null)return bv===null?an.localeCompare(bn):1;
+   if(bv===null)return -1;
+   return (headerSort.ascending?1:-1)*(av-bv)||an.localeCompare(bn);
+  }
   if(attr==='group')return (a.dataset.group||'').localeCompare(b.dataset.group||'')||an.localeCompare(bn);
   if(attr==='name')return an.localeCompare(bn);
   const key=attr==='score'?'score':attr==='papers'?'papers':attr;
@@ -226,16 +274,27 @@ function update(){
    &&Number(r.dataset.score)>=minM&&Number(r.dataset.pipeline)>=minP
    &&(!special||(special==='active'&&r.dataset.hasActive==='1')
    ||(special==='screen'&&r.dataset.hasScreen==='1')
-   ||(special==='assay'&&r.dataset.hasAssay==='1'));
+   ||(special==='assay'&&r.dataset.hasAssay==='1'))
+   &&(!colFilter.value||(()=>{
+      const v=cellObservation(r,Number(colFilter.value));
+      const mode=stateFilter.value;
+      if(mode==='documented'&&v===null)return false;
+      if(mode==='unassessed'&&v!==null)return false;
+      if(v!==null&&lowFilter.value!==''&&v<Number(lowFilter.value))return false;
+      if(v!==null&&highFilter.value!==''&&v>Number(highFilter.value))return false;
+      return true;
+   })());
   r.hidden=!ok;tbody.appendChild(r);if(ok)shown++;
  }
  counter.textContent=shown+' of '+rows.length+' organisms';
 }
-for(const input of [search,group,sort,method,minPipeline,stage]){
+for(const input of [search,group,sort,method,minPipeline,stage,colFilter,stateFilter,lowFilter,highFilter]){
  input.addEventListener('input',update);input.addEventListener('change',update)
 }
 document.getElementById('clear-heatmap-filters').addEventListener('click',()=>{
- search.value='';group.value='';sort.value='name';method.value='0';minPipeline.value='0';stage.value='';update();
+ search.value='';group.value='';sort.value='name';method.value='0';minPipeline.value='0';stage.value='';
+ colFilter.value='';stateFilter.value='all';lowFilter.value='';highFilter.value='';headerSort=null;
+ headings.forEach(h=>h.setAttribute('aria-sort','none'));update();
 });
 const stops=['#a54387','#ce9cba','#f3eef1','#a6d1bd','#25836c'];
 function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))}
