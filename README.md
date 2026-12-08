@@ -19,7 +19,7 @@ If the published site hasn't updated after a merge, inspect [GitHub Actions](htt
 
 ## Complete PLOS NTD journal corpus (2007–present)
 
-A new [article-level journal explorer](docs/publications/corpus.html) is generated from the publisher JATS XML database. Until ingestion is completed the page explicitly shows the missing data, not extrapolated counts.
+The [article-level journal explorer](docs/publications/corpus.html) searches the publisher DOI census. The [PLOS NTD Research Landscape](docs/publications/landscape.html) classifies the current corpus, shows an organism-by-year heatmap, and connects labels to their DOI records and abstract excerpts. See the [classification and validation methods](docs/PLOS_LANDSCAPE.md) for coverage and author identity status.
 
 The [corpus acquisition and data model instructions](docs/PLOS_CORPUS.md) explain how to use the PLOS allofplos bulk archive, import JATS into a DOI-deduplicated SQLite database, audit it against the publisher DOI index, and regenerate the interactive article explorer. The historical aggregate Europe PMC/OpenAlex workflow is a separate, optional analysis and is **not** required for publisher XML ingestion.
 

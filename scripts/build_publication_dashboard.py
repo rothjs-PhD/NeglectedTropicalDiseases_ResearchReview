@@ -74,7 +74,7 @@ options+=''.join('<option value="'+E(name)+'">'+E(name)+' (cross-journal)</optio
 count=sum(int(r["count"]) for r in annual) if S else None
 body='<nav><a href="../index.html">← NTD Research Atlas</a> · <a href="../researchers/index.html">Researcher directory</a></nav>'
 body+='<h1>NTD Research Publications</h1><p>Explore scientific publications, authors, affiliations and organism research trends from 2000 onward.</p>'
-body+='<section class="card"><h2>Complete PLOS NTD publication corpus</h2><p>Article-by-article exploration, publisher XML provenance, and measured data completeness. This is the foundation for organism and study-type classifications and the top-25 investigator career analyses.</p><p><a href="corpus.html"><strong>Explore the source-linked journal corpus →</strong></a></p></section>'
+body+='<section class="card"><h2>Complete PLOS NTD publication corpus</h2><p>Search the publisher-indexed journal census or analyze organism mentions, study methods, research objectives, and development stages.</p><p><a href="corpus.html"><strong>Explore journal articles →</strong></a> · <a href="landscape.html"><strong>Open the journal research landscape →</strong></a></p></section>'
 body+='<div class="warn"><strong>Important cohort distinction:</strong> PLOS Neglected Tropical Diseases began publication in 2007; '
 body+='cross-journal disease-keyword counts extend to 2000 and do not constitute an exhaustive disease bibliography. These series must not be combined.</div>'
 body+='<section class="card"><h2>Annual research activity</h2><p class="note">Source retrieved (Europe PMC counts or OpenAlex metadata): '+E(S.get("as_of") or "No dated snapshot imported")+'</p>'

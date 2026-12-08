@@ -4,10 +4,9 @@
 No synthetic article counts: without imported JATS records the page explicitly
 shows an acquisition-needed state. Separate from existing aggregate dashboard.
 """
+import csv
 import json
-import sqlite3
-from collections import Counter
-from html import escape
+from collections import defaultdict
 from pathlib import Path
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -21,14 +20,30 @@ if DB.exists():
     from plos_corpus import connect,report
     with connect(DB) as con:
         status=report(con)
+        authorships = defaultdict(list)
+        for doi, name, orcid in con.execute(
+            """SELECT au.doi,a.original_name,a.orcid FROM authorships au
+            JOIN authors a ON au.author_id=a.author_id ORDER BY au.doi,au.position"""
+        ):
+            authorships[doi].append((name, orcid))
+        affiliations = defaultdict(set)
+        for doi, text in con.execute(
+            """SELECT aa.doi,f.affiliation_text FROM authorship_affiliations aa
+            JOIN affiliations f ON aa.affiliation_id=f.affiliation_id"""
+        ):
+            affiliations[doi].add(text)
         for doi,title,year,typ,abstr,fulltext in con.execute(
             "SELECT doi,title,year,article_type,abstract,fulltext_available FROM articles ORDER BY year DESC,doi"):
-            authors=[r[0] for r in con.execute(
-                """SELECT a.original_name FROM authorships au
-                JOIN authors a ON au.author_id=a.author_id
-                WHERE au.doi=? ORDER BY au.position""",(doi,))]
-            records.append({"d":doi,"t":title,"y":year,"k":typ or "Unspecified",
-                            "a":authors,"x":(abstr or "")[:1200],"f":bool(fulltext)})
+            byline = authorships[doi]
+            record = {"d":doi,"t":title,"y":year,"k":typ or "Unspecified",
+                      "a":[name for name, _ in byline],"x":abstr or "","f":bool(fulltext)}
+            if len(record["x"]) == 1200:
+                record["abstractComplete"] = True
+            if any(orcid for _, orcid in byline):
+                record["orcids"] = [orcid for _, orcid in byline]
+            if doi in affiliations:
+                record["affiliations"] = sorted(affiliations[doi])
+            records.append(record)
 # Explicitly publish no cached/invented data if SQLite acquisition hasn't run.
 # Keep the last validated, publisher-derived export when a normal site build
 # runs without the large local SQLite corpus (e.g. GitHub Pages CI).
@@ -40,6 +55,17 @@ if not DB.exists() and previous.exists():
         status=old["status"]
 (OUT/"corpus-index.json").write_text(json.dumps({"status":status,"records":records},
     ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
+
+with (ROOT / "data/ntd_taxa.csv").open(encoding="utf-8", newline="") as taxa:
+    organism_pages = {}
+    for row in csv.DictReader(taxa):
+        taxon = row["taxon"]
+        filename = taxon.lower().replace(" ", "-") + ".html"
+        if (ROOT / "docs/organisms" / filename).is_file():
+            organism_pages[taxon] = "../organisms/" + filename
+(OUT / "landscape-taxa.json").write_text(
+    json.dumps(organism_pages, ensure_ascii=False, indent=2) + "\n", encoding="utf-8"
+)
 
 html=r"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8">
@@ -70,9 +96,9 @@ button:disabled{opacity:.45;cursor:default}
 .tag{font-size:11px;background:#ecf1ed;padding:3px 6px;border-radius:4px}
 @media(max-width:800px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:1fr}}
 </style></head><body><main>
-<nav><a href="../index.html">← Atlas home</a> · <a href="index.html">Research publications overview</a> · <a href="../researchers/index.html">Researcher profiles</a></nav>
+<nav><a href="../index.html">← Atlas home</a> · <a href="index.html">Research publications overview</a> · <a href="landscape.html">Journal research landscape</a> · <a href="../researchers/index.html">Researcher profiles</a></nav>
 <h1>PLOS Neglected Tropical Diseases — Article Corpus</h1>
-<p>Explore individual articles from the journal's launch in 2007 onward. Publisher JATS XML is the primary evidence source; article and author counts are never inferred from selected samples.</p>
+<p>Explore individual articles from the journal's launch in 2007 onward. The inventory comes from the PLOS publisher index. The full-text metric shows how many records have parsed publisher XML.</p>
 <div class="metrics">
  <div class="metric"><span class="meta">Imported articles</span><b id="article-count">—</b></div>
  <div class="metric"><span class="meta">Publisher inventory matches</span><b id="coverage">—</b></div>
@@ -80,7 +106,7 @@ button:disabled{opacity:.45;cursor:default}
  <div class="metric"><span class="meta">Full-text XML parsed</span><b id="fulltext">—</b></div>
 </div>
 <div class="card"><h2>Article Explorer</h2>
-<p class="meta">Results below reflect currently ingested publisher records. Authors are raw byline names, not yet disambiguated investigators. Scientific organism and research-type classifications will be added after full-text ingestion and validation.</p>
+<p class="meta">Results below reflect currently ingested publisher records. Authors are raw byline names. The <a href="landscape.html">research landscape</a> provides first-pass organism and research labels from titles and available abstracts.</p>
 <div class="filters">
  <label>Search title, DOI, author or abstract<input id="search" type="search" placeholder="Try leishmaniasis, genetic screen, or author name"></label>
  <label>Year<select id="year"><option value="">All years</option></select></label>
@@ -91,7 +117,7 @@ button:disabled{opacity:.45;cursor:default}
 <p><button id="prev" type="button">Previous</button> <span id="page" class="meta"></span> <button id="next" type="button">Next</button></p>
 </div>
 <div class="card"><h2>Scope and methodological status</h2>
-<p>The article DOI is the primary key. Corrections and editorials remain separate journal entries. Article category, organism, and drug-development labels will be evidence-linked and versioned rather than guessed from short title keywords.</p>
+<p>The article DOI is the primary key. Corrections and editorials remain separate journal entries. The publisher's article type appears here. The research landscape links inferred labels to their supporting journal records.</p>
 <p class="meta">Primary source: <a href="https://plos.org/text-and-data-mining/">PLOS text and data mining</a>.
 Acquisition software: <a href="https://github.com/PLOS/allofplos">PLOS allofplos</a>.
 Underlying bibliography is published only after source ingestion and a completeness audit.</p>
