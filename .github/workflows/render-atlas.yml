@@ -90,7 +90,7 @@ jobs:
           assert len(list(csv.DictReader(open("data/ntd_researcher_milestones.csv"))))>=19
           assert 'id="literature"' not in html
           assert 'id="directory"' in html
-          assert html.index('id="phylogeny"') < html.index('id="capabilities"') < html.index('id="directory"')
+          assert html.index('id="capabilities"') < html.index('id="research-publications"') < html.index('id="phylogeny"') < html.index('id="directory"')
           assert "organisms/schistosoma-mansoni.html" in html
           assert 'class="organism-tip"' in html
           pages=list((root/"organisms").glob("*.html"))
