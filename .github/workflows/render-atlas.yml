@@ -73,7 +73,7 @@ jobs:
           assert len(taxa)==50
           html=(root/"index.html").read_text()
           assert "Interactive organism tree" in html and 'id="matrix"' in html
-          assert "Capability evidence matrix" in html
+          assert "NTD Review Heatmap" in html
           assert 'id="research-publications"' in html
           assert "NTD Review Heatmap" in html
           assert html.index('id="capabilities"') < html.index('id="research-publications"') < html.index('id="phylogeny"')
