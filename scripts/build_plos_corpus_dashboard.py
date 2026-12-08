@@ -30,6 +30,14 @@ if DB.exists():
             records.append({"d":doi,"t":title,"y":year,"k":typ or "Unspecified",
                             "a":authors,"x":(abstr or "")[:1200],"f":bool(fulltext)})
 # Explicitly publish no cached/invented data if SQLite acquisition hasn't run.
+# Keep the last validated, publisher-derived export when a normal site build
+# runs without the large local SQLite corpus (e.g. GitHub Pages CI).
+previous=OUT/"corpus-index.json"
+if not DB.exists() and previous.exists():
+    old=json.loads(previous.read_text(encoding="utf-8"))
+    if old.get("status",{}).get("article_count",0)>0:
+        records=old["records"]
+        status=old["status"]
 (OUT/"corpus-index.json").write_text(json.dumps({"status":status,"records":records},
     ensure_ascii=False,separators=(",",":"))+"\n",encoding="utf-8")
 
