@@ -83,10 +83,10 @@ def best_author(client,name):
  return exact[0],"Name match only; verify OpenAlex ID and affiliation before treating as identity-confirmed"
 # Transparent, conservative TITLE-only proxy. This is not a validated NLP classifier.
 DRUG_TITLE = re.compile(
- r"\\b(?:drug|drugs|inhibitor|inhibitors|antiparasitic|anthelmintic|medicinal chemistry|"
+ r"\b(?:drug|drugs|inhibitor|inhibitors|antiparasitic|anthelmintic|medicinal chemistry|"
  r"compound|compounds|small.molecule|lead optimization|target validation|"
  r"drug discovery|drug resistance|chemotherapeutic|pharmacokinetic|"
- r"high.throughput screening|phenotypic screening)\\b", re.I)
+ r"high.throughput screening|phenotypic screening)\b", re.I)
 def journal_author_metrics(client, cohort_filter):
  """Read the complete indexed journal corpus; count each work once per unique author ID.
 
