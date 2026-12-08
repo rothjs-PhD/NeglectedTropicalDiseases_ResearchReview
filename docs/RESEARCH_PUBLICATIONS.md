@@ -66,6 +66,26 @@ python scripts/enrich_publication_matrix.py
 
 The collector needs network access. Manual refresh on GitHub: **Actions → Refresh NTD bibliometric source snapshot → Run workflow → main**. An optional, free OpenAlex API key in repo Settings → Secrets and variables → Actions → `OPENALEX_API_KEY` enables disambiguated author and institutional rankings.
 
+
+## Full-corpus author, drug-topic and collaboration rankings
+
+The OpenAlex collector now scans the **entire indexed PLOS NTD journal cohort** rather than extrapolating author productivity from a top-cited sample. Its added `plos.author_metrics` record provides:
+
+- **All papers per author:** one full credit for each unique OpenAlex author ID on a journal-indexed work, not fractionalized.
+- **First and last byline position:** distinct counts from `authorships.author_position`. Last byline position is not proof of corresponding authorship, senior authorship, principal-investigator identity or research leadership.
+- **Drug-discovery title keyword proxy:** explicit case-insensitive keyword matching of publication titles (drug, inhibitor, compound, small molecule, drug discovery, target validation, phenotypic screening, etc.). This is a *screening indicator*, with false positives and false negatives, NOT verified drug discovery or proven therapeutic pipelines.
+- **Coauthorship network:** pairs of author IDs sharing at least two journal works, with a displayed subset restricted to the 200 highest-output authors. Joint papers do not establish formal lab collaboration or joint drug-development programs.
+
+All four investigator rankings are separate views, not an arbitrary weighted score. Follow the OpenAlex author-ID links for identity verification. The collector records the indexed-work count, retrieval timestamp, methods and limitations in the JSON snapshot.
+
+## Reliability and current configuration
+
+The previous single GitHub Actions job used a **45-minute timeout**, running nearly 600 Europe PMC year/disease queries *before* considering OpenAlex. Its initial run was cancelled at that time limit, before any snapshots were committed. The log also showed an empty `OPENALEX_API_KEY`.
+
+The refresh workflow now has **independent OpenAlex and Europe PMC jobs**. The Europe PMC job has a 180-minute budget, and the OpenAlex job a 90-minute budget, with each committing its own snapshot as soon as it completes. If the API key is missing, OpenAlex emits a clear workflow warning and the dashboard continues to display missing rankings rather than estimated counts.
+
+Configure `OPENALEX_API_KEY` in repository **Settings → Secrets and variables → Actions**, then manually run **Actions → Refresh NTD bibliometric source snapshot → Run workflow**. Check that both JSON files under `data/publications/` are committed. The site build is triggered by those data commits.
+
 ## Future improvements
 
 - Curate OpenAlex author identity using ORCID and affiliation corroboration; detect duplicate author identities.
