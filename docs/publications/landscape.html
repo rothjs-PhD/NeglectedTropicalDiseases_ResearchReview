@@ -26,6 +26,10 @@ thead th{position:sticky;top:0;background:#eaf3ee;white-space:nowrap}
 .heat tr[data-href]:hover th{background:#e0f0e6}
 .meta{color:#4a6459;font-size:.91rem}
 li{margin:.4rem 0}
+.overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:10px;margin:16px 0 0}
+.overview div{background:#edf5f0;border-radius:7px;padding:.7rem .9rem}
+.overview dd{font-size:1.6rem;font-weight:700;margin:0}
+.overview dt{font-size:.87rem}
 </style>
 </head>
 <body><main>
@@ -50,6 +54,8 @@ li{margin:.4rem 0}
 <p id="coverage" class="meta"></p>
 <p id="enrichment-error" role="status"></p>
 <p id="summary" role="status"></p>
+<dl id="research-overview" class="overview" aria-label="Research label counts for the active selection"></dl>
+<p class="meta">Categories overlap. Counts reflect signals found in available title and abstract text.</p>
 </section>
 <section>
 <h2>Organism mentions by year</h2>
@@ -73,6 +79,7 @@ li{margin:.4rem 0}
 <div id="resolved" hidden>
 <h3>Most published researchers by OpenAlex author ID</h3>
 <p id="resolved-coverage" class="meta"></p>
+<p><a href="../researchers/index.html#plos-ranked">Browse ranked researcher profiles and career maps</a></p>
 <div id="resolved-authors" class="scroll"></div>
 <div id="resolved-detail" aria-live="polite"></div>
 </div>

@@ -38,6 +38,14 @@ snap=ROOT/"data/publications/openalex_snapshot.json"
 if not snap.exists():snap=ROOT/"data/publications/europepmc_counts.json"
 data=json.loads(snap.read_text(encoding="utf-8")) if snap.exists() else {}
 disease_pub=data.get("cross_journal_keyword_counts",{})
+corpus_path=DOCS/"publications/corpus-index.json"
+corpus=json.loads(corpus_path.read_text(encoding="utf-8")) if corpus_path.exists() else {}
+journal_records=corpus.get("records",[])
+journal_counts=Counter(row["y"] for row in journal_records if row["y"])
+journal_summary=(f'<p><strong>{len(journal_records):,} publisher-indexed records</strong> · '
+ f'{min(journal_counts)}–{max(journal_counts)} (latest year may be partial)</p>'
+ if journal_counts else "")
+
 burden=read("ntd_neglect_inputs.csv")
 burden_by={r["taxon"]:r for r in burden}
 html=PAGE.read_text(encoding="utf-8")
@@ -104,27 +112,28 @@ dashboard=( '<section class="card" id="research-publications">'
  '<div class="card-header"><div><span class="eyebrow">Research landscape · 2000–present</span>'
  '<h2>NTD Research Review</h2>'
  '<p>Measured research activity, investigators, and therapeutic progress. Explore the full source-linked data by organism.</p>'
- '</div><a href="publications/index.html">Full publications analysis ↗</a></div>'
+ '</div><a href="publications/landscape.html">PLOS NTD analysis ↗</a></div>'
  '<div class="research-summary" id="research-summary-stats">'
  '<div><strong>'+str(len(taxa))+'</strong><span>Organisms in Atlas</span></div>'
  '<div><strong>'+str(sum(assays.values()))+'</strong><span>Curated assay examples</span></div>'
  '<div><strong>'+str(len(pipeline))+'</strong><span>Organism–drug associations</span></div>'
  '<div><strong>'+str(len(researchers))+'</strong><span>Featured investigators</span></div></div>'
  '<div class="review-layout">'
- '<div class="review-block"><h3>Publication landscape</h3><p class="tree-note">PLOS NTD (2007+) and cross-journal disease-keyword analysis (2000+) remain separate cohorts.</p>'
+ '<div class="review-block"><h3>Publication landscape</h3><p class="tree-note">Annual counts from the PLOS NTD publisher census.</p>'+journal_summary+
  '<div class="review-mini-chart" id="home-publications-chart" role="img" aria-label="Annual published NTD journal counts"></div>'
- '<a href="publications/index.html">Explore interactive annual trends, author and institutional rankings →</a></div>'
+ '<a href="publications/landscape.html">Compare organisms, study types, and institutions →</a><br>'
+ '<a href="publications/index.html">Browse annual counts and cross-journal metrics →</a></div>'
  '<div class="review-block"><h3>Therapeutic development</h3>'
  '<p class="tree-note">Source-linked programs by organism. Research leads and established therapies are not equivalent to active clinical trials.</p>'
  '<div class="review-drug-bars" id="home-pipeline-bars"></div>'
  '<p class="tree-note">Click an organism name to inspect molecules, phases and resistance evidence.</p></div>'
  '</div>'
  '<div class="review-block"><h3>NTD researchers — research history and contributions</h3>'
- '<p class="tree-note">An editorial selection of therapeutic investigators, distinct from publication-volume rankings. Profiles include primary-paper research genealogy maps.</p>'
+ '<p class="tree-note">The journal ranking covers the top 25 positions and ties. The featured therapeutic investigators below have curated research histories.</p>'
  '<div class="featured-people">'+''.join(
  '<a href="researchers/'+E(p["slug"])+'.html"><strong>'+E(p["name"])+'</strong><small>'+E(p["institution"])+'</small></a>'
  for p in researchers)+'</div>'
- '<a href="researchers/index.html">Browse all researcher profiles →</a></div>'
+ '<a href="researchers/index.html#plos-ranked">Explore the top 25 journal authors and cutoff ties →</a></div>'
  '<div class="review-block" id="opportunity-landscape"><h3>Research neglect and scientific opportunity</h3>'
  '<p class="tree-note">True unmet medical need requires harmonized disease DALYs and funding. '
  'Until these are validated, this exploratory scatterplot compares <strong>experimental research readiness</strong> with '
@@ -138,7 +147,7 @@ dashboard=( '<section class="card" id="research-publications">'
  '<a href="publications/index.html">Data methods and source limitations</a>.</p></div>'
  '</section>')
 # Dashboard plotting dataset uses actual existing curated evidence inventory.
-pub_years=data.get("plos",{}).get("annual",[])
+pub_years=[{"year":year,"count":count} for year,count in sorted(journal_counts.items())]
 plot_data=[{"taxon":r["taxon"],"slug":slug(r["taxon"]),"group":r["panel"],
  "methods":0, # filled below from original data-score attributes in matrix
  "assays":assays[r["taxon"]],"screen":genomic[r["taxon"]]+hts[r["taxon"]],
@@ -324,7 +333,7 @@ const ann=D.annual||[];
 const pub=document.getElementById('home-publications-chart');
 if(ann.length){
  const arr=[...ann].sort((a,b)=>a.year-b.year),max=Math.max(1,...arr.map(x=>x.count));
- const path=arr.map((v,i)=>(i?'L':'M')+(36+i/(arr.length-1)*520).toFixed(1)+','+(145-v.count/max*125).toFixed(1)).join(' ');
+ const path=arr.map((v,i)=>(i?'L':'M')+(36+i/Math.max(arr.length-1,1)*520).toFixed(1)+','+(145-v.count/max*125).toFixed(1)).join(' ');
  pub.innerHTML='<svg viewBox="0 0 585 170" role="img" aria-label="Indexed PLOS NTD annual article counts"><path d="M36 10V145H568" fill="none" stroke="#9ab2a8"/><path d="'+path+'" fill="none" stroke="#207766" stroke-width="3"/><text x="38" y="163" font-size="11">'+arr[0].year+'</text><text x="535" y="163" font-size="11">'+arr[arr.length-1].year+'</text></svg>'
 }else pub.innerHTML='<p class="tree-note">Publication snapshot not yet collected. No counts inferred.</p>';
 const bars=document.getElementById('home-pipeline-bars');

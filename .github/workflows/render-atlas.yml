@@ -17,6 +17,13 @@ on:
       - "scripts/collect_plos_openalex.py"
       - "docs/publications/landscape*"
       - "scripts/build_researcher_profiles.py"
+      - "scripts/build_plos_career_profiles.py"
+      - "scripts/collect_plos_career_works.py"
+      - "scripts/collect_plos_career_orcid.py"
+      - "docs/publications/career-works.json.gz"
+      - "docs/publications/career-orcid.json.gz"
+      - "docs/publications/career-epmc.json.gz"
+      - "scripts/collect_plos_career_epmc.py"
       - "scripts/build_research_dashboard.py"
       - "scripts/add_research_genealogy.py"
       - "data/ntd_research_genealogy.csv"
@@ -63,9 +70,9 @@ jobs:
           python scripts/restructure_portal.py
           python scripts/add_clinical_pipeline.py
           python scripts/add_screening_dataset_links.py
-          python scripts/build_researcher_profiles.py
           python scripts/build_publication_dashboard.py
           python scripts/build_plos_corpus_dashboard.py
+          python scripts/build_researcher_profiles.py
           python scripts/enrich_publication_matrix.py
           python scripts/build_research_dashboard.py
           python scripts/add_research_genealogy.py
@@ -76,7 +83,7 @@ jobs:
       - name: Check navigation, evidence integrity, and outputs
         run: |
           python - <<'PY'
-          import csv
+          import csv, gzip, json
           from pathlib import Path
           from html.parser import HTMLParser
           root=Path("docs")
@@ -95,6 +102,20 @@ jobs:
           assert Path("docs/publications/corpus.html").exists()
           assert "corpus.html" in Path("docs/publications/index.html").read_text()
           assert Path("docs/researchers/index.html").exists()
+          profile_dir=root/"researchers"
+          ranking=root/"publications/landscape-openalex.json.gz"
+          if ranking.exists():
+              with gzip.open(ranking, "rt", encoding="utf-8") as source:
+                  authors=json.load(source)["top"]
+              directory=(profile_dir/"index.html").read_text()
+              assert 'href="publications/landscape.html"' in html
+              assert 'href="researchers/index.html#plos-ranked"' in html
+              for author in authors:
+                  filename="oa-"+author["id"].lower()+".html"
+                  assert f'href="{filename}"' in directory
+                  profile=(profile_dir/filename).read_text()
+                  assert 'id="journal-bibliography"' in profile
+                  assert "PLOS NTD research map" in profile
           assert Path("docs/researchers/kip-guy.html").exists()
           assert "Research history and project lineages" in Path("docs/researchers/wesley-van-voorhis.html").read_text()
           assert 'id="research-genealogy"' in Path("docs/researchers/wesley-van-voorhis.html").read_text()
