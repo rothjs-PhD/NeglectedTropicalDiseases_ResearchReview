@@ -1,0 +1,27 @@
+researcher_slug,year,milestone,branch,subtheme,documented_endpoint,source_url
+wesley-van-voorhis,1982,Human dendritic cells: isolation and function,Immunity and immune evasion,Immunology,Historical published contribution,https://doi.org/10.1084/jem.155.4.1172
+wesley-van-voorhis,1989,T. cruzi molecular mimicry of mammalian nerves,Immunity and immune evasion,Chagas pathogenesis,Historical published contribution,https://doi.org/10.1084/jem.169.3.641
+wesley-van-voorhis,1996,Syphilis lesions harbor activated cytolytic T cells,Syphilis immune diversity,Human infection biology,Historical published contribution,https://doi.org/10.1128/iai.64.3.1048-1050.1996
+wesley-van-voorhis,2000,TprK heterogeneity across T. pallidum strains,Syphilis immune diversity,Antigenic variation,Historical published contribution,https://doi.org/10.1128/IAI.68.2.824-831.2000
+wesley-van-voorhis,2004,Gene conversion generates tprK variation,Syphilis immune diversity,Mechanism of variation,Historical published contribution,https://doi.org/10.1111/j.1365-2958.2004.04086.x
+wesley-van-voorhis,1996,Reporter T. cruzi drug screening,Target-based discovery,Screening models,Historical published screening development,https://doi.org/10.1128/AAC.40.11.2592
+wesley-van-voorhis,1999,Structure-designed trypanosomatid GAPDH inhibitors,Target-based discovery,Medicinal chemistry,Earlier published lead series; current development unverified,https://doi.org/10.1073/pnas.96.8.4273
+wesley-van-voorhis,2007,P. falciparum farnesyltransferase drug candidates,Target-based discovery,Parasite enzyme inhibition,Earlier published lead series; current development unverified,https://doi.org/10.1128/AAC.00246-07
+wesley-van-voorhis,2011,T. brucei methionyl-tRNA synthetase inhibitors,Protein synthesis and lipidation,Methionyl-tRNA synthetase,In vivo efficacy published; ongoing status not established,https://doi.org/10.1128/AAC.01796-10
+wesley-van-voorhis,2019,Cryptosporidium MetRS inhibitor optimization,Protein synthesis and lipidation,Methionyl-tRNA synthetase,Published medicinal chemistry; status not established,https://doi.org/10.1128/AAC.02061-18
+wesley-van-voorhis,2023,Cryptosporidium NMT hit identification and structures,Protein synthesis and lipidation,N-myristoyltransferase,"Published target hits, structural insights",https://doi.org/10.1021/acsinfecdis.3c00151
+wesley-van-voorhis,2025,Structure-guided CpNMT benzamide optimization,Protein synthesis and lipidation,N-myristoyltransferase,Recent medicinal chemistry; no clinical-stage claim,https://doi.org/10.1016/j.bmcl.2025.130092
+wesley-van-voorhis,2010,TgCDPK1 selectivity and gatekeeper pocket,Selective parasite kinases,Toxoplasma CDPK1,Target-based drug discovery milestone,https://doi.org/10.1038/nsmb.1818
+wesley-van-voorhis,2012,Bumped kinase inhibitors block malaria transmission,Selective parasite kinases,Malaria transmission,Transmission-blocking study; current status unverified,https://doi.org/10.1172/JCI61822
+wesley-van-voorhis,2014,PfCDPK4 chemical-genetic target validation,Selective parasite kinases,Malaria transmission,Target validation; current status unverified,https://doi.org/10.1093/infdis/jit522
+wesley-van-voorhis,2019,BKI efficacy across toxoplasmosis mouse models,Selective parasite kinases,Toxoplasmosis therapy,Published in vivo efficacy; not clinical approval,https://doi.org/10.1093/infdis/jiy664
+wesley-van-voorhis,2025,Some BKIs target TgMAPKL1 and TgCDPK1,Selective parasite kinases,Toxoplasmosis mechanism,Recent mechanistic expansion; preclinical context,https://doi.org/10.1021/acsinfecdis.5c00051
+wesley-van-voorhis,2013,Selective CDPK1 inhibitor for cryptosporidiosis,Cryptosporidiosis CDPK1,Enteric parasites,Published preclinical lead,https://doi.org/10.1093/infdis/jit327
+wesley-van-voorhis,2017,BKI-1708 and cryptosporidiosis therapeutic series,Cryptosporidiosis CDPK1,BKI development,Published preclinical animal-model studies,https://doi.org/10.1093/infdis/jix120
+wesley-van-voorhis,2023,Toxicity differences among BKI analogs,Cryptosporidiosis CDPK1,Safety differentiation,Safety constraints affect lead prioritization,https://doi.org/10.1128/aac.01425-22
+wesley-van-voorhis,2026,BKI-1708 calf clinical model efficacy,Cryptosporidiosis CDPK1,Preclinical efficacy,Recent calf efficacy; not human trial,https://doi.org/10.1093/infdis/jiag217
+wesley-van-voorhis,2026,Dual-active Giardia/Cryptosporidium kinase inhibitors,Cross-parasite screening and translation,Cross-pathogen discovery,Recent mouse efficacy; molecular target not established in poster,https://doi.org/10.1128/aac.00579-26
+wesley-van-voorhis,2016,Open source Malaria Box compound collection,Cross-parasite screening and translation,Open chemical screening,Open-source community screening resource,https://doi.org/10.1371/journal.ppat.1005763
+wesley-van-voorhis,2021,Clofazimine trial found no clinical benefit,Cross-parasite screening and translation,Clinical proof of concept,"Negative Phase IIa outcome; research lesson, not active candidate",https://doi.org/10.1093/cid/ciaa421
+wesley-van-voorhis,2011,SSGCID infectious-disease structural genomics,Structural and viral discovery,Structural platform,"Collaborative structural infrastructure, not drug trial",https://doi.org/10.1107/S1744309111029204
+wesley-van-voorhis,2021,SARS-CoV-2 nsp15 library screening,Structural and viral discovery,Emerging virus assay,Published screening platform; distinct from parasite pipeline,https://doi.org/10.1371/journal.pone.0250019
