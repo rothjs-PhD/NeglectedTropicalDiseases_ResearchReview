@@ -60,6 +60,8 @@ on:
       - "scripts/restructure_portal.py"
       - "scripts/add_clinical_pipeline.py"
       - "scripts/add_screening_dataset_links.py"
+      - "scripts/build_research_dashboard.py"
+      - "scripts/build_organism_research.py"
       - "data/ntd_pipeline_enrichment.csv"
       - ".github/workflows/render-atlas.yml"
 permissions:

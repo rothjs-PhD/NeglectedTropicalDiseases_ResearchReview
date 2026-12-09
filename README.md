@@ -39,6 +39,7 @@ python scripts/build_publication_dashboard.py
 python scripts/build_plos_corpus_dashboard.py
 python scripts/enrich_publication_matrix.py
 python scripts/build_research_dashboard.py
+python scripts/build_organism_research.py
 python scripts/add_research_genealogy.py
 ```
 

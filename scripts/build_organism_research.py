@@ -1,11 +1,32 @@
 #!/usr/bin/env python3
-"""Add public resource listings and PLOS NTD author rankings to organism pages."""
+"""Add research resources, author rankings, and section navigation to organism pages."""
 
 import csv
 from html import escape
 import json
 
 from rank_organism_researchers import RANKINGS, ROOT
+
+
+PROFILE_HEADINGS = {
+    "organism-overview": "Organism overview",
+    "experimental-capabilities": "Experimental capabilities",
+    "primary-literature": "Primary literature and experimental systems",
+    "related-organisms": "Related organisms in this atlas",
+}
+PROFILE_LINKS = (
+    ("phylogeny-context", "Phylogeny"),
+    ("organism-overview", "Overview"),
+    ("experimental-capabilities", "Capabilities"),
+    ("organism-assays", "Assays"),
+    ("screening-datasets", "Screening datasets"),
+    ("plos-ntd-authors", "PLOS NTD authors"),
+    ("public-research-resources", "Research resources"),
+    ("therapy", "Treatment"),
+    ("development-pipeline", "Drug pipeline"),
+    ("primary-literature", "Primary literature"),
+    ("related-organisms", "Related organisms"),
+)
 
 
 def read(name):
@@ -69,6 +90,18 @@ def resource_panel(resources):
             '<h2>Public research initiatives and resources</h2><ul>' + "".join(rows) + '</ul></section>')
 
 
+def add_profile_navigation(html):
+    for target, heading in PROFILE_HEADINGS.items():
+        html = html.replace(f'<h2>{heading}</h2>', f'<h2 id="{target}">{heading}</h2>', 1)
+    links = "".join(
+        f'<a href="#{target}">{label}</a>'
+        for target, label in PROFILE_LINKS if f'id="{target}"' in html
+    )
+    main = '<main class="shell">'
+    nav = f'<nav class="organism-nav" aria-label="On this page">{links}</nav>'
+    return html.replace(main, main + nav, 1)
+
+
 def main():
     snapshot = json.loads(RANKINGS.read_text(encoding="utf-8"))
     entries = read("ntd_public_research_resources.csv")
@@ -81,6 +114,13 @@ def main():
 .organism-research li{margin:.55rem 0}
 .organism-research li p{margin:.15rem 0}
 .research-category{color:#52665f;font-size:.86em}
+.organism-nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:nowrap;gap:4px;
+ overflow-x:auto;scrollbar-width:thin;padding:5px 8px;background:#fff;
+ border:1px solid var(--edge);border-radius:0 0 10px 10px;box-shadow:0 3px 12px #1c484214}
+.organism-nav a{flex:none;white-space:nowrap;padding:9px 8px;border-radius:6px;color:#245f52}
+.organism-nav a:hover,.organism-nav a:focus-visible{background:var(--soft);color:var(--ink)}
+.organism-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
+.organism-nav ~ *:target,.organism-nav ~ * :target{scroll-margin-top:4.5rem}
 """
     for row in read("ntd_taxa.csv"):
         taxon = row["taxon"]
@@ -92,7 +132,7 @@ def main():
         resources = [entry for entry in entries if row[entry["scope"]] == entry["key"]]
         sections = author_panel(taxon, snapshot) + resource_panel(resources)
         html = html.replace(anchor, sections + anchor, 1).replace("</style>", styles + "</style>", 1)
-        path.write_text(html, encoding="utf-8")
+        path.write_text(add_profile_navigation(html), encoding="utf-8")
     print(f"Added organism researcher and resource sections from {len(entries)} resource associations.")
 
 

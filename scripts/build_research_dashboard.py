@@ -392,27 +392,4 @@ html=html[:start]+reordered+html[end:]
 script='<script type="application/json" id="ntd-home-data">'+js_data+'</script><script>'+js+'</script>'
 html=html.replace('</main>',script+'</main>',1)
 PAGE.write_text(html,encoding="utf-8")
-# Add a compact table-of-contents into each already-validated organism profile,
-# leaving all cited primary-evidence cards in place.
-for t in taxa:
- filename=DOCS/"organisms"/(slug(t["taxon"])+".html")
- if not filename.exists():raise RuntimeError("Missing organism profile "+str(filename))
- raw=filename.read_text(encoding="utf-8")
- anchor='<section class="screen-datasets" id="screening-datasets">'
- assert anchor in raw
- nav=('<nav class="evidence-guide" aria-label="Research evidence sections">'
- '<strong>Research evidence</strong> · '
- '<a href="#organism-assays">Biochemical and phenotypic assays</a> · '
- '<a href="#screening-datasets">Public screening datasets</a> · '
- '<a href="#therapy">Treatment</a> · '
- '<a href="#development-pipeline">Drug development and resistance</a>'
- '</nav>')
- # Add guide adjacent to the already existing profile panels; no standalone
- # duplicate evidence popup and no panel content is removed.
- raw=raw.replace(anchor,nav+anchor,1)
- raw=raw.replace('</style>',"""
-.evidence-guide{background:#f5faf7;border:1px solid #c8ded2;border-radius:9px;padding:14px;margin:12px 0;font-size:12px}
-.evidence-guide strong{color:#245f52}.evidence-guide a{margin:0 4px}
-"""+"</style>",1)
- filename.write_text(raw,encoding="utf-8")
-print("Reordered homepage heatmap → research review → interactive tree; linked 50 complete organism evidence profiles.")
+print("Reordered homepage heatmap → research review → interactive tree.")
