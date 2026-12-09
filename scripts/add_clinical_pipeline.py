@@ -30,6 +30,11 @@ pipeline=readcsv("ntd_therapeutic_pipeline.csv")
 enrichment=readcsv("ntd_pipeline_enrichment.csv")
 molecular=readcsv("ntd_molecular_resistance.csv")
 assays=readcsv("ntd_assays.csv")
+coverage={row["taxon"]: row for row in readcsv("ntd_pipeline_coverage.csv")}
+milestones=defaultdict(list)
+for row in readcsv("ntd_therapeutic_milestones.csv"):
+    assert row["source_url"].startswith("https://") and row["year"].isdigit()
+    milestones[(row["taxon"],row["molecule"])].append(row)
 molecular_by={(r["taxon"],r["molecule"]):r for r in molecular}
 assert len(molecular_by)==len(molecular)==len(enrichment)
 assert set(molecular_by)=={(r["taxon"],r["molecule"]) for r in enrichment}
@@ -41,6 +46,7 @@ for record in assays:
 extra={(r["taxon"],r["molecule"]):r for r in enrichment}
 assert len(extra)==len(enrichment),"Duplicate molecule/organism metadata rows"
 assert set(extra)=={(r["taxon"],r["molecule"]) for r in pipeline},"Every curated pipeline program needs an enrichment record"
+assert set(milestones) <= set(extra), "Milestone refers to an unknown program"
 assert all(not r["pubchem_cid"] or r["pubchem_cid"].isdigit() for r in enrichment)
 assert all(r["stage_detail"] in STAGES+["Phase II"] for r in enrichment)
 names={r["taxon"] for r in taxa}
@@ -50,7 +56,7 @@ assert len({r["taxon"] for r in clinical})==len(clinical)
 assert all(r["stage"] in STAGES+["Phase II"] for r in pipeline)
 assert all(r["source_url"].startswith("https://") for r in pipeline)
 assert all(r["therapeutic_source_url"].startswith("https://") for r in clinical)
-assert all(r["program_type"] in ("Investigational","Established treatment","Research lead") for r in pipeline)
+assert all(r["program_type"] in ("Investigational","Established treatment","Research lead","Historical trial") for r in pipeline)
 clinical_by={r["taxon"]:r for r in clinical}
 pipeline_by=defaultdict(list)
 for r in pipeline:
@@ -235,6 +241,19 @@ def molecular_panel(name,molecule):
     return out
 
 
+def milestone_history(name,molecule):
+    records=milestones.get((name,molecule),[])
+    if not records:
+        return ""
+    entries="".join(
+        f'<li><strong>{E(row["year"])}</strong> · {E(row["evidence"])} '
+        f'<small>({E(row["scope"])})</small> · '
+        f'<a href="{E(row["source_url"])}">Source</a></li>'
+        for row in sorted(records,key=lambda row: row["year"])
+    )
+    return '<div class="resistance-detail"><h4>Evidence history</h4><ul>'+entries+'</ul></div>'
+
+
 def development(name):
     items=pipeline_by.get(name,[])
     if not items:
@@ -249,6 +268,7 @@ def development(name):
             established=r["program_type"]=="Established treatment"
             status=metadata["program_status"]
             pill=("Approved treatment benchmark" if established else
+                  "Historical clinical trial" if r["program_type"]=="Historical trial" else
                   "Laboratory / research lead (not a clinical program)"
                   if r["program_type"]=="Research lead" else "Investigational program")
             statusclass=" terminated" if status.casefold()=="terminated" else ""
@@ -266,6 +286,7 @@ def development(name):
                 f'<dt>Program status</dt><dd>{E(status)}</dd>'
                 f'<dt>Reviewed</dt><dd>{E(metadata["checked_on"])}</dd>'
                 '</dl>'
+                +milestone_history(name,r["molecule"])
                 +molecular_panel(name,r["molecule"])
                 +f'<p class="pipeline-scope">{E(r["evidence_scope_notes"])}</p>'
                 f'<p class="pipeline-scope">{E(metadata["curator_note"])}</p>'
@@ -276,11 +297,13 @@ def development(name):
                 '</div>'+chemical_card(metadata)+'</div>'
                 '</article>'
             )
+    review=coverage[name]
     return (
         '<section class="pipeline-panel" id="development-pipeline">'
         '<div class="pipeline-head"><div><span class="eyebrow">Research and development</span>'
         '<h2>Therapeutic development pipeline</h2>'
-        '<p class="subtitle">Evidence-linked molecular programs, chemical structures, and trial registry IDs.</p>'
+        '<p class="subtitle">Therapeutic evidence across journals, research programs and trial registries.</p>'
+        f'<p class="subtitle"><strong>{E(review["evidence_status"])}</strong> · {E(review["remaining_work"])}</p>'
         '</div></div>'
         +content+
         '<p class="pipeline-legend">The marker is the last documented milestone, not proof '

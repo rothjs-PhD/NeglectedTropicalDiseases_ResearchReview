@@ -63,4 +63,10 @@ Structures are loaded from PubChem as images, so network access is needed at vie
 4. Confirm the exact molecular form using PubChem/ChEMBL/InChIKey, with `unknown` where the structural identity is undisclosed.
 5. Require separate scientific review before publishing newly inferred target associations or transitioning a stage.
 
-**This initial enrichment is a selective, source-checked expansion, not a completed systematic drug-development census for all 50 organisms.**
+### Cross-journal discovery review
+
+Therapeutic-development evidence can come from any journal, publication year, or author role. The separate PLOS NTD rankings retain their journal and authorship criteria. The Giardia and Cryptosporidium pilot reconciles compound records in the curated tables with original studies, researcher timelines, selected grant records, and trial evidence. Historical efficacy and failure milestones describe the study indication and model, while program status reflects separate evidence.
+
+`data/ntd_therapeutic_milestones.csv` stores dated observations for selected pilot programs and links those histories on the organism pages. The existing stage, program-status, and target/resistance fields remain the canonical summary. For disease-wide trials, species pages report the evidence scope, and a historical clinical trial does not increment the dashboard's investigational count.
+
+The monthly Europe PMC queue now searches older publication periods and includes Giardia and Cryptosporidium aliases. The workflow reports the query, number of matching and returned records, search date, and whether results were capped. Candidate files are review inputs. Reviewers can follow citations, investigator and compound aliases, grants, and trial records to expand a capped or sparse result. The organism pages show their review coverage, and the three pilot pages are the first to receive the cross-journal backfill.
