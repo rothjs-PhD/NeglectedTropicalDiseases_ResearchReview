@@ -10,6 +10,13 @@ from statistics import mean
 from atlas_pipeline_stages import STAGES
 
 
+GENOME_COLUMN = "Genome assembly"
+GENOME_STATUS = {
+    "mito": (0, "Mito only", "A mitochondrial genome is reported. No public nuclear reference was found in the reviewed sources."),
+    "draft": (1, "Draft", "Nuclear contigs or scaffolds are available. A chromosome-scale reference was not established in the reviewed record."),
+    "chromosome": (2, "Chr. scale", "A chromosome-scale assembly is available. Gaps, incomplete chromosome ends, or unplaced sequence may remain."),
+    "complete": (3, "Complete", "A Complete Genome archive record or publication supports a complete representative chromosome set or viral genome."),
+}
 METHODS = (
     "Targeted editing", "Stable transgenesis", "RNAi / CRISPRi", "Infection model",
     "Biochemical assays", "Phenotypic screening", "Pooled screening", "Genome-scale screening",
@@ -20,7 +27,7 @@ PRIORITY = (
     "Research funding coverage", "R&D funding USD", "Neglect index", "Pipeline records", "Methods", "Papers",
 )
 COLUMN_GROUPS = (
-    ("Tools and models", METHODS),
+    ("Tools and models", (GENOME_COLUMN, *METHODS)),
     ("Therapeutic milestones", MILESTONES),
     ("Burden and research coverage", PRIORITY),
 )
@@ -79,7 +86,73 @@ def rows_by_taxon(csv_path):
         return list(csv.DictReader(source))
 
 
-def render_matrix(matrix, taxa, data_dir, active, assay_counts, screen_counts):
+def load_genome_assemblies(data_dir, taxa):
+    rows = rows_by_taxon(data_dir / "ntd_genome_assemblies.csv")
+    by_taxon = {row["taxon"]: row for row in rows}
+    expected = {row["taxon"] for row in taxa if "reference" not in row["disease"].lower()}
+    if len(by_taxon) != len(rows) or by_taxon.keys() != expected:
+        raise ValueError("Genome evidence must contain one record per heatmap organism.")
+    for row in rows:
+        if row["status"] not in GENOME_STATUS or any(not row[key] for key in ("record", "evidence", "opportunity")):
+            raise ValueError(f"Invalid genome assembly evidence for {row['taxon']}")
+    return by_taxon
+
+
+def genome_source_link(record):
+    if re.fullmatch(r"GC[AF]_\d+\.\d+", record):
+        url = f"https://www.ncbi.nlm.nih.gov/datasets/genome/{record}/"
+    elif re.fullmatch(r"(?:NC_\d+|[A-Z]{2}\d+)\.\d+", record):
+        url = f"https://www.ncbi.nlm.nih.gov/nuccore/{record}"
+    elif record.startswith("https://"):
+        url, record = record, "Source record"
+    else:
+        raise ValueError(f"Invalid genome evidence source: {record}")
+    return f'<a href="{escape_text(url)}">{escape_text(record)}</a>'
+
+
+def render_genome_audit(assemblies):
+    legend = "".join(
+        f"<li><strong>{label} ({rank})</strong> {definition}</li>"
+        for rank, label, definition in GENOME_STATUS.values()
+    )
+    rows = []
+    for taxon, row in sorted(assemblies.items()):
+        label = GENOME_STATUS[row["status"]][1]
+        source = genome_source_link(row["record"])
+        if row["supporting_url"]:
+            source += f' · <a href="{escape_text(row["supporting_url"])}">Supporting evidence</a>'
+        rows.append(
+            f'<tr><th scope="row"><i>{escape_text(taxon)}</i></th><td>{label}</td>'
+            f'<td>{escape_text(row["evidence"])} {source}</td><td>{escape_text(row["opportunity"])}</td></tr>'
+        )
+    return (
+        '<!doctype html><html lang="en"><head><meta charset="utf-8">'
+        '<meta name="viewport" content="width=device-width, initial-scale=1">'
+        '<title>Genome assembly evidence | NTD Research Atlas</title>'
+        '<style>body{margin:0;background:#f4f7f5;color:#22382f;font:1rem/1.55 system-ui,sans-serif}'
+        'main{max-width:73rem;margin:auto;padding:1.5rem}a{color:#12675d}'
+        '.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;background:white}'
+        'th,td{padding:.65rem;border-bottom:1px solid #d8e2dd;text-align:left;vertical-align:top}'
+        'thead{background:#e9f0ed}tbody th{min-width:10rem}</style></head><body>'
+        '<main><nav><a href="index.html#capabilities">Return to the NTD Review Heatmap</a></nav>'
+        '<h1>Genome assembly evidence</h1><p>Reviewed December 9, 2026. The audit covers the 45 heatmap organisms. '
+        'We checked current NCBI Datasets GenBank and RefSeq assembly metadata for cellular organisms, '
+        'RefSeq nucleotide records for viruses, and primary reports or specialist repositories when '
+        'the archive label alone could misstate chromosome coverage. '
+        '<a href="https://www.ncbi.nlm.nih.gov/datasets/docs/v2/glossary/#assembly-level">NCBI assembly-level definitions</a></p>'
+        f'<h2>Status and heatmap filters</h2><ul>{legend}</ul>'
+        '<p>The numbers are ordinal filter codes. Complete refers to evidence for at least one strain or isolate. '
+        'An archive label of Complete Genome does not necessarily establish telomere-to-telomere resolution or '
+        'include every organelle, plasmid, haplotype, or lineage. A high gene-completeness score or a zero gap count '
+        'in unplaced contigs does not demonstrate a finished assembly. The opportunity column identifies remaining '
+        'reference-assembly work. Genome status does not enter the neglect index.</p>'
+        '<div class="table-wrap"><table><thead><tr><th scope="col">Organism</th><th scope="col">Status</th>'
+        '<th scope="col">Reviewed evidence</th><th scope="col">Assembly opportunity</th></tr></thead><tbody>'
+        + "".join(rows) + '</tbody></table></div></main></body></html>'
+    )
+
+
+def render_matrix(matrix, taxa, data_dir, active, assay_counts, screen_counts, assemblies):
     """Keep the existing capability markup and rebuild the other cells by heading."""
     sources = {row["taxon"]: row for row in rows_by_taxon(data_dir / "ntd_heatmap_burden_funding.csv")}
     publications = json.loads((data_dir / "ntd_heatmap_publications.json").read_text(encoding="utf-8"))
@@ -135,6 +208,12 @@ def render_matrix(matrix, taxa, data_dir, active, assay_counts, screen_counts):
         row = sources[name]
         cells = re.findall(r"<t[hd]\b[^>]*>.*?</t[hd]>", content, re.S)
         values = dict(zip(original_columns, cells, strict=True))
+        genome = assemblies[name]
+        rank, label, _ = GENOME_STATUS[genome["status"]]
+        note = f'{genome["evidence"]} {genome["opportunity"]}'
+        values[GENOME_COLUMN] = (
+            f'<td class="genome-assembly" data-value="{rank}" title="{escape_text(note)}">{label}</td>'
+        )
         if item["status"] == "WHO NTD":
             values["Organism"] = re.sub(r'(<a\b[^>]*>)(.*?)(</a>)', r'\1<strong class="who-ntd">\2</strong>\3',
                                         values["Organism"], count=1, flags=re.S)

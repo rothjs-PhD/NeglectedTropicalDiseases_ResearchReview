@@ -10,7 +10,7 @@ import csv,json,re,math
 from collections import Counter
 from html import escape
 from pathlib import Path
-from heatmap_matrix import COLUMN_GROUPS, render_matrix
+from heatmap_matrix import COLUMN_GROUPS, load_genome_assemblies, render_genome_audit, render_matrix
 ROOT=Path(__file__).resolve().parents[1]; DOCS=ROOT/"docs"
 PAGE=DOCS/"index.html"
 def read(path):
@@ -58,6 +58,8 @@ matrix=matrix.replace('<p id="matrix-count"',(
  '<span class="swatch missing"></span> Unassessed or unavailable · <strong>Bold names indicate WHO NTDs</strong></div>'
  '<p class="tree-note">Burden and reported R&amp;D funding use 2023 disease-level estimates. '
  'Milestones count curated programs at the indicated stage. <a href="heatmap-methods.html">Sources and comparisons</a></p>'
+ '<p class="tree-note">Genome assembly reflects the best documented reference for a representative isolate. '
+ '<a href="genome-assemblies.html">Assembly evidence and research gaps</a></p>'
  '<div class="heatmap-jumps" aria-label="Jump to heatmap columns">'
  + "".join(f'<button type="button" data-column-jump="{E(columns[0])}">{E(label)}</button>'
            for label, columns in COLUMN_GROUPS)
@@ -75,9 +77,11 @@ matrix=matrix.replace('<p id="matrix-count"',(
  '<option value="assay">Documented biochemical or phenotypic assay</option></select>'
  '<button type="button" id="clear-heatmap-filters">Reset filters</button></div>'
  '<p id="matrix-count"'))
+genome_assemblies = load_genome_assemblies(ROOT/"data", taxa)
 matrix, method_scores, scored_diseases = render_matrix(
- matrix, taxa, ROOT/"data", pipeline_active, assays, genomic + hts
+ matrix, taxa, ROOT/"data", pipeline_active, assays, genomic + hts, genome_assemblies
 )
+(DOCS/"genome-assemblies.html").write_text(render_genome_audit(genome_assemblies), encoding="utf-8")
 matrix=matrix.replace('<option value="publications">', '<option value="authors">Most first or corresponding authors</option><option value="publications">',1)
 dashboard=( '<section class="card" id="research-publications">'
  '<div class="card-header"><div><span class="eyebrow">Research landscape · 2000–present</span>'
@@ -147,8 +151,13 @@ css=r"""
 #capabilities .matrix td small{display:block;font-size:.68rem;opacity:.85}
 #capabilities .matrix th[data-green="lower"]{background:#f2e9f0}
 #capabilities .matrix td[data-value]{text-align:right}
+#capabilities .matrix td.genome-assembly{text-align:center;white-space:nowrap}
+#capabilities .matrix td.genome-assembly[data-value="0"]{background:#a54387;color:#fff}
+#capabilities .matrix td.genome-assembly[data-value="1"]{background:#e6cadc}
+#capabilities .matrix td.genome-assembly[data-value="2"]{background:#d8eae2}
+#capabilities .matrix td.genome-assembly[data-value="3"]{background:#25836c;color:#fff}
 #capabilities .matrix .heatmap-groups th + th,
-#capabilities .matrix :is(.heatmap-columns,tbody tr) > :is(:nth-child(11),:nth-child(25)){border-left:1px solid #d8e2dd}
+#capabilities .matrix :is(.heatmap-columns,tbody tr) > :is(:nth-child(12),:nth-child(26)){border-left:1px solid #d8e2dd}
 .heatmap-jumps{display:flex;gap:8px;flex-wrap:wrap;margin:.7rem 0}
 .heatmap-jumps button{background:#e8f4ee;color:#175b4b;border:1px solid #abcbbd;border-radius:6px;padding:.4rem .65rem;cursor:pointer}
 #capabilities .matrix tbody tr:hover td,#capabilities .matrix tbody tr:hover th{outline:1px solid #385a57;outline-offset:-1px}
