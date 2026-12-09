@@ -19,7 +19,12 @@ PRIORITY = (
     "Burden DALYs", "Research publications*", "Unique first or corresponding authors",
     "Research funding coverage", "R&D funding USD", "Neglect index", "Pipeline records", "Methods", "Papers",
 )
-COLUMNS = ("Organism", "Group", *METHODS, *MILESTONES, *PRIORITY)
+COLUMN_GROUPS = (
+    ("Tools and models", METHODS),
+    ("Therapeutic milestones", MILESTONES),
+    ("Burden and research coverage", PRIORITY),
+)
+COLUMNS = ("Organism", "Group", *(label for _, columns in COLUMN_GROUPS for label in columns))
 REVERSED = {"Burden DALYs", "Neglect index"}
 LOG_SCALES = set(MILESTONES) | {
     "Biochemical assays", "Phenotypic screening", "Pipeline records", "Papers",
@@ -102,7 +107,18 @@ def render_matrix(matrix, taxa, data_dir, active, assay_counts, screen_counts):
         if label not in ("Organism", "Group"):
             heading = f'<span class="angled-heading">{heading}</span>'
         headings.append(f'<th scope="col"{attributes}>{heading}</th>')
-    matrix = matrix[:header.start(2)] + "".join(headings) + matrix[header.end(2):]
+    column_groups = '<colgroup span="2"></colgroup>' + "".join(
+        f'<colgroup span="{len(columns)}"></colgroup>' for _, columns in COLUMN_GROUPS
+    )
+    group_headings = '<td colspan="2"></td>' + "".join(
+        f'<th scope="colgroup" colspan="{len(columns)}">{escape_text(label)}</th>'
+        for label, columns in COLUMN_GROUPS
+    )
+    matrix = (
+        matrix[:header.start()] + column_groups
+        + f'<thead><tr class="heatmap-groups">{group_headings}</tr>'
+        + '<tr class="heatmap-columns">' + "".join(headings) + header[3] + matrix[header.end():]
+    )
     taxa_by_slug = {re.sub(r"[^a-z0-9]+", "-", row["taxon"].lower()).strip("-"): row for row in taxa}
     method_scores = {}
 
