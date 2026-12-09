@@ -98,7 +98,10 @@ def render_matrix(matrix, taxa, data_dir, active, assay_counts, screen_counts):
         if label in LOG_SCALES or label in REVERSED or label == "Methods":
             direction = "lower" if label in REVERSED else "higher"
             attributes = f' data-scale="{scale}" data-green="{direction}"'
-        headings.append(f'<th scope="col"{attributes}>{escape_text(label)}</th>')
+        heading = escape_text(label)
+        if label not in ("Organism", "Group"):
+            heading = f'<span class="angled-heading">{heading}</span>'
+        headings.append(f'<th scope="col"{attributes}>{heading}</th>')
     matrix = matrix[:header.start(2)] + "".join(headings) + matrix[header.end(2):]
     taxa_by_slug = {re.sub(r"[^a-z0-9]+", "-", row["taxon"].lower()).strip("-"): row for row in taxa}
     method_scores = {}
