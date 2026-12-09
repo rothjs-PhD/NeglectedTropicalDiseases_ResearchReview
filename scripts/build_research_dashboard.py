@@ -10,7 +10,7 @@ import csv,json,re,math
 from collections import Counter
 from html import escape
 from pathlib import Path
-from heatmap_matrix import render_matrix
+from heatmap_matrix import COLUMN_GROUPS, render_matrix
 ROOT=Path(__file__).resolve().parents[1]; DOCS=ROOT/"docs"
 PAGE=DOCS/"index.html"
 def read(path):
@@ -59,9 +59,9 @@ matrix=matrix.replace('<p id="matrix-count"',(
  '<p class="tree-note">Burden and reported R&amp;D funding use 2023 disease-level estimates. '
  'Milestones count curated programs at the indicated stage. <a href="heatmap-methods.html">Sources and comparisons</a></p>'
  '<div class="heatmap-jumps" aria-label="Jump to heatmap columns">'
- '<button type="button" data-column-jump="Targeted editing">Tools and models</button>'
- '<button type="button" data-column-jump="Target validation">Therapeutic milestones</button>'
- '<button type="button" data-column-jump="Burden DALYs">Burden and research coverage</button></div>'
+ + "".join(f'<button type="button" data-column-jump="{E(columns[0])}">{E(label)}</button>'
+           for label, columns in COLUMN_GROUPS)
+ + '</div>'
  '<div class="heatmap-filters"><label for="min-method">Documented capabilities ≥ '
  '<output id="min-method-label">0</output></label><input type="range" min="0" max="6" value="0" id="min-method">'
  '<label for="min-pipeline">Pipeline records ≥</label><input id="min-pipeline" type="number" min="0" step="1" value="0">'
@@ -129,31 +129,33 @@ css=r"""
 #capabilities .matrix{width:max-content;min-width:100%}
 #capabilities .matrix :is(th,td){padding-inline:.4rem}
 #capabilities .matrix tbody tr{cursor:pointer}
-#capabilities .matrix :is(th,td):first-child{position:sticky;left:0;background:#f5faf7;z-index:2;min-width:11.75rem}
+#capabilities .matrix :is(.heatmap-columns,tbody tr) th:first-child{position:sticky;left:0;background:#f5faf7;z-index:2;min-width:11.75rem}
 #capabilities .matrix tbody th:first-child{max-width:13rem}
 #capabilities .matrix thead{position:sticky;top:0;z-index:3}
 #capabilities .matrix thead th{position:relative;top:auto;z-index:auto;vertical-align:bottom;text-align:left}
-#capabilities .matrix thead th:first-child{background:#e7f1ec}
+#capabilities .matrix .heatmap-columns th:first-child{background:#e7f1ec}
+#capabilities .matrix .heatmap-groups > *{background:#e9f0ed;color:#3e5750;text-align:center;padding-block:.45rem}
 #capabilities .matrix th:has(.angled-heading){height:9.5rem;min-width:2.2rem}
 #capabilities .matrix td.method{min-width:2.2rem}
 #capabilities .matrix td.funding-coverage{width:5rem;white-space:normal}
 #capabilities .matrix .angled-heading{
- position:absolute;left:.3rem;bottom:.85rem;z-index:1;
+ position:absolute;left:50%;bottom:.85rem;z-index:1;
  width:max-content;max-width:9rem;line-height:1.15;
- transform:rotate(-60deg);transform-origin:left bottom
+ transform:rotate(-60deg);transform-origin:left .575em
 }
 #capabilities .matrix th:has(.angled-heading)::after{position:absolute;right:.2rem;bottom:.15rem}
 #capabilities .matrix td small{display:block;font-size:.68rem;opacity:.85}
 #capabilities .matrix th[data-green="lower"]{background:#f2e9f0}
 #capabilities .matrix td[data-value]{text-align:right}
-#capabilities .matrix th:nth-child(11),#capabilities .matrix td:nth-child(11),
-#capabilities .matrix th:nth-child(25),#capabilities .matrix td:nth-child(25){border-left:3px solid #809b8f}
+#capabilities .matrix .heatmap-groups th + th,
+#capabilities .matrix :is(.heatmap-columns,tbody tr) > :is(:nth-child(11),:nth-child(25)){border-left:1px solid #d8e2dd}
 .heatmap-jumps{display:flex;gap:8px;flex-wrap:wrap;margin:.7rem 0}
 .heatmap-jumps button{background:#e8f4ee;color:#175b4b;border:1px solid #abcbbd;border-radius:6px;padding:.4rem .65rem;cursor:pointer}
 #capabilities .matrix tbody tr:hover td,#capabilities .matrix tbody tr:hover th{outline:1px solid #385a57;outline-offset:-1px}
 #capabilities .matrix tbody tr:focus-visible{outline:3px solid #163f78;outline-offset:-3px}
 #capabilities .matrix tbody tr a{pointer-events:none;text-decoration:none;color:inherit}
-#capabilities .matrix tbody tr th a{font-weight:750}
+#capabilities .matrix tbody th a{font-weight:400}
+#capabilities .matrix tbody .who-ntd{font-weight:700}
 #capabilities .matrix tbody td.evidence-level.high{background:#25836c;color:#fff;font-weight:800}
 #capabilities .matrix tbody td.evidence-missing{background:repeating-linear-gradient(135deg,#f0f2f1,#f0f2f1 5px,#e5eae7 5px,#e5eae7 10px);color:#5b6a66}
 #capabilities .matrix tbody td[data-evidence]{font-variant-numeric:tabular-nums}
@@ -203,7 +205,7 @@ const colFilter=document.getElementById('heatmap-column-filter'),
  stateFilter=document.getElementById('heatmap-value-state'),
  lowFilter=document.getElementById('heatmap-value-min'),
  highFilter=document.getElementById('heatmap-value-max');
-const headings=[...table.tHead.rows[0].cells];
+const headings=[...table.querySelector('.heatmap-columns').cells];
 let headerSort=null;
 function cellObservation(row,col){
  const cell=row.cells[col];if(!cell)return null;
