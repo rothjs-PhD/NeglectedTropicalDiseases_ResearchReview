@@ -128,6 +128,17 @@ tbody th small{display:block;color:var(--muted);font-weight:400}
 .pipeline-stages{grid-template-columns:repeat(13,minmax(82px,1fr));min-width:1090px}
 .pipeline-stage.undifferentiated{background:#d9e5f1;color:#275671;border:1px dashed #5682a2}
 .pipeline-stage{font-size:10px;padding:12px 6px;white-space:normal}
+.pipeline-count-chart{margin:16px 0 10px}
+.pipeline-count-chart figcaption{font-size:13px;font-weight:700;color:#465955}
+.pipeline-counts{grid-template-columns:repeat(14,minmax(82px,1fr));min-width:1213px;margin-top:0}
+.pipeline-count-column{display:grid;grid-template-rows:72px 1fr;gap:5px;padding-top:20px}
+.pipeline-count-track{position:relative;display:flex;justify-content:center;align-items:flex-end;
+ border-bottom:1px solid #c7dcd6}
+.pipeline-count-number{position:absolute;bottom:calc(var(--bar-height) + 3px);
+ font-size:11px;font-weight:750;color:#465955}
+.pipeline-count-bar{height:var(--bar-height);width:52%;background:#176d63;border-radius:4px 4px 0 0}
+.pipeline-count-bar.approved{background:#255f89}
+.pipeline-count-column .pipeline-stage{display:grid;place-items:center}
 .molecule-detail{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;margin:14px 0}
 .molecule-structure{border:1px solid var(--edge);border-radius:9px;padding:10px;text-align:center;align-self:start;background:#fff}
 .molecule-structure img{width:100%;height:auto;max-width:190px;aspect-ratio:1;object-fit:contain}
