@@ -12,6 +12,9 @@ on:
       - "scripts/build_publication_dashboard.py"
       - "scripts/build_researcher_profiles.py"
       - "scripts/build_research_dashboard.py"
+      - "scripts/heatmap_matrix.py"
+      - "scripts/atlas_pipeline_stages.py"
+      - "scripts/build_heatmap_publications.py"
       - "scripts/build_organism_research.py"
       - "scripts/rank_organism_researchers.py"
       - "scripts/plos_landscape_labels.py"
@@ -97,7 +100,9 @@ jobs:
           assert main.index('id="capabilities"') < main.index('id="research-publications"') < main.index('id="phylogeny"') < main.index('id="directory"')
           assert "NTD Review Heatmap" in main
           assert "Research neglect and scientific opportunity" in main
-          assert main.count('data-href="organisms/') == 50
+          assert main.count('data-href="organisms/') == sum(
+              "reference" not in row["disease"].lower() for row in csv.DictReader(open("data/ntd_taxa.csv"))
+          )
           assert 'id="min-method"' in main and 'id="research-stage-filter"' in main
           assert 'id="opportunity-plot"' in main
           assert 'id="research-genealogy"' in researcher

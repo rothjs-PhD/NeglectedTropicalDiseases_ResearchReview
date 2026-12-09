@@ -25,6 +25,9 @@ on:
       - "docs/publications/career-epmc.json.gz"
       - "scripts/collect_plos_career_epmc.py"
       - "scripts/build_research_dashboard.py"
+      - "scripts/heatmap_matrix.py"
+      - "scripts/atlas_pipeline_stages.py"
+      - "scripts/build_heatmap_publications.py"
       - "scripts/build_organism_research.py"
       - "scripts/rank_organism_researchers.py"
       - "scripts/plos_landscape_labels.py"
@@ -107,7 +110,9 @@ jobs:
           assert 'id="research-publications"' in html
           assert "NTD Review Heatmap" in html
           assert html.index('id="capabilities"') < html.index('id="research-publications"') < html.index('id="phylogeny"')
-          assert html.count('data-href="organisms/')==50
+          assert html.count('data-href="organisms/')==sum("reference" not in r["disease"].lower() for r in taxa)
+          assert html.count('class="who-ntd"')==sum(r["status"]=="WHO NTD" and "reference" not in r["disease"].lower() for r in taxa)
+          assert "Phase II (unspecified)" in html and "Unique first or corresponding authors" in html
           assert "NTD Research Publications" not in html
           assert 'href="publications/index.html"' not in html
           for organism in taxa:

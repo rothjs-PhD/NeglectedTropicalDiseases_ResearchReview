@@ -11,12 +11,11 @@ from pathlib import Path
 import csv
 import re
 
+from atlas_pipeline_stages import STAGES
+
 ROOT=Path(__file__).resolve().parents[1]
 DOCS=ROOT/"docs"
 PAGES=DOCS/"organisms"
-STAGES=["Target validation","Hit discovery","Hit-to-lead","Lead optimization",
-        "Candidate nomination","Preclinical","Phase I","Phase IIa","Phase IIb",
-        "Phase III","Regulatory review","Approved","Access"]
 
 def readcsv(name):
     with (ROOT/"data"/name).open(encoding="utf-8",newline="") as handle:

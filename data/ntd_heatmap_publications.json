@@ -1,0 +1,322 @@
+{
+  "as_of": "2026-12-08T02:54:19+00:00",
+  "matched_dois": 5501,
+  "organisms": {
+    "Cryptosporidium parvum": {
+      "papers": 31,
+      "first": 36,
+      "corresponding": 33,
+      "authors": 62
+    },
+    "Cryptosporidium hominis": {
+      "papers": 16,
+      "first": 21,
+      "corresponding": 19,
+      "authors": 32
+    },
+    "Plasmodium falciparum": {
+      "papers": 74,
+      "first": 101,
+      "corresponding": 84,
+      "authors": 153
+    },
+    "Toxoplasma gondii": {
+      "papers": 81,
+      "first": 109,
+      "corresponding": 105,
+      "authors": 178
+    },
+    "Trypanosoma cruzi": {
+      "papers": 606,
+      "first": 653,
+      "corresponding": 467,
+      "authors": 917
+    },
+    "Trypanosoma brucei": {
+      "papers": 271,
+      "first": 278,
+      "corresponding": 207,
+      "authors": 385
+    },
+    "Leishmania donovani": {
+      "papers": 109,
+      "first": 120,
+      "corresponding": 94,
+      "authors": 182
+    },
+    "Leishmania infantum": {
+      "papers": 141,
+      "first": 149,
+      "corresponding": 120,
+      "authors": 232
+    },
+    "Leishmania major": {
+      "papers": 112,
+      "first": 134,
+      "corresponding": 109,
+      "authors": 217
+    },
+    "Giardia duodenalis": {
+      "papers": 74,
+      "first": 96,
+      "corresponding": 72,
+      "authors": 145
+    },
+    "Entamoeba histolytica": {
+      "papers": 60,
+      "first": 70,
+      "corresponding": 63,
+      "authors": 115
+    },
+    "Madurella mycetomatis": {
+      "papers": 17,
+      "first": 16,
+      "corresponding": 12,
+      "authors": 25
+    },
+    "Fonsecaea pedrosoi": {
+      "papers": 4,
+      "first": 4,
+      "corresponding": 4,
+      "authors": 8
+    },
+    "Sporothrix schenckii": {
+      "papers": 9,
+      "first": 8,
+      "corresponding": 10,
+      "authors": 14
+    },
+    "Saccharomyces cerevisiae": {
+      "papers": 4,
+      "first": 5,
+      "corresponding": 4,
+      "authors": 8
+    },
+    "Schistosoma mansoni": {
+      "papers": 369,
+      "first": 391,
+      "corresponding": 308,
+      "authors": 553
+    },
+    "Schistosoma haematobium": {
+      "papers": 176,
+      "first": 177,
+      "corresponding": 151,
+      "authors": 232
+    },
+    "Fasciola hepatica": {
+      "papers": 40,
+      "first": 40,
+      "corresponding": 40,
+      "authors": 68
+    },
+    "Clonorchis sinensis": {
+      "papers": 62,
+      "first": 87,
+      "corresponding": 60,
+      "authors": 130
+    },
+    "Echinococcus granulosus": {
+      "papers": 100,
+      "first": 115,
+      "corresponding": 109,
+      "authors": 185
+    },
+    "Echinococcus multilocularis": {
+      "papers": 69,
+      "first": 80,
+      "corresponding": 64,
+      "authors": 122
+    },
+    "Taenia solium": {
+      "papers": 128,
+      "first": 116,
+      "corresponding": 101,
+      "authors": 159
+    },
+    "Brugia malayi": {
+      "papers": 53,
+      "first": 51,
+      "corresponding": 38,
+      "authors": 75
+    },
+    "Wuchereria bancrofti": {
+      "papers": 60,
+      "first": 68,
+      "corresponding": 55,
+      "authors": 94
+    },
+    "Onchocerca volvulus": {
+      "papers": 179,
+      "first": 183,
+      "corresponding": 142,
+      "authors": 235
+    },
+    "Dracunculus medinensis": {
+      "papers": 12,
+      "first": 11,
+      "corresponding": 13,
+      "authors": 16
+    },
+    "Ascaris lumbricoides": {
+      "papers": 129,
+      "first": 143,
+      "corresponding": 126,
+      "authors": 198
+    },
+    "Trichuris trichiura": {
+      "papers": 117,
+      "first": 129,
+      "corresponding": 109,
+      "authors": 173
+    },
+    "Necator americanus": {
+      "papers": 41,
+      "first": 49,
+      "corresponding": 45,
+      "authors": 79
+    },
+    "Strongyloides stercoralis": {
+      "papers": 102,
+      "first": 101,
+      "corresponding": 85,
+      "authors": 135
+    },
+    "Caenorhabditis elegans": {
+      "papers": 16,
+      "first": 19,
+      "corresponding": 17,
+      "authors": 32
+    },
+    "Sarcoptes scabiei": {
+      "papers": 91,
+      "first": 91,
+      "corresponding": 74,
+      "authors": 121
+    },
+    "Tunga penetrans": {
+      "papers": 25,
+      "first": 18,
+      "corresponding": 16,
+      "authors": 23
+    },
+    "Naja naja": {
+      "papers": 4,
+      "first": 6,
+      "corresponding": 4,
+      "authors": 9
+    },
+    "Homo sapiens": {
+      "papers": 6,
+      "first": 6,
+      "corresponding": 7,
+      "authors": 11
+    },
+    "Mycobacterium ulcerans": {
+      "papers": 201,
+      "first": 165,
+      "corresponding": 124,
+      "authors": 206
+    },
+    "Mycobacterium leprae": {
+      "papers": 316,
+      "first": 336,
+      "corresponding": 268,
+      "authors": 435
+    },
+    "Mycobacterium tuberculosis": {
+      "papers": 91,
+      "first": 111,
+      "corresponding": 98,
+      "authors": 165
+    },
+    "Actinomadura madurae": {
+      "papers": 2,
+      "first": 2,
+      "corresponding": 2,
+      "authors": 4
+    },
+    "Nocardia brasiliensis": {
+      "papers": 5,
+      "first": 5,
+      "corresponding": 3,
+      "authors": 5
+    },
+    "Chlamydia trachomatis": {
+      "papers": 189,
+      "first": 155,
+      "corresponding": 126,
+      "authors": 195
+    },
+    "Treponema pallidum": {
+      "papers": 67,
+      "first": 68,
+      "corresponding": 37,
+      "authors": 90
+    },
+    "Burkholderia pseudomallei": {
+      "papers": 144,
+      "first": 147,
+      "corresponding": 109,
+      "authors": 215
+    },
+    "Leptospira interrogans": {
+      "papers": 62,
+      "first": 66,
+      "corresponding": 55,
+      "authors": 100
+    },
+    "Bacillus subtilis": {
+      "papers": 1,
+      "first": 1,
+      "corresponding": 1,
+      "authors": 1
+    },
+    "Escherichia coli": {
+      "papers": 92,
+      "first": 107,
+      "corresponding": 88,
+      "authors": 163
+    },
+    "Dengue virus": {
+      "papers": 1001,
+      "first": 1133,
+      "corresponding": 926,
+      "authors": 1611
+    },
+    "Chikungunya virus": {
+      "papers": 293,
+      "first": 362,
+      "corresponding": 305,
+      "authors": 538
+    },
+    "Rabies lyssavirus": {
+      "papers": 265,
+      "first": 281,
+      "corresponding": 240,
+      "authors": 394
+    },
+    "Yellow fever virus": {
+      "papers": 82,
+      "first": 94,
+      "corresponding": 88,
+      "authors": 138
+    }
+  },
+  "diseases_2023": {
+    "Ascariasis": 6,
+    "Chagas disease": 16,
+    "Dengue": 43,
+    "Hookworm disease": 10,
+    "Human African trypanosomiasis": 5,
+    "Leishmaniasis": 42,
+    "Leprosy": 12,
+    "Lymphatic filariasis": 14,
+    "Malaria": 17,
+    "Onchocerciasis": 15,
+    "Schistosomiasis": 43,
+    "Trachoma": 8,
+    "Trichuriasis": 6,
+    "Tuberculosis": 6
+  }
+}

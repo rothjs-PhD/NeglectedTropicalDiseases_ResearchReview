@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Homepage research-landscape redesign; evidence-preserving and offline.
 
-Run AFTER enrich_publication_matrix.py. All 50 table rows navigate to organism
+Run after enrich_publication_matrix.py. Heatmap rows navigate to organism
 profiles; no cell opens an unrelated external DOI. Missing metadata is never
 recoded as "little known". Diverging palette: Okabe-Ito-ish green/magenta,
 with neutral missing-state hatching and printed values.
@@ -10,6 +10,7 @@ import csv,json,re,math
 from collections import Counter
 from html import escape
 from pathlib import Path
+from heatmap_matrix import render_matrix
 ROOT=Path(__file__).resolve().parents[1]; DOCS=ROOT/"docs"
 PAGE=DOCS/"index.html"
 def read(path):
@@ -34,10 +35,6 @@ pipeline=read("ntd_therapeutic_pipeline.csv")
 pipeline_count=Counter(r["taxon"] for r in pipeline)
 pipeline_active=Counter(r["taxon"] for r in pipeline if r["program_type"]=="Investigational")
 researchers=read("ntd_researcher_seeds.csv")
-snap=ROOT/"data/publications/openalex_snapshot.json"
-if not snap.exists():snap=ROOT/"data/publications/europepmc_counts.json"
-data=json.loads(snap.read_text(encoding="utf-8")) if snap.exists() else {}
-disease_pub=data.get("cross_journal_keyword_counts",{})
 corpus_path=DOCS/"publications/corpus-index.json"
 corpus=json.loads(corpus_path.read_text(encoding="utf-8")) if corpus_path.exists() else {}
 journal_records=corpus.get("records",[])
@@ -46,8 +43,6 @@ journal_summary=(f'<p><strong>{len(journal_records):,} publisher-indexed records
  f'{min(journal_counts)}–{max(journal_counts)} (latest year may be partial)</p>'
  if journal_counts else "")
 
-burden=read("ntd_neglect_inputs.csv")
-burden_by={r["taxon"]:r for r in burden}
 html=PAGE.read_text(encoding="utf-8")
 ranges={k:section(html,k) for k in ("capabilities","research-publications","phylogeny")}
 matrix=html[slice(*ranges["capabilities"])]
@@ -58,11 +53,15 @@ matrix=matrix.replace("Capability evidence matrix","NTD Review Heatmap")
 matrix=matrix.replace("Search, filter, sort, and click evidence cells for supporting DOI records.",
  "Compare evidence coverage across organisms. Click any row to open its organism profile and all primary sources.")
 matrix=matrix.replace('<p id="matrix-count"',(
- '<div class="heatmap-legend"><strong>Color indicates documented relative evidence, not disease importance.</strong> '
- '<span class="swatch magenta"></span> Lower observed coverage '
- '<span class="swatch midpoint"></span> Intermediate '
- '<span class="swatch green"></span> Higher observed coverage '
- '<span class="swatch missing"></span> Unassessed / unavailable</div>'
+ '<div class="heatmap-legend"><span class="swatch magenta"></span> Higher burden or neglect · lower research coverage '
+ '<span class="swatch green"></span> Higher research coverage · lower burden or neglect '
+ '<span class="swatch missing"></span> Unassessed or unavailable · <strong>Bold names indicate WHO NTDs</strong></div>'
+ '<p class="tree-note">Burden and reported R&amp;D funding use 2023 disease-level estimates. '
+ 'Milestones count curated programs at the indicated stage. <a href="heatmap-methods.html">Sources and comparisons</a></p>'
+ '<div class="heatmap-jumps" aria-label="Jump to heatmap columns">'
+ '<button type="button" data-column-jump="Targeted editing">Tools and models</button>'
+ '<button type="button" data-column-jump="Target validation">Therapeutic milestones</button>'
+ '<button type="button" data-column-jump="Burden DALYs">Burden and research coverage</button></div>'
  '<div class="heatmap-filters"><label for="min-method">Documented capabilities ≥ '
  '<output id="min-method-label">0</output></label><input type="range" min="0" max="6" value="0" id="min-method">'
  '<label for="min-pipeline">Pipeline records ≥</label><input id="min-pipeline" type="number" min="0" step="1" value="0">'
@@ -76,38 +75,10 @@ matrix=matrix.replace('<p id="matrix-count"',(
  '<option value="assay">Documented biochemical or phenotypic assay</option></select>'
  '<button type="button" id="clear-heatmap-filters">Reset filters</button></div>'
  '<p id="matrix-count"'))
-# Place a consolidated evidence inventory in organism panels rather than popups.
-# Existing six experimental capability cards + assay list + dataset section + pipeline source links remain.
-for t in taxa:
- name=t["taxon"];link='href="organisms/'+slug(name)+'.html"'
- pos=matrix.index(link)
- start=matrix.rfind("<tr ",0,pos); end=matrix.index("</tr>",pos)
- row=matrix[start:end]
- # Set direct row destination; it takes precedence over nested DOI anchors.
- row=row.replace("<tr ", '<tr tabindex="0" role="link" aria-label="Open '+E(name)+' research profile" data-href="organisms/'+slug(name)+'.html" ',1)
- row=row.replace("<tr ", '<tr data-has-assay="'+str(int(assays[name]>0))+'" data-has-screen="'+str(int(genomic[name]+hts[name]>0))+'" data-has-active="'+str(int(pipeline_active[name]>0))+'" ',1)
- # All experimental cells are visualized but neither a lack of curation nor
- # publication indexing gaps is represented as an actual measured zero.
- row=re.sub(r'<td class="method yes">', '<td class="method yes evidence-level high" title="Primary publication documents this capability">',row)
- row=re.sub(r'<td class="method unknown"','<td class="method unknown evidence-missing"',row)
- # Numeric value domains are column-specific: per-column ranks, not arbitrary
- # cross-domain min/max. Populate data-evidence for client-side normalization.
- row=row.replace('<td>'+str(pipeline_count[name])+'</td><td>N/A</td>',
-   '<td data-evidence="pipeline">'+str(pipeline_count[name])+'</td><td>N/A</td>',1)
- for key,label in (("publications","publications"),("burden","burden"),("funding","funding")):
-  value=re.search(r'data-'+key+r'="([^"]*)"',row)
-  if not value:continue
-  # Appended numeric cells are in fixed order (after six methods).
-  # Assign via index rather than globally replacing similar displayed values.
-  vals=list(re.finditer(r'<td(?: class="numeric")?>([^<]*)</td>',row))
-  # numerical end slots: pub, burden, funding, pipeline, neglect, methods, papers
-  ix={"publications":-7,"burden":-6,"funding":-5}[key]
-  if len(vals)>=7:
-   target=vals[ix];original=target.group(0)
-   row=row[:target.start()]+original.replace("<td",'<td data-evidence="'+label+'"',1)+row[target.end():]
- matrix=matrix[:start]+row+matrix[end:]
-# Preserve existing column-order tools and add machine-readable missing flags
-# for client-side dynamic coloration. Values are derived from main-table dataset.
+matrix, method_scores, scored_diseases = render_matrix(
+ matrix, taxa, ROOT/"data", pipeline_active, assays, genomic + hts
+)
+matrix=matrix.replace('<option value="publications">', '<option value="authors">Most first or corresponding authors</option><option value="publications">',1)
 dashboard=( '<section class="card" id="research-publications">'
  '<div class="card-header"><div><span class="eyebrow">Research landscape · 2000–present</span>'
  '<h2>NTD Research Review</h2>'
@@ -134,15 +105,14 @@ dashboard=( '<section class="card" id="research-publications">'
  for p in researchers)+'</div>'
  '<a href="researchers/index.html#plos-ranked">Explore the top 25 journal authors and cutoff ties →</a></div>'
  '<div class="review-block" id="opportunity-landscape"><h3>Research neglect and scientific opportunity</h3>'
- '<p class="tree-note">True unmet medical need requires harmonized disease DALYs and funding. '
- 'Until these are validated, this exploratory scatterplot compares <strong>experimental research readiness</strong> with '
- '<strong>curated therapeutic program activity</strong>, not actual disease burden or a scored neglect index.</p>'
+ '<p class="tree-note">This scatterplot compares <strong>experimental research readiness</strong> with <strong>curated therapeutic program activity</strong>. Use the heatmap for the burden-adjusted comparison.</p>'
  '<div class="opportunity-controls"><label for="opp-category">Organism group</label><select id="opp-category">'
  '<option value="">All groups</option><option>Eukaryota</option><option>Bacteria</option><option>Viruses</option></select>'
  '<label><input id="opp-label" type="checkbox"> Show labels</label></div>'
  '<div id="opportunity-plot"></div><p id="opportunity-detail" class="tree-note" aria-live="polite">'
  'Each point links to the organism evidence profile; point size indicates number of curated screening datasets.</p>'
- '<p class="tree-note">Research-neglect index: not calculated for organisms with missing funding, burden or comparable publications.</p></div>'
+ f'<p class="tree-note">The heatmap reports a 2023 neglect index for {scored_diseases} comparable disease categories. '
+ 'See <a href="heatmap-methods.html">the index methods and source coverage</a>.</p></div>'
  '</section>')
 # Dashboard plotting dataset uses actual existing curated evidence inventory.
 pub_years=[{"year":year,"count":count} for year,count in sorted(journal_counts.items())]
@@ -152,15 +122,21 @@ plot_data=[{"taxon":r["taxon"],"slug":slug(r["taxon"]),"group":r["panel"],
  "pipeline":pipeline_count[r["taxon"]],"active":pipeline_active[r["taxon"]],
  "disease":r["disease"]} for r in taxa]
 for d in plot_data:
- match=re.search(r'data-href="organisms/'+d["slug"]+r'\.html"[^>]*data-score="(\d+)"',matrix)
- if not match:
-  match=re.search(r'<tr\b[^>]*data-score="(\d+)"[^>]*data-href="organisms/'+d["slug"]+r'\.html"',matrix)
- if not match:raise RuntimeError("Unmatched capability methods: "+d["taxon"])
- d["methods"]=int(match.group(1))
+ d["methods"]=method_scores[d["taxon"]]
 js_data=json.dumps({"organisms":plot_data,"annual":pub_years},ensure_ascii=False).replace("</","<\\/")
 # New app-scoped styles avoid changing organism pages or other layouts.
 css=r"""
 #capabilities .matrix tbody tr{cursor:pointer}
+#capabilities .matrix :is(th,td):first-child{position:sticky;left:0;background:#f5faf7;z-index:2;min-width:13rem}
+#capabilities .matrix thead th:first-child{z-index:4;background:#e7f1ec}
+#capabilities .matrix th{min-width:7rem;white-space:normal;text-align:left}
+#capabilities .matrix td small{display:block;font-size:.68rem;opacity:.85}
+#capabilities .matrix th[data-green="lower"]{background:#f2e9f0}
+#capabilities .matrix td[data-value]{text-align:right}
+#capabilities .matrix th:nth-child(11),#capabilities .matrix td:nth-child(11),
+#capabilities .matrix th:nth-child(25),#capabilities .matrix td:nth-child(25){border-left:3px solid #809b8f}
+.heatmap-jumps{display:flex;gap:8px;flex-wrap:wrap;margin:.7rem 0}
+.heatmap-jumps button{background:#e8f4ee;color:#175b4b;border:1px solid #abcbbd;border-radius:6px;padding:.4rem .65rem;cursor:pointer}
 #capabilities .matrix tbody tr:hover td,#capabilities .matrix tbody tr:hover th{outline:1px solid #385a57;outline-offset:-1px}
 #capabilities .matrix tbody tr:focus-visible{outline:3px solid #163f78;outline-offset:-3px}
 #capabilities .matrix tbody tr a{pointer-events:none;text-decoration:none;color:inherit}
@@ -221,6 +197,7 @@ function cellObservation(row,col){
  if(cell.classList.contains('method')){
   return cell.classList.contains('yes')?1:null;
  }
+ if(cell.dataset.value!==undefined)return Number(cell.dataset.value);
  const v=cell.textContent.trim();
  if(!v||v==='—'||v==='N/A')return null;
  const n=Number(v.replace(/[,/$]/g,'').split('/')[0]);
@@ -271,9 +248,10 @@ function update(){
   if(attr==='name')return an.localeCompare(bn);
   const key=attr==='score'?'score':attr==='papers'?'papers':attr;
   const av=a.dataset[key],bv=b.dataset[key];
-  if(av===''||av===undefined)return bv===''||bv===undefined?an.localeCompare(bn):1;
+  const fallback=attr==='neglect'?Number(b.dataset.burden||0)-Number(a.dataset.burden||0):0;
+  if(av===''||av===undefined)return bv===''||bv===undefined?fallback||an.localeCompare(bn):1;
   if(bv===''||bv===undefined)return -1;
-  return Number(bv)-Number(av)||an.localeCompare(bn);
+  return Number(bv)-Number(av)||fallback||an.localeCompare(bn);
  });
  let shown=0;
  for(const r of sorted){
@@ -299,7 +277,7 @@ for(const input of [search,group,sort,method,minPipeline,stage,colFilter,stateFi
  input.addEventListener('input',update);input.addEventListener('change',update)
 }
 document.getElementById('clear-heatmap-filters').addEventListener('click',()=>{
- search.value='';group.value='';sort.value='name';method.value='0';minPipeline.value='0';stage.value='';
+ search.value='';group.value='';sort.value='neglect';method.value='0';minPipeline.value='0';stage.value='';
  colFilter.value='';stateFilter.value='all';lowFilter.value='';highFilter.value='';headerSort=null;
  headings.forEach(h=>h.setAttribute('aria-sort','none'));update();
 });
@@ -309,24 +287,31 @@ function color(t){
  const n=Math.max(0,Math.min(4,t*4)),i=Math.min(3,Math.floor(n)),f=n-i;
  return '#'+rgb(stops[i]).map((v,j)=>Math.round(v*(1-f)+rgb(stops[i+1])[j]*f).toString(16).padStart(2,'0')).join('');
 }
-const numericCols=[...table.tHead.rows[0].cells].map((c,i)=>({i,key:c.textContent.trim()}))
- .filter(x=>['Research publications*','Burden DALYs','R&D funding USD','Pipeline records','Methods','Papers'].includes(x.key));
-for(const col of numericCols){
- const observations=rows.map(r=>{
-  const s=r.cells[col.i]?.textContent.trim()||'';
-  if(s==='—'||s==='N/A'||!s)return NaN;
-  const n=Number(s.replace(/[,/$]/g,'').split('/')[0]);
-  return Number.isFinite(n)?n:NaN;
- });
- const valid=observations.filter(Number.isFinite),min=Math.min(...valid),max=Math.max(...valid);
+for(const [index, heading] of headings.entries()){
+ if(!heading.dataset.scale)continue;
+ const observations=rows.map(r=>cellObservation(r,index));
+ const valid=observations.filter(Number.isFinite);
+ const measure=heading.dataset.scale==='log'?Math.log1p:(value=>value);
+ const max=measure(Math.max(0,...valid));
  rows.forEach((r,i)=>{
-  const td=r.cells[col.i],v=observations[i];if(!td)return;
+  const td=r.cells[index],v=observations[i];
   if(!Number.isFinite(v)){td.classList.add('evidence-missing');return}
-  const rank=max===min ? 0.5 : (v-min)/(max-min);
-  td.style.background=color(rank);td.style.color=rank>.75||rank<.15?'#fff':'#293b36';
-  td.title=col.key+': '+v+'; relative to documented entries (not a unified evidence score)';
+  const normalized=max===0?0:measure(v)/max;
+  const rank=heading.dataset.green==='lower'?1-normalized:normalized;
+  td.style.background=color(rank);td.style.color=rank>.82||rank<.13?'#fff':'#24332e';
  });
 }
+for(const button of document.querySelectorAll('[data-column-jump]')){
+ button.addEventListener('click',()=>{
+  const heading=headings.find(cell=>cell.textContent.trim()===button.dataset.columnJump);
+  const scroller=table.closest('.table-wrap');
+  if(heading&&scroller){
+   const offset=heading.getBoundingClientRect().left-scroller.getBoundingClientRect().left;
+   scroller.scrollLeft=Math.max(0,scroller.scrollLeft+offset-headings[0].offsetWidth);
+  }
+ });
+}
+sort.value='neglect';
 const ann=D.annual||[];
 const pub=document.getElementById('home-publications-chart');
 if(ann.length){
