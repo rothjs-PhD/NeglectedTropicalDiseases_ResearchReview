@@ -5,7 +5,7 @@ Run after build_site.py, build_portal.py, and restructure_portal.py.
 A missing record must render 'Not yet curated', never an inferred therapy or
 a fictional pipeline candidate. All stages come from controlled vocabulary.
 """
-from collections import defaultdict
+from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
 import csv
@@ -102,6 +102,17 @@ css="""
 .pipeline-stages{grid-template-columns:repeat(13,minmax(82px,1fr));min-width:1090px}
 .pipeline-stage.undifferentiated{background:#d9e5f1;color:#275671;border:1px dashed #5682a2}
 .pipeline-stage{font-size:10px;padding:12px 6px;white-space:normal}
+.pipeline-count-chart{margin:16px 0 10px}
+.pipeline-count-chart figcaption{font-size:13px;font-weight:700;color:#465955}
+.pipeline-counts{grid-template-columns:repeat(14,minmax(82px,1fr));min-width:1213px;margin-top:0}
+.pipeline-count-column{display:grid;grid-template-rows:72px 1fr;gap:5px;padding-top:20px}
+.pipeline-count-track{position:relative;display:flex;justify-content:center;align-items:flex-end;
+ border-bottom:1px solid #c7dcd6}
+.pipeline-count-number{position:absolute;bottom:calc(var(--bar-height) + 3px);
+ font-size:11px;font-weight:750;color:#465955}
+.pipeline-count-bar{height:var(--bar-height);width:52%;background:#176d63;border-radius:4px 4px 0 0}
+.pipeline-count-bar.approved{background:#255f89}
+.pipeline-count-column .pipeline-stage{display:grid;place-items:center}
 .molecule-detail{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;margin:14px 0}
 .molecule-structure{border:1px solid var(--edge);border-radius:9px;padding:10px;text-align:center;align-self:start;background:#fff}
 .molecule-structure img{width:100%;height:auto;max-width:190px;aspect-ratio:1;object-fit:contain}
@@ -165,6 +176,34 @@ def timeline(stage):
             '<div class="pipeline-stage-scroll"><div class="pipeline-stages" '
             f'role="img" aria-label="Reported development stage: {E(hint)}">'
             +"".join(cells)+'</div></div>')
+
+
+def stage_count_chart(candidates):
+    counts = Counter(metadata["stage_detail"] for _, metadata in candidates)
+    scale_max = max(counts.values(), default=1)
+    stages = STAGES.copy()
+    stages.insert(stages.index("Phase IIb") + 1, "Phase II")
+    columns = []
+    for stage in stages:
+        count = counts[stage]
+        height = 100 * count / scale_max
+        label = "Phase II (unspecified)" if stage == "Phase II" else stage
+        label_class = " undifferentiated" if stage == "Phase II" else ""
+        bar_class = " approved" if stage == "Approved" else ""
+        columns.append(
+            '<div class="pipeline-count-column">'
+            f'<div class="pipeline-count-track" style="--bar-height:{height:.6g}%">'
+            f'<span class="pipeline-count-number">n={count}</span>'
+            f'<span class="pipeline-count-bar{bar_class}" aria-hidden="true"></span></div>'
+            f'<div class="pipeline-stage{label_class}">{E(label)}</div></div>'
+        )
+    return (
+        '<figure class="pipeline-count-chart">'
+        '<figcaption id="pipeline-count-caption">Listed agents by reported stage</figcaption>'
+        '<div class="pipeline-stage-scroll" tabindex="0" role="region" aria-labelledby="pipeline-count-caption">'
+        '<div class="pipeline-stages pipeline-counts">'
+        + "".join(columns) + '</div></div></figure>'
+    )
 
 
 def chemical_card(record):
@@ -255,16 +294,15 @@ def milestone_history(name,molecule):
 
 
 def development(name):
-    items=pipeline_by.get(name,[])
-    if not items:
+    candidates = [(row, extra[(name, row["molecule"])]) for row in pipeline_by.get(name, [])]
+    if not candidates:
         content=(
             '<div class="clinical-empty">No pipeline molecules have been curated for this organism yet. '
             'This does not establish an absence of ongoing drug development.</div>'
         )
     else:
         content=''
-        for r in items:
-            metadata=extra[(name,r["molecule"])]
+        for r, metadata in candidates:
             established=r["program_type"]=="Established treatment"
             status=metadata["program_status"]
             pill=("Approved treatment benchmark" if established else
@@ -305,7 +343,7 @@ def development(name):
         '<p class="subtitle">Therapeutic evidence across journals, research programs and trial registries.</p>'
         f'<p class="subtitle"><strong>{E(review["evidence_status"])}</strong> · {E(review["remaining_work"])}</p>'
         '</div></div>'
-        +content+
+        +stage_count_chart(candidates)+content+
         '<p class="pipeline-legend">The marker is the last documented milestone, not proof '
         'that every earlier milestone was completed. Research leads may be far from candidate nomination. Phase II without explicit IIa/IIb '
         'designation is shown across the IIa–IIb region as unspecified, not two completed '
