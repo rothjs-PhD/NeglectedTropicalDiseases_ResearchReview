@@ -126,10 +126,23 @@ for d in plot_data:
 js_data=json.dumps({"organisms":plot_data,"annual":pub_years},ensure_ascii=False).replace("</","<\\/")
 # New app-scoped styles avoid changing organism pages or other layouts.
 css=r"""
+#capabilities .matrix{width:max-content;min-width:100%}
+#capabilities .matrix :is(th,td){padding-inline:.4rem}
 #capabilities .matrix tbody tr{cursor:pointer}
-#capabilities .matrix :is(th,td):first-child{position:sticky;left:0;background:#f5faf7;z-index:2;min-width:13rem}
-#capabilities .matrix thead th:first-child{z-index:4;background:#e7f1ec}
-#capabilities .matrix th{min-width:7rem;white-space:normal;text-align:left}
+#capabilities .matrix :is(th,td):first-child{position:sticky;left:0;background:#f5faf7;z-index:2;min-width:11.75rem}
+#capabilities .matrix tbody th:first-child{max-width:13rem}
+#capabilities .matrix thead{position:sticky;top:0;z-index:3}
+#capabilities .matrix thead th{position:relative;top:auto;z-index:auto;vertical-align:bottom;text-align:left}
+#capabilities .matrix thead th:first-child{background:#e7f1ec}
+#capabilities .matrix th:has(.angled-heading){height:9.5rem;min-width:2.2rem}
+#capabilities .matrix td.method{min-width:2.2rem}
+#capabilities .matrix td.funding-coverage{width:5rem;white-space:normal}
+#capabilities .matrix .angled-heading{
+ position:absolute;left:.3rem;bottom:.85rem;z-index:1;
+ width:max-content;max-width:9rem;line-height:1.15;
+ transform:rotate(-60deg);transform-origin:left bottom
+}
+#capabilities .matrix th:has(.angled-heading)::after{position:absolute;right:.2rem;bottom:.15rem}
 #capabilities .matrix td small{display:block;font-size:.68rem;opacity:.85}
 #capabilities .matrix th[data-green="lower"]{background:#f2e9f0}
 #capabilities .matrix td[data-value]{text-align:right}
