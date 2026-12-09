@@ -82,7 +82,7 @@ def text(element):
     return " ".join("".join(element.itertext()).split()) if element is not None else ""
 
 
-def authorship(article):
+def authorship(article, include_first=False):
     """Return a publisher DOI and identified first-sharing or correspondence roles."""
     meta = article.find("front/article-meta")
     if meta is None:
@@ -127,7 +127,8 @@ def authorship(article):
     if not shared_first and len(leading_equal) >= 2:
         shared_first = leading_equal
     roles = []
-    for position in sorted(shared_first | corresponding):
+    first = {0} if include_first and people else set()
+    for position in sorted(shared_first | corresponding | first):
         person = people[position]
         name = person.find("name")
         if name is None:
