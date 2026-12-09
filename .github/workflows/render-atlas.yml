@@ -187,6 +187,15 @@ jobs:
           assert 'id="diagnostics"' not in content
           coverage=list(csv.DictReader(open("data/ntd_pipeline_coverage.csv")))
           assert len(coverage)==50
+          from collections import Counter
+          programs=Counter(row["taxon"] for row in csv.DictReader(open("data/ntd_therapeutic_pipeline.csv")))
+          assert all(int(row["curated_entries"])==programs[row["taxon"]] for row in coverage)
+          giardia=(root/"organisms"/"giardia-duodenalis.html").read_text().split('id="development-pipeline"',1)[1].split("</section>",1)[0]
+          parvum=(root/"organisms"/"cryptosporidium-parvum.html").read_text().split('id="development-pipeline"',1)[1].split("</section>",1)[0]
+          hominis=(root/"organisms"/"cryptosporidium-hominis.html").read_text().split('id="development-pipeline"',1)[1].split("</section>",1)[0]
+          assert all(item in giardia for item in ("Mavelertinib", "10.1128/aac.00017-22", "MetRS inhibitor 1717", "Evidence history"))
+          assert all(item in parvum for item in ("BKI-1708", "42003133", "MetRS inhibitor 2093", "Historical clinical trial"))
+          assert "BKI-1708" not in hominis and "AN7973" in hominis
           assert "NCT07249463" in (root/"organisms"/"cryptosporidium-parvum.html").read_text()
           assert "NCT06481163" in (root/"organisms"/"mycobacterium-ulcerans.html").read_text()
           assert "NCT06006559" in (root/"organisms"/"dengue-virus.html").read_text()

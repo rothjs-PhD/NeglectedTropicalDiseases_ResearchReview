@@ -15,7 +15,7 @@ jobs:
         with:
           python-version: "3.11"
       - name: Search genetics, experimental models, drug discovery and development literature for all 50 organisms
-        run: python scripts/collect_literature_candidates.py --limit 5 --pause 0.25
+        run: python scripts/collect_literature_candidates.py --backfill --limit 25 --pause 0.25
       - name: Find disease-level clinical-trial interventions across the organism atlas
         run: python scripts/collect_trial_candidates.py --limit 100 --pause 0.35
       - name: Upload unreviewed candidates for scientific curation
@@ -25,9 +25,10 @@ jobs:
           name: ntd-literature-candidates-unreviewed
           path: |
             outputs/literature_candidates.csv
+            outputs/literature_search_coverage.csv
             outputs/literature_search_errors.tsv
             outputs/trial_candidates_unreviewed.csv
             outputs/trial_search_coverage.csv
             outputs/trial_search_errors.tsv
           if-no-files-found: warn
-          retention-days: 30
+          retention-days: 90

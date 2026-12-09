@@ -1,0 +1,11 @@
+taxon,molecule,year,evidence,scope,source_url
+Giardia duodenalis,Mavelertinib,2022,ReFRAME screen followed by published in vivo proof of concept,Giardia parasites in culture and a mouse infection model,https://doi.org/10.1128/aac.00017-22
+Giardia duodenalis,MetRS inhibitor 1717,2020,Published in vivo proof of concept,Giardia mouse infection model,https://pmc.ncbi.nlm.nih.gov/articles/PMC7869794/
+Giardia duodenalis,MetRS inhibitor 1717,2024,NIH award documents the Ojo-led MetRS program,Program goals and follow-up rationale,https://reporter.nih.gov/project-details/10816580
+Giardia duodenalis,Dual-active kinase-inhibitor series,2026,Published cross-parasite screening and in vivo proof of concept,Giardia mouse infection model,https://doi.org/10.1128/aac.00579-26
+Cryptosporidium parvum,BKI-1708 (CDPK1 series),2017,Published preclinical evidence for related compounds in the BKI series,Cryptosporidiosis experimental models,https://pubmed.ncbi.nlm.nih.gov/28329187/
+Cryptosporidium parvum,BKI-1708 (CDPK1 series),2022,NIH award documents the Van Voorhis-led optimization program,Series-level program goals,https://reporter.nih.gov/project-details/10322085
+Cryptosporidium parvum,BKI-1708 (CDPK1 series),2026,Published BKI-1708 efficacy,Calf infection model,https://pubmed.ncbi.nlm.nih.gov/42003133/
+Cryptosporidium parvum,MetRS inhibitor 2093,2019,Published lead optimization and animal efficacy,Cryptosporidium experimental models,https://pubmed.ncbi.nlm.nih.gov/30745384/
+Cryptosporidium parvum,MetRS inhibitor 2093,2021,Published transient response and emergence of resistant parasites,Calf infection model,https://pmc.ncbi.nlm.nih.gov/articles/PMC8316126/
+Cryptosporidium parvum,Dual-active kinase-inhibitor series,2026,Published cross-parasite screening and in vivo proof of concept,C. parvum mouse infection model,https://doi.org/10.1128/aac.00579-26
