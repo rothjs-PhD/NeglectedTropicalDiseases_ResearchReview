@@ -249,7 +249,7 @@ def chemical_card(record):
             + f'<img src="{image_url}" width="190" height="190" loading="lazy" '
             f'alt="2D chemical structure of {E(name)}">'
             f'<a href="{compound_url}" target="_blank" rel="noopener noreferrer">'
-            f'PubChem CID {cid}</a>' + form_label + source_link + '</div>'
+            f'View verified PubChem compound CID {cid}</a>' + form_label + source_link + '</div>'
         )
     return '<div class="molecule-structure">' + "".join(depictions) + '</div>'
 
