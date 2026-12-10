@@ -62,6 +62,20 @@ pipeline_by=defaultdict(list)
 for r in pipeline:
     pipeline_by[r["taxon"]].append(r)
 
+structures_by_molecule = defaultdict(list)
+structure_keys = set()
+for row in readcsv("ntd_compound_structures.csv"):
+    key = (row["molecule"], row["component"])
+    if key in structure_keys:
+        raise ValueError(f"Duplicate compound structure row: {key}")
+    structure_keys.add(key)
+    if row["verification_status"] == "verified":
+        if not re.fullmatch(r"[1-9][0-9]*", row["pubchem_cid"]):
+            raise ValueError(f"Verified compound structure needs a numeric PubChem CID: {key}")
+        if not row["structure_source_url"].startswith("https://"):
+            raise ValueError(f"Verified compound structure needs an HTTPS source: {key}")
+        structures_by_molecule[row["molecule"]].append(row)
+
 css="""
 /* All phylogeny labels visible at default fit; no nested scrollbar. */
 #phylogeny .tree-frame{height:auto!important;max-height:none!important;min-height:0!important;
@@ -118,6 +132,7 @@ css="""
 .molecule-structure img{width:100%;height:auto;max-width:190px;aspect-ratio:1;object-fit:contain}
 .molecule-structure a{font-size:11px;overflow-wrap:anywhere}
 .molecule-structure small{font-size:10px;display:block;color:var(--muted)}
+.molecule-structure > div + div{border-top:1px solid var(--edge);margin-top:10px;padding-top:10px}
 .pipeline-meta{display:grid;grid-template-columns:110px 1fr;gap:7px;font-size:12px;line-height:1.55}
 .pipeline-meta dt{font-weight:700;color:var(--muted)}.pipeline-meta dd{margin:0;overflow-wrap:anywhere}
 .pipeline-status{display:inline-block;font-size:11px;background:#e9f2f0;border-radius:20px;padding:3px 9px;margin-left:7px}
@@ -207,19 +222,36 @@ def stage_count_chart(candidates):
 
 
 def chemical_card(record):
-    cid=record["pubchem_cid"]
-    if not cid:
+    structures = structures_by_molecule.get(record["molecule"], [])
+    if not structures and record["pubchem_cid"]:
+        structures = [{"pubchem_cid": record["pubchem_cid"], "component": "",
+                       "chemical_form": "", "structure_source_url": "", "source_locator": ""}]
+    if not structures:
         return ('<div class="molecule-structure"><small>Public chemical structure not '
                 'yet independently verified for this development code.</small></div>')
-    url=f'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/{cid}/PNG?image_size=300x300'
-    return ('<div class="molecule-structure">'
-            f'<img src="{url}" width="190" height="190" loading="lazy" '
-            f'alt="2D chemical structure from PubChem CID {E(cid)}">'
-            f'<a href="https://pubchem.ncbi.nlm.nih.gov/compound/{E(cid)}" '
-            'target="_blank" rel="noopener noreferrer">'
-            f'View verified PubChem compound CID {E(cid)}</a>'
-            '<small>2D structure supplied by PubChem; compound identifiers '
-            'must match the reported chemical form.</small></div>')
+    depictions = []
+    for structure in structures:
+        cid = E(structure["pubchem_cid"])
+        name = structure["component"] or record["molecule"]
+        image_url = f'https://pubchem.ncbi.nlm.nih.gov/rest/pug/compound/cid/{cid}/PNG?image_size=300x300'
+        compound_url = f'https://pubchem.ncbi.nlm.nih.gov/compound/{cid}'
+        form = structure["chemical_form"]
+        source_url = structure["structure_source_url"]
+        source_label = structure["source_locator"] or "Structure source"
+        component = f'<small>{E(name)}</small>' if structure["component"] else ""
+        form_label = f'<small>{E(form)}</small>' if form else ""
+        source_link = ""
+        if source_url and source_url != compound_url:
+            source_link = (f'<small><a href="{E(source_url)}" target="_blank" '
+                           f'rel="noopener noreferrer">{E(source_label)}</a></small>')
+        depictions.append(
+            '<div>' + component
+            + f'<img src="{image_url}" width="190" height="190" loading="lazy" '
+            f'alt="2D chemical structure of {E(name)}">'
+            f'<a href="{compound_url}" target="_blank" rel="noopener noreferrer">'
+            f'PubChem CID {cid}</a>' + form_label + source_link + '</div>'
+        )
+    return '<div class="molecule-structure">' + "".join(depictions) + '</div>'
 
 
 def clinical_trials(record):
