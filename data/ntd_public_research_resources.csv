@@ -61,7 +61,7 @@ taxon,Homo sapiens,Ensembl,Reference organism resource,Human reference genome an
 taxon,Bacillus subtilis,SubtiWiki,Reference organism resource,Community-curated information on B. subtilis genes and proteins.,https://subtiwiki.uni-goettingen.de/
 taxon,Escherichia coli,EcoCyc,Reference organism resource,"Curated E. coli K-12 genes, pathways, and regulatory information.",https://ecocyc.org/
 taxon,Schistosoma japonicum,Raw single-cell RNA-seq,Sequence archive,"Cell-resolved sexual-development data, with runs listed in the publication.",https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1417122
-taxon,Schistosoma japonicum,Spatial transcriptomic reads,Sequence archive,"Raw spatial transcriptomics for the developmental atlas, GSA accession CRA041784.",https://ngdc.cncb.ac.cn/gsa/browse/CRA041784
+taxon,Schistosoma japonicum,Interactive single-cell and spatial atlas,Transcriptomics resource,"Study browser for cell-resolved developmental data. The paper also identifies spatial raw reads under GSA accession CRA041784.",https://schisto.xyz/sj-atlas/
 taxon,Ancylostoma ceylanicum,WormBase ParaSite A. ceylanicum,Genome resource,Annotated draft assembly with gene models and genome browser.,https://parasite.wormbase.org/Ancylostoma_ceylanicum_prjna72583/Info/Index
 taxon,Leishmania mexicana,LeishGEM,Functional genomics initiative,Genome-wide deletion fitness and localization resource under development. Check project release status separately from published focused screens.,https://www.leishgem.org/
 taxon,Leishmania mexicana,U1103 genome and proteome,Genome resource,Versioned sequence and protein downloads for the U1103 reference; genetic screening strains may differ.,https://zenodo.org/records/19183977
