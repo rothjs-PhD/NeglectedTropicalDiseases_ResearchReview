@@ -9,7 +9,9 @@ from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
 import csv
+import json
 import re
+from urllib.parse import urlsplit
 
 from atlas_pipeline_stages import STAGES
 
@@ -63,6 +65,26 @@ assert all(
 )
 assert all(r["program_type"] in ("Investigational","Established treatment","Research lead","Historical trial") for r in pipeline)
 clinical_by={r["taxon"]:r for r in clinical}
+with (ROOT / "data" / "ntd_clinical_literature.json").open(encoding="utf-8") as handle:
+    literature_by = json.load(handle)
+literature_topics = {
+    "efficacy": "Clinical efficacy",
+    "resistance": "Resistance and treatment failure",
+    "practice": "Evidence that could change practice",
+}
+clinical_review_taxa = {row["taxon"] for row in clinical if row["review_status"] != "Reference"}
+if set(literature_by) != clinical_review_taxa:
+    raise ValueError("Clinical literature coverage does not match the treatment profiles")
+for taxon, review in literature_by.items():
+    if set(review) != set(literature_topics):
+        raise ValueError(f"Incomplete clinical literature review for {taxon}")
+    for topic, finding in review.items():
+        sources = finding["sources"]
+        if not finding["summary"].strip() or not sources or any(
+            not source["label"].strip() or urlsplit(source["url"]).scheme != "https"
+            or not urlsplit(source["url"]).netloc for source in sources
+        ):
+            raise ValueError(f"Missing summary or invalid clinical citation for {taxon}: {topic}")
 pipeline_by=defaultdict(list)
 for r in pipeline:
     pipeline_by[r["taxon"]].append(r)
@@ -97,6 +119,11 @@ css="""
 .clinical-panel p{font-size:14px;line-height:1.65}
 .clinical-panel .source{font-size:12px;overflow-wrap:anywhere}
 .clinical-panel .review-date{font-size:11px;color:var(--muted)}
+.clinical-literature{border-top:1px solid var(--edge);margin-top:16px;padding-top:14px}
+.clinical-literature h3{font-size:16px;margin:0 0 10px}
+.clinical-literature dt{font-size:13px;font-weight:750}
+.clinical-literature dd{margin:0 0 12px}
+.clinical-literature dd p{margin:4px 0}
 .clinical-empty{border-left:4px solid #d5b46f;background:#faf8ef;padding:12px;color:#735f30;font-size:13px}
 .pipeline-panel{border:1px solid var(--edge);border-radius:12px;padding:22px;background:#fff;margin:20px 0}
 .pipeline-head{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:start}
@@ -160,6 +187,28 @@ css="""
  .pipeline-stage{font-size:9px;padding:9px 2px}
 }
 """
+def clinical_literature(name):
+    review = literature_by.get(name)
+    if not review:
+        return ""
+    findings = []
+    for topic, title in literature_topics.items():
+        finding = review[topic]
+        links = " · ".join(
+            f'<a href="{E(source["url"])}" target="_blank" rel="noopener noreferrer">'
+            f'{E(source["label"])}</a>'
+            for source in finding["sources"]
+        )
+        findings.append(
+            f'<dt>{E(title)}</dt><dd><p>{E(finding["summary"])}</p>'
+            f'<p class="source">{links}</p></dd>'
+        )
+    return (
+        '<div class="clinical-literature" id="clinical-literature">'
+        '<h3>Clinical literature</h3><dl>' + "".join(findings) + '</dl></div>'
+    )
+
+
 def panels(name):
     """Treatment guidance only; diagnostic information is intentionally omitted."""
     item = clinical_by.get(name)
@@ -177,7 +226,8 @@ def panels(name):
             f'<p>{E(item["first_line_therapy"])}</p>'
             f'<div class="pipeline-scope">{E(item["clinical_notes"])}</div>'
             + source_links
-            + f'<p class="review-date">Reviewed in atlas: {E(item["reviewed_on"])}</p>'
+            + f'<p class="review-date">Treatment guidance reviewed: {E(item["reviewed_on"])}</p>'
+            + clinical_literature(name)
         )
     else:
         care = ('<p class="clinical-empty">Not yet curated for this organism. '

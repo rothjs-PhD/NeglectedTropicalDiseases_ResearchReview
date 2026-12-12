@@ -1,0 +1,1810 @@
+{
+  "Cryptosporidium parvum": {
+    "efficacy": {
+      "summary": "A randomized Egyptian trial reported faster resolution of diarrhea and oocyst shedding with nitazoxanide than with placebo. A Zambian pediatric trial found a benefit in children without HIV, with no corresponding benefit in children with HIV.",
+      "sources": [
+        {
+          "label": "Rossignol et al. 2001",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11398117/"
+        },
+        {
+          "label": "Amadi et al. 2002",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12423984/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Prolonged high-dose nitazoxanide also failed to improve outcomes in a second trial in children with HIV. Clinical response depends strongly on immune status, and these trials do not establish acquired nitazoxanide resistance.",
+      "sources": [
+        {
+          "label": "Amadi et al. 2009",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19954529/"
+        },
+        {
+          "label": "NIH HIV opportunistic-infection guideline",
+          "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/cryptosporidiosis"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Immune restoration with antiretroviral therapy remains central in HIV. A phase 2a trial in adults with HIV found no reduction in shedding or diarrhea with clofazimine, which does not support substituting it for nitazoxanide.",
+      "sources": [
+        {
+          "label": "NIH HIV opportunistic-infection guideline",
+          "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/cryptosporidiosis"
+        },
+        {
+          "label": "Iroh Tam et al. 2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32277809/"
+        }
+      ]
+    }
+  },
+  "Cryptosporidium hominis": {
+    "efficacy": {
+      "summary": "Nitazoxanide evidence generally comes from cryptosporidiosis trials without treatment effects reported separately for molecularly confirmed C. hominis. The strongest signal is in immunocompetent patients, and a C. hominis-specific cure rate cannot be inferred from those trials.",
+      "sources": [
+        {
+          "label": "Amadi et al. 2002",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12423984/"
+        },
+        {
+          "label": "Clinical-trial review, 2021",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8473663/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Persistent symptoms or shedding can follow therapy. CDC advises considering reinfection, other causes of diarrhea, and additional evaluation if symptoms persist. The clinical studies reviewed provide no validated species-specific resistance marker.",
+      "sources": [
+        {
+          "label": "CDC clinical care",
+          "url": "https://www.cdc.gov/cryptosporidium/hcp/clinical-care/index.html"
+        },
+        {
+          "label": "Clinical-trial review, 2021",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8473663/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Prolonged nitazoxanide in children with HIV and clofazimine in adults with HIV failed to show clinical benefit in controlled trials of cryptosporidiosis. These findings support caution about extrapolating efficacy to immunocompromised patients.",
+      "sources": [
+        {
+          "label": "Amadi et al. 2009",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19954529/"
+        },
+        {
+          "label": "Iroh Tam et al. 2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32277809/"
+        }
+      ]
+    }
+  },
+  "Plasmodium falciparum": {
+    "efficacy": {
+      "summary": "Artemisinin combinations remain highly effective in many settings, but therapeutic efficacy varies by site and partner drug. A Ugandan phase 4 trial in children found PCR-corrected artemether–lumefantrine efficacy below 90% at two sites. Its findings apply to the combinations and sites studied.",
+      "sources": [
+        {
+          "label": "Uganda phase 4 trial, Lancet Infectious Diseases",
+          "url": "https://stacks.cdc.gov/view/cdc/261151"
+        },
+        {
+          "label": "WHO World Malaria Report 2026",
+          "url": "https://www.who.int/publications/i/item/9789240127111"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Validated PfKelch13 markers and delayed parasite clearance identify partial artemisinin resistance. Combination-treatment failure also depends on partner-drug activity and exposure. WHO reports independent emergence of partial resistance in eastern and southern Africa.",
+      "sources": [
+        {
+          "label": "WHO on artemisinin partial resistance",
+          "url": "https://www.who.int/news-room/questions-and-answers/item/artemisinin-resistance"
+        },
+        {
+          "label": "WHO World Malaria Report 2026",
+          "url": "https://www.who.int/publications/i/item/9789240127111"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "The Ugandan trial supports monitoring alternative combinations and using local therapeutic-efficacy data when choosing uncomplicated-malaria regimens. Severe malaria is a separate indication. In AQUAMAT, parenteral artesunate reduced mortality versus quinine in African children.",
+      "sources": [
+        {
+          "label": "Uganda phase 4 trial, Lancet Infectious Diseases",
+          "url": "https://stacks.cdc.gov/view/cdc/261151"
+        },
+        {
+          "label": "Dondorp et al., AQUAMAT, 2010",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21062666/"
+        }
+      ]
+    }
+  },
+  "Toxoplasma gondii": {
+    "efficacy": {
+      "summary": "In HIV-associated encephalitis, a randomized comparison and subsequent meta-analysis support trimethoprim–sulfamethoxazole as an effective alternative to pyrimethamine–sulfadiazine. The pooled evidence found similar response and fewer discontinuations for toxicity with trimethoprim–sulfamethoxazole.",
+      "sources": [
+        {
+          "label": "Torre et al. 1998",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9624473/"
+        },
+        {
+          "label": "Prosty et al. 2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35944134/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Clinical deterioration in the first week or lack of improvement by 10–14 days prompts reconsideration of the diagnosis and possible biopsy under NIH guidance. Recurrence after stopping suppressive therapy in patients with persistent immunosuppression does not establish resistance.",
+      "sources": [
+        {
+          "label": "NIH HIV opportunistic-infection guideline",
+          "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/toxoplasmosis"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "The systematic review supports the increasing use of trimethoprim–sulfamethoxazole for HIV-associated encephalitis, including when pyrimethamine access would delay treatment. These comparisons did not evaluate congenital infection or ocular disease.",
+      "sources": [
+        {
+          "label": "Prosty et al. 2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35944134/"
+        },
+        {
+          "label": "NIH HIV opportunistic-infection guideline",
+          "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/toxoplasmosis"
+        }
+      ]
+    }
+  },
+  "Trypanosoma cruzi": {
+    "efficacy": {
+      "summary": "CHICO supports pediatric nifurtimox based on a prespecified serologic response against a historical benchmark. In BENEFIT, benznidazole reduced parasite detection by PCR but did not significantly reduce clinical cardiac deterioration in adults with established Chagas cardiomyopathy.",
+      "sources": [
+        {
+          "label": "Altcheh et al., CHICO, 2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33412557/"
+        },
+        {
+          "label": "Morillo et al., BENEFIT, 2015",
+          "url": "https://doi.org/10.1056/NEJMoa1507574"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "PCR positivity after treatment is evidence of parasitological failure. Geographic differences in PCR response were observed in BENEFIT, but the study did not establish a clinical susceptibility breakpoint or demonstrate that differences were due to drug resistance.",
+      "sources": [
+        {
+          "label": "Morillo et al., BENEFIT, 2015",
+          "url": "https://doi.org/10.1056/NEJMoa1507574"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "PAHO’s 2026 update recommends a 30-day benznidazole or nifurtimox course, with a 15-day option in selected settings where completing 30 days is difficult. In the separate phase 2b TESEO study of adults with chronic infection, 30-day regimens met prespecified noninferiority for PCR clearance compared with the respective 60-day regimens. Long-term clinical benefit and the shortest effective regimen remain open questions.",
+      "sources": [
+        {
+          "label": "PAHO Chagas guideline, second edition, 2026",
+          "url": "https://www.paho.org/es/documentos/guia-para-diagnostico-tratamiento-enfermedad-chagas-segunda-edicion"
+        },
+        {
+          "label": "TESEO randomized trial, 2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42772313/"
+        },
+        {
+          "label": "BENDITA, 2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33836161/"
+        },
+        {
+          "label": "MULTIBENZ, 2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38218195/"
+        }
+      ]
+    }
+  },
+  "Trypanosoma brucei": {
+    "efficacy": {
+      "summary": "In late-stage gambiense disease, fexinidazole achieved about 91% treatment success at 18 months versus 98% with nifurtimox–eflornithine combination therapy. A single-arm rhodesiense study treated 45 people, with one second-stage relapse reported. Eligibility and stage remain important.",
+      "sources": [
+        {
+          "label": "Mesu et al. 2018",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29113731/"
+        },
+        {
+          "label": "Matovu et al. 2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40288400/"
+        },
+        {
+          "label": "WHO HAT treatment guideline, 2024",
+          "url": "https://www.who.int/publications/i/item/9789240096035"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "The gambiense trial documented late failures, especially relevant to patients with severe second-stage disease. Clinical relapse warrants follow-up and rescue therapy under WHO guidance. The pivotal trials did not establish a population rate of fexinidazole resistance.",
+      "sources": [
+        {
+          "label": "Mesu et al. 2018",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29113731/"
+        },
+        {
+          "label": "WHO HAT treatment guideline, 2024",
+          "url": "https://www.who.int/publications/i/item/9789240096035"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "A single-arm phase 2/3 trial found high 18-month treatment success with one dose of acoziborole in gambiense disease. The DRC approved it in 2026 for eligible patients aged 12 years or older weighing at least 40 kg. Clinical evidence and approval apply to gambiense disease.",
+      "sources": [
+        {
+          "label": "Betu Kumeso et al. 2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36460027/"
+        },
+        {
+          "label": "Acoziborole first approval, 2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42530820/"
+        }
+      ]
+    }
+  },
+  "Leishmania donovani": {
+    "efficacy": {
+      "summary": "A multicountry eastern African randomized trial found 91.2% six-month definitive cure with paromomycin–miltefosine and 91.8% with sodium stibogluconate–paromomycin. The primary analysis narrowly missed its noninferiority margin. A separate Indian randomized trial found high six-month cure with single-dose liposomal amphotericin B, with applicability tied to regional experience.",
+      "sources": [
+        {
+          "label": "Musa et al. 2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36164254/"
+        },
+        {
+          "label": "Sundar et al. 2010",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20147716/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Historical antimonial treatment failure in Bihar is a clinically important regional resistance signal. Relapse after miltefosine or amphotericin regimens requires reassessment of prior exposure, immune status, and local guidance. Relapse alone does not establish resistance.",
+      "sources": [
+        {
+          "label": "Sundar, Indian visceral leishmaniasis resistance, 2001",
+          "url": "https://doi.org/10.1046/j.1365-3156.2001.00778.x"
+        },
+        {
+          "label": "WHO evidence review on relapse, 2026",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK624441/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "WHO's 2026 guidance conditionally includes paromomycin–miltefosine for eligible HIV-negative patients with primary visceral disease in eastern Africa. It addresses relapse and post-kala-azar dermal leishmaniasis separately and incorporates new miltefosine ocular safety information.",
+      "sources": [
+        {
+          "label": "Musa et al. 2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36164254/"
+        },
+        {
+          "label": "WHO regional leishmaniasis guideline, 2026",
+          "url": "https://www.who.int/southeastasia/publications/i/item/9789240123298"
+        }
+      ]
+    }
+  },
+  "Leishmania infantum": {
+    "efficacy": {
+      "summary": "A multicenter Mediterranean study supports liposomal amphotericin B for visceral disease. Outcomes differ with immune status, and relapse is substantially more common in people with HIV. U.S. HIV guidance recommends a higher total amphotericin exposure and considers secondary prophylaxis.",
+      "sources": [
+        {
+          "label": "Davidson et al. 1994",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/8153291/"
+        },
+        {
+          "label": "NIH HIV opportunistic-infection guideline",
+          "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/leishmaniasis"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Persistent immunosuppression is a major driver of relapse. The clinical evidence reviewed does not establish how often recurrent L. infantum disease is caused by reduced amphotericin susceptibility. Guidelines emphasize distinguishing relapse and managing immune status.",
+      "sources": [
+        {
+          "label": "ASTMH/IDSA leishmaniasis guideline",
+          "url": "https://www.idsociety.org/practice-guideline/leishmaniasis/"
+        },
+        {
+          "label": "NIH HIV opportunistic-infection guideline",
+          "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/leishmaniasis"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Evidence for liposomal amphotericin B plus miltefosine in HIV-associated L. donovani in eastern Africa and South Asia should be interpreted by species and geography. In L. infantum disease, current HIV guidance anchors care on liposomal amphotericin B, antiretroviral therapy and, when indicated, secondary prophylaxis.",
+      "sources": [
+        {
+          "label": "NIH HIV opportunistic-infection guideline",
+          "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/leishmaniasis"
+        }
+      ]
+    }
+  },
+  "Leishmania major": {
+    "efficacy": {
+      "summary": "A phase 3 Tunisian trial reported index-lesion cure of 82% with topical paromomycin, 81% with paromomycin–gentamicin and 58% with vehicle. The high vehicle response is consistent with the potential for spontaneous healing.",
+      "sources": [
+        {
+          "label": "Ben Salah et al. 2013",
+          "url": "https://doi.org/10.1056/NEJMoa1202657"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Lesion healing depends on site, burden, host factors and formulation. Persistent lesions should be reassessed for species and the need for systemic therapy. The pivotal topical trial did not identify clinical paromomycin resistance.",
+      "sources": [
+        {
+          "label": "Ben Salah et al. 2013",
+          "url": "https://doi.org/10.1056/NEJMoa1202657"
+        },
+        {
+          "label": "ASTMH/IDSA leishmaniasis guideline",
+          "url": "https://www.idsociety.org/practice-guideline/leishmaniasis/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "A small randomized comparison supports local heat as an option for selected L. major lesions. The topical trial found no clear advantage from adding gentamicin to the tested paromomycin formulation.",
+      "sources": [
+        {
+          "label": "Aronson et al. 2010",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20231896/"
+        },
+        {
+          "label": "Ben Salah et al. 2013",
+          "url": "https://doi.org/10.1056/NEJMoa1202657"
+        }
+      ]
+    }
+  },
+  "Giardia duodenalis": {
+    "efficacy": {
+      "summary": "A network meta-analysis of randomized trials favored single-dose tinidazole for parasitological cure over metronidazole. Nitazoxanide is an alternative, with less comparative evidence and treatment decisions affected by tolerability and availability.",
+      "sources": [
+        {
+          "label": "Ordóñez-Mena et al. 2018",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29186570/"
+        },
+        {
+          "label": "CDC clinical care",
+          "url": "https://www.cdc.gov/giardia/hcp/clinical-care/index.html"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Nitroimidazole-refractory giardiasis is well described, especially in travelers returning from parts of Asia. Persistent symptoms require confirmation of active infection and assessment for reinfection, inadequate exposure or immunodeficiency. Clinical refractoriness does not establish parasite resistance in an individual case.",
+      "sources": [
+        {
+          "label": "Lalle and Hanevik 2018",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/30498364/"
+        },
+        {
+          "label": "CDC clinical care",
+          "url": "https://www.cdc.gov/giardia/hcp/clinical-care/index.html"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "A 2026 prospective multicenter study of a treatment ladder reported 24% cure with repeat nitroimidazole, 76% with nitroimidazole plus albendazole and 100% in 15 patients who received quinacrine. These were sequential observational groups. Quinacrine access and tolerability matter in practice.",
+      "sources": [
+        {
+          "label": "Prospective multicenter study, 2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42323544/"
+        },
+        {
+          "label": "TropNet study, 2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34115100/"
+        }
+      ]
+    }
+  },
+  "Entamoeba histolytica": {
+    "efficacy": {
+      "summary": "A Cochrane review found that tinidazole may reduce clinical failure and adverse effects relative to metronidazole in amebic colitis. Combination treatment reduced parasitological failure versus metronidazole alone. Many trials used older diagnostic methods.",
+      "sources": [
+        {
+          "label": "Gonzales et al., Cochrane review, 2019",
+          "url": "https://www.cochrane.org/evidence/CD006085_antiamoebic-drugs-treating-amoebic-colitis"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Persistent intestinal carriage after a tissue-active nitroimidazole can reflect residual luminal infection. Completing the luminal phase and confirming E. histolytica with a species-specific test help interpret persistence. The comparative trials did not establish clinical nitroimidazole resistance.",
+      "sources": [
+        {
+          "label": "Cochrane review, 2019",
+          "url": "https://www.cochrane.org/evidence/CD006085_antiamoebic-drugs-treating-amoebic-colitis"
+        },
+        {
+          "label": "CDC Yellow Book, post-travel diarrhea",
+          "url": "https://www.cdc.gov/yellow-book/hcp/post-travel-evaluation/post-travel-diarrhea.html"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "The comparative evidence supports retaining the two-step regimen for invasive disease. The relative benefit of tinidazole is based largely on older colitis trials and cannot be assumed for extraintestinal disease or newer combinations.",
+      "sources": [
+        {
+          "label": "Cochrane review, 2019",
+          "url": "https://www.cochrane.org/evidence/CD006085_antiamoebic-drugs-treating-amoebic-colitis"
+        }
+      ]
+    }
+  },
+  "Madurella mycetomatis": {
+    "efficacy": {
+      "summary": "A double-blind Sudanese phase 2 trial used surgery in every arm and reported 12-month complete cure in 75% with daily itraconazole and 50% and 65% across the two fosravuconazole arms. The study enrolled selected patients with relatively small lesions and cannot isolate itraconazole efficacy from surgery.",
+      "sources": [
+        {
+          "label": "Fahal et al. 2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39098321/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Persistent disease and recurrence occur despite prolonged antifungal therapy. Grain structure, drug access and completeness of excision complicate interpretation of failure, and in vitro susceptibility alone is insufficient to predict response. Published itraconazole and ravuconazole epidemiological cutoffs describe MIC distributions and lack clinical breakpoint validation.",
+      "sources": [
+        {
+          "label": "Updated eumycetoma treatment-response review, 2024",
+          "url": "https://doi.org/10.1128/cmr.00034-23"
+        },
+        {
+          "label": "Epidemiological cutoff study, 2023",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC9804462/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Neither once-weekly fosravuconazole dose was superior to itraconazole plus surgery in the phase 2 trial. Its simpler schedule remains of interest, but the trial does not establish it as a more effective replacement.",
+      "sources": [
+        {
+          "label": "Fahal et al. 2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39098321/"
+        }
+      ]
+    }
+  },
+  "Fonsecaea pedrosoi": {
+    "efficacy": {
+      "summary": "A species-specific open study documented improvement with itraconazole, with outcomes varying by disease extent. Evidence for terbinafine and local or adjunctive therapy comes mainly from small series and case reports, especially in extensive disease.",
+      "sources": [
+        {
+          "label": "Queiroz-Telles et al. 1992",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1330949/"
+        },
+        {
+          "label": "Combined terbinafine and itraconazole case report, 2020",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7090106/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "The 2025 epidemiological cutoff study helps identify non-wild-type isolates. It did not validate clinical breakpoints or show that a high MIC predicts a patient's response. Clinical and mycological follow-up remains important in slow or incomplete response.",
+      "sources": [
+        {
+          "label": "F. pedrosoi cutoff study, 2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40183549/"
+        },
+        {
+          "label": "Combination treatment case report, 2020",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7090106/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Published combination successes are uncontrolled. A 2025 susceptibility study expands the laboratory evidence base for selecting candidates to study, while comparative clinical evidence remains limited for switching from itraconazole or adding terbinafine.",
+      "sources": [
+        {
+          "label": "F. pedrosoi cutoff study, 2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40183549/"
+        },
+        {
+          "label": "Combination treatment case report, 2020",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7090106/"
+        }
+      ]
+    }
+  },
+  "Sporothrix schenckii": {
+    "efficacy": {
+      "summary": "A Brazilian series reported approximately 94% cure with itraconazole among 645 patients with cutaneous sporotrichosis. The series used historical S. schenckii identification, so the rate cannot be attributed exclusively to molecularly confirmed S. schenckii sensu stricto.",
+      "sources": [
+        {
+          "label": "Barros et al. 2011",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21628477/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Multicenter MIC studies support species-specific epidemiological cutoffs for Sporothrix. These cutoffs can flag atypical susceptibility but do not establish clinical response thresholds. Refractory disease also warrants checking itraconazole exposure, interactions, and disease extent.",
+      "sources": [
+        {
+          "label": "Espinel-Ingroff et al. 2017",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28739796/"
+        },
+        {
+          "label": "Brazilian Society of Dermatology recommendations",
+          "url": "https://www.scielo.br/j/abd/a/WJHxzxTYwnZCwLzq8GRCcVH/?lang=en"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Recent guidance supports itraconazole for localized disease and amphotericin induction for severe or disseminated disease. The evidence for severe disease and alternate regimens is primarily observational, with formulation and drug-level assessment relevant when response is poor.",
+      "sources": [
+        {
+          "label": "Brazilian Society of Dermatology recommendations",
+          "url": "https://www.scielo.br/j/abd/a/WJHxzxTYwnZCwLzq8GRCcVH/?lang=en"
+        }
+      ]
+    }
+  },
+  "Saccharomyces cerevisiae": {
+    "efficacy": {
+      "summary": "Invasive Saccharomyces treatment evidence is largely case reports and cohorts, with no reliable comparative efficacy estimate for amphotericin, echinocandins or azoles. Outcomes depend on underlying illness, site and source control.",
+      "sources": [
+        {
+          "label": "Saccharomyces fungemia systematic review, 2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36806741/"
+        },
+        {
+          "label": "Rare-yeast consensus guideline, 2021",
+          "url": "https://doi.org/10.1111/imj.15590"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Susceptibility varies across isolates. Case literature and consensus guidance support identifying the isolate and considering its susceptibility in persistent infection. There is no comparative clinical evidence validating a single MIC threshold for choosing among agents.",
+      "sources": [
+        {
+          "label": "Rare-yeast consensus guideline, 2021",
+          "url": "https://doi.org/10.1111/imj.15590"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Observational reports connect invasive Saccharomyces infections with S. boulardii probiotic exposure. Reviewing probiotic use and catheter or other source control can change management alongside antifungal selection.",
+      "sources": [
+        {
+          "label": "Rannikko et al. 2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34287140/"
+        },
+        {
+          "label": "Saccharomyces fungemia systematic review, 2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36806741/"
+        }
+      ]
+    }
+  },
+  "Schistosoma mansoni": {
+    "efficacy": {
+      "summary": "A meta-analysis estimated about 77% short-term parasitological cure with standard single-dose praziquantel and a larger reduction in egg output than the cure proportion suggests. Baseline burden, timing and sampling affect apparent cure.",
+      "sources": [
+        {
+          "label": "Zwang and Olliaro 2014",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25412105/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Low cure rates in Senegal raised concern about reduced praziquantel susceptibility. Follow-up evidence also implicates intense transmission, heavy infections and immature worms. Persistent eggs or low cure alone do not establish transmissible resistance.",
+      "sources": [
+        {
+          "label": "Cioli et al., Senegal evidence review, 2001",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11703840/"
+        },
+        {
+          "label": "Praziquantel resistance review, 2024",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11732111/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "A partly randomized phase 3 study found high cure with orodispersible arpraziquantel in young children. Where available, this formulation addresses the difficulty of administering standard tablets in this age group.",
+      "sources": [
+        {
+          "label": "N'Goran et al. 2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36893784/"
+        }
+      ]
+    }
+  },
+  "Schistosoma haematobium": {
+    "efficacy": {
+      "summary": "A meta-analysis estimated about 77% short-term urine egg clearance with standard single-dose praziquantel and a high egg reduction rate. Egg clearance and resolution of chronic urinary tract injury are different outcomes.",
+      "sources": [
+        {
+          "label": "Zwang and Olliaro 2014",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25412105/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "A Zimbabwe study found districts with persistently low cure rates after mass treatment. Immature worms, ongoing exposure, baseline burden and urine sampling also influence repeat positivity. CDC supports follow-up egg testing and repeat treatment in selected patients.",
+      "sources": [
+        {
+          "label": "Zimbabwe hotspot analysis, 2025",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12520393/"
+        },
+        {
+          "label": "CDC clinical care",
+          "url": "https://www.cdc.gov/schistosomiasis/hcp/treatment/index.html"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "The pediatric arpraziquantel phase 3 study included a S. haematobium cohort. Findings support a child-friendly formulation where available, with a smaller evidence base for urinary schistosomiasis than for the randomized S. mansoni comparison.",
+      "sources": [
+        {
+          "label": "N'Goran et al. 2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36893784/"
+        }
+      ]
+    }
+  },
+  "Fasciola hepatica": {
+    "efficacy": {
+      "summary": "Prospective community data from the Bolivian Altiplano and a clinical review support triclabendazole for human fascioliasis. Response can be measured by symptom improvement and egg clearance in patent disease. Acute prepatent disease requires different follow-up measures.",
+      "sources": [
+        {
+          "label": "Villegas et al. 2012",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22880138/"
+        },
+        {
+          "label": "Triclabendazole clinical review, 2019",
+          "url": "https://academic.oup.com/trstmh/article/113/12/797/5602280"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "A Peruvian case series documented egg persistence after multiple properly prescribed courses, raising concern for clinical resistance. The series cannot estimate prevalence, and repeated positivity also requires assessment of reinfection, administration and biliary disease. A 2026 Cajamarca study also evaluated human treatment outcomes and found that susceptibility could be reduced in human-derived isolates tested in sheep. This provides a local signal with indirect evidence for the parasite phenotype.",
+      "sources": [
+        {
+          "label": "Cabada et al. 2016",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26808543/"
+        },
+        {
+          "label": "Cajamarca efficacy study, 2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41936811/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "The clinical review supports repeat assessment after therapy and notes the limited evidence for alternative agents after failure. Human salvage data do not support a routine switch based on veterinary resistance reports alone.",
+      "sources": [
+        {
+          "label": "Triclabendazole clinical review, 2019",
+          "url": "https://academic.oup.com/trstmh/article/113/12/797/5602280"
+        },
+        {
+          "label": "Cabada et al. 2016",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26808543/"
+        }
+      ]
+    }
+  },
+  "Clonorchis sinensis": {
+    "efficacy": {
+      "summary": "A network meta-analysis of clonorchiasis trials supports the recommended multidose praziquantel regimen. Albendazole can also be effective, but the number and quality of comparative studies and dosing schedules vary.",
+      "sources": [
+        {
+          "label": "Qian et al. 2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35697047/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Persistent egg detection is more likely with higher initial intensity or inadequate treatment, and reinfection remains possible with continued exposure. Comparative clinical studies have not established a validated praziquantel-resistance phenotype.",
+      "sources": [
+        {
+          "label": "Qian et al. 2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35697047/"
+        },
+        {
+          "label": "Intensity-stratified phase 2 trial, 2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42477738/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "A 2026 intensity-stratified phase 2 trial found 73% parasitological cure with praziquantel versus 20% with the tested four-day albendazole regimen, despite high egg reduction with both. The result reinforces praziquantel for individual cure.",
+      "sources": [
+        {
+          "label": "Intensity-stratified phase 2 trial, 2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42477738/"
+        }
+      ]
+    }
+  },
+  "Echinococcus granulosus": {
+    "efficacy": {
+      "summary": "A systematic review found that imaging response to benzimidazoles varies substantially with cyst size and stage, with better responses in smaller and early-stage cysts. Clinical benefit also depends on anatomical site and complications.",
+      "sources": [
+        {
+          "label": "Stojkovic et al. 2009",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19787039/"
+        },
+        {
+          "label": "WHO cystic echinococcosis guideline, 2025",
+          "url": "https://www.who.int/publications/i/item/9789240110472"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Persistence or reactivation on imaging can reflect cyst stage, incomplete response or limited drug penetration. Longitudinal imaging determines activity. Clinical data do not establish that persistence alone identifies albendazole resistance.",
+      "sources": [
+        {
+          "label": "Stojkovic et al. 2009",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19787039/"
+        },
+        {
+          "label": "WHO guideline, 2025",
+          "url": "https://www.who.int/publications/i/item/9789240110472"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "The 2025 WHO guideline gives stage- and size-based recommendations for albendazole alone, percutaneous treatment with albendazole, surgery, or imaging follow-up for uncomplicated inactive cysts. Several recommendations rely on low-certainty evidence.",
+      "sources": [
+        {
+          "label": "WHO guideline, 2025",
+          "url": "https://www.who.int/publications/i/item/9789240110472"
+        }
+      ]
+    }
+  },
+  "Echinococcus multilocularis": {
+    "efficacy": {
+      "summary": "Long-term cohort data support benzimidazole-based disease control and resection when feasible. Albendazole commonly suppresses growth in unresectable disease, and clinical studies chiefly document survival and stability over prolonged follow-up.",
+      "sources": [
+        {
+          "label": "Zurich survival cohort, 2025",
+          "url": "https://wwwnc.cdc.gov/eid/article/31/5/24-1608_article"
+        },
+        {
+          "label": "Deibel et al. 2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35089933/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Progression after stopping treatment can reflect persistent viable parasite tissue. It does not establish albendazole resistance. Long-term imaging and assessment of drug exposure remain important when disease progresses.",
+      "sources": [
+        {
+          "label": "Deibel et al. 2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35089933/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "A retrospective Zurich cohort evaluated structured treatment cessation in carefully selected patients with inactive disease markers. Some remained stable, but progression occurred in a monitored patient. The data support specialist selection and surveillance if cessation is considered.",
+      "sources": [
+        {
+          "label": "Deibel et al. 2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35089933/"
+        }
+      ]
+    }
+  },
+  "Taenia solium": {
+    "efficacy": {
+      "summary": "A systematic review found high taeniasis cure with praziquantel and also found evidence for niclosamide or multidose albendazole. In a separate neurocysticercosis trial, albendazole–praziquantel achieved greater complete cyst resolution than standard albendazole alone in patients with viable parenchymal disease.",
+      "sources": [
+        {
+          "label": "Haby et al. 2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31945055/"
+        },
+        {
+          "label": "García et al. 2014",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24999157/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Persistent taeniasis needs stool follow-up. Persistent brain lesions can represent viable cysts or residual calcification, which have different management. The clinical trials do not establish a resistance threshold for either syndrome.",
+      "sources": [
+        {
+          "label": "CDC taeniasis clinical care",
+          "url": "https://www.cdc.gov/taeniasis/hcp/clinical-care/index.html"
+        },
+        {
+          "label": "IDSA/ASTMH neurocysticercosis guideline",
+          "url": "https://www.idsociety.org/practice-guideline/neurocysticercosis/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "The combination trial informs guideline preference for albendazole–praziquantel in patients with more than two viable parenchymal cysts. Single or two viable lesions, calcified lesions, and ventricular or subarachnoid disease require different approaches.",
+      "sources": [
+        {
+          "label": "García et al. 2014",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24999157/"
+        },
+        {
+          "label": "IDSA/ASTMH neurocysticercosis guideline",
+          "url": "https://www.idsociety.org/practice-guideline/neurocysticercosis/"
+        }
+      ]
+    }
+  },
+  "Brugia malayi": {
+    "efficacy": {
+      "summary": "Diethylcarbamazine has microfilaricidal activity and is the standard for individual treatment. A species-specific placebo-controlled adjunct study documented microfilaremia changes after diethylcarbamazine–albendazole and a larger, sustained effect with prior doxycycline.",
+      "sources": [
+        {
+          "label": "CDC lymphatic filariasis clinical care",
+          "url": "https://www.cdc.gov/filarial-worms/hcp/clinical-care/index.html"
+        },
+        {
+          "label": "Supali et al. 2008",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18419441/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Microfilaremia can persist or recur because adult worms remain viable or exposure continues. The B. malayi adjunct trial did not establish diethylcarbamazine resistance, and chronic lymphedema needs management independent of microfilarial clearance.",
+      "sources": [
+        {
+          "label": "Supali et al. 2008",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18419441/"
+        },
+        {
+          "label": "CDC lymphatic filariasis clinical care",
+          "url": "https://www.cdc.gov/filarial-worms/hcp/clinical-care/index.html"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Doxycycline pretreatment reduced microfilaremia and reactions to diethylcarbamazine–albendazole in an Indonesian trial. This is evidence for an anti-Wolbachia strategy in selected patients. Trial results from W. bancrofti mass administration are a separate evidence base.",
+      "sources": [
+        {
+          "label": "Supali et al. 2008",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18419441/"
+        }
+      ]
+    }
+  },
+  "Wuchereria bancrofti": {
+    "efficacy": {
+      "summary": "In a randomized Papua New Guinea trial, a single ivermectin–diethylcarbamazine–albendazole dose cleared microfilaremia at 24 months in 96% versus 56% after a single diethylcarbamazine–albendazole dose. The endpoint was parasite clearance from blood, with separate management for chronic lymphedema.",
+      "sources": [
+        {
+          "label": "King et al. 2018",
+          "url": "https://doi.org/10.1056/NEJMoa1706854"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Persistent microfilaremia after a two-drug dose can reflect continued production by adult worms. Follow-up of the triple-drug cohort supports durable suppression in many participants. These studies did not establish clinical diethylcarbamazine resistance.",
+      "sources": [
+        {
+          "label": "King et al. 2018",
+          "url": "https://doi.org/10.1056/NEJMoa1706854"
+        },
+        {
+          "label": "King et al., five-year follow-up, 2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32402169/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "The triple-drug evidence informs elimination programs in eligible areas. Individual diethylcarbamazine use depends on co-endemic infections, particularly onchocerciasis and high-burden loiasis. The mass-administration results do not define regimens for those settings.",
+      "sources": [
+        {
+          "label": "King et al. 2018",
+          "url": "https://doi.org/10.1056/NEJMoa1706854"
+        },
+        {
+          "label": "CDC lymphatic filariasis clinical care",
+          "url": "https://www.cdc.gov/filarial-worms/hcp/clinical-care/index.html"
+        }
+      ]
+    }
+  },
+  "Onchocerca volvulus": {
+    "efficacy": {
+      "summary": "Ivermectin suppresses skin microfilariae, requiring periodic retreatment. A phase 3 comparison found a much lower skin microfilarial density at 12 months with single-dose moxidectin, a parasitological outcome distinct from long-term ocular or transmission outcomes.",
+      "sources": [
+        {
+          "label": "Opoku et al. 2018",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29361335/"
+        },
+        {
+          "label": "CDC onchocerciasis clinical care",
+          "url": "https://www.cdc.gov/filarial-worms/hcp/clinical-care/onchocerciasis.html"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Ghanaian longitudinal studies documented unexpectedly early repopulation after ivermectin in some communities, consistent with diminished suppression of adult-worm reproduction. This phenotype is distinct from immediate microfilaricidal failure and can vary by community.",
+      "sources": [
+        {
+          "label": "Osei-Atweneboana et al. 2007",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17574093/"
+        },
+        {
+          "label": "Ivermectin treatment-frequency study, 2016",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC4872292/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Moxidectin's greater sustained suppression supports its use as an alternative where indicated and available. Doxycycline contributes a different effect by targeting Wolbachia and reducing adult-worm viability or fertility, with eligibility and course length limiting use.",
+      "sources": [
+        {
+          "label": "Opoku et al. 2018",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29361335/"
+        },
+        {
+          "label": "Hoerauf et al. 2008",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17999080/"
+        }
+      ]
+    }
+  },
+  "Dracunculus medinensis": {
+    "efficacy": {
+      "summary": "Mechanical extraction and wound care remain the basis of clinical management. Historic trials of metronidazole and thiabendazole did not establish a reliably curative drug effect.",
+      "sources": [
+        {
+          "label": "Comparative clinical trial, 1983",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6224469/"
+        },
+        {
+          "label": "CDC Guinea worm clinical overview",
+          "url": "https://www.cdc.gov/guinea-worm/hcp/clinical-overview/index.html"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Treatment failure is largely a question of incomplete extraction, worm breakage or secondary infection. Without an established antiparasitic regimen, there is no clinical drug-resistance endpoint in standard care.",
+      "sources": [
+        {
+          "label": "CDC Guinea worm clinical overview",
+          "url": "https://www.cdc.gov/guinea-worm/hcp/clinical-overview/index.html"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Contemporary clinical guidance still supports gradual extraction, wound care and prevention of water contamination. Historical drug trials have not displaced that approach.",
+      "sources": [
+        {
+          "label": "WHO dracunculiasis review",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/dracunculiasis-%28guinea-worm-disease%29"
+        },
+        {
+          "label": "Comparative clinical trial, 1983",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6224469/"
+        }
+      ]
+    }
+  },
+  "Ascaris lumbricoides": {
+    "efficacy": {
+      "summary": "Randomized-trial meta-analysis found high single-dose egg clearance with albendazole and mebendazole in uncomplicated ascariasis. Pooled parasitological outcomes should not be extrapolated to obstruction or migration-related complications.",
+      "sources": [
+        {
+          "label": "Moser et al. 2017",
+          "url": "https://doi.org/10.1136/bmj.j4307"
+        },
+        {
+          "label": "CDC soil-transmitted helminth care",
+          "url": "https://www.cdc.gov/sth/hcp/clinical-care/index.html"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Continuous drug pressure warrants resistance surveillance. A positive follow-up test can reflect reinfection or incomplete clearance, and modeling selection risk does not establish clinically widespread benzimidazole resistance in Ascaris.",
+      "sources": [
+        {
+          "label": "Moser et al. 2017",
+          "url": "https://doi.org/10.1136/bmj.j4307"
+        },
+        {
+          "label": "Resistance-risk modeling, 2024",
+          "url": "https://doi.org/10.1038/s41467-024-45027-2"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Recent albendazole–ivermectin trials primarily address improving whipworm and hookworm outcomes in co-endemic settings. The strong existing monotherapy response for uncomplicated ascariasis leaves less scope for incremental benefit.",
+      "sources": [
+        {
+          "label": "Krolewiecki et al. 2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39805305/"
+        },
+        {
+          "label": "Moser et al. 2017",
+          "url": "https://doi.org/10.1136/bmj.j4307"
+        }
+      ]
+    }
+  },
+  "Trichuris trichiura": {
+    "efficacy": {
+      "summary": "A single benzimidazole dose gave relatively low whipworm cure in randomized-trial syntheses. This helps explain why individual treatment guidance uses multiday courses. Single-dose campaign efficacy does not estimate the efficacy of those full courses.",
+      "sources": [
+        {
+          "label": "Moser et al. 2017",
+          "url": "https://doi.org/10.1136/bmj.j4307"
+        },
+        {
+          "label": "CDC soil-transmitted helminth care",
+          "url": "https://www.cdc.gov/sth/hcp/clinical-care/index.html"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Declining efficacy estimates over time and marked site variation merit surveillance. Baseline burden, diagnostics and exposure complicate interpretation. Low cure with a standard single dose is not by itself proof of acquired resistance.",
+      "sources": [
+        {
+          "label": "Moser et al. 2017",
+          "url": "https://doi.org/10.1136/bmj.j4307"
+        },
+        {
+          "label": "Hürlimann et al. 2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34856181/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "A 2025 phase 2/3 trial found 83% cure with one day and 97% with three days of fixed-dose albendazole–ivermectin, versus 36% with single-dose albendazole. Prior trials found geographic heterogeneity, and the newer comparator does not answer whether the combination is superior to a standard three-day individual regimen.",
+      "sources": [
+        {
+          "label": "Krolewiecki et al. 2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39805305/"
+        },
+        {
+          "label": "Hürlimann et al. 2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34856181/"
+        }
+      ]
+    }
+  },
+  "Necator americanus": {
+    "efficacy": {
+      "summary": "A network meta-analysis estimated about 80% cure and 90% egg reduction with single-dose albendazole across hookworm trials. The pooled outcomes include N. americanus and A. duodenale and should not be read as species-specific estimates.",
+      "sources": [
+        {
+          "label": "Moser et al. 2017",
+          "url": "https://doi.org/10.1136/bmj.j4307"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Incomplete hookworm clearance after a single dose is expected in a subset of patients. Findings from mixed-species field trials and modeled selection risk motivate surveillance, but neither establishes a clinical resistance phenotype for N. americanus.",
+      "sources": [
+        {
+          "label": "Moser et al. 2017",
+          "url": "https://doi.org/10.1136/bmj.j4307"
+        },
+        {
+          "label": "Resistance-risk modeling, 2024",
+          "url": "https://doi.org/10.1038/s41467-024-45027-2"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "The 2025 fixed-dose albendazole–ivermectin trial found 95% hookworm cure with the three-day combination versus 65% with single-dose albendazole. This is useful evidence for co-endemic settings, with the population and species composition relevant to extrapolation.",
+      "sources": [
+        {
+          "label": "Krolewiecki et al. 2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39805305/"
+        },
+        {
+          "label": "Krolewiecki et al., individual-level analysis, 2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40669531/"
+        }
+      ]
+    }
+  },
+  "Strongyloides stercoralis": {
+    "efficacy": {
+      "summary": "In the Strong Treat trial, one ivermectin dose produced roughly 86% response at 12 months in non-disseminated infection. Four scheduled doses did not improve response and caused more adverse events.",
+      "sources": [
+        {
+          "label": "Buonfrate et al. 2019",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31558376/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Persistent infection can reflect autoinfection, immunosuppression, inadequate absorption or reinfection. CDC recommends repeat testing for persistent symptoms with prior stool positivity. Clinical failure alone does not establish ivermectin resistance.",
+      "sources": [
+        {
+          "label": "CDC Strongyloides clinical care",
+          "url": "https://www.cdc.gov/strongyloides/hcp/clinical-care/index.html"
+        },
+        {
+          "label": "Buonfrate et al. 2019",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31558376/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "A phase 2b/3 trial in Laos and Cambodia found single-dose moxidectin noninferior to ivermectin for parasitological cure in adults. A phase 2a trial also found activity with emodepside. These studies concern uncomplicated infection. Disseminated disease still requires daily ivermectin and serial parasitological clearance.",
+      "sources": [
+        {
+          "label": "Moxidectin phase 2b/3 trial, 2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37949090/"
+        },
+        {
+          "label": "Emodepside phase 2a trial, 2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40580974/"
+        },
+        {
+          "label": "CDC Strongyloides clinical care",
+          "url": "https://www.cdc.gov/strongyloides/hcp/clinical-care/index.html"
+        }
+      ]
+    }
+  },
+  "Sarcoptes scabiei": {
+    "efficacy": {
+      "summary": "In the 2026 SCRATCH household-cluster trial of classic scabies, cluster-level cure at day 28 was 88.5% with topical permethrin versus 71.8% with oral ivermectin. The result applies to the tested schedules and household treatment setting.",
+      "sources": [
+        {
+          "label": "Boralevi et al., SCRATCH, 2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41494769/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "A systematic review documented failures of both drugs. A 2026 multicenter pilot found an association between voltage-gated sodium-channel variants and documented permethrin failure, providing a clinical signal that needs functional validation. Application technique, untreated contacts, reinfestation and post-scabetic itch still matter.",
+      "sources": [
+        {
+          "label": "Mbuagbaw et al. 2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/37625798/"
+        },
+        {
+          "label": "Multicenter kdr study, 2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42969367/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "In a separate 2026 severe-scabies trial, higher-dose ivermectin did not improve cure over standard-dose ivermectin when both were combined with permethrin (75% versus 82%). This compared ivermectin doses within a combination regimen.",
+      "sources": [
+        {
+          "label": "Combined-treatment randomized trial, NEJM, 2026",
+          "url": "https://doi.org/10.1056/NEJMoa2411721"
+        }
+      ]
+    }
+  },
+  "Tunga penetrans": {
+    "efficacy": {
+      "summary": "A controlled Kenyan study found that topical dimeticone stopped flea viability more often than a potassium permanganate footbath. This early efficacy outcome measures embedded flea viability and local inflammation.",
+      "sources": [
+        {
+          "label": "Thielecke et al. 2014",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25079375/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Dimeticone acts physically, and clinical drug-resistance surveillance is lacking. New lesions after therapy can reflect ongoing exposure in infested environments. Oral ivermectin did not improve lesion outcomes in a randomized placebo-controlled trial.",
+      "sources": [
+        {
+          "label": "Thielecke et al. 2014",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25079375/"
+        },
+        {
+          "label": "Heukelbach et al. 2004",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15761605/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "PAHO's 2025 guidance favors low-viscosity dimeticone for mild and severe tungiasis. It also considers trained sterile extraction for selected mild disease and discourages nonsterile extraction.",
+      "sources": [
+        {
+          "label": "PAHO evidence-based guidance, 2025",
+          "url": "https://www.paho.org/en/news/2-9-2025-paho-publishes-first-guidelines-treatment-tungiasis-neglected-disease-affects"
+        }
+      ]
+    }
+  },
+  "Naja naja": {
+    "efficacy": {
+      "summary": "Clinical trials specific to confirmed Indian cobra bites are scarce. A randomized Nepal study of neurotoxic snakebite found no clear advantage to a higher initial dose of the tested polyvalent antivenom. Several snakes can cause the syndrome studied.",
+      "sources": [
+        {
+          "label": "Alirol et al. 2017",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5446183/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Variation in venom across Indian cobra populations can alter antivenom neutralization in laboratory testing. This is variation in venom coverage. It does not measure clinical effectiveness for every region or establish that a higher dose overcomes poor coverage.",
+      "sources": [
+        {
+          "label": "Senji Laxme et al. 2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33600405/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Recombinant antibody combinations have protected mice challenged with Indian cobra venom, with human outcome evidence still needed. Regional product choice and access to ventilation remain the immediate clinical issues.",
+      "sources": [
+        {
+          "label": "Recombinant antivenom study, 2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42715346/"
+        },
+        {
+          "label": "Alirol et al. 2017",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC5446183/"
+        }
+      ]
+    }
+  },
+  "Mycobacterium ulcerans": {
+    "efficacy": {
+      "summary": "A phase 3 trial in limited Buruli ulcer found eight weeks of oral rifampicin–clarithromycin noninferior to rifampicin–streptomycin, with about 96% versus 95% healing without recurrence at 52 weeks and fewer treatment-related adverse events.",
+      "sources": [
+        {
+          "label": "Phillips et al. 2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32171422/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Paradoxical inflammatory enlargement can occur during otherwise effective treatment and is associated with higher baseline bacterial load. Worsening warrants evaluation for alternative causes, including secondary infection. Enlargement alone does not establish rifampicin or clarithromycin resistance.",
+      "sources": [
+        {
+          "label": "Frimpong et al. 2019",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31449522/"
+        },
+        {
+          "label": "Phillips et al. 2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32171422/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "A 2026 Ghana trial compared four weeks of higher-dose oral therapy with eight weeks of standard-dose therapy. It enrolled 42 of a planned 112 participants, observed no recurrence in either arm, and gave imprecise estimates. It does not establish that four weeks can replace standard therapy.",
+      "sources": [
+        {
+          "label": "Ghana shortened-treatment randomized trial, 2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42809592/"
+        }
+      ]
+    }
+  },
+  "Mycobacterium leprae": {
+    "efficacy": {
+      "summary": "Multidrug therapy provides durable control for most patients. A Brazilian randomized multibacillary trial compared six with twelve months of rifampicin, dapsone and clofazimine. Relapse was uncommon, giving limited precision for ruling out clinically important differences.",
+      "sources": [
+        {
+          "label": "Penna et al. 2017",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28704363/"
+        },
+        {
+          "label": "WHO leprosy guideline",
+          "url": "https://www.who.int/publications/i/item/9789290226383"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "A WHO surveillance network documented resistance-associated rpoB, folP1 and gyrA mutations in clinical samples. Rifampicin resistance has direct implications for regimen choice. Leprosy reactions during or after therapy require distinction from microbiological relapse.",
+      "sources": [
+        {
+          "label": "Cambau et al. 2018",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29496597/"
+        },
+        {
+          "label": "WHO resistance surveillance guide",
+          "url": "https://www.who.int/publications/i/item/9789290225492"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Ten-year post-trial follow-up adds evidence on late relapse after shorter therapy. WHO currently uses the same three drugs in both classifications, with six months for paucibacillary and twelve months for multibacillary disease. Suspected rifampicin resistance warrants molecular testing and a resistance-directed regimen.",
+      "sources": [
+        {
+          "label": "Ten-year post-trial follow-up, 2024",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC11078633/"
+        },
+        {
+          "label": "WHO leprosy guideline",
+          "url": "https://www.who.int/publications/i/item/9789290226383"
+        }
+      ]
+    }
+  },
+  "Mycobacterium tuberculosis": {
+    "efficacy": {
+      "summary": "Study 31/A5349 found a four-month rifapentine–moxifloxacin regimen noninferior to six-month standard therapy in eligible drug-susceptible pulmonary TB. The four-month rifapentine arm without moxifloxacin did not meet noninferiority.",
+      "sources": [
+        {
+          "label": "Dorman et al. 2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33951360/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Rifampicin, isoniazid and other resistance directly determine regimen selection. Molecular and, where appropriate, phenotypic susceptibility testing inform whether shorter susceptible-TB regimens or resistance-directed regimens apply. Repeat culture and susceptibility testing help evaluate persistent positivity.",
+      "sources": [
+        {
+          "label": "WHO consolidated TB treatment and care guideline",
+          "url": "https://www.who.int/publications/i/item/9789240125124"
+        },
+        {
+          "label": "ATS/CDC/ERS/IDSA treatment update, 2025",
+          "url": "https://doi.org/10.1164/rccm.202410-2096ST"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "SHINE supports a separate four-month regimen for eligible children with nonsevere, drug-susceptible TB. For selected rifampicin-resistant disease, TB-PRACTECAL and current guidance support six-month BPaLM when eligible, with regimen choice tied to fluoroquinolone susceptibility and prior exposure. EndTB separately found noninferiority for three nine-month all-oral regimens in rifampicin-resistant, fluoroquinolone-susceptible TB.",
+      "sources": [
+        {
+          "label": "Turkova et al., SHINE, 2022",
+          "url": "https://doi.org/10.1056/NEJMoa2104535"
+        },
+        {
+          "label": "Nyang'wa et al., TB-PRACTECAL, 2022",
+          "url": "https://doi.org/10.1056/NEJMoa2117166"
+        },
+        {
+          "label": "ATS/CDC/ERS/IDSA treatment update, 2025",
+          "url": "https://doi.org/10.1164/rccm.202410-2096ST"
+        },
+        {
+          "label": "EndTB randomized trial, 2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39879593/"
+        }
+      ]
+    }
+  },
+  "Actinomadura madurae": {
+    "efficacy": {
+      "summary": "A Mexican series of 47 cases supports prolonged combination therapy, often including trimethoprim–sulfamethoxazole and streptomycin, with dapsone or other agents used in some patients. It was retrospective, with substantial bone involvement and heterogeneous regimens.",
+      "sources": [
+        {
+          "label": "Bonifaz et al. 2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33959526/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Advanced bone disease can contribute to failure. A 2026 comparative isolate study found in vitro rifampicin resistance in all tested A. madurae isolates and variable amoxicillin–clavulanate susceptibility. The study does not establish how often acquired resistance explains failure on standard combinations.",
+      "sources": [
+        {
+          "label": "Bonifaz et al. 2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33959526/"
+        },
+        {
+          "label": "Comparative actinomycetoma susceptibility study, 2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42788689/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "A smaller series comparing two treatment approaches adds experience with ciprofloxacin-containing therapy after initial combination treatment. Selection bias and small sample size limit conclusions about superiority or a general switch in regimen.",
+      "sources": [
+        {
+          "label": "Bonifaz et al., 18-case comparison",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32643472/"
+        }
+      ]
+    }
+  },
+  "Nocardia brasiliensis": {
+    "efficacy": {
+      "summary": "Small observational series support trimethoprim–sulfamethoxazole-based therapy for actinomycetoma and amikacin-containing combinations for advanced or refractory cases. Series often include other organisms or uneven follow-up, limiting species-specific comparative estimates.",
+      "sources": [
+        {
+          "label": "Northeast Mexico actinomycetoma case series, 2020",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7059949/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "A 2026 comparison found in vitro rifampicin resistance in all tested N. brasiliensis isolates and variable amoxicillin–clavulanate susceptibility. With relapse or incomplete response, culture susceptibility and assessment of bone involvement, adherence and duration help interpret failure.",
+      "sources": [
+        {
+          "label": "Comparative actinomycetoma susceptibility study, 2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42788689/"
+        },
+        {
+          "label": "Northeast Mexico actinomycetoma case series, 2020",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7059949/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Published treatment series support tailoring combinations to severity and susceptibility. They do not resolve the comparative benefit of adding amikacin or the shortest effective duration for confirmed N. brasiliensis actinomycetoma. A 2026 review synthesized published treatment responses by causative organism.",
+      "sources": [
+        {
+          "label": "Northeast Mexico actinomycetoma case series, 2020",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7059949/"
+        },
+        {
+          "label": "Actinomycetoma treatment response review, 2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42743941/"
+        }
+      ]
+    }
+  },
+  "Chlamydia trachomatis": {
+    "efficacy": {
+      "summary": "The Cochrane review supports antibiotic treatment for active trachoma and shows that community azithromycin can lower ocular infection prevalence. Individual clinical signs can persist after microbiological clearance, and the evidence here concerns ocular trachoma.",
+      "sources": [
+        {
+          "label": "Evans et al., Cochrane review, 2019",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31554017/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "A study after repeated azithromycin distribution found no evidence of macrolide resistance in sampled ocular C. trachomatis. Persistent community transmission and selection of resistance in bystander bacteria are distinct outcomes and both require surveillance.",
+      "sources": [
+        {
+          "label": "Hong et al. 2009",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/19624926/"
+        },
+        {
+          "label": "Evans et al., Cochrane review, 2019",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31554017/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "In Ethiopia, the 2026 Stronger SAFE cluster trial found no additional reduction in ocular C. trachomatis prevalence from an enhanced package including double-dose azithromycin compared with standard SAFE after three years.",
+      "sources": [
+        {
+          "label": "Stronger SAFE trial, 2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41895312/"
+        }
+      ]
+    }
+  },
+  "Treponema pallidum": {
+    "efficacy": {
+      "summary": "In Papua New Guinean children with yaws, a randomized trial found single-dose azithromycin noninferior to intramuscular benzathine penicillin for clinical and serological cure. The study concerns yaws due to T. pallidum subsp. pertenue.",
+      "sources": [
+        {
+          "label": "Mitjà et al. 2012",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22240407/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Field follow-up documented treatment failures with 23S rRNA macrolide-resistance mutations and subsequent spread of resistant strains. These are clinically relevant resistance observations. Benzathine penicillin is used for suspected azithromycin failure under WHO guidance.",
+      "sources": [
+        {
+          "label": "Mitjà et al. 2018",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29428183/"
+        },
+        {
+          "label": "Genomic epidemiology study, 2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/35544222/"
+        },
+        {
+          "label": "WHO yaws guidance",
+          "url": "https://www.who.int/news-room/fact-sheets/detail/yaws"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Three rounds of community azithromycin reduced active and latent yaws more than one round plus targeted treatment in a cluster trial, while resistant cases still emerged. The result informs elimination strategy and surveillance alongside individual treatment decisions.",
+      "sources": [
+        {
+          "label": "John et al. 2022",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34986286/"
+        }
+      ]
+    }
+  },
+  "Burkholderia pseudomallei": {
+    "efficacy": {
+      "summary": "Ceftazidime roughly halved mortality compared with an older multidrug regimen in a randomized study of severe melioidosis. In the MERTH trial, trimethoprim–sulfamethoxazole alone was noninferior to adding doxycycline for oral eradication and was better tolerated.",
+      "sources": [
+        {
+          "label": "White et al. 1989",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/2570956/"
+        },
+        {
+          "label": "Chetchotisakd et al., MERTH, 2014",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24284287/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Acquired beta-lactam resistance during therapy is uncommon but documented in clinical isolates, including ceftazidime resistance associated with penA changes. Persistent cultures or relapse also warrant review of deep foci, source control and prior therapy.",
+      "sources": [
+        {
+          "label": "Melioidosis clinical review, 2018",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6456913/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "A trial in patients clinically well after 12 weeks of eradication therapy compared stopping with continuing to 20 weeks. Sparse recurrences limited the primary noninferiority comparison. The 2024 Darwin guidance individualizes intensive and eradication durations by focus and severity.",
+      "sources": [
+        {
+          "label": "Anunnatsiri et al. 2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32725199/"
+        },
+        {
+          "label": "Darwin treatment guideline, 2024",
+          "url": "https://researchers.cdu.edu.au/en/publications/the-2024-revised-darwin-melioidosis-treatment-guideline/"
+        }
+      ]
+    }
+  },
+  "Leptospira interrogans": {
+    "efficacy": {
+      "summary": "An older small trial found shorter illness with doxycycline in uncomplicated leptospirosis. In severe disease, a randomized Thai trial found similar clinical outcomes with ceftriaxone and penicillin G. Most evidence is at syndrome level.",
+      "sources": [
+        {
+          "label": "McClain et al. 1984",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/6712032/"
+        },
+        {
+          "label": "Panaphut et al. 2003",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/12802748/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "The clinical trials do not provide a reliable estimate of acquired antimicrobial resistance. Delayed presentation, organ injury and diagnostic uncertainty can all contribute to poor outcomes, so mortality and persistent symptoms alone are insufficient to infer resistance.",
+      "sources": [
+        {
+          "label": "Cochrane treatment review, 2024",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938876/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "The 2024 Cochrane review found very uncertain evidence for mortality benefit versus placebo or between antibiotic choices. The small heterogeneous studies do not settle comparative efficacy, while CDC guidance continues to recommend prompt empiric therapy when suspected.",
+      "sources": [
+        {
+          "label": "Cochrane treatment review, 2024",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10938876/"
+        },
+        {
+          "label": "CDC leptospirosis clinical overview",
+          "url": "https://www.cdc.gov/leptospirosis/hcp/clinical-overview/index.html"
+        }
+      ]
+    }
+  },
+  "Bacillus subtilis": {
+    "efficacy": {
+      "summary": "Published evidence for invasive B. subtilis treatment is mainly case-based. A report described recurrent, culture-confirmed septicemia following probiotic exposure in an immunocompromised patient. There is no comparative estimate for a first-line antibiotic.",
+      "sources": [
+        {
+          "label": "Oggioni et al. 1998",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9431982/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Susceptibility results and reliable species identification are especially important given sparse outcome data and possible contamination. Repeated isolation or matching a clinical isolate to an exposure can strengthen the case for true infection.",
+      "sources": [
+        {
+          "label": "Oggioni et al. 1998",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9431982/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "The available species-specific evidence supports reviewing probiotic exposure and selecting therapy and source control for the confirmed infection site. It does not support a general empiric regimen for every Bacillus isolate.",
+      "sources": [
+        {
+          "label": "Oggioni et al. 1998",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/9431982/"
+        }
+      ]
+    }
+  },
+  "Escherichia coli": {
+    "efficacy": {
+      "summary": "With Shiga toxin–producing E. coli (STEC), rehydration is central. A meta-analysis found increased odds of hemolytic uremic syndrome with antibiotic exposure when lower-quality studies were excluded. This evidence concerns STEC rather than invasive or non-STEC infections.",
+      "sources": [
+        {
+          "label": "Freedman et al. 2016",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26917812/"
+        },
+        {
+          "label": "CDC E. coli clinician guidance",
+          "url": "https://www.cdc.gov/ecoli/hcp/guidance/index.html"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "In invasive infection, ESBL production and other acquired resistance can change drug selection. In MERINO, piperacillin–tazobactam did not meet noninferiority to meropenem for ceftriaxone-resistant E. coli or Klebsiella bloodstream infection.",
+      "sources": [
+        {
+          "label": "Harris et al., MERINO, 2018",
+          "url": "https://jamanetwork.com/journals/jama/fullarticle/2702145"
+        },
+        {
+          "label": "IDSA Gram-negative resistance guidance, 2026",
+          "url": "https://www.idsociety.org/practice-guideline/amr-guidance/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Updated resistance guidance ties therapy to infection site, susceptibility and resistance phenotype. It distinguishes uncomplicated urinary infection from bloodstream or other invasive disease. For suspected STEC, the separate evidence for antibiotic-associated harm supports withholding antibiotics.",
+      "sources": [
+        {
+          "label": "IDSA Gram-negative resistance guidance, 2026",
+          "url": "https://www.idsociety.org/practice-guideline/amr-guidance/"
+        },
+        {
+          "label": "Freedman et al. 2016",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/26917812/"
+        }
+      ]
+    }
+  },
+  "Dengue virus": {
+    "efficacy": {
+      "summary": "A randomized Vietnam trial found that Ringer's lactate was a suitable initial resuscitation fluid for children with moderately severe dengue shock. It did not test routine IV fluids for uncomplicated dengue. Acetaminophen is used for symptom relief.",
+      "sources": [
+        {
+          "label": "Wills et al. 2005",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16135832/"
+        },
+        {
+          "label": "WHO arboviral clinical guideline, 2025",
+          "url": "https://www.who.int/publications/i/item/9789240111110"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "There is no standard targeted antiviral in dengue care, so routine antiviral-resistance testing has no current role. Persistent shock or organ dysfunction requires reassessment of fluid status, bleeding and other complications.",
+      "sources": [
+        {
+          "label": "WHO arboviral clinical guideline, 2025",
+          "url": "https://www.who.int/publications/i/item/9789240111110"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "In a randomized adult trial, prophylactic platelet transfusion did not prevent clinical bleeding in severe thrombocytopenia without persistent or severe bleeding and caused more adverse events. WHO's 2025 guidance addresses fluid choice and transfusion according to severity and bleeding. A 2026 early randomized antibody trial found preliminary signals for reduced viremia and faster fever clearance. Larger trials are needed to establish clinical benefit.",
+      "sources": [
+        {
+          "label": "Lye et al. 2017",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28283286/"
+        },
+        {
+          "label": "WHO arboviral clinical guideline, 2025",
+          "url": "https://www.who.int/publications/i/item/9789240111110"
+        },
+        {
+          "label": "Dengue monoclonal antibody trial, 2026",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC13507921/"
+        }
+      ]
+    }
+  },
+  "Chikungunya virus": {
+    "efficacy": {
+      "summary": "Acute treatment is symptomatic. A placebo-controlled chloroquine trial found no meaningful acute clinical or virological benefit. Persistent inflammatory arthritis is a distinct later syndrome with a separate treatment evidence base.",
+      "sources": [
+        {
+          "label": "de Lamballerie et al. 2008",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18620511/"
+        },
+        {
+          "label": "WHO arboviral clinical guideline, 2025",
+          "url": "https://www.who.int/publications/i/item/9789240111110"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "There is no established targeted antiviral for routine treatment. Persistent joint pain or arthritis after the acute illness is a clinical sequela and does not itself indicate antiviral resistance or ongoing viremia.",
+      "sources": [
+        {
+          "label": "WHO arboviral clinical guideline, 2025",
+          "url": "https://www.who.int/publications/i/item/9789240111110"
+        },
+        {
+          "label": "Ravindran and Alias 2017",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27699657/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "A small open trial favored a methotrexate-containing combination over hydroxychloroquine alone in chronic inflammatory arthritis. A later placebo-controlled trial found no significant incremental benefit from methotrexate when added to dexamethasone over eight weeks. Both studies concern persistent arthritis.",
+      "sources": [
+        {
+          "label": "Ravindran and Alias 2017",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27699657/"
+        },
+        {
+          "label": "Placebo-controlled methotrexate trial, 2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38173199/"
+        }
+      ]
+    }
+  },
+  "Rabies lyssavirus": {
+    "efficacy": {
+      "summary": "Wound care, vaccine and passive antibody after qualifying exposure are highly effective when administered promptly and correctly. Published failures are rare. Once clinical rabies develops, post-exposure prophylaxis does not reverse established encephalitis.",
+      "sources": [
+        {
+          "label": "Whitehouse et al. 2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36535276/"
+        },
+        {
+          "label": "CDC post-exposure prophylaxis guidance",
+          "url": "https://www.cdc.gov/rabies/hcp/clinical-care/post-exposure-prophylaxis.html"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "A systematic review found that many fatal breakthroughs involved problems with prophylaxis or high-risk exposures, including bites to the head or neck. Breakthroughs alone do not establish viral resistance to vaccine-induced or passive antibodies.",
+      "sources": [
+        {
+          "label": "Whitehouse et al. 2023",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/36535276/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "A phase 4 randomized active-controlled study supports a rabies monoclonal antibody product with vaccine as a passive-immunization option for category III exposures in its studied setting. Product authorization and local guidelines determine when to use it.",
+      "sources": [
+        {
+          "label": "Phase 4 rabies monoclonal antibody study, 2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40783290/"
+        },
+        {
+          "label": "CDC post-exposure prophylaxis guidance",
+          "url": "https://www.cdc.gov/rabies/hcp/clinical-care/post-exposure-prophylaxis.html"
+        }
+      ]
+    }
+  },
+  "Yellow fever virus": {
+    "efficacy": {
+      "summary": "Supportive care remains the standard. A 2025 Colombian consensus focuses on recognition and organ support in severe yellow fever. Comparative evidence for treatment effects on mortality is sparse.",
+      "sources": [
+        {
+          "label": "Colombian severe yellow fever consensus, 2025",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC12197880/"
+        },
+        {
+          "label": "WHO arboviral clinical guideline, 2025",
+          "url": "https://www.who.int/publications/i/item/9789240111110"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "There is no established antiviral regimen against which to define routine clinical resistance. Failure to recover reflects severe disease and organ injury. Investigational virological response data do not define a clinical resistance threshold.",
+      "sources": [
+        {
+          "label": "WHO arboviral clinical guideline, 2025",
+          "url": "https://www.who.int/publications/i/item/9789240111110"
+        },
+        {
+          "label": "Sofosbuvir outbreak cohort, 2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38933737/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "An observational Brazilian outbreak cohort studied off-label sofosbuvir and reported viral-load findings. The small, nonrandomized study cannot establish survival benefit. WHO's 2025 guidance addresses candidate therapies in research settings.",
+      "sources": [
+        {
+          "label": "Sofosbuvir outbreak cohort, 2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38933737/"
+        },
+        {
+          "label": "WHO arboviral clinical guideline, 2025",
+          "url": "https://www.ncbi.nlm.nih.gov/books/NBK616311/"
+        }
+      ]
+    }
+  }
+}
