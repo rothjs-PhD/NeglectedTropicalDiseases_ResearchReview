@@ -55,9 +55,10 @@ def E(s):
     return escape(str(s), quote=True)
 
 reviewed = set(references_map)
-observations = len(methods)
+demonstrated = [r for r in methods if r["assessment"] == "Demonstrated in cited study"]
+observations = len(demonstrated)
 domain_counts = Counter(r["panel"] for r in taxa)
-cap_counts = Counter(r["capability"] for r in methods)
+cap_counts = Counter(r["capability"] for r in demonstrated)
 max_count = max((cap_counts.get(n, 0) for n, _ in cap_labels), default=1)
 max_count = max(max_count, 1)
 
@@ -72,14 +73,15 @@ bars = "".join(
 taxa_table = []
 for r in taxa:
     name = r["taxon"]
-    short = sum(bool(methods_map[(name, cap)]) for cap, _ in cap_labels)
+    short = 0
     notes = len(references_map.get(name, []))
     status = "Partially curated" if notes else "Not assessed"
     cells = []
     for cap, _ in cap_labels:
         m = methods_map[(name, cap)]
-        if m:
-            first = m[0]
+        first = next((row for row in m if row["assessment"] == "Demonstrated in cited study"), None)
+        if first:
+            short += 1
             doi = first["doi"]
             cells.append(
                 f'<td data-grade="1" class="heatcell proven">'
@@ -88,6 +90,9 @@ for r in taxa:
                 f'<span class="cell-dot" aria-hidden="true"></span><span class="sr-only">Demonstrated — {E(doi)}</span>'
                 '</a></td>'
             )
+        elif m:
+            note = " ".join(row["evidence_note"] for row in m)
+            cells.append(f'<td class="heatcell unassessed" title="{E(note)}">Reviewed</td>')
         else:
             cells.append('<td class="heatcell unassessed" data-grade="0"><span aria-label="Not assessed">—</span></td>')
     taxa_table.append(

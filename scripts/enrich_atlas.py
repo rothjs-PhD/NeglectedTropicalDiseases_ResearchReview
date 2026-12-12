@@ -36,8 +36,9 @@ assert all(r["taxon"] in names for r in capabilities + references)
 doi_by_taxon = {(r["taxon"], r["doi"]) for r in references}
 assert all((r["taxon"], r["doi"]) in doi_by_taxon for r in capabilities), \
     "Every supported capability must reference a catalogued primary study"
-assert all(r["assessment"] == "Demonstrated in cited study" for r in capabilities), \
-    "Do not infer negative evidence from absent studies"
+assert {r["assessment"] for r in capabilities} <= {
+    "Demonstrated in cited study", "Reviewed; direct evidence unverified"
+}, "Invalid capability assessment"
 
 CAPABILITIES = (
     "Targeted editing",
@@ -120,7 +121,9 @@ for r in sorted(taxa, key=lambda a: a["taxon"].casefold()):
                 f'target="_blank" rel="noopener noreferrer" title="{escape(e["evidence_note"], quote=True)}">'
                 f'{escape(e["doi"])}</a>' for e in matches
             )
-            h.append(f'<td><strong>Demonstrated</strong><div class="note">{links}</div></td>')
+            status = ("Demonstrated" if any(e["assessment"] == "Demonstrated in cited study" for e in matches)
+                      else "Reviewed · direct evidence unverified")
+            h.append(f'<td><strong>{status}</strong><div class="note">{links}</div></td>')
         else:
             h.append('<td class="not-assessed">Not assessed</td>')
     h.append('</tr>')

@@ -31,3 +31,11 @@ Leishmania braziliensis,RNAi or CRISPRi,Demonstrated in cited study,10.3390/gene
 Leishmania braziliensis,Stable transgenesis / transformation,Demonstrated in cited study,10.3390/genes14010093,"Targeted knockdowns yield survival, growth and morphological phenotypes in a focused study."
 Leishmania guyanensis,RNAi or CRISPRi,Demonstrated in cited study,10.1371/journal.ppat.1001161,Direct functional RNAi evidence supports comparison with RNAi-deficient Leishmania lineages.
 Ancylostoma ceylanicum,Stable transgenesis / transformation,Demonstrated in cited study,10.1038/s41467-026-73447-9,Germline transmission reported in a species-specific proof of concept.
+Leishmania donovani,Targeted editing,Demonstrated in cited study,10.1371/journal.ppat.1010364,A focused study individually targeted 92 surface or secreted protein genes. The perturbation was DNA editing.
+Leishmania donovani,Stable transgenesis / transformation,Demonstrated in cited study,10.1016/s0166-6851(00)00270-x,Stable genomic integration of a luciferase reporter was demonstrated in L. donovani.
+Leishmania donovani,RNAi or CRISPRi,Reviewed; direct evidence unverified,10.1371/journal.ppat.1001161,Comparative evidence indicates loss of canonical native RNAi in L. donovani. Parasite CRISPRi in this species remains unverified.
+Leishmania donovani,RNAi or CRISPRi,Reviewed; direct evidence unverified,10.1007/s11010-011-1007-y,Transient antisense knockdown has been demonstrated in L. donovani.
+Leishmania donovani,RNAi or CRISPRi,Reviewed; direct evidence unverified,10.1016/j.ijpddr.2025.100629,The Cas13b paper reports RNA-targeted knockdown in the related species L. infantum.
+Leishmania donovani,Pooled screening,Demonstrated in cited study,10.1021/acsinfecdis.8b00226,"A pooled, barcoded genomic cosmid library was screened for drug-target deconvolution."
+Leishmania donovani,Genome-scale screening,Demonstrated in cited study,10.1021/acsinfecdis.8b00226,Gain-of-function screen with 99% gene representation. Genome-scale CRISPR loss-of-function screening was not verified in this audit.
+Leishmania donovani,Host infection model,Demonstrated in cited study,10.1371/journal.pntd.0005924,Longitudinal imaging and organ burden measurements are documented in rodent models of L. donovani infection.
