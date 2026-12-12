@@ -44,6 +44,8 @@ taxa = [r for r in rows("ntd_taxa.csv") if r["include"].lower() == "yes"]
 papers = rows("ntd_references.csv")
 methods = rows("ntd_capability_evidence.csv")
 coverage = rows("ntd_evidence_coverage.csv")
+reviewed_capabilities = {r["taxon"] for r in coverage
+                         if r["review_status"] == "All capability categories reviewed"}
 related_notes = defaultdict(list)
 for note in rows("ntd_related_taxa.csv"):
     related_notes[note["profile"]].append(note)
@@ -55,6 +57,7 @@ assert all(note["source_url"].startswith("https://") and note["summary"].strip()
            for notes in related_notes.values() for note in notes)
 assert all(r["taxon"] in taxon_index for r in papers + methods)
 assert {r["capability"] for r in methods}.issubset({c[0] for c in CATEGORIES})
+assert {r["assessment"] for r in methods} <= {"Demonstrated in cited study", "Reviewed; direct evidence unverified"}
 for r in methods:
     assert any(p["taxon"] == r["taxon"] and p["doi"].casefold() == r["doi"].casefold() for p in papers)
 
@@ -173,8 +176,21 @@ def evidence_section(name):
         if not e:
             cells.append(f'<div class="cap"><strong>{E(short)}</strong><small>Not yet assessed</small></div>')
         else:
-            links = ''.join(f'<a class="doi" href="https://doi.org/{E(row["doi"])}" target="_blank" rel="noopener noreferrer">Supporting DOI: {E(row["doi"])}</a>' for row in e)
-            cells.append(f'<div class="cap yes"><strong>{E(short)}</strong><small>Demonstrated in catalogued study</small>{links}</div>')
+            proven = any(row["assessment"] == "Demonstrated in cited study" for row in e)
+            status = "Demonstrated in catalogued study" if proven else "Reviewed · direct evidence unverified"
+            links = []
+            for row in e:
+                if name in reviewed_capabilities:
+                    links.append(f'<small>{E(row["evidence_note"])}</small>')
+                label = ("Supporting DOI" if row["assessment"] == "Demonstrated in cited study"
+                         else "Review evidence DOI")
+                links.append(
+                    f'<a class="doi" href="https://doi.org/{E(row["doi"])}" '
+                    f'target="_blank" rel="noopener noreferrer">{label}: {E(row["doi"])}</a>'
+                )
+            css_class = "cap yes" if proven else "cap"
+            cells.append(f'<div class="{css_class}"><strong>{E(short)}</strong><small>{status}</small>'
+                         + "".join(links) + '</div>')
     return '<div class="cap-list">' + ''.join(cells) + '</div>'
 
 def papers_section(items):
@@ -287,14 +303,18 @@ cap_rows = []
 for name in sorted(taxon_index, key=str.casefold):
     r = taxon_index[name]
     checks = []
+    n = 0
     for cat, _ in CATEGORIES:
         evidence = [x for x in method_by.get(name, []) if x["capability"] == cat]
-        if evidence:
-            doi = evidence[0]["doi"]
-            checks.append(f'<td class="method yes"><a href="https://doi.org/{E(doi)}" title="{E(evidence[0]["evidence_note"])}" target="_blank" rel="noopener noreferrer">✓<span class="sr-only">Demonstrated</span></a></td>')
+        proven = next((x for x in evidence if x["assessment"] == "Demonstrated in cited study"), None)
+        if proven:
+            n += 1
+            checks.append(f'<td class="method yes"><a href="https://doi.org/{E(proven["doi"])}" title="{E(proven["evidence_note"])}" target="_blank" rel="noopener noreferrer">✓<span class="sr-only">Demonstrated</span></a></td>')
+        elif evidence:
+            note = " ".join(row["evidence_note"] for row in evidence)
+            checks.append(f'<td class="method reviewed evidence-missing" title="{E(note)}">Reviewed</td>')
         else:
             checks.append('<td class="method unknown" title="Not assessed">—</td>')
-    n = sum(bool([x for x in method_by.get(name, []) if x["capability"] == cat]) for cat, _ in CATEGORIES)
     cap_rows.append(f'<tr data-name="{E(name.casefold())}" data-group="{E(r["panel"])}" data-papers="{len(paper_by.get(name,[]))}" data-score="{n}">'
                     f'<th><a href="{profile_href(name,True)}"><em>{E(name)}</em></a><small>{E(r["disease"])}</small></th>'
                     f'<td>{E(r["panel"])}</td>{"".join(checks)}'
