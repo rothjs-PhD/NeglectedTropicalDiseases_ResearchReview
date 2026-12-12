@@ -91,6 +91,7 @@ for r in pipeline:
     pipeline_by[r["taxon"]].append(r)
 
 structures_by_molecule = defaultdict(list)
+published_structures = {}
 structure_keys = set()
 for row in readcsv("ntd_compound_structures.csv"):
     key = (row["molecule"], row["component"])
@@ -103,6 +104,10 @@ for row in readcsv("ntd_compound_structures.csv"):
         if not row["structure_source_url"].startswith("https://"):
             raise ValueError(f"Verified compound structure needs an HTTPS source: {key}")
         structures_by_molecule[row["molecule"]].append(row)
+    elif row["verification_status"] == "published_depiction":
+        if row["component"] or not row["structure_source_url"].startswith("https://"):
+            raise ValueError(f"Published compound depiction needs a whole-molecule HTTPS source: {key}")
+        published_structures[row["molecule"]] = row
 
 css="""
 /* All phylogeny labels visible at default fit; no nested scrollbar. */
@@ -291,6 +296,12 @@ def chemical_card(record):
         structures = [{"pubchem_cid": record["pubchem_cid"], "component": "",
                        "chemical_form": "", "structure_source_url": "", "source_locator": ""}]
     if not structures:
+        published = published_structures.get(record["molecule"])
+        if published:
+            return ('<div class="molecule-structure">'
+                    f'<a href="{E(published["structure_source_url"])}" target="_blank" rel="noopener noreferrer">'
+                    f'{E(published["source_locator"])}</a>'
+                    '<small>Published depiction. PubChem CID pending.</small></div>')
         return ('<div class="molecule-structure"><small>Public chemical structure not '
                 'yet independently verified for this development code.</small></div>')
     depictions = []
