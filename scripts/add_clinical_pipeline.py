@@ -55,7 +55,12 @@ assert all(r["taxon"] in names for r in clinical+pipeline)
 assert len({r["taxon"] for r in clinical})==len(clinical)
 assert all(r["stage"] in STAGES+["Phase II"] for r in pipeline)
 assert all(r["source_url"].startswith("https://") for r in pipeline)
-assert all(r["therapeutic_source_url"].startswith("https://") for r in clinical)
+assert all(r["review_status"] == "Reference" or r["therapeutic_source_url"] for r in clinical)
+assert all(
+    not url or url.startswith("https://")
+    for r in clinical
+    for url in (r["therapeutic_source_url"], r.get("additional_therapeutic_source_url"))
+)
 assert all(r["program_type"] in ("Investigational","Established treatment","Research lead","Historical trial") for r in pipeline)
 clinical_by={r["taxon"]:r for r in clinical}
 pipeline_by=defaultdict(list)
@@ -159,12 +164,20 @@ def panels(name):
     """Treatment guidance only; diagnostic information is intentionally omitted."""
     item = clinical_by.get(name)
     if item:
+        sources = [
+            f'<a href="{E(url)}" target="_blank" rel="noopener noreferrer">{label}</a>'
+            for url, label in (
+                (item["therapeutic_source_url"], "Treatment guidance and source"),
+                (item.get("additional_therapeutic_source_url"), "Additional treatment source"),
+            )
+            if url
+        ]
+        source_links = '<p class="source">' + ' · '.join(sources) + '</p>' if sources else ""
         care = (
             f'<p>{E(item["first_line_therapy"])}</p>'
             f'<div class="pipeline-scope">{E(item["clinical_notes"])}</div>'
-            f'<p class="source"><a href="{E(item["therapeutic_source_url"])}" '
-            'target="_blank" rel="noopener noreferrer">Treatment guidance and source</a></p>'
-            f'<p class="review-date">Reviewed in atlas: {E(item["reviewed_on"])}</p>'
+            + source_links
+            + f'<p class="review-date">Reviewed in atlas: {E(item["reviewed_on"])}</p>'
         )
     else:
         care = ('<p class="clinical-empty">Not yet curated for this organism. '
