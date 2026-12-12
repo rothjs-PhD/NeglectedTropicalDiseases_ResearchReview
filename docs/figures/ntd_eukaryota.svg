@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1405" width="1600" height="1405" role="img" aria-label="Eukaryotic pathogens and reference species">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 1711" width="1600" height="1711" role="img" aria-label="Eukaryotic pathogens and reference species">
 <rect width="100%" height="100%" fill="white" />
 <text x="44" y="45" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="bold" fill="#1b1b1b">Eukaryotic pathogens and reference species</text>
 <text x="44" y="73" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#666">Solid circle: WHO NTD   Open circle: comparison   Triangle: proposed / outside WHO NTD</text>
@@ -11,223 +11,268 @@
 </a><text x="1060" y="130" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Amoebiasis</text>
 <line x1="270" y1="159" x2="364" y2="159" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="159" r="5.5" fill="#222" />
-<a href="../organisms/leishmania-donovani.html" class="organism-tip" aria-label="Research profile: Leishmania donovani"><title>Open Leishmania donovani research profile</title><text x="391" y="164" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Leishmania donovani</text>
+<a href="../organisms/leishmania-braziliensis.html" class="organism-tip" aria-label="Research profile: Leishmania braziliensis"><title>Open Leishmania braziliensis research profile</title><text x="391" y="164" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Leishmania braziliensis</text>
 </a><text x="1060" y="164" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Leishmaniasis</text>
 <line x1="270" y1="193" x2="364" y2="193" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="193" r="5.5" fill="#222" />
-<a href="../organisms/leishmania-infantum.html" class="organism-tip" aria-label="Research profile: Leishmania infantum"><title>Open Leishmania infantum research profile</title><text x="391" y="198" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Leishmania infantum</text>
+<a href="../organisms/leishmania-donovani.html" class="organism-tip" aria-label="Research profile: Leishmania donovani"><title>Open Leishmania donovani research profile</title><text x="391" y="198" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Leishmania donovani</text>
 </a><text x="1060" y="198" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Leishmaniasis</text>
 <line x1="270" y1="227" x2="364" y2="227" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="227" r="5.5" fill="#222" />
-<a href="../organisms/leishmania-major.html" class="organism-tip" aria-label="Research profile: Leishmania major"><title>Open Leishmania major research profile</title><text x="391" y="232" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Leishmania major</text>
+<a href="../organisms/leishmania-guyanensis.html" class="organism-tip" aria-label="Research profile: Leishmania guyanensis"><title>Open Leishmania guyanensis research profile</title><text x="391" y="232" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Leishmania guyanensis</text>
 </a><text x="1060" y="232" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Leishmaniasis</text>
 <line x1="270" y1="261" x2="364" y2="261" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="261" r="5.5" fill="#222" />
-<a href="../organisms/trypanosoma-brucei.html" class="organism-tip" aria-label="Research profile: Trypanosoma brucei"><title>Open Trypanosoma brucei research profile</title><text x="391" y="266" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Trypanosoma brucei</text>
-</a><text x="1060" y="266" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Human African trypanosomiasis</text>
+<a href="../organisms/leishmania-infantum.html" class="organism-tip" aria-label="Research profile: Leishmania infantum"><title>Open Leishmania infantum research profile</title><text x="391" y="266" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Leishmania infantum</text>
+</a><text x="1060" y="266" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Leishmaniasis</text>
 <line x1="270" y1="295" x2="364" y2="295" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="295" r="5.5" fill="#222" />
-<a href="../organisms/trypanosoma-cruzi.html" class="organism-tip" aria-label="Research profile: Trypanosoma cruzi"><title>Open Trypanosoma cruzi research profile</title><text x="391" y="300" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Trypanosoma cruzi</text>
-</a><text x="1060" y="300" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Chagas disease</text>
+<a href="../organisms/leishmania-major.html" class="organism-tip" aria-label="Research profile: Leishmania major"><title>Open Leishmania major research profile</title><text x="391" y="300" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Leishmania major</text>
+</a><text x="1060" y="300" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Leishmaniasis</text>
 <line x1="270" y1="329" x2="364" y2="329" stroke="#777" stroke-width="1.3" />
-<path d="M375 323 L381 334 L369 334 Z" fill="white" stroke="#777" stroke-width="1.5" />
-<a href="../organisms/giardia-duodenalis.html" class="organism-tip" aria-label="Research profile: Giardia duodenalis"><title>Open Giardia duodenalis research profile</title><text x="391" y="334" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Giardia duodenalis</text>
-</a><text x="1060" y="334" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Giardiasis</text>
+<circle cx="375" cy="329" r="5.5" fill="#222" />
+<a href="../organisms/leishmania-mexicana.html" class="organism-tip" aria-label="Research profile: Leishmania mexicana"><title>Open Leishmania mexicana research profile</title><text x="391" y="334" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Leishmania mexicana</text>
+</a><text x="1060" y="334" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Leishmaniasis</text>
 <line x1="270" y1="363" x2="364" y2="363" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="363" r="5.5" fill="#222" />
-<a href="../organisms/sarcoptes-scabiei.html" class="organism-tip" aria-label="Research profile: Sarcoptes scabiei"><title>Open Sarcoptes scabiei research profile</title><text x="391" y="368" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Sarcoptes scabiei</text>
-</a><text x="1060" y="368" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Scabies</text>
+<a href="../organisms/leishmania-panamensis.html" class="organism-tip" aria-label="Research profile: Leishmania panamensis"><title>Open Leishmania panamensis research profile</title><text x="391" y="368" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Leishmania panamensis</text>
+</a><text x="1060" y="368" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Leishmaniasis</text>
 <line x1="270" y1="397" x2="364" y2="397" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="397" r="5.5" fill="#222" />
-<a href="../organisms/tunga-penetrans.html" class="organism-tip" aria-label="Research profile: Tunga penetrans"><title>Open Tunga penetrans research profile</title><text x="391" y="402" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Tunga penetrans</text>
-</a><text x="1060" y="402" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Tungiasis</text>
+<a href="../organisms/leishmania-tropica.html" class="organism-tip" aria-label="Research profile: Leishmania tropica"><title>Open Leishmania tropica research profile</title><text x="391" y="402" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Leishmania tropica</text>
+</a><text x="1060" y="402" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Leishmaniasis</text>
 <line x1="270" y1="431" x2="364" y2="431" stroke="#777" stroke-width="1.3" />
-<circle cx="375" cy="431" r="5.5" fill="white" stroke="#999" stroke-width="1.5" />
-<a href="../organisms/homo-sapiens.html" class="organism-tip" aria-label="Research profile: Homo sapiens"><title>Open Homo sapiens research profile</title><text x="391" y="436" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Homo sapiens</text>
-</a><text x="1060" y="436" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Human host reference</text>
+<circle cx="375" cy="431" r="5.5" fill="#222" />
+<a href="../organisms/trypanosoma-brucei.html" class="organism-tip" aria-label="Research profile: Trypanosoma brucei"><title>Open Trypanosoma brucei research profile</title><text x="391" y="436" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Trypanosoma brucei</text>
+</a><text x="1060" y="436" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Human African trypanosomiasis</text>
 <line x1="270" y1="465" x2="364" y2="465" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="465" r="5.5" fill="#222" />
-<a href="../organisms/naja-naja.html" class="organism-tip" aria-label="Research profile: Naja naja"><title>Open Naja naja research profile</title><text x="391" y="470" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Naja naja</text>
-</a><text x="1060" y="470" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Snakebite envenoming</text>
+<a href="../organisms/trypanosoma-cruzi.html" class="organism-tip" aria-label="Research profile: Trypanosoma cruzi"><title>Open Trypanosoma cruzi research profile</title><text x="391" y="470" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Trypanosoma cruzi</text>
+</a><text x="1060" y="470" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Chagas disease</text>
 <line x1="270" y1="499" x2="364" y2="499" stroke="#777" stroke-width="1.3" />
-<circle cx="375" cy="499" r="5.5" fill="#222" />
-<a href="../organisms/ascaris-lumbricoides.html" class="organism-tip" aria-label="Research profile: Ascaris lumbricoides"><title>Open Ascaris lumbricoides research profile</title><text x="391" y="504" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Ascaris lumbricoides</text>
-</a><text x="1060" y="504" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Soil-transmitted helminthiases</text>
+<path d="M375 493 L381 504 L369 504 Z" fill="white" stroke="#777" stroke-width="1.5" />
+<a href="../organisms/giardia-duodenalis.html" class="organism-tip" aria-label="Research profile: Giardia duodenalis"><title>Open Giardia duodenalis research profile</title><text x="391" y="504" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Giardia duodenalis</text>
+</a><text x="1060" y="504" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Giardiasis</text>
 <line x1="270" y1="533" x2="364" y2="533" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="533" r="5.5" fill="#222" />
-<a href="../organisms/brugia-malayi.html" class="organism-tip" aria-label="Research profile: Brugia malayi"><title>Open Brugia malayi research profile</title><text x="391" y="538" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Brugia malayi</text>
-</a><text x="1060" y="538" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Lymphatic filariasis</text>
+<a href="../organisms/sarcoptes-scabiei.html" class="organism-tip" aria-label="Research profile: Sarcoptes scabiei"><title>Open Sarcoptes scabiei research profile</title><text x="391" y="538" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Sarcoptes scabiei</text>
+</a><text x="1060" y="538" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Scabies</text>
 <line x1="270" y1="567" x2="364" y2="567" stroke="#777" stroke-width="1.3" />
-<circle cx="375" cy="567" r="5.5" fill="white" stroke="#999" stroke-width="1.5" />
-<a href="../organisms/caenorhabditis-elegans.html" class="organism-tip" aria-label="Research profile: Caenorhabditis elegans"><title>Open Caenorhabditis elegans research profile</title><text x="391" y="572" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Caenorhabditis elegans</text>
-</a><text x="1060" y="572" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Roundworm reference</text>
+<circle cx="375" cy="567" r="5.5" fill="#222" />
+<a href="../organisms/tunga-penetrans.html" class="organism-tip" aria-label="Research profile: Tunga penetrans"><title>Open Tunga penetrans research profile</title><text x="391" y="572" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Tunga penetrans</text>
+</a><text x="1060" y="572" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Tungiasis</text>
 <line x1="270" y1="601" x2="364" y2="601" stroke="#777" stroke-width="1.3" />
-<circle cx="375" cy="601" r="5.5" fill="#222" />
-<a href="../organisms/dracunculus-medinensis.html" class="organism-tip" aria-label="Research profile: Dracunculus medinensis"><title>Open Dracunculus medinensis research profile</title><text x="391" y="606" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Dracunculus medinensis</text>
-</a><text x="1060" y="606" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Dracunculiasis</text>
+<circle cx="375" cy="601" r="5.5" fill="white" stroke="#999" stroke-width="1.5" />
+<a href="../organisms/homo-sapiens.html" class="organism-tip" aria-label="Research profile: Homo sapiens"><title>Open Homo sapiens research profile</title><text x="391" y="606" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Homo sapiens</text>
+</a><text x="1060" y="606" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Human host reference</text>
 <line x1="270" y1="635" x2="364" y2="635" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="635" r="5.5" fill="#222" />
-<a href="../organisms/necator-americanus.html" class="organism-tip" aria-label="Research profile: Necator americanus"><title>Open Necator americanus research profile</title><text x="391" y="640" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Necator americanus</text>
-</a><text x="1060" y="640" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Soil-transmitted helminthiases</text>
+<a href="../organisms/naja-naja.html" class="organism-tip" aria-label="Research profile: Naja naja"><title>Open Naja naja research profile</title><text x="391" y="640" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Naja naja</text>
+</a><text x="1060" y="640" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Snakebite envenoming</text>
 <line x1="270" y1="669" x2="364" y2="669" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="669" r="5.5" fill="#222" />
-<a href="../organisms/onchocerca-volvulus.html" class="organism-tip" aria-label="Research profile: Onchocerca volvulus"><title>Open Onchocerca volvulus research profile</title><text x="391" y="674" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Onchocerca volvulus</text>
-</a><text x="1060" y="674" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Onchocerciasis</text>
+<a href="../organisms/ancylostoma-ceylanicum.html" class="organism-tip" aria-label="Research profile: Ancylostoma ceylanicum"><title>Open Ancylostoma ceylanicum research profile</title><text x="391" y="674" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Ancylostoma ceylanicum</text>
+</a><text x="1060" y="674" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Soil-transmitted helminthiases</text>
 <line x1="270" y1="703" x2="364" y2="703" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="703" r="5.5" fill="#222" />
-<a href="../organisms/strongyloides-stercoralis.html" class="organism-tip" aria-label="Research profile: Strongyloides stercoralis"><title>Open Strongyloides stercoralis research profile</title><text x="391" y="708" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Strongyloides stercoralis</text>
+<a href="../organisms/ascaris-lumbricoides.html" class="organism-tip" aria-label="Research profile: Ascaris lumbricoides"><title>Open Ascaris lumbricoides research profile</title><text x="391" y="708" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Ascaris lumbricoides</text>
 </a><text x="1060" y="708" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Soil-transmitted helminthiases</text>
 <line x1="270" y1="737" x2="364" y2="737" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="737" r="5.5" fill="#222" />
-<a href="../organisms/trichuris-trichiura.html" class="organism-tip" aria-label="Research profile: Trichuris trichiura"><title>Open Trichuris trichiura research profile</title><text x="391" y="742" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Trichuris trichiura</text>
-</a><text x="1060" y="742" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Soil-transmitted helminthiases</text>
+<a href="../organisms/brugia-malayi.html" class="organism-tip" aria-label="Research profile: Brugia malayi"><title>Open Brugia malayi research profile</title><text x="391" y="742" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Brugia malayi</text>
+</a><text x="1060" y="742" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Lymphatic filariasis</text>
 <line x1="270" y1="771" x2="364" y2="771" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="771" r="5.5" fill="#222" />
-<a href="../organisms/wuchereria-bancrofti.html" class="organism-tip" aria-label="Research profile: Wuchereria bancrofti"><title>Open Wuchereria bancrofti research profile</title><text x="391" y="776" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Wuchereria bancrofti</text>
+<a href="../organisms/brugia-timori.html" class="organism-tip" aria-label="Research profile: Brugia timori"><title>Open Brugia timori research profile</title><text x="391" y="776" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Brugia timori</text>
 </a><text x="1060" y="776" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Lymphatic filariasis</text>
 <line x1="270" y1="805" x2="364" y2="805" stroke="#777" stroke-width="1.3" />
-<circle cx="375" cy="805" r="5.5" fill="#222" />
-<a href="../organisms/echinococcus-granulosus.html" class="organism-tip" aria-label="Research profile: Echinococcus granulosus"><title>Open Echinococcus granulosus research profile</title><text x="391" y="810" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Echinococcus granulosus</text>
-</a><text x="1060" y="810" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Echinococcosis</text>
+<circle cx="375" cy="805" r="5.5" fill="white" stroke="#999" stroke-width="1.5" />
+<a href="../organisms/caenorhabditis-elegans.html" class="organism-tip" aria-label="Research profile: Caenorhabditis elegans"><title>Open Caenorhabditis elegans research profile</title><text x="391" y="810" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Caenorhabditis elegans</text>
+</a><text x="1060" y="810" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Roundworm reference</text>
 <line x1="270" y1="839" x2="364" y2="839" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="839" r="5.5" fill="#222" />
-<a href="../organisms/echinococcus-multilocularis.html" class="organism-tip" aria-label="Research profile: Echinococcus multilocularis"><title>Open Echinococcus multilocularis research profile</title><text x="391" y="844" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Echinococcus multilocularis</text>
-</a><text x="1060" y="844" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Echinococcosis</text>
+<a href="../organisms/dracunculus-medinensis.html" class="organism-tip" aria-label="Research profile: Dracunculus medinensis"><title>Open Dracunculus medinensis research profile</title><text x="391" y="844" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Dracunculus medinensis</text>
+</a><text x="1060" y="844" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Dracunculiasis</text>
 <line x1="270" y1="873" x2="364" y2="873" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="873" r="5.5" fill="#222" />
-<a href="../organisms/taenia-solium.html" class="organism-tip" aria-label="Research profile: Taenia solium"><title>Open Taenia solium research profile</title><text x="391" y="878" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Taenia solium</text>
-</a><text x="1060" y="878" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Taeniasis / cysticercosis</text>
+<a href="../organisms/necator-americanus.html" class="organism-tip" aria-label="Research profile: Necator americanus"><title>Open Necator americanus research profile</title><text x="391" y="878" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Necator americanus</text>
+</a><text x="1060" y="878" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Soil-transmitted helminthiases</text>
 <line x1="270" y1="907" x2="364" y2="907" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="907" r="5.5" fill="#222" />
-<a href="../organisms/clonorchis-sinensis.html" class="organism-tip" aria-label="Research profile: Clonorchis sinensis"><title>Open Clonorchis sinensis research profile</title><text x="391" y="912" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Clonorchis sinensis</text>
-</a><text x="1060" y="912" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Foodborne trematodiases</text>
+<a href="../organisms/onchocerca-volvulus.html" class="organism-tip" aria-label="Research profile: Onchocerca volvulus"><title>Open Onchocerca volvulus research profile</title><text x="391" y="912" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Onchocerca volvulus</text>
+</a><text x="1060" y="912" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Onchocerciasis</text>
 <line x1="270" y1="941" x2="364" y2="941" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="941" r="5.5" fill="#222" />
-<a href="../organisms/fasciola-hepatica.html" class="organism-tip" aria-label="Research profile: Fasciola hepatica"><title>Open Fasciola hepatica research profile</title><text x="391" y="946" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Fasciola hepatica</text>
-</a><text x="1060" y="946" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Foodborne trematodiases</text>
+<a href="../organisms/strongyloides-stercoralis.html" class="organism-tip" aria-label="Research profile: Strongyloides stercoralis"><title>Open Strongyloides stercoralis research profile</title><text x="391" y="946" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Strongyloides stercoralis</text>
+</a><text x="1060" y="946" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Soil-transmitted helminthiases</text>
 <line x1="270" y1="975" x2="364" y2="975" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="975" r="5.5" fill="#222" />
-<a href="../organisms/schistosoma-haematobium.html" class="organism-tip" aria-label="Research profile: Schistosoma haematobium"><title>Open Schistosoma haematobium research profile</title><text x="391" y="980" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Schistosoma haematobium</text>
-</a><text x="1060" y="980" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Schistosomiasis</text>
+<a href="../organisms/trichuris-trichiura.html" class="organism-tip" aria-label="Research profile: Trichuris trichiura"><title>Open Trichuris trichiura research profile</title><text x="391" y="980" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Trichuris trichiura</text>
+</a><text x="1060" y="980" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Soil-transmitted helminthiases</text>
 <line x1="270" y1="1009" x2="364" y2="1009" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="1009" r="5.5" fill="#222" />
-<a href="../organisms/schistosoma-mansoni.html" class="organism-tip" aria-label="Research profile: Schistosoma mansoni"><title>Open Schistosoma mansoni research profile</title><text x="391" y="1014" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Schistosoma mansoni</text>
-</a><text x="1060" y="1014" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Schistosomiasis</text>
+<a href="../organisms/wuchereria-bancrofti.html" class="organism-tip" aria-label="Research profile: Wuchereria bancrofti"><title>Open Wuchereria bancrofti research profile</title><text x="391" y="1014" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Wuchereria bancrofti</text>
+</a><text x="1060" y="1014" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Lymphatic filariasis</text>
 <line x1="270" y1="1043" x2="364" y2="1043" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="1043" r="5.5" fill="#222" />
-<a href="../organisms/fonsecaea-pedrosoi.html" class="organism-tip" aria-label="Research profile: Fonsecaea pedrosoi"><title>Open Fonsecaea pedrosoi research profile</title><text x="391" y="1048" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Fonsecaea pedrosoi</text>
-</a><text x="1060" y="1048" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Chromoblastomycosis</text>
+<a href="../organisms/echinococcus-granulosus.html" class="organism-tip" aria-label="Research profile: Echinococcus granulosus"><title>Open Echinococcus granulosus research profile</title><text x="391" y="1048" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Echinococcus granulosus</text>
+</a><text x="1060" y="1048" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Echinococcosis</text>
 <line x1="270" y1="1077" x2="364" y2="1077" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="1077" r="5.5" fill="#222" />
-<a href="../organisms/madurella-mycetomatis.html" class="organism-tip" aria-label="Research profile: Madurella mycetomatis"><title>Open Madurella mycetomatis research profile</title><text x="391" y="1082" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Madurella mycetomatis</text>
-</a><text x="1060" y="1082" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Eumycetoma</text>
+<a href="../organisms/echinococcus-multilocularis.html" class="organism-tip" aria-label="Research profile: Echinococcus multilocularis"><title>Open Echinococcus multilocularis research profile</title><text x="391" y="1082" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Echinococcus multilocularis</text>
+</a><text x="1060" y="1082" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Echinococcosis</text>
 <line x1="270" y1="1111" x2="364" y2="1111" stroke="#777" stroke-width="1.3" />
-<circle cx="375" cy="1111" r="5.5" fill="white" stroke="#999" stroke-width="1.5" />
-<a href="../organisms/saccharomyces-cerevisiae.html" class="organism-tip" aria-label="Research profile: Saccharomyces cerevisiae"><title>Open Saccharomyces cerevisiae research profile</title><text x="391" y="1116" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Saccharomyces cerevisiae</text>
-</a><text x="1060" y="1116" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Yeast reference</text>
+<circle cx="375" cy="1111" r="5.5" fill="#222" />
+<a href="../organisms/taenia-solium.html" class="organism-tip" aria-label="Research profile: Taenia solium"><title>Open Taenia solium research profile</title><text x="391" y="1116" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Taenia solium</text>
+</a><text x="1060" y="1116" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Taeniasis / cysticercosis</text>
 <line x1="270" y1="1145" x2="364" y2="1145" stroke="#777" stroke-width="1.3" />
 <circle cx="375" cy="1145" r="5.5" fill="#222" />
-<a href="../organisms/sporothrix-schenckii.html" class="organism-tip" aria-label="Research profile: Sporothrix schenckii"><title>Open Sporothrix schenckii research profile</title><text x="391" y="1150" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Sporothrix schenckii</text>
-</a><text x="1060" y="1150" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Sporotrichosis / deep mycoses</text>
+<a href="../organisms/clonorchis-sinensis.html" class="organism-tip" aria-label="Research profile: Clonorchis sinensis"><title>Open Clonorchis sinensis research profile</title><text x="391" y="1150" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Clonorchis sinensis</text>
+</a><text x="1060" y="1150" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Foodborne trematodiases</text>
 <line x1="270" y1="1179" x2="364" y2="1179" stroke="#777" stroke-width="1.3" />
-<path d="M375 1173 L381 1184 L369 1184 Z" fill="white" stroke="#777" stroke-width="1.5" />
-<a href="../organisms/cryptosporidium-hominis.html" class="organism-tip" aria-label="Research profile: Cryptosporidium hominis"><title>Open Cryptosporidium hominis research profile</title><text x="391" y="1184" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Cryptosporidium hominis</text>
-</a><text x="1060" y="1184" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Cryptosporidiosis</text>
+<circle cx="375" cy="1179" r="5.5" fill="#222" />
+<a href="../organisms/fasciola-hepatica.html" class="organism-tip" aria-label="Research profile: Fasciola hepatica"><title>Open Fasciola hepatica research profile</title><text x="391" y="1184" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Fasciola hepatica</text>
+</a><text x="1060" y="1184" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Foodborne trematodiases</text>
 <line x1="270" y1="1213" x2="364" y2="1213" stroke="#777" stroke-width="1.3" />
-<path d="M375 1207 L381 1218 L369 1218 Z" fill="white" stroke="#777" stroke-width="1.5" />
-<a href="../organisms/cryptosporidium-parvum.html" class="organism-tip" aria-label="Research profile: Cryptosporidium parvum"><title>Open Cryptosporidium parvum research profile</title><text x="391" y="1218" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Cryptosporidium parvum</text>
-</a><text x="1060" y="1218" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Cryptosporidiosis</text>
+<circle cx="375" cy="1213" r="5.5" fill="#222" />
+<a href="../organisms/schistosoma-haematobium.html" class="organism-tip" aria-label="Research profile: Schistosoma haematobium"><title>Open Schistosoma haematobium research profile</title><text x="391" y="1218" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Schistosoma haematobium</text>
+</a><text x="1060" y="1218" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Schistosomiasis</text>
 <line x1="270" y1="1247" x2="364" y2="1247" stroke="#777" stroke-width="1.3" />
-<circle cx="375" cy="1247" r="5.5" fill="white" stroke="#999" stroke-width="1.5" />
-<a href="../organisms/plasmodium-falciparum.html" class="organism-tip" aria-label="Research profile: Plasmodium falciparum"><title>Open Plasmodium falciparum research profile</title><text x="391" y="1252" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Plasmodium falciparum</text>
-</a><text x="1060" y="1252" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Malaria</text>
+<circle cx="375" cy="1247" r="5.5" fill="#222" />
+<a href="../organisms/schistosoma-japonicum.html" class="organism-tip" aria-label="Research profile: Schistosoma japonicum"><title>Open Schistosoma japonicum research profile</title><text x="391" y="1252" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Schistosoma japonicum</text>
+</a><text x="1060" y="1252" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Schistosomiasis</text>
 <line x1="270" y1="1281" x2="364" y2="1281" stroke="#777" stroke-width="1.3" />
-<circle cx="375" cy="1281" r="5.5" fill="white" stroke="#999" stroke-width="1.5" />
-<a href="../organisms/toxoplasma-gondii.html" class="organism-tip" aria-label="Research profile: Toxoplasma gondii"><title>Open Toxoplasma gondii research profile</title><text x="391" y="1286" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Toxoplasma gondii</text>
-</a><text x="1060" y="1286" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Toxoplasmosis</text>
+<circle cx="375" cy="1281" r="5.5" fill="#222" />
+<a href="../organisms/schistosoma-mansoni.html" class="organism-tip" aria-label="Research profile: Schistosoma mansoni"><title>Open Schistosoma mansoni research profile</title><text x="391" y="1286" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Schistosoma mansoni</text>
+</a><text x="1060" y="1286" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Schistosomiasis</text>
+<line x1="270" y1="1315" x2="364" y2="1315" stroke="#777" stroke-width="1.3" />
+<circle cx="375" cy="1315" r="5.5" fill="#222" />
+<a href="../organisms/schistosoma-mekongi.html" class="organism-tip" aria-label="Research profile: Schistosoma mekongi"><title>Open Schistosoma mekongi research profile</title><text x="391" y="1320" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Schistosoma mekongi</text>
+</a><text x="1060" y="1320" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Schistosomiasis</text>
+<line x1="270" y1="1349" x2="364" y2="1349" stroke="#777" stroke-width="1.3" />
+<circle cx="375" cy="1349" r="5.5" fill="#222" />
+<a href="../organisms/fonsecaea-pedrosoi.html" class="organism-tip" aria-label="Research profile: Fonsecaea pedrosoi"><title>Open Fonsecaea pedrosoi research profile</title><text x="391" y="1354" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Fonsecaea pedrosoi</text>
+</a><text x="1060" y="1354" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Chromoblastomycosis</text>
+<line x1="270" y1="1383" x2="364" y2="1383" stroke="#777" stroke-width="1.3" />
+<circle cx="375" cy="1383" r="5.5" fill="#222" />
+<a href="../organisms/madurella-mycetomatis.html" class="organism-tip" aria-label="Research profile: Madurella mycetomatis"><title>Open Madurella mycetomatis research profile</title><text x="391" y="1388" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Madurella mycetomatis</text>
+</a><text x="1060" y="1388" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Eumycetoma</text>
+<line x1="270" y1="1417" x2="364" y2="1417" stroke="#777" stroke-width="1.3" />
+<circle cx="375" cy="1417" r="5.5" fill="white" stroke="#999" stroke-width="1.5" />
+<a href="../organisms/saccharomyces-cerevisiae.html" class="organism-tip" aria-label="Research profile: Saccharomyces cerevisiae"><title>Open Saccharomyces cerevisiae research profile</title><text x="391" y="1422" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Saccharomyces cerevisiae</text>
+</a><text x="1060" y="1422" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Yeast reference</text>
+<line x1="270" y1="1451" x2="364" y2="1451" stroke="#777" stroke-width="1.3" />
+<circle cx="375" cy="1451" r="5.5" fill="#222" />
+<a href="../organisms/sporothrix-schenckii.html" class="organism-tip" aria-label="Research profile: Sporothrix schenckii"><title>Open Sporothrix schenckii research profile</title><text x="391" y="1456" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Sporothrix schenckii</text>
+</a><text x="1060" y="1456" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Sporotrichosis / deep mycoses</text>
+<line x1="270" y1="1485" x2="364" y2="1485" stroke="#777" stroke-width="1.3" />
+<path d="M375 1479 L381 1490 L369 1490 Z" fill="white" stroke="#777" stroke-width="1.5" />
+<a href="../organisms/cryptosporidium-hominis.html" class="organism-tip" aria-label="Research profile: Cryptosporidium hominis"><title>Open Cryptosporidium hominis research profile</title><text x="391" y="1490" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Cryptosporidium hominis</text>
+</a><text x="1060" y="1490" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Cryptosporidiosis</text>
+<line x1="270" y1="1519" x2="364" y2="1519" stroke="#777" stroke-width="1.3" />
+<path d="M375 1513 L381 1524 L369 1524 Z" fill="white" stroke="#777" stroke-width="1.5" />
+<a href="../organisms/cryptosporidium-parvum.html" class="organism-tip" aria-label="Research profile: Cryptosporidium parvum"><title>Open Cryptosporidium parvum research profile</title><text x="391" y="1524" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Cryptosporidium parvum</text>
+</a><text x="1060" y="1524" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Cryptosporidiosis</text>
+<line x1="270" y1="1553" x2="364" y2="1553" stroke="#777" stroke-width="1.3" />
+<circle cx="375" cy="1553" r="5.5" fill="white" stroke="#999" stroke-width="1.5" />
+<a href="../organisms/plasmodium-falciparum.html" class="organism-tip" aria-label="Research profile: Plasmodium falciparum"><title>Open Plasmodium falciparum research profile</title><text x="391" y="1558" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Plasmodium falciparum</text>
+</a><text x="1060" y="1558" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Malaria</text>
+<line x1="270" y1="1587" x2="364" y2="1587" stroke="#777" stroke-width="1.3" />
+<circle cx="375" cy="1587" r="5.5" fill="white" stroke="#999" stroke-width="1.5" />
+<a href="../organisms/toxoplasma-gondii.html" class="organism-tip" aria-label="Research profile: Toxoplasma gondii"><title>Open Toxoplasma gondii research profile</title><text x="391" y="1592" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Toxoplasma gondii</text>
+</a><text x="1060" y="1592" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Toxoplasmosis</text>
 <path d="M180 125.0 H210 V125 M210 125 V125" fill="none" stroke="#666" stroke-width="1.3" />
 <text x="220" y="121.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Archamoebae</text>
 <line x1="210" y1="125" x2="270" y2="125" stroke="#777" stroke-width="1.3" />
 <path d="M54 125.0 H125 V125.0 M125 125.0 V125.0" fill="none" stroke="#444" stroke-width="1.7" />
 <text x="63" y="117.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1b1b1b">Amoebozoa</text>
 <line x1="125" y1="125.0" x2="180" y2="125.0" stroke="#666" stroke-width="1.3" />
-<path d="M180 227.0 H210 V159 M210 159 V295" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="223.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Kinetoplastida</text>
+<path d="M180 312.0 H210 V159 M210 159 V465" fill="none" stroke="#666" stroke-width="1.3" />
+<text x="220" y="308.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Kinetoplastida</text>
 <line x1="210" y1="159" x2="270" y2="159" stroke="#777" stroke-width="1.3" />
 <line x1="210" y1="193" x2="270" y2="193" stroke="#777" stroke-width="1.3" />
 <line x1="210" y1="227" x2="270" y2="227" stroke="#777" stroke-width="1.3" />
 <line x1="210" y1="261" x2="270" y2="261" stroke="#777" stroke-width="1.3" />
 <line x1="210" y1="295" x2="270" y2="295" stroke="#777" stroke-width="1.3" />
-<path d="M54 227.0 H125 V227.0 M125 227.0 V227.0" fill="none" stroke="#444" stroke-width="1.7" />
-<text x="63" y="219.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1b1b1b">Discoba / Euglenozoa</text>
-<line x1="125" y1="227.0" x2="180" y2="227.0" stroke="#666" stroke-width="1.3" />
-<path d="M180 329.0 H210 V329 M210 329 V329" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="325.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Diplomonadida</text>
 <line x1="210" y1="329" x2="270" y2="329" stroke="#777" stroke-width="1.3" />
-<path d="M54 329.0 H125 V329.0 M125 329.0 V329.0" fill="none" stroke="#444" stroke-width="1.7" />
-<text x="63" y="321.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1b1b1b">Metamonada</text>
-<line x1="125" y1="329.0" x2="180" y2="329.0" stroke="#666" stroke-width="1.3" />
-<path d="M180 363.0 H210 V363 M210 363 V363" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="359.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Arthropoda / Acari</text>
 <line x1="210" y1="363" x2="270" y2="363" stroke="#777" stroke-width="1.3" />
-<path d="M180 397.0 H210 V397 M210 397 V397" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="393.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Arthropoda / Insecta</text>
 <line x1="210" y1="397" x2="270" y2="397" stroke="#777" stroke-width="1.3" />
-<path d="M180 431.0 H210 V431 M210 431 V431" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="427.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Chordata / Mammalia</text>
 <line x1="210" y1="431" x2="270" y2="431" stroke="#777" stroke-width="1.3" />
-<path d="M180 465.0 H210 V465 M210 465 V465" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="461.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Chordata / Reptilia</text>
 <line x1="210" y1="465" x2="270" y2="465" stroke="#777" stroke-width="1.3" />
-<path d="M180 635.0 H210 V499 M210 499 V771" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="631.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Nematoda</text>
+<path d="M54 312.0 H125 V312.0 M125 312.0 V312.0" fill="none" stroke="#444" stroke-width="1.7" />
+<text x="63" y="304.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1b1b1b">Discoba / Euglenozoa</text>
+<line x1="125" y1="312.0" x2="180" y2="312.0" stroke="#666" stroke-width="1.3" />
+<path d="M180 499.0 H210 V499 M210 499 V499" fill="none" stroke="#666" stroke-width="1.3" />
+<text x="220" y="495.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Diplomonadida</text>
 <line x1="210" y1="499" x2="270" y2="499" stroke="#777" stroke-width="1.3" />
+<path d="M54 499.0 H125 V499.0 M125 499.0 V499.0" fill="none" stroke="#444" stroke-width="1.7" />
+<text x="63" y="491.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1b1b1b">Metamonada</text>
+<line x1="125" y1="499.0" x2="180" y2="499.0" stroke="#666" stroke-width="1.3" />
+<path d="M180 533.0 H210 V533 M210 533 V533" fill="none" stroke="#666" stroke-width="1.3" />
+<text x="220" y="529.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Arthropoda / Acari</text>
 <line x1="210" y1="533" x2="270" y2="533" stroke="#777" stroke-width="1.3" />
+<path d="M180 567.0 H210 V567 M210 567 V567" fill="none" stroke="#666" stroke-width="1.3" />
+<text x="220" y="563.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Arthropoda / Insecta</text>
 <line x1="210" y1="567" x2="270" y2="567" stroke="#777" stroke-width="1.3" />
+<path d="M180 601.0 H210 V601 M210 601 V601" fill="none" stroke="#666" stroke-width="1.3" />
+<text x="220" y="597.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Chordata / Mammalia</text>
 <line x1="210" y1="601" x2="270" y2="601" stroke="#777" stroke-width="1.3" />
+<path d="M180 635.0 H210 V635 M210 635 V635" fill="none" stroke="#666" stroke-width="1.3" />
+<text x="220" y="631.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Chordata / Reptilia</text>
 <line x1="210" y1="635" x2="270" y2="635" stroke="#777" stroke-width="1.3" />
+<path d="M180 839.0 H210 V669 M210 669 V1009" fill="none" stroke="#666" stroke-width="1.3" />
+<text x="220" y="835.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Nematoda</text>
 <line x1="210" y1="669" x2="270" y2="669" stroke="#777" stroke-width="1.3" />
 <line x1="210" y1="703" x2="270" y2="703" stroke="#777" stroke-width="1.3" />
 <line x1="210" y1="737" x2="270" y2="737" stroke="#777" stroke-width="1.3" />
 <line x1="210" y1="771" x2="270" y2="771" stroke="#777" stroke-width="1.3" />
-<path d="M180 839.0 H210 V805 M210 805 V873" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="835.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Platyhelminthes / Cestoda</text>
 <line x1="210" y1="805" x2="270" y2="805" stroke="#777" stroke-width="1.3" />
 <line x1="210" y1="839" x2="270" y2="839" stroke="#777" stroke-width="1.3" />
 <line x1="210" y1="873" x2="270" y2="873" stroke="#777" stroke-width="1.3" />
-<path d="M180 958.0 H210 V907 M210 907 V1009" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="954.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Platyhelminthes / Trematoda</text>
 <line x1="210" y1="907" x2="270" y2="907" stroke="#777" stroke-width="1.3" />
 <line x1="210" y1="941" x2="270" y2="941" stroke="#777" stroke-width="1.3" />
 <line x1="210" y1="975" x2="270" y2="975" stroke="#777" stroke-width="1.3" />
 <line x1="210" y1="1009" x2="270" y2="1009" stroke="#777" stroke-width="1.3" />
-<path d="M54 660.5 H125 V363.0 M125 363.0 V958.0" fill="none" stroke="#444" stroke-width="1.7" />
-<text x="63" y="652.5" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1b1b1b">Opisthokonta / Animalia</text>
-<line x1="125" y1="363.0" x2="180" y2="363.0" stroke="#666" stroke-width="1.3" />
-<line x1="125" y1="397.0" x2="180" y2="397.0" stroke="#666" stroke-width="1.3" />
-<line x1="125" y1="431.0" x2="180" y2="431.0" stroke="#666" stroke-width="1.3" />
-<line x1="125" y1="465.0" x2="180" y2="465.0" stroke="#666" stroke-width="1.3" />
-<line x1="125" y1="635.0" x2="180" y2="635.0" stroke="#666" stroke-width="1.3" />
-<line x1="125" y1="839.0" x2="180" y2="839.0" stroke="#666" stroke-width="1.3" />
-<line x1="125" y1="958.0" x2="180" y2="958.0" stroke="#666" stroke-width="1.3" />
-<path d="M180 1094.0 H210 V1043 M210 1043 V1145" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="1090.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Ascomycota</text>
+<path d="M180 1077.0 H210 V1043 M210 1043 V1111" fill="none" stroke="#666" stroke-width="1.3" />
+<text x="220" y="1073.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Platyhelminthes / Cestoda</text>
 <line x1="210" y1="1043" x2="270" y2="1043" stroke="#777" stroke-width="1.3" />
 <line x1="210" y1="1077" x2="270" y2="1077" stroke="#777" stroke-width="1.3" />
 <line x1="210" y1="1111" x2="270" y2="1111" stroke="#777" stroke-width="1.3" />
+<path d="M180 1230.0 H210 V1145 M210 1145 V1315" fill="none" stroke="#666" stroke-width="1.3" />
+<text x="220" y="1226.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Platyhelminthes / Trematoda</text>
 <line x1="210" y1="1145" x2="270" y2="1145" stroke="#777" stroke-width="1.3" />
-<path d="M54 1094.0 H125 V1094.0 M125 1094.0 V1094.0" fill="none" stroke="#444" stroke-width="1.7" />
-<text x="63" y="1086.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1b1b1b">Opisthokonta / Fungi</text>
-<line x1="125" y1="1094.0" x2="180" y2="1094.0" stroke="#666" stroke-width="1.3" />
-<path d="M180 1230.0 H210 V1179 M210 1179 V1281" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="1226.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Apicomplexa</text>
 <line x1="210" y1="1179" x2="270" y2="1179" stroke="#777" stroke-width="1.3" />
 <line x1="210" y1="1213" x2="270" y2="1213" stroke="#777" stroke-width="1.3" />
 <line x1="210" y1="1247" x2="270" y2="1247" stroke="#777" stroke-width="1.3" />
 <line x1="210" y1="1281" x2="270" y2="1281" stroke="#777" stroke-width="1.3" />
-<path d="M54 1230.0 H125 V1230.0 M125 1230.0 V1230.0" fill="none" stroke="#444" stroke-width="1.7" />
-<text x="63" y="1222.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1b1b1b">SAR / Alveolata</text>
+<line x1="210" y1="1315" x2="270" y2="1315" stroke="#777" stroke-width="1.3" />
+<path d="M54 881.5 H125 V533.0 M125 533.0 V1230.0" fill="none" stroke="#444" stroke-width="1.7" />
+<text x="63" y="873.5" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1b1b1b">Opisthokonta / Animalia</text>
+<line x1="125" y1="533.0" x2="180" y2="533.0" stroke="#666" stroke-width="1.3" />
+<line x1="125" y1="567.0" x2="180" y2="567.0" stroke="#666" stroke-width="1.3" />
+<line x1="125" y1="601.0" x2="180" y2="601.0" stroke="#666" stroke-width="1.3" />
+<line x1="125" y1="635.0" x2="180" y2="635.0" stroke="#666" stroke-width="1.3" />
+<line x1="125" y1="839.0" x2="180" y2="839.0" stroke="#666" stroke-width="1.3" />
+<line x1="125" y1="1077.0" x2="180" y2="1077.0" stroke="#666" stroke-width="1.3" />
 <line x1="125" y1="1230.0" x2="180" y2="1230.0" stroke="#666" stroke-width="1.3" />
-<line x1="35" y1="1343" x2="1550" y2="1343" stroke="#d4d4d4" />
-<text x="44" y="1370" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#666">Curated taxonomy overview • topology represents labels and containment, not genetic distance or divergence time.</text>
+<path d="M180 1400.0 H210 V1349 M210 1349 V1451" fill="none" stroke="#666" stroke-width="1.3" />
+<text x="220" y="1396.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Ascomycota</text>
+<line x1="210" y1="1349" x2="270" y2="1349" stroke="#777" stroke-width="1.3" />
+<line x1="210" y1="1383" x2="270" y2="1383" stroke="#777" stroke-width="1.3" />
+<line x1="210" y1="1417" x2="270" y2="1417" stroke="#777" stroke-width="1.3" />
+<line x1="210" y1="1451" x2="270" y2="1451" stroke="#777" stroke-width="1.3" />
+<path d="M54 1400.0 H125 V1400.0 M125 1400.0 V1400.0" fill="none" stroke="#444" stroke-width="1.7" />
+<text x="63" y="1392.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1b1b1b">Opisthokonta / Fungi</text>
+<line x1="125" y1="1400.0" x2="180" y2="1400.0" stroke="#666" stroke-width="1.3" />
+<path d="M180 1536.0 H210 V1485 M210 1485 V1587" fill="none" stroke="#666" stroke-width="1.3" />
+<text x="220" y="1532.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Apicomplexa</text>
+<line x1="210" y1="1485" x2="270" y2="1485" stroke="#777" stroke-width="1.3" />
+<line x1="210" y1="1519" x2="270" y2="1519" stroke="#777" stroke-width="1.3" />
+<line x1="210" y1="1553" x2="270" y2="1553" stroke="#777" stroke-width="1.3" />
+<line x1="210" y1="1587" x2="270" y2="1587" stroke="#777" stroke-width="1.3" />
+<path d="M54 1536.0 H125 V1536.0 M125 1536.0 V1536.0" fill="none" stroke="#444" stroke-width="1.7" />
+<text x="63" y="1528.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1b1b1b">SAR / Alveolata</text>
+<line x1="125" y1="1536.0" x2="180" y2="1536.0" stroke="#666" stroke-width="1.3" />
+<line x1="35" y1="1649" x2="1550" y2="1649" stroke="#d4d4d4" />
+<text x="44" y="1676" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#666">Curated taxonomy overview • topology represents labels and containment, not genetic distance or divergence time.</text>
 </svg>

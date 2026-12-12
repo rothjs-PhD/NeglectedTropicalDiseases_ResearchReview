@@ -48,5 +48,14 @@
   "Dengue virus": "../organisms/dengue-virus.html",
   "Chikungunya virus": "../organisms/chikungunya-virus.html",
   "Rabies lyssavirus": "../organisms/rabies-lyssavirus.html",
-  "Yellow fever virus": "../organisms/yellow-fever-virus.html"
+  "Yellow fever virus": "../organisms/yellow-fever-virus.html",
+  "Schistosoma japonicum": "../organisms/schistosoma-japonicum.html",
+  "Ancylostoma ceylanicum": "../organisms/ancylostoma-ceylanicum.html",
+  "Leishmania mexicana": "../organisms/leishmania-mexicana.html",
+  "Leishmania panamensis": "../organisms/leishmania-panamensis.html",
+  "Leishmania braziliensis": "../organisms/leishmania-braziliensis.html",
+  "Brugia timori": "../organisms/brugia-timori.html",
+  "Schistosoma mekongi": "../organisms/schistosoma-mekongi.html",
+  "Leishmania guyanensis": "../organisms/leishmania-guyanensis.html",
+  "Leishmania tropica": "../organisms/leishmania-tropica.html"
 }
