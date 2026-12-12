@@ -24,7 +24,7 @@ references = csv_rows("ntd_references.csv")
 methods = csv_rows("ntd_capability_evidence.csv")
 coverage = csv_rows("ntd_evidence_coverage.csv")
 by_taxon = {r["taxon"]: r for r in taxa}
-assert len(by_taxon) == len(taxa) == len(coverage) == 50
+assert len(by_taxon) == len(taxa) == len(coverage)
 assert {r["taxon"] for r in coverage} == set(by_taxon)
 methods_map = defaultdict(list)
 for r in methods:

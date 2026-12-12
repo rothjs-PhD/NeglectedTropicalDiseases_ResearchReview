@@ -1806,5 +1806,358 @@
         }
       ]
     }
+  },
+  "Schistosoma japonicum": {
+    "efficacy": {
+      "summary": "The Philippines arm of a multicountry randomized study enrolled patients with S. japonicum. The pooled study found no significant efficacy advantage for 60 over 40 mg/kg single-dose treatment and more early adverse effects with the higher dose. CDC individual guidance uses a divided regimen.",
+      "sources": [
+        {
+          "label": "Olliaro et al. 2011",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21695161/"
+        },
+        {
+          "label": "CDC clinical care",
+          "url": "https://www.cdc.gov/schistosomiasis/hcp/treatment/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "A Chinese field investigation found preserved praziquantel efficacy after extensive use, including clearance after retreatment. Persistent eggs can reflect sampling, immature infection or subsequent exposure. The Sj.TRPM channel expression study provides species-specific target evidence but does not establish a clinical resistance marker.",
+      "sources": [
+        {
+          "label": "Chinese field susceptibility study, 2010",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/20810006/"
+        },
+        {
+          "label": "Sj.TRPM expression study, 2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38061487/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Local endemic-program outcomes and CDC individual guidance should be read in their respective settings. A 2025 parasite RNAi screen identified candidate vulnerabilities, and a 2026 single-cell and spatial study refined stage-specific biology. These are target-discovery resources and precede drug efficacy studies.",
+      "sources": [
+        {
+          "label": "CDC clinical care",
+          "url": "https://www.cdc.gov/schistosomiasis/hcp/treatment/"
+        },
+        {
+          "label": "RNAi functional screen, 2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40153463/"
+        },
+        {
+          "label": "Single-cell and spatial atlas, 2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/42435768/"
+        }
+      ]
+    }
+  },
+  "Ancylostoma ceylanicum": {
+    "efficacy": {
+      "summary": "A Cambodian field study reported 52.6% PCR-defined cure and 98.7% geometric mean egg reduction after single-dose albendazole in the small A. ceylanicum subgroup (19 infections). The study identified markedly different overall hookworm cure estimates by microscopy and PCR.",
+      "sources": [
+        {
+          "label": "Colella et al. 2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34590062/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Post-treatment PCR positivity and low cure are clinical signals with multiple causes. The Cambodian study did not establish a resistance mechanism. Resistance documented in canine A. caninum cannot be assigned to A. ceylanicum.",
+      "sources": [
+        {
+          "label": "Colella et al. 2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/34590062/"
+        },
+        {
+          "label": "CDC parasite identification",
+          "url": "https://www.cdc.gov/dpdx/hookworm/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Species-resolved studies can test whether alternative regimens improve cure. A 2026 study measured emodepside activity against A. ceylanicum in vitro. Human hookworm trials of emodepside require species-resolved results before they can establish clinical efficacy for this organism.",
+      "sources": [
+        {
+          "label": "Comparative emodepside assays, 2026",
+          "url": "https://doi.org/10.1128/aac.00825-26"
+        },
+        {
+          "label": "Human hookworm phase 2a trial, 2023",
+          "url": "https://doi.org/10.1056/NEJMoa2212825"
+        }
+      ]
+    }
+  },
+  "Leishmania mexicana": {
+    "efficacy": {
+      "summary": "Clinical evidence is smaller and more heterogeneous than the experimental literature. A placebo-controlled miltefosine study included L. mexicana among cases from Guatemala, but the country estimate also included L. braziliensis. That rate cannot be assigned to L. mexicana.",
+      "sources": [
+        {
+          "label": "Soto et al. clinical trial",
+          "url": "https://doi.org/10.1086/383321"
+        },
+        {
+          "label": "PAHO guideline, 2022",
+          "url": "https://www.who.int/publications/i/item/9789275125038"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Clinical persistence in diffuse cutaneous disease and parasite fitness in an experimental screen answer different questions. The reviewed clinical trials did not validate a resistance breakpoint for L. mexicana treatment selection.",
+      "sources": [
+        {
+          "label": "ASTMH/IDSA clinical guideline",
+          "url": "https://www.idsociety.org/practice-guideline/leishmaniasis/"
+        },
+        {
+          "label": "PAHO guideline, 2022",
+          "url": "https://www.who.int/publications/i/item/9789275125038"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Syndrome and lesion features determine whether local management is appropriate. Published kinome and transporter screens help prioritize future targets and provide testable intracellular phenotypes. They do not establish comparative clinical efficacy of current drugs.",
+      "sources": [
+        {
+          "label": "PAHO guideline, 2022",
+          "url": "https://www.who.int/publications/i/item/9789275125038"
+        },
+        {
+          "label": "Baker et al. kinome screen, 2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33623024/"
+        },
+        {
+          "label": "TransLeish, 2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39747086/"
+        }
+      ]
+    }
+  },
+  "Leishmania panamensis": {
+    "efficacy": {
+      "summary": "An open randomized Colombian pediatric study found miltefosine noninferior to meglumine antimoniate. L. panamensis and L. guyanensis predominated, so the aggregate estimate is not an exclusive L. panamensis effect size.",
+      "sources": [
+        {
+          "label": "Rubiano et al. 2012",
+          "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC3266136/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "A Colombian study of 91 patients and clinical isolates found that natural antimonial resistance was associated with treatment failure. A separate small paired-isolate study found reduced miltefosine susceptibility in an L. panamensis isolate recovered at failure. Neither design estimates population-wide prevalence of resistance.",
+      "sources": [
+        {
+          "label": "Natural antimonial resistance and clinical outcomes, 2024",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/38709850/"
+        },
+        {
+          "label": "Paired miltefosine susceptibility study, 2014",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24145529/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "A phase 3 Panama trial in predominantly L. panamensis cutaneous disease reported 79% index-lesion cure with topical paromomycin plus gentamicin and 78% with paromomycin alone. Applicability depends on the formulation, disease extent and follow-up for mucosal disease.",
+      "sources": [
+        {
+          "label": "Sosa et al. phase 3 topical trial",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31048871/"
+        },
+        {
+          "label": "PAHO guideline, 2022",
+          "url": "https://www.who.int/publications/i/item/9789275125038"
+        }
+      ]
+    }
+  },
+  "Leishmania braziliensis": {
+    "efficacy": {
+      "summary": "A randomized Bahia study reported 75% six-month cutaneous cure with miltefosine versus 53.3% with meglumine antimoniate. Geographic variation and lesion syndrome limit extrapolation of that estimate.",
+      "sources": [
+        {
+          "label": "Machado et al. 2010",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21200420/"
+        },
+        {
+          "label": "PAHO guideline, 2022",
+          "url": "https://www.who.int/publications/i/item/9789275125038"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Pretreatment clinical isolates from atypical lesions have exhibited reduced antimony susceptibility. Paired isolates from a small Viannia study also document loss of miltefosine susceptibility in selected failures. Clinical relapse can reflect several parasite, host and drug-exposure factors.",
+      "sources": [
+        {
+          "label": "Clinical antimony susceptibility study",
+          "url": "https://www.scielo.br/j/mioc/a/FxykJBN5NDfKncSFbKCDw7r/?lang=en"
+        },
+        {
+          "label": "Paired miltefosine susceptibility study, 2014",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/24145529/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "A 2026 randomized study of New World mucosal disease reported 24-month cure of 50% with meglumine antimoniate, 45% with liposomal amphotericin B and 57% with miltefosine. The trial did not detect a significant advantage for miltefosine. Outcomes were poorer with retreatment, and late relapses reinforce prolonged follow-up.",
+      "sources": [
+        {
+          "label": "New World mucosal randomized trial, 2026",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41818822/"
+        },
+        {
+          "label": "Brazil cutaneous randomized trial, 2010",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21200420/"
+        }
+      ]
+    }
+  },
+  "Brugia timori": {
+    "efficacy": {
+      "summary": "In a randomized Sumba Island study, microfilariae remained detectable at 12 months in 1 of 27 participants (4%) given ivermectin, diethylcarbamazine and albendazole, versus 10 of 25 (40%) given diethylcarbamazine and albendazole.",
+      "sources": [
+        {
+          "label": "Supali et al. 2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33780481/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Persistent microfilaremia after dual therapy indicates incomplete clearance at the measured time point. The trial did not establish acquired drug resistance or demonstrate that parasite suppression reverses chronic tissue injury.",
+      "sources": [
+        {
+          "label": "Supali et al. 2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33780481/"
+        },
+        {
+          "label": "CDC clinical care",
+          "url": "https://www.cdc.gov/filarial-worms/hcp/clinical-care/index.html"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "The Sumba study adds direct evidence for triple therapy in appropriately selected B. timori elimination settings. The endpoint was circulating microfilariae in a small trial. Program-level elimination and morbidity outcomes require different evidence.",
+      "sources": [
+        {
+          "label": "Supali et al. 2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33780481/"
+        },
+        {
+          "label": "WHO LF mass drug administration guideline",
+          "url": "https://www.who.int/publications/i/item/9789241550161"
+        }
+      ]
+    }
+  },
+  "Schistosoma mekongi": {
+    "efficacy": {
+      "summary": "A small randomized dose comparison in Lao schoolchildren reported 75.0% and 80.8% parasitological cure after 40 and 75 mg/kg, respectively. The difference was imprecise and not statistically significant. Both groups had large reductions in egg output.",
+      "sources": [
+        {
+          "label": "Sayasone et al. 2012",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22848766/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Sampling effort affected measured cure in the dose-comparison trial. Adult-worm proteomic differences after praziquantel are observations of drug response and do not establish a clinically resistant population.",
+      "sources": [
+        {
+          "label": "Sayasone et al. 2012",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22848766/"
+        },
+        {
+          "label": "Praziquantel proteome study, 2020",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32471184/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "The trial included frequent O. viverrini coinfection, for which dose effects differed. Endemic-program results should be interpreted separately for each species and should not be applied directly to the CDC individual regimen.",
+      "sources": [
+        {
+          "label": "Sayasone et al. 2012",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22848766/"
+        },
+        {
+          "label": "CDC clinical care",
+          "url": "https://www.cdc.gov/schistosomiasis/hcp/treatment/"
+        }
+      ]
+    }
+  },
+  "Leishmania guyanensis": {
+    "efficacy": {
+      "summary": "A Manaus randomized study reported 71.4% versus 53.6% cure with miltefosine and antimony, respectively. A second randomized study compared pentamidine, meglumine antimoniate and amphotericin B in the same syndrome.",
+      "sources": [
+        {
+          "label": "Chrusciak-Talhari et al. 2011",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21292895/"
+        },
+        {
+          "label": "Neves et al. 2011",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/22281895/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "The Manaus miltefosine trial observed relapse after apparent initial healing. Cure differences between sites or delayed relapse should be recorded separately from laboratory-confirmed resistance. The trial did not establish a clinical susceptibility breakpoint.",
+      "sources": [
+        {
+          "label": "Chrusciak-Talhari et al. 2011",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21292895/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "Regional PAHO guidance and the comparative trials support recording pentamidine separately from therapies inferred from other Viannia infections. Follow-up matters because early lesion closure overstates durable cure for some patients.",
+      "sources": [
+        {
+          "label": "PAHO guideline, 2022",
+          "url": "https://www.who.int/publications/i/item/9789275125038"
+        },
+        {
+          "label": "Chrusciak-Talhari et al. 2011",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21292895/"
+        }
+      ]
+    }
+  },
+  "Leishmania tropica": {
+    "efficacy": {
+      "summary": "A Kabul randomized trial reported 100-day cure in 69.4% with thermotherapy, 75.3% with intralesional sodium stibogluconate and 44.8% with intramuscular sodium stibogluconate under the trial protocols.",
+      "sources": [
+        {
+          "label": "Reithinger et al. 2005",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15791515/"
+        }
+      ]
+    },
+    "resistance": {
+      "summary": "Iranian clinical isolates recovered from patients with antimonial failure showed reduced antimony susceptibility in vitro. More recent isolate studies report associations with oxidative-stress pathways. Those findings do not establish a universal molecular predictor of resistance.",
+      "sources": [
+        {
+          "label": "Iranian clinical-isolate study, 2007",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17610079/"
+        },
+        {
+          "label": "Antioxidant expression study, 2025",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/40266361/"
+        }
+      ]
+    },
+    "practice": {
+      "summary": "A single-arm Iranian study evaluated oral miltefosine for antimonial-refractory anthroponotic cutaneous disease. Its design supports further study as salvage, with uncertain comparative efficacy. Thermotherapy remains a distinct evidence-backed option for suitable lesions.",
+      "sources": [
+        {
+          "label": "Miltefosine salvage study, 2021",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/33739976/"
+        },
+        {
+          "label": "Kabul randomized thermotherapy trial, 2005",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15791515/"
+        }
+      ]
+    }
   }
 }

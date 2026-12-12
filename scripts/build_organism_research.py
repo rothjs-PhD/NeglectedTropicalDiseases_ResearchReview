@@ -56,14 +56,14 @@ def author_table(authors, title):
 
 def author_panel(taxon, snapshot):
     record = snapshot["organisms"].get(taxon)
-    if record is None:
-        return ""
     heading = ('<section class="card organism-research" id="plos-ntd-authors">'
                '<h2>Co-first and corresponding PLOS NTD authors</h2>')
     objectives = ", ".join(snapshot["research_objectives"][:-1]) + ", or " + snapshot["research_objectives"][-1]
     scope = (f'<p>Rankings use papers matched to <i>{escape(taxon)}</i> classified as '
              f'<strong>{escape(objectives)}</strong> under Research Objective.</p>')
     methods = '<p><a href="../publications/organism-research-methods.html">Ranking and identity methods</a></p>'
+    if record is None:
+        return heading + scope + '<p>Rankings are pending for this profile.</p>' + methods + '</section>'
     if not record["count"]:
         return heading + scope + '<p>No papers in the journal census met these criteria.</p>' + methods + '</section>'
     return (

@@ -104,8 +104,8 @@ jobs:
           from pathlib import Path
           from html.parser import HTMLParser
           root=Path("docs")
-          taxa=list(csv.DictReader(open("data/ntd_taxa.csv")))
-          assert len(taxa)==50
+          taxa=[r for r in csv.DictReader(open("data/ntd_taxa.csv")) if r["include"].lower() == "yes"]
+          names = {r["taxon"] for r in taxa}
           html=(root/"index.html").read_text()
           assert "Interactive organism tree" in html and 'id="matrix"' in html
           assert "NTD Review Heatmap" in html
@@ -117,9 +117,14 @@ jobs:
           assert "Phase II (unspecified)" in html and "Unique first or corresponding authors" in html
           assert "NTD Research Publications" not in html
           assert 'href="publications/index.html"' not in html
+          clinical_reviews = json.loads(Path("data/ntd_clinical_literature.json").read_text())
           for organism in taxa:
               filename=organism["taxon"].lower().replace(" ", "-")+".html"
               page=(root/"organisms"/filename).read_text()
+              assert page.count('id="therapy"') == 1, filename
+              assert page.count('id="clinical-literature"') == int(organism["taxon"] in clinical_reviews), filename
+              if "reference" not in organism["disease"].lower():
+                  assert f'data-href="organisms/{filename}"' in html, filename
               assert page.count('id="public-research-resources"')==1, filename
               assert page.count('id="plos-ntd-authors"')==1, filename
               assert "Co-first and corresponding PLOS NTD authors" in page, filename
@@ -157,7 +162,7 @@ jobs:
           assert "organisms/schistosoma-mansoni.html" in html
           assert 'class="organism-tip"' in html
           pages=list((root/"organisms").glob("*.html"))
-          assert len(pages)==51, len(pages)
+          assert len(pages) == len(taxa) + 1, len(pages)
           content=(root/"organisms"/"schistosoma-mansoni.html").read_text()
           assert "Schistosoma mansoni" in content
           assert 'class="organism-tip selected-tip"' in content
@@ -172,8 +177,8 @@ jobs:
           assert "GSE284379" in (root/"organisms"/"dengue-virus.html").read_text()
           assert "AID 1964107" in (root/"organisms"/"chikungunya-virus.html").read_text()
           assert "max-height:none!important" in html
-          assert len(list(csv.DictReader(open("data/ntd_screening_coverage.csv"))))==50
-          assert len(list(csv.DictReader(open("data/ntd_assay_coverage.csv"))))==50
+          assert {r["taxon"] for r in csv.DictReader(open("data/ntd_screening_coverage.csv"))} == names
+          assert {r["taxon"] for r in csv.DictReader(open("data/ntd_assay_coverage.csv"))} == names
           assert len(list(csv.DictReader(open("data/ntd_molecular_resistance.csv"))))==len(list(csv.DictReader(open("data/ntd_pipeline_enrichment.csv"))))
           assert content.index('id="phylogeny-context"') < content.index('class="profile-grid"')
           assert "10.1038/s41467-026-76465-9" in content
@@ -188,7 +193,7 @@ jobs:
           assert "NCT03087955" in (root/"organisms"/"trypanosoma-brucei.html").read_text()
           assert 'id="diagnostics"' not in content
           coverage=list(csv.DictReader(open("data/ntd_pipeline_coverage.csv")))
-          assert len(coverage)==50
+          assert {r["taxon"] for r in coverage} == names
           from collections import Counter
           programs=Counter(row["taxon"] for row in csv.DictReader(open("data/ntd_therapeutic_pipeline.csv")))
           assert all(int(row["curated_entries"])==programs[row["taxon"]] for row in coverage)
@@ -210,7 +215,7 @@ jobs:
               for ext in ("png","pdf"):
                   img=Path("outputs")/f"ntd_{panel}.{ext}"
                   assert img.exists() and img.stat().st_size>1000, img
-          print("Dashboard, 50 organism pages, live SVG links and 6 figure exports validated.")
+          print(f"Dashboard, {len(taxa)} organism pages, live SVG links and 6 figure exports validated.")
           PY
       - name: Upload preview for pull request
         uses: actions/upload-artifact@v4
@@ -226,7 +231,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f outputs/*.png outputs/*.pdf docs/index.html docs/figures/*.svg docs/organisms/ docs/publications/ docs/researchers/
+          git add -f outputs/*.png outputs/*.pdf docs/index.html docs/genome-assemblies.html docs/figures/*.svg docs/organisms/ docs/publications/ docs/researchers/
           if ! git diff --cached --quiet; then
             git commit -m "Publish NTD research dashboard and organism pages [skip ci]"
             # Branch might have advanced since checkout (e.g. a README edit).

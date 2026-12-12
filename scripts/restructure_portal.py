@@ -40,7 +40,7 @@ taxa = [r for r in read_csv("ntd_taxa.csv") if r["include"].lower() == "yes"]
 capabilities = read_csv("ntd_capability_evidence.csv")
 references = read_csv("ntd_references.csv")
 by_name = {r["taxon"]: r for r in taxa}
-assert len(by_name) == len(taxa) == 50, "Expected 50 distinct included organism records"
+assert len(by_name) == len(taxa), "Expected distinct included organism records"
 dois = {(r["taxon"], r["doi"].casefold()) for r in references}
 for r in capabilities:
     assert (r["taxon"], r["doi"].casefold()) in dois, f"Unlinked method evidence: {r}"
@@ -126,7 +126,7 @@ links = "".join(
 directory = ('<section class="card site-directory" id="directory">'
              '<div class="card-header"><div><span class="eyebrow">Browse by scientific name</span>'
              '<h2>Organism directory</h2>'
-             '<p>Choose any of the 50 organisms to see its tree position and research evidence.</p>'
+             f'<p>Choose any of the {len(taxa)} organisms to see its tree position and research evidence.</p>'
              '</div></div><ul>' + links + '</ul></section>')
 marker = '<footer class="footer">'
 if marker not in site:

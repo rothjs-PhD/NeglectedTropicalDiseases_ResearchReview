@@ -60,3 +60,18 @@ taxon,Caenorhabditis elegans,WormBase,Reference organism resource,Public referen
 taxon,Homo sapiens,Ensembl,Reference organism resource,Human reference genome annotation and comparative genomics.,https://www.ensembl.org/Homo_sapiens/Info/Index
 taxon,Bacillus subtilis,SubtiWiki,Reference organism resource,Community-curated information on B. subtilis genes and proteins.,https://subtiwiki.uni-goettingen.de/
 taxon,Escherichia coli,EcoCyc,Reference organism resource,"Curated E. coli K-12 genes, pathways, and regulatory information.",https://ecocyc.org/
+taxon,Schistosoma japonicum,Raw single-cell RNA-seq,Sequence archive,"Cell-resolved sexual-development data, with runs listed in the publication.",https://www.ncbi.nlm.nih.gov/bioproject/PRJNA1417122
+taxon,Schistosoma japonicum,Spatial transcriptomic reads,Sequence archive,"Raw spatial transcriptomics for the developmental atlas, GSA accession CRA041784.",https://ngdc.cncb.ac.cn/gsa/browse/CRA041784
+taxon,Ancylostoma ceylanicum,WormBase ParaSite A. ceylanicum,Genome resource,Annotated draft assembly with gene models and genome browser.,https://parasite.wormbase.org/Ancylostoma_ceylanicum_prjna72583/Info/Index
+taxon,Leishmania mexicana,LeishGEM,Functional genomics initiative,Genome-wide deletion fitness and localization resource under development. Check project release status separately from published focused screens.,https://www.leishgem.org/
+taxon,Leishmania mexicana,U1103 genome and proteome,Genome resource,Versioned sequence and protein downloads for the U1103 reference; genetic screening strains may differ.,https://zenodo.org/records/19183977
+taxon,Leishmania panamensis,PSC-1 reference genome,Genome resource,GenBank links for the NCBI complete PSC-1 reference assembly and chromosome records.,https://www.ncbi.nlm.nih.gov/bioproject/PRJNA235344
+taxon,Leishmania panamensis,Panama topical trial results,Clinical trial data,"Public registry results for paromomycin with and without gentamicin, including endpoints and adverse events.",https://clinicaltrials.gov/study/NCT01790659?tab=results
+taxon,Leishmania braziliensis,Hybrid references for L. braziliensis,Genome resource,Public assemblies and provenance for additional isolate backgrounds alongside the M2904 reference.,https://doi.org/10.1128/mra.01317-24
+taxon,Brugia timori,WormBase ParaSite B. timori,Genome resource,"Draft genome, annotations and browser for the Indonesian reference.",https://parasite.wormbase.org/Brugia_timori_prjeb4663/Info/Index/
+taxon,Brugia timori,Sumba randomized trial,Clinical trial data,"Species-specific dual versus triple therapy study, registered as NCT02899936.",https://clinicaltrials.gov/study/NCT02899936
+taxon,Schistosoma mekongi,S. mekongi sequencing project,Genome resource,"Chromosome-scale reference project and raw sequencing records, PRJNA803609.",https://www.ncbi.nlm.nih.gov/bioproject/PRJNA803609
+taxon,Schistosoma mekongi,Praziquantel exposure proteomics,Drug-response data,Study tables and supplements for comparative proteome and phosphoproteome measurements. The study is not a compound library screen.,https://pmc.ncbi.nlm.nih.gov/articles/PMC7350297/
+taxon,Leishmania guyanensis,M4147 genome and proteome,Genome resource,"Reference sequence and protein downloads for the M4147 background, GCA_024970365.1.",https://zenodo.org/records/19331333
+taxon,Leishmania tropica,CDC216-162 genome,Genome resource,"Human clinical-isolate assembly and sequence availability, GCA_014139745.1.",https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_014139745.1/
+taxon,Schistosoma japonicum,jaV3_Hu reference genome,Genome resource,"Chromosome-scale reference assembly GCA_021461655.1, with eight chromosome records.",https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_021461655.1/

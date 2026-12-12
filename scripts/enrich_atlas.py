@@ -30,8 +30,8 @@ capabilities = read_csv("ntd_capability_evidence.csv")
 coverage = read_csv("ntd_evidence_coverage.csv")
 names = {r["taxon"] for r in taxa}
 by_slug = {slug(n): n for n in names}
-assert len(names) == 50 and len(by_slug) == 50, "Taxon keys must be unique"
-assert set(r["taxon"] for r in coverage) == names, "Coverage must include all 50 organisms"
+assert len(names) == len(by_slug) == len(taxa), "Taxon keys must be unique"
+assert set(r["taxon"] for r in coverage) == names, "Coverage must include all organisms"
 assert all(r["taxon"] in names for r in capabilities + references)
 doi_by_taxon = {(r["taxon"], r["doi"]) for r in references}
 assert all((r["taxon"], r["doi"]) in doi_by_taxon for r in capabilities), \
