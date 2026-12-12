@@ -44,9 +44,15 @@ taxa = [r for r in rows("ntd_taxa.csv") if r["include"].lower() == "yes"]
 papers = rows("ntd_references.csv")
 methods = rows("ntd_capability_evidence.csv")
 coverage = rows("ntd_evidence_coverage.csv")
+related_notes = defaultdict(list)
+for note in rows("ntd_related_taxa.csv"):
+    related_notes[note["profile"]].append(note)
 taxon_index = {r["taxon"]: r for r in taxa}
-assert len(taxon_index) == len(taxa) == 50
+assert len(taxon_index) == len(taxa)
 assert set(r["taxon"] for r in coverage) == set(taxon_index)
+assert related_notes.keys() <= taxon_index.keys()
+assert all(note["source_url"].startswith("https://") and note["summary"].strip()
+           for notes in related_notes.values() for note in notes)
 assert all(r["taxon"] in taxon_index for r in papers + methods)
 assert {r["capability"] for r in methods}.issubset({c[0] for c in CATEGORIES})
 for r in methods:
@@ -187,10 +193,20 @@ def papers_section(items):
 for name, r in taxon_index.items():
     related = [x for x in taxa if x["taxon"] != name and (
         x["subgroup"] == r["subgroup"] or x["disease"] == r["disease"])]
+    related.sort(key=lambda item: (item["disease"] != r["disease"],
+                                   item["taxon"].split()[0] != name.split()[0],
+                                   item["taxon"]))
     related = related[:10]
     linked = '<div class="related">' + ''.join(
         f'<a href="{profile_href(x["taxon"])}"><em>{E(x["taxon"])}</em></a>'
         for x in related) + '</div>' if related else '<p class="subtitle">No closely related atlas entries yet.</p>'
+    if related_notes[name]:
+        linked += '<ul class="related-taxon-notes">' + "".join(
+            f'<li><em>{E(note["taxon"])}</em> — {E(note["summary"])} '
+            f'<a href="{E(note["source_url"])}" target="_blank" rel="noopener noreferrer">'
+            f'{E(note["source_label"])}</a></li>'
+            for note in related_notes[name]
+        ) + '</ul>'
     detail = [
         ("Associated disease", r["disease"]),
         ("NTD classification", r["status"]),
@@ -398,6 +414,6 @@ organism_links=''.join(
     f' <span class="subtitle">— {E(taxon_index[name]["disease"])}</span></li>'
     for name in sorted(taxon_index, key=str.casefold)
 )
-directory=navbar(False)+'<main class="shell"><section class="hero"><span class="eyebrow">Species directory</span><h1>All organisms</h1><p class="lead">Browse all 50 species and comparators. Each entry opens a dedicated research profile.</p></section><section class="card"><ul>'+organism_links+'</ul></section>'+footer(False)+'</main>'
+directory=navbar(False)+f'<main class="shell"><section class="hero"><span class="eyebrow">Species directory</span><h1>All organisms</h1><p class="lead">Browse all {len(taxa)} species and comparators. Each entry opens a dedicated research profile.</p></section><section class="card"><ul>'+organism_links+'</ul></section>'+footer(False)+'</main>'
 (PAGES/"index.html").write_text(html_doc("All organisms | NTD Research Atlas",directory),encoding="utf-8")
 print(f"Generated dashboard, clickable taxonomy panels, and {len(taxa)} organism pages.")

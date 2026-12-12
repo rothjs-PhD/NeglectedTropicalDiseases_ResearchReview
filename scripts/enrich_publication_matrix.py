@@ -25,7 +25,7 @@ snapshot=ROOT/"data/publications/openalex_snapshot.json"
 if not snapshot.exists():
  snapshot=ROOT/"data/publications/europepmc_counts.json"
 pub=json.loads(snapshot.read_text(encoding="utf-8")).get("cross_journal_keyword_counts",{}) if snapshot.exists() else {}
-assert len(taxa)==len(scores)==50
+assert {row["taxon"] for row in taxa} == scores.keys()
 html=SITE.read_text(encoding="utf-8")
 assert 'id="matrix"' in html and 'id="phylogeny"' in html
 header='<th>Methods</th><th>Papers</th></tr>'
@@ -103,4 +103,4 @@ html=html.replace('<a href="index.html#directory">Organism directory</a>',
  '<a href="researchers/index.html">Researchers</a> · '
  '<a href="index.html#directory">Organism directory</a>',1)
 SITE.write_text(html,encoding="utf-8")
-print("Enhanced matrix, 50 species, scored neglect index rows:",scored)
+print(f"Enhanced matrix, {len(taxa)} species, scored neglect index rows: {scored}")

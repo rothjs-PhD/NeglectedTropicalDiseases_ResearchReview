@@ -229,10 +229,15 @@ def render_matrix(matrix, taxa, data_dir, active, assay_counts, screen_counts, a
             count = len(stages[label])
             values[label] = numeric_cell(count if any(stages.values()) else None,
                                          "Recorded Atlas programs at this reported milestone. Zero means none in the curated records.")
-        observed = publications["organisms"][name]
-        values["Research publications*"] = numeric_cell(observed["papers"], "Distinct organism-matched original research DOIs in PLOS NTD since 2007.")
-        values["Unique first or corresponding authors"] = numeric_cell(
-            observed["authors"], f'{observed["first"]} first or co-first authors and {observed["corresponding"]} corresponding authors. Individuals in both roles count once.')
+        observed = publications["organisms"].get(name)
+        pending = "Organism-level bibliography counts are pending for this profile."
+        papers = observed["papers"] if observed else None
+        authors = observed["authors"] if observed else None
+        values["Research publications*"] = numeric_cell(
+            papers, "Distinct organism-matched original research DOIs in PLOS NTD since 2007." if observed else pending)
+        authorship = (f'{observed["first"]} first or co-first authors and {observed["corresponding"]} '
+                      'corresponding authors. Individuals in both roles count once.') if observed else pending
+        values["Unique first or corresponding authors"] = numeric_cell(authors, authorship)
         burden, funding = number(row["burden_dalys"]), number(row["funding_usd"])
         values["Burden DALYs"] = numeric_cell(
             burden, f'WHO GHE 2023, global all ages, both sexes · {row["burden_cause"] or "No separately matched WHO estimate"}',
@@ -249,11 +254,11 @@ def render_matrix(matrix, taxa, data_dir, active, assay_counts, screen_counts, a
         note = (f'2023 · {pub:.3g} PLOS NTD papers per 100,000 DALYs · ${usd:.3g} reported R&D per DALY · '
                 f'{row["comparison_key"]}' if result else "Comparable 2023 disease scope and inputs unavailable")
         values["Neglect index"] = numeric_cell(score, note)
-        for field, value in (("publications", observed["papers"]), ("authors", observed["authors"]),
+        for field, value in (("publications", papers), ("authors", authors),
                              ("burden", burden), ("funding", funding), ("neglect", score)):
             attributes = re.sub(fr'\bdata-{field}="[^"]*"', f'data-{field}="{value if value is not None else ""}"', attributes)
             if field == "authors":
-                attributes += f' data-authors="{value}"'
+                attributes += f' data-authors="{value if value is not None else ""}"'
         prefix = (f'<tr tabindex="0" role="link" aria-label="Open {escape_text(name)} research profile" '
                   f'data-href="{href[1]}" data-has-assay="{int(assay_counts[name]>0)}" '
                   f'data-has-screen="{int(screen_counts[name]>0)}" data-has-active="{int(active[name]>0)}" ')

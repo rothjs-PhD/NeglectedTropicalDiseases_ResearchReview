@@ -14,7 +14,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.11"
-      - name: Search genetics, experimental models, drug discovery and development literature for all 50 organisms
+      - name: Search genetics, experimental models, drug discovery and development literature for all included organisms
         run: python scripts/collect_literature_candidates.py --backfill --limit 25 --pause 0.25
       - name: Find disease-level clinical-trial interventions across the organism atlas
         run: python scripts/collect_trial_candidates.py --limit 100 --pause 0.35

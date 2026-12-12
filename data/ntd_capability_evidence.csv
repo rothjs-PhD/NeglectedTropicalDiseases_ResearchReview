@@ -21,3 +21,13 @@ Caenorhabditis elegans,Genome-scale screening,Demonstrated in cited study,10.103
 Saccharomyces cerevisiae,Genome-scale screening,Demonstrated in cited study,10.1038/nature00935,Genome-scale barcoded deletion collection
 Mycobacterium tuberculosis,Genome-scale screening,Demonstrated in cited study,10.1128/mBio.02133-16,Saturating transposon insertion sequencing
 Strongyloides stercoralis,Stable transgenesis / transformation,Demonstrated in cited study,10.1016/j.ijpara.2005.12.007,Heritable transgene expression in progeny
+Schistosoma japonicum,RNAi or CRISPRi,Demonstrated in cited study,10.1371/journal.ppat.1013014,Direct functional screen of selected parasite genes with prioritized candidates for drug discovery.
+Schistosoma japonicum,Host infection model,Demonstrated in cited study,10.1007/s00436-010-2080-y,"Evaluated mefloquine alone and in combinations, providing a direct in vivo efficacy model."
+Ancylostoma ceylanicum,Host infection model,Demonstrated in cited study,10.1021/acsinfecdis.4c00327,"Multispecies campaign reports more than 30,000 screened compounds across the program; A. ceylanicum is a direct assay species."
+Leishmania mexicana,Targeted editing,Demonstrated in cited study,10.1038/s41467-021-21360-8,Barcode-resolved kinase phenotypes support stage-specific target prioritization.
+Leishmania mexicana,Pooled screening,Demonstrated in cited study,10.1038/s41467-021-21360-8,Barcode-resolved kinase phenotypes support stage-specific target prioritization.
+Leishmania mexicana,Host infection model,Demonstrated in cited study,10.1038/s41467-021-21360-8,Barcode-resolved kinase phenotypes support stage-specific target prioritization.
+Leishmania braziliensis,RNAi or CRISPRi,Demonstrated in cited study,10.3390/genes14010093,"Targeted knockdowns yield survival, growth and morphological phenotypes in a focused study."
+Leishmania braziliensis,Stable transgenesis / transformation,Demonstrated in cited study,10.3390/genes14010093,"Targeted knockdowns yield survival, growth and morphological phenotypes in a focused study."
+Leishmania guyanensis,RNAi or CRISPRi,Demonstrated in cited study,10.1371/journal.ppat.1001161,Direct functional RNAi evidence supports comparison with RNAi-deficient Leishmania lineages.
+Ancylostoma ceylanicum,Stable transgenesis / transformation,Demonstrated in cited study,10.1038/s41467-026-73447-9,Germline transmission reported in a species-specific proof of concept.

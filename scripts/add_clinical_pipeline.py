@@ -52,8 +52,9 @@ assert set(milestones) <= set(extra), "Milestone refers to an unknown program"
 assert all(not r["pubchem_cid"] or r["pubchem_cid"].isdigit() for r in enrichment)
 assert all(r["stage_detail"] in STAGES+["Phase II"] for r in enrichment)
 names={r["taxon"] for r in taxa}
-assert len(names)==len(taxa)==50
-assert all(r["taxon"] in names for r in clinical+pipeline)
+assert len(names)==len(taxa)
+assert {r["taxon"] for r in clinical} == names == coverage.keys()
+assert all(r["taxon"] in names for r in pipeline)
 assert len({r["taxon"] for r in clinical})==len(clinical)
 assert all(r["stage"] in STAGES+["Phase II"] for r in pipeline)
 assert all(r["source_url"].startswith("https://") for r in pipeline)

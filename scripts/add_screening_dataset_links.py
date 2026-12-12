@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Add outgoing links to public screening resources to each generated organism page.
 
-This is a link catalog, not a downloaded dataset mirror. All 50 taxa have a
+This is a link catalog, not a downloaded dataset mirror. All listed taxa have a
 coverage state; links reference validated accessions or study supplemental data.
 Run after build_site.py, build_portal.py, restructure_portal.py and add_clinical_pipeline.py.
 """
@@ -24,7 +24,7 @@ def slug(s):
 taxa=[r for r in rows("ntd_taxa.csv") if r["include"].lower()=="yes"]
 datasets=rows("ntd_screening_datasets.csv")
 names={r["taxon"] for r in taxa}
-assert len(names)==len(taxa)==50
+assert len(names)==len(taxa)
 allowed={"Genomic screen","Host-genomic screen","HTS"}
 assert all(r["screen_type"] in allowed and r["taxon"] in names and r["url"].startswith("https://") for r in datasets)
 assert len({(r["taxon"],r["url"]) for r in datasets})==len(datasets),"Duplicate organism-resource link"

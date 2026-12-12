@@ -80,7 +80,8 @@ jobs:
           import csv
           from pathlib import Path
           files=list(Path("docs/organisms").glob("*.html"))
-          assert len(files)==51
+          taxa = {r["taxon"] for r in csv.DictReader(open("data/ntd_taxa.csv")) if r["include"].lower() == "yes"}
+          assert len(files) == len(taxa) + 1
           assert Path("docs/publications/index.html").exists()
           assert Path("docs/researchers/index.html").exists()
           assert len(list(Path("docs/researchers").glob("*.html")))>=7
@@ -122,12 +123,12 @@ jobs:
           assert "AID 1964107" in Path("docs/organisms/chikungunya-virus.html").read_text()
           assert "GSE284379" in Path("docs/organisms/dengue-virus.html").read_text()
           assert "No direct public screen dataset curated" in Path("docs/organisms/fasciola-hepatica.html").read_text()
-          assert len(list(csv.DictReader(open("data/ntd_screening_coverage.csv"))))==50
+          assert {r["taxon"] for r in csv.DictReader(open("data/ntd_screening_coverage.csv"))} == taxa
           assert "max-height:none!important" in main
           assert "Resistance mechanism" in selected
           assert "Original experimental publication" in selected
           assay_coverage=list(csv.DictReader(open("data/ntd_assay_coverage.csv")))
-          assert len(assay_coverage)==50
+          assert {r["taxon"] for r in assay_coverage} == taxa
           cruzi=Path("docs/organisms/trypanosoma-cruzi.html").read_text()
           assert "TcNTR" in cruzi and "Intracellular amastigote" in cruzi
           crypt=Path("docs/organisms/cryptosporidium-parvum.html").read_text()
@@ -149,7 +150,7 @@ jobs:
           assert "NCT03087955" in Path("docs/organisms/trypanosoma-brucei.html").read_text()
           assert 'id="diagnostics"' not in selected
           coverage=list(csv.DictReader(open("data/ntd_pipeline_coverage.csv")))
-          assert len(coverage)==50
+          assert {r["taxon"] for r in coverage} == taxa
           assert sum(r["curated_entries"]!="0" for r in coverage)>=20
           assert "Laboratory / research lead" in Path("docs/organisms/chikungunya-virus.html").read_text()
           assert "NCT07249463" in Path("docs/organisms/cryptosporidium-parvum.html").read_text()

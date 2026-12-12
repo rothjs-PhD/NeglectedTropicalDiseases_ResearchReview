@@ -53,8 +53,7 @@ def search(disease,max_studies=100):
 
 def main(limit,pause,output):
     with (ROOT/"data"/"ntd_taxa.csv").open(encoding="utf-8",newline="") as handle:
-        organisms=list(csv.DictReader(handle))
-    assert len(organisms)==50
+        organisms=[row for row in csv.DictReader(handle) if row["include"].casefold()=="yes"]
     stamp=datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
     cache={}
     queue=[];review=[];errors=[]

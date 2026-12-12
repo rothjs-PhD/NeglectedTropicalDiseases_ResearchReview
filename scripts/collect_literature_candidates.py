@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Find *candidate* genetics, drug-development, and model-system papers for all 50 taxa.
+"""Find *candidate* genetics, drug-development, and model-system papers for all included taxa.
 
 Queries Europe PMC's published-literature index. This creates a review queue,
 not evidence claims: hits can include tangential and non-experimental papers.
