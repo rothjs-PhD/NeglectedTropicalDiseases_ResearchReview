@@ -168,6 +168,7 @@ css="""
 .molecule-detail{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;margin:14px 0}
 .molecule-structure{border:1px solid var(--edge);border-radius:9px;padding:10px;text-align:center;align-self:start;background:#fff}
 .molecule-structure img{width:100%;height:auto;max-width:190px;aspect-ratio:1;object-fit:contain}
+.molecule-structure img.published-structure{aspect-ratio:auto;margin:6px 0}
 .molecule-structure a{font-size:11px;overflow-wrap:anywhere}
 .molecule-structure small{font-size:10px;display:block;color:var(--muted)}
 .molecule-structure > div + div{border-top:1px solid var(--edge);margin-top:10px;padding-top:10px}
@@ -298,10 +299,21 @@ def chemical_card(record):
     if not structures:
         published = published_structures.get(record["molecule"])
         if published:
+            asset = Path("figures/structures") / f'{slug(record["molecule"])}.png'
+            depiction = ""
+            if (DOCS / asset).is_file():
+                url = f"../{asset.as_posix()}"
+                depiction = (
+                    f'<a href="{E(url)}" target="_blank" rel="noopener noreferrer" '
+                    f'aria-label="Open full-size structure of {E(record["molecule"])}">'
+                    f'<img class="published-structure" src="{E(url)}" loading="lazy" '
+                    f'alt="2D chemical structure of {E(record["molecule"])}"></a>'
+                )
             return ('<div class="molecule-structure">'
+                    + depiction +
                     f'<a href="{E(published["structure_source_url"])}" target="_blank" rel="noopener noreferrer">'
                     f'{E(published["source_locator"])}</a>'
-                    '<small>Published depiction. PubChem CID pending.</small></div>')
+                    '</div>')
         return ('<div class="molecule-structure"><small>Public chemical structure not '
                 'yet independently verified for this development code.</small></div>')
     depictions = []
