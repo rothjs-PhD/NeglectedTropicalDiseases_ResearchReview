@@ -39,3 +39,12 @@ Leishmania donovani,RNAi or CRISPRi,Reviewed; direct evidence unverified,10.1016
 Leishmania donovani,Pooled screening,Demonstrated in cited study,10.1021/acsinfecdis.8b00226,"A pooled, barcoded genomic cosmid library was screened for drug-target deconvolution."
 Leishmania donovani,Genome-scale screening,Demonstrated in cited study,10.1021/acsinfecdis.8b00226,Gain-of-function screen with 99% gene representation. Genome-scale CRISPR loss-of-function screening was not verified in this audit.
 Leishmania donovani,Host infection model,Demonstrated in cited study,10.1371/journal.pntd.0005924,Longitudinal imaging and organ burden measurements are documented in rodent models of L. donovani infection.
+Cryptosporidium parvum,Stable transgenesis / transformation,Demonstrated in cited study,10.1038/nature14651,Stable parasite lines reported.
+Cryptosporidium parvum,RNAi or CRISPRi,Demonstrated in cited study,10.1128/iai.00196-22,RNA-guided silencing with exogenous Argonaute. This supports the RNA silencing arm only. Native RNAi and CRISPRi remain unverified.
+Cryptosporidium parvum,Genome-scale screening,Reviewed; direct evidence unverified,10.1371/journal.ppat.1010003,The genome-wide screen assessed host genes. The pooled parasite screen was targeted.
+Cryptosporidium hominis,Targeted editing,Demonstrated in cited study,10.1038/s41467-024-54995-4,Targeted editing reported in the C. hominis isolates studied.
+Cryptosporidium hominis,Stable transgenesis / transformation,Demonstrated in cited study,10.1038/s41467-024-54995-4,Stable transgenic lines reported for selected isolates. Generalizability across subtypes is uncertain.
+Cryptosporidium hominis,RNAi or CRISPRi,Reviewed; direct evidence unverified,10.1038/s41467-024-54995-4,Cas9 editing does not establish CRISPR interference. No species-specific RNAi or CRISPRi demonstration verified.
+Cryptosporidium hominis,Pooled screening,Reviewed; direct evidence unverified,10.1038/s41467-024-54995-4,Individually characterized lines do not establish a pooled parasite screen.
+Cryptosporidium hominis,Genome-scale screening,Reviewed; direct evidence unverified,10.1038/s41467-024-54995-4,Genome sequencing does not establish a genome-scale functional screen.
+Cryptosporidium hominis,Host infection model,Demonstrated in cited study,10.4269/ajtmh.2006.75.851,Human challenge study documented infection in healthy adults.

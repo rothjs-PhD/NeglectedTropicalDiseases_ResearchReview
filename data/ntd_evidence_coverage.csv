@@ -1,6 +1,6 @@
 taxon,review_status,curated_primary_studies,interpretation
-Cryptosporidium parvum,Partial evidence curated,2,Examples documented; full capability audit pending
-Cryptosporidium hominis,Not yet assessed,0,No inference about whether methods exist
+Cryptosporidium parvum,All capability categories reviewed,4,Five categories supported including exogenous RNA silencing. Genome-wide host screening excluded.
+Cryptosporidium hominis,All capability categories reviewed,2,Three categories supported. Evidence restricted to the studied isolates.
 Plasmodium falciparum,Partial evidence curated,1,Examples documented; full capability audit pending
 Toxoplasma gondii,Partial evidence curated,1,Examples documented; full capability audit pending
 Trypanosoma cruzi,Partial evidence curated,1,Examples documented; full capability audit pending
