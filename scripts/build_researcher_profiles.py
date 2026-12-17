@@ -17,6 +17,7 @@ counts={r["id"]:r["count"] for r in snap.get("plos",{}).get("authors",[])}
 person_data={r["slug"]:r for r in snap.get("researcher_publications",[])}
 people=[];programs=read("ntd_therapeutic_pipeline.csv");taxa={r["taxon"] for r in read("ntd_taxa.csv")}
 milestones=read("ntd_researcher_milestones.csv")
+summaries=read("ntd_researcher_programs.csv")
 for seed in read("ntd_researcher_seeds.csv"):
  d=person_data.get(seed["slug"],{})
  people.append({**seed,"author_id":d.get("author_id") or "","works":d.get("works") or [],
@@ -61,8 +62,16 @@ for p in people:
  body+='<p class="note">Author identity: '+E(p["identity_status"])+'</p>'
  body+='<p>PLOS NTD indexed works: <strong>'+E(counts.get(p["author_id"],"Not measured"))+'</strong></p></section>'
  body+='<section class="card"><h2>Organisms and therapeutic programs</h2><p>'+ (species_links or "Not curated")+'</p>'
- body+='<p>'+E(", ".join(drugs) or "No linked programs curated")+'</p>'
- body+='<p class="note">These are organism-associated compounds, not claims that the researcher discovered them.</p></section>'
+ selected=[r for r in summaries if r["researcher_slug"]==p["slug"]]
+ if selected:
+  for r in selected:
+   if r["organism"] not in species:raise ValueError(r["organism"])
+   body+='<h3>'+E(r["heading"])+'</h3><p>'+E(r["summary"])+'</p><p>'+a(r["source_label"],r["source_url"])+'</p>'
+  body+='<p class="note">Explore all programs for each organism. These lists include work by other groups.</p>'
+  body+=' · '.join('<a href="../organisms/'+slug(t)+'.html#development-pipeline">'+E(t)+' pipeline</a>' for t in species)+'</section>'
+ else:
+  body+='<p>'+E(", ".join(drugs) or "No linked programs curated")+'</p>'
+  body+='<p class="note">These are organism-associated compounds, not claims that the researcher discovered them.</p></section>'
  body+='<section class="card"><h2>Research-history publication map</h2>'
  body+='<p class="note">Curated examples of dated author publications plus available OpenAlex records, not a complete career bibliography. Milestones do not establish unique senior authorship or project leadership.</p>'
  body+=('<div class="history">'+''.join(periods)+'</div>' if works or curated else '<p class="note">Awaiting verified author-specific publication metadata.</p>')+'</section>'

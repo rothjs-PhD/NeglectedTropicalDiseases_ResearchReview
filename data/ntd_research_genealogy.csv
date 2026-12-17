@@ -25,3 +25,18 @@ wesley-van-voorhis,2016,Open source Malaria Box compound collection,Cross-parasi
 wesley-van-voorhis,2021,Clofazimine trial found no clinical benefit,Cross-parasite screening and translation,Clinical proof of concept,"Negative Phase IIa outcome; research lesson, not active candidate",https://doi.org/10.1093/cid/ciaa421
 wesley-van-voorhis,2011,SSGCID infectious-disease structural genomics,Structural and viral discovery,Structural platform,"Collaborative structural infrastructure, not drug trial",https://doi.org/10.1107/S1744309111029204
 wesley-van-voorhis,2021,SARS-CoV-2 nsp15 library screening,Structural and viral discovery,Emerging virus assay,Published screening platform; distinct from parasite pipeline,https://doi.org/10.1371/journal.pone.0250019
+margaret-phillips,2005,Screen for selective inhibitors of parasite DHODH,Malaria · DHODH,Biochemical screening,Biochemical screening,https://pubmed.ncbi.nlm.nih.gov/15795226/
+margaret-phillips,2015,DSM265 advances as a long-acting antimalarial candidate,Malaria · DHODH,Preclinical pharmacology,Preclinical pharmacology,https://pubmed.ncbi.nlm.nih.gov/26180101/
+margaret-phillips,2016,DSM421 offers a more soluble backup to DSM265,Malaria · DHODH,Medicinal chemistry,Medicinal chemistry,https://pubmed.ncbi.nlm.nih.gov/27641613/
+margaret-phillips,2017,DSM265 enters first-in-human studies,Malaria · DHODH,Phase Ia/Ib,Phase Ia/Ib,https://pubmed.ncbi.nlm.nih.gov/28363636/
+margaret-phillips,2018,DSM265 shows activity against falciparum malaria in Peru,Malaria · DHODH,Phase IIa,Phase IIa,https://pubmed.ncbi.nlm.nih.gov/29909069/
+margaret-phillips,2025,DSM1465 extends the DHODH program to long-acting prevention,Malaria · DHODH,Preclinical lead for malaria chemoprevention,Preclinical lead for malaria chemoprevention,https://pubmed.ncbi.nlm.nih.gov/39710971/
+margaret-phillips,2003,Structures reveal how ornithine decarboxylase binds ligands,T. brucei · Drug discovery,Structural biology,Structural biology,https://pubmed.ncbi.nlm.nih.gov/12672797/
+margaret-phillips,2008,Pyrimidine salvage limits dependence on DHODH,T. brucei · Drug discovery,Cross-species target assessment,Cross-species target assessment,https://pubmed.ncbi.nlm.nih.gov/18312275/
+margaret-phillips,2009,Genz-644131 improves on the AdoMetDC inhibitor MDL 73811 in mice,T. brucei · Drug discovery,Preclinical pharmacology,Preclinical pharmacology,https://pubmed.ncbi.nlm.nih.gov/19289530/
+margaret-phillips,2017,Mass spectrometry screen identifies new AdoMetDC inhibitors,T. brucei · Drug discovery,Biochemical screening,Biochemical screening,https://pubmed.ncbi.nlm.nih.gov/28350440/
+margaret-phillips,2018,Pyrimidineamines inhibit the parasite enzyme more strongly than human AdoMetDC,T. brucei · Drug discovery,Selective inhibitors with activity in parasite cultures,Selective inhibitors with activity in parasite cultures,https://pubmed.ncbi.nlm.nih.gov/29271204/
+margaret-phillips,2007,An inactive partner called prozyme activates AdoMetDC,T. brucei · Enzyme regulation,Polyamine biosynthesis,Polyamine biosynthesis,https://pubmed.ncbi.nlm.nih.gov/17485680/
+margaret-phillips,2013,Deoxyhypusine synthase also depends on an inactive partner,T. brucei · Enzyme regulation,Enzyme regulation,Enzyme regulation,https://pubmed.ncbi.nlm.nih.gov/23525104/
+margaret-phillips,2015,Trypanosomes require the modified translation factor eIF5A,T. brucei · Enzyme regulation,Spermidine and translation,Spermidine and translation,https://pubmed.ncbi.nlm.nih.gov/26082486/
+margaret-phillips,2018,Two related proteins contribute to the active site of deoxyhypusine synthase,T. brucei · Enzyme regulation,Structural explanation for a shared active site,Structural explanation for a shared active site,https://pubmed.ncbi.nlm.nih.gov/30197036/
