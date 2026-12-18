@@ -1,12 +1,10 @@
 #!/usr/bin/env python3
 """Build a navigable static NTD research portal from versioned CSVs.
 
-The existing curated classification figures are intentionally used as navigation
-diagrams. They are NOT molecular trees or validated Open Tree subtrees.
-
 Run after build_site.py, which regenerates source SVGs and PNG/PDF exports.
 No JavaScript frameworks, external APIs, or network calls are required.
 """
+from marker_panels import resources
 import csv
 import html
 import re
@@ -31,9 +29,9 @@ CATEGORIES = [
     ("Host infection model", "Infection model"),
 ]
 PANELS = [
-    ("eukaryota", "Eukaryotic organisms"),
-    ("bacteria", "Bacterial organisms"),
-    ("viruses", "Viral classification"),
+    ("eukaryota", "Eukaryotes · 18S"),
+    ("bacteria", "Bacteria · 16S"),
+    ("viruses", "Viruses · NS5"),
 ]
 
 def rows(name):
@@ -158,7 +156,7 @@ def footer(root=True):
     prefix = "" if root else "../"
     return (f'<footer class="footer">Research atlas sourced from version-controlled CSV datasets. '
             f'Listed papers are a non-exhaustive working evidence library; unreviewed means unknown, not absent. '
-            f'Taxonomic diagrams are not sequence-inferred phylogenies. '
+            f'Marker trees use separate alignments and distance scales. '
             f'<a href="{E(REPO)}">GitHub sources</a> · '
             f'<a href="{prefix}index.html">Dashboard</a></footer>')
 
@@ -295,7 +293,7 @@ def tree_views():
     tabs = ''.join(f'<button type="button" data-tree="{p}" aria-pressed="{str(i==0).lower()}">{E(label)}</button>'
                    for i, (p, label) in enumerate(PANELS))
     views = ''.join(f'<div class="view" id="view-{p}" {"hidden" if i else ""}>'
-                    f'<div class="tree-frame" id="frame-{p}">{svgs[p]}</div></div>'
+                    f'<div class="tree-frame" id="frame-{p}">{svgs[p]}</div>{resources(p)}</div>'
                     for i, (p, _) in enumerate(PANELS))
     return f'<div class="tree-tabs" role="group" aria-label="Choose organism group">{tabs}</div>' + views
 
@@ -337,10 +335,7 @@ metrics = [
 ]
 metric_html = ''.join(f'<div class="metric"><strong>{v}</strong><span>{E(label)}</span></div>' for v, label in metrics)
 thead = ''.join(f'<th title="{E(full)}">{E(short)}</th>' for full, short in CATEGORIES)
-data_note = ('The diagram shows curated taxonomic groupings, not a sequence-inferred molecular '
-             'phylogeny or calibrated evolutionary distances. Every scientific-name label opens '
-             'a dedicated research page. Genetics maturity ratings are provisional; '
-             'the heatmap only marks DOI-linked experimental demonstrations.')
+data_note = ('Hover over or select a scientific name to explore its profile. Each panel has its own marker and scale.')
 content = navbar() + '<main class="shell">' + (
     '<section class="hero"><span class="eyebrow">Organism biology · Genetic tools · Model systems</span>'
     '<h1>Explore neglected tropical disease research.</h1>'
@@ -349,7 +344,7 @@ content = navbar() + '<main class="shell">' + (
     '<span class="tag">Research atlas — curated working dataset</span></section>'
     f'<section aria-label="Atlas summary" class="metrics">{metric_html}</section>'
     '<section class="card" id="phylogeny"><div class="card-header"><div><span class="eyebrow">Explore organisms</span>'
-    '<h2>Interactive organism tree</h2><p>Click any scientific-name tip to open its research profile.</p></div>'
+    '<h2>Interactive organism tree</h2><p>Horizontal branches show marker distance. Unplaced profiles remain available below each tree.</p></div>'
     '<div><button id="zoom-out" type="button">− Zoom</button> '
     '<button id="zoom-reset" type="button">Reset</button> '
     '<button id="zoom-in" type="button">+ Zoom</button></div></div>'
@@ -436,4 +431,4 @@ organism_links=''.join(
 )
 directory=navbar(False)+f'<main class="shell"><section class="hero"><span class="eyebrow">Species directory</span><h1>All organisms</h1><p class="lead">Browse all {len(taxa)} species and comparators. Each entry opens a dedicated research profile.</p></section><section class="card"><ul>'+organism_links+'</ul></section>'+footer(False)+'</main>'
 (PAGES/"index.html").write_text(html_doc("All organisms | NTD Research Atlas",directory),encoding="utf-8")
-print(f"Generated dashboard, clickable taxonomy panels, and {len(taxa)} organism pages.")
+print(f"Generated dashboard, clickable molecular panels, and {len(taxa)} organism pages.")

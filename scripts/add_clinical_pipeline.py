@@ -113,7 +113,8 @@ css="""
 /* All phylogeny labels visible at default fit; no nested scrollbar. */
 #phylogeny .tree-frame{height:auto!important;max-height:none!important;min-height:0!important;
  overflow:visible!important;display:flex;justify-content:center;align-items:center}
-#phylogeny .tree-frame svg{display:block;width:100%;height:auto;max-height:75vh;min-width:0!important}
+#phylogeny .tree-frame svg{display:block;width:100%;height:auto;max-height:none;min-width:880px!important}
+#phylogeny .tree-frame{overflow-x:auto!important}
 #phylogeny .tree-tabs{margin-bottom:12px}
 .return-to-tree{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;
  border:1px solid #c7dcd6;border-radius:8px;background:#eff8f4;text-decoration:none;

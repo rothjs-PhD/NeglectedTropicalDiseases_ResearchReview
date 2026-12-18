@@ -2,11 +2,12 @@
 """Restructure the generated NTD research website around tree-to-organism navigation.
 
 Run after scripts/build_site.py and scripts/build_portal.py.
-The rendered phylogeny here is the curated classification tree (not a molecular tree).
+Uses the same marker phylograms as the dashboard.
 Only evidence linked to an existing DOI is marked demonstrated.
 """
 from pathlib import Path
 from html import escape
+from marker_panels import resources
 import csv
 import re
 import xml.etree.ElementTree as ET
@@ -156,7 +157,7 @@ for name, row in by_name.items():
         f'<div class="tree-frame" id="context-tree">{svg}</div>'
         f'<div class="selected-caption"><strong>Selected:</strong> <em>{E(name)}</em>'
         f' · {E(row["subgroup"])} · {E(row["lineage"])}'
-        '</div><p class="tree-note">Curated taxonomic context, not sequence-based evolutionary branch lengths.</p>'
+        f'</div>{resources(panel, "../")}'
         '</section>'
     )
     existing = '<div class="profile-grid">'

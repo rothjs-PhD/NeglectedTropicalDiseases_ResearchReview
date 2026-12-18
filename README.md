@@ -51,9 +51,25 @@ The dashboard is organized as **NTD Review Heatmap → NTD Research Review → I
 
 ## Scientific review policy
 
-- The interactive tree is a **curated taxonomy diagram**, not a sequence-inferred molecular phylogeny.
+- The interactive trees use **sequence-derived distances**. See the marker analysis below for scope and limitations.
 - Experimental capabilities require linked primary research; unassessed does not mean unavailable.
 - Diagnostic, first-line treatment, and therapeutic-pipeline records have individual evidence sources and review dates where curated. Many organism profiles are incomplete.
 - The separate Open Tree R workflow remains available for scientific analysis without blocking website publishing.
 
 Contributions and proposed updates can be reviewed in [pull requests](https://github.com/rothjs-PhD/NeglectedTropicalDiseases_ResearchReview/pulls).
+
+## Marker analysis
+
+The dashboard and profile trees read the same snapshots in `data/phylogeny/`. The main site build runs offline. Each panel provides a Newick file, NCBI accession table and pairwise CSV in `docs/figures/`. The viral panel compares four dengue serotypes with yellow fever. Other viruses remain separate. Profiles without a vetted marker appear below the tree.
+
+The December 2026 review selected individual GenBank or RefSeq records, including partial SSU records. Giardia intestinalis represents Giardia duodenalis. T. brucei and T. pallidum use rhodesiense and pertenue records, respectively. Representative records cannot measure variation within a species. The comparison uses nuclear 18S, bacterial 16S or translated flavivirus NS5. Each panel uses its own alignment and scale. A zero distance or tied marker provides no evidence for a species-level split. Deep joins can reflect saturation or lineage-specific rates, even with high support.
+
+### Reproducing a snapshot
+
+1. Read the records in JSON order. Each row specifies the Atlas name, versioned NCBI accession and source interval. Use the full record unless a zero-based half-open interval is listed. NS5 intervals represent the annotated mature protein in genomic coordinates. Use standard translation. The alignment FASTA identifiers are the accession strings.
+2. Align each panel separately with MAFFT 7.505, L-INS-i (`--auto` at these sizes). Nucleotide alignments used `--adjustdirectionaccurately`, including `--thread 4` for Eukaryota. Virus proteins used `--amino`. Preserve record order.
+3. Write the three record fields separated by pipes without a header. Run `python scripts/infer_marker_tree.py Eukaryota alignment.fa records.map` (also Bacteria or Viruses). The offline refresh uses Biopython 1.89 and NumPy 2.3.5. JSON pairs are zero-based input indices, compared sites and mismatches. Tree nodes store branch length followed by leaf accession or bootstrap percentage and children.
+4. The analysis retains columns with at least 90% unambiguous residues, then excludes missing or ambiguous sites per pair. It fits a neighbor-joining tree from uncorrected p-distances. Support measures recovery of each unrooted split in 200 resamples of retained columns (seed 42). Negative lengths are set to zero before midpoint display. Internal Newick labels give support. The midpoint has no inferred ancestral meaning.
+5. Rebuild the site as described above. The dropdown uses observed pairwise counts, not distances calculated by summing fitted branches.
+
+[MAFFT](https://pubmed.ncbi.nlm.nih.gov/23329690/) · [Neighbor joining](https://pubmed.ncbi.nlm.nih.gov/3447015/)
