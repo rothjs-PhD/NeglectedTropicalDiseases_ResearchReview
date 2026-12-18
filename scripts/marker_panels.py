@@ -107,12 +107,12 @@ def render(panel, data):
             label(480,y,n,18)
     return '\n'.join(parts+['</svg>'])
 
-def resources(panel,prefix=''):
+def resources(panel,prefix='',selected=None):
     stem=panel.lower()
     files=[('Pairwise identities',stem+'-distances.csv'),('NCBI accessions',stem+'-records.csv'),
            ('Newick tree',stem+'.nwk'),('Full-size figure','ntd_'+stem+'.svg')]
     links=' &nbsp; · &nbsp; '.join(f'<a href="{prefix}figures/{path}" target="_blank" rel="noopener">{label}</a>' for label,path in files)
-    return comparison(stem)+f'<p>{links}</p>'+"""<details><summary>How to read these distances</summary>
+    return comparison(stem,selected)+f'<p>{links}</p>'+"""<details><summary>How to read these distances</summary>
     <p>Each panel compares one marker. The horizontal scale estimates differences per aligned site.
     Vertical spacing and dotted guides carry no distance information. The midpoint is a display choice.
     It does not identify an ancestor. The CSV gives the observed identity for every pair.</p>
@@ -129,16 +129,24 @@ def resources(panel,prefix=''):
     zero-length edges do not resolve species order. These trees cannot measure whole-genome identity,
     divergence time or drug susceptibility.</p></details>"""
 
-def comparison(stem):
+def comparison(stem,selected):
     d=json.loads((ROOT/'data'/'phylogeny'/(stem+'.json')).read_text())
     choices=[('DENV-'+str(i+1) if n=='Dengue virus' else n) for i,(n,_,_) in enumerate(d['records'])]
+    first=next((i for i,r in enumerate(d['records']) if r[0]==selected),0)
+    other=min((diff/sites,-sites,j if first==i else i)
+              for i,j,sites,diff in d['pairs'] if first in (i,j))[2] if selected else 1
+    intro='Compare markers'
+    if selected and d['records'][first][0]!=selected:
+        intro='Unplaced profile · compare other records'
+    elif selected:
+        intro='Compare markers · closest match preselected'
     def select(idx):
-        options=''.join(f'<option value="{i}"'+(' selected' if i==idx else '')+'>'+esc(name)+'</option>'
+        options=''.join(f'<option value="{i}"'+(' selected' if i==(first,other)[idx] else '')+'>'+esc(name)+'</option>'
                         for i,name in sorted(enumerate(choices),key=lambda item:item[1]))
         return f'<select style="max-width:100%;padding:6px" aria-label="Sequence {idx+1}">{options}</select>'
     pairs=json.dumps({f'{i}-{j}':[n,m] for i,j,n,m in d['pairs']},separators=(',',':'))
     return (f'<div data-pairs="{esc(pairs)}" style="padding:12px;background:#edf6f3;margin:10px 0">'
-            f'<strong>Compare markers</strong> &nbsp; {select(0)} and {select(1)}'
+            f'<strong>{intro}</strong> &nbsp; {select(0)} and {select(1)}'
             '<output style="display:block;margin-top:8px" aria-live="polite"></output>'
             """<script>
     (() => {

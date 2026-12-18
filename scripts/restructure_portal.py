@@ -157,7 +157,7 @@ for name, row in by_name.items():
         f'<div class="tree-frame" id="context-tree">{svg}</div>'
         f'<div class="selected-caption"><strong>Selected:</strong> <em>{E(name)}</em>'
         f' · {E(row["subgroup"])} · {E(row["lineage"])}'
-        f'</div>{resources(panel, "../")}'
+        f'</div>{resources(panel, "../", name)}'
         '</section>'
     )
     existing = '<div class="profile-grid">'
