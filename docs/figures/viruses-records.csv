@@ -1,0 +1,8 @@
+atlas_taxon,label,marker,accession,interval_zero_based_half_open,record_url
+Dengue virus,DENV-1,Flavivirus NS5 protein,NC_001477.1,[7573:10270](+),https://www.ncbi.nlm.nih.gov/nuccore/NC_001477.1
+Dengue virus,DENV-2,Flavivirus NS5 protein,NC_001474.2,[7569:10269](+),https://www.ncbi.nlm.nih.gov/nuccore/NC_001474.2
+Dengue virus,DENV-3,Flavivirus NS5 protein,NC_001475.2,[7564:10264](+),https://www.ncbi.nlm.nih.gov/nuccore/NC_001475.2
+Dengue virus,DENV-4,Flavivirus NS5 protein,NC_002640.1,[7562:10262](+),https://www.ncbi.nlm.nih.gov/nuccore/NC_002640.1
+Yellow fever virus,Yellow fever virus,Flavivirus NS5 protein,NC_002031.1,[7636:10351](+),https://www.ncbi.nlm.nih.gov/nuccore/NC_002031.1
+Chikungunya virus,Chikungunya virus,Outside the flavivirus comparison,,,
+Rabies lyssavirus,Rabies lyssavirus,Outside the flavivirus comparison,,,

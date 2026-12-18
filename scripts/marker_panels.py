@@ -45,8 +45,13 @@ def render(panel, data):
         for n,a,c in records:
             out.writerow([n,labels[a],MARKERS[panel],a,c,'https://www.ncbi.nlm.nih.gov/nuccore/'+a])
         for n in missing: out.writerow([n,n,REASONS.get(n,'Unplaced'),'','',''])
+    # A midpoint within a terminal edge creates a complementary clade
+    # containing every other tip. Its split is trivial, not 0% support.
+    def informative(n):
+        return len(n)>2 and n is not d['tree'] and not (
+            n in d['tree'][2] and any(len(c)==2 for c in d['tree'][2]))
     def nwk(n):
-        label = labels[n[1]].replace(' ','_') if len(n)==2 else '('+','.join(map(nwk,n[2]))+')'+(str(n[1]) if n is not d['tree'] else '')
+        label = labels[n[1]].replace(' ','_') if len(n)==2 else '('+','.join(map(nwk,n[2]))+')'+(str(n[1]) if informative(n) else '')
         return label+':'+str(n[0])
     (DEST/(stem+'.nwk')).write_text(nwk(d['tree'])+';\n')
     def extent(n):
@@ -80,7 +85,7 @@ def render(panel, data):
             y=(min(yy)+max(yy))/2
             line(x,min(yy),x,max(yy))
         if n is not d['tree']:
-            weak=len(n)>2 and n[1]<70
+            weak=informative(n) and n[1]<70
             line(start,y,x,y,'#927040' if weak else '#274f55','stroke-dasharray="4 3"' if weak else '')
         return y
     draw(d['tree'],22)
