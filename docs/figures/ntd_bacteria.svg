@@ -1,99 +1,97 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 589" width="1600" height="589" role="img" aria-label="Bacterial pathogens and reference species">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 537" width="1140" height="537" role="img" aria-label="16S rRNA neighbor-joining tree" font-family="Arial,sans-serif">
 <rect width="100%" height="100%" fill="white" />
-<text x="44" y="45" font-family="Arial, Helvetica, sans-serif" font-size="25" font-weight="bold" fill="#1b1b1b">Bacterial pathogens and reference species</text>
-<text x="44" y="73" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="normal" fill="#666">Solid circle: WHO NTD   Open circle: comparison   Triangle: proposed / outside WHO NTD</text>
-<text x="385" y="103" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1b1b1b">ORGANISM / SCIENTIFIC NAME</text>
-<text x="1060" y="103" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="bold" fill="#1b1b1b">DISEASE / CONTEXT</text>
-<line x1="35" y1="108" x2="1550" y2="108" stroke="#b0b0b0" />
-<line x1="270" y1="125" x2="364" y2="125" stroke="#777" stroke-width="1.3" />
-<circle cx="375" cy="125" r="5.5" fill="#222" />
-<a href="../organisms/actinomadura-madurae.html" class="organism-tip" aria-label="Research profile: Actinomadura madurae"><title>Open Actinomadura madurae research profile</title><text x="391" y="130" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Actinomadura madurae</text>
-</a><text x="1060" y="130" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Actinomycetoma</text>
-<line x1="270" y1="159" x2="364" y2="159" stroke="#777" stroke-width="1.3" />
-<circle cx="375" cy="159" r="5.5" fill="#222" />
-<a href="../organisms/nocardia-brasiliensis.html" class="organism-tip" aria-label="Research profile: Nocardia brasiliensis"><title>Open Nocardia brasiliensis research profile</title><text x="391" y="164" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Nocardia brasiliensis</text>
-</a><text x="1060" y="164" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Actinomycetoma</text>
-<line x1="270" y1="193" x2="364" y2="193" stroke="#777" stroke-width="1.3" />
-<circle cx="375" cy="193" r="5.5" fill="#222" />
-<a href="../organisms/mycobacterium-leprae.html" class="organism-tip" aria-label="Research profile: Mycobacterium leprae"><title>Open Mycobacterium leprae research profile</title><text x="391" y="198" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Mycobacterium leprae</text>
-</a><text x="1060" y="198" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Leprosy</text>
-<line x1="270" y1="227" x2="364" y2="227" stroke="#777" stroke-width="1.3" />
-<circle cx="375" cy="227" r="5.5" fill="white" stroke="#999" stroke-width="1.5" />
-<a href="../organisms/mycobacterium-tuberculosis.html" class="organism-tip" aria-label="Research profile: Mycobacterium tuberculosis"><title>Open Mycobacterium tuberculosis research profile</title><text x="391" y="232" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Mycobacterium tuberculosis</text>
-</a><text x="1060" y="232" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Tuberculosis</text>
-<line x1="270" y1="261" x2="364" y2="261" stroke="#777" stroke-width="1.3" />
-<circle cx="375" cy="261" r="5.5" fill="#222" />
-<a href="../organisms/mycobacterium-ulcerans.html" class="organism-tip" aria-label="Research profile: Mycobacterium ulcerans"><title>Open Mycobacterium ulcerans research profile</title><text x="391" y="266" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Mycobacterium ulcerans</text>
-</a><text x="1060" y="266" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Buruli ulcer</text>
-<line x1="270" y1="295" x2="364" y2="295" stroke="#777" stroke-width="1.3" />
-<circle cx="375" cy="295" r="5.5" fill="white" stroke="#999" stroke-width="1.5" />
-<a href="../organisms/bacillus-subtilis.html" class="organism-tip" aria-label="Research profile: Bacillus subtilis"><title>Open Bacillus subtilis research profile</title><text x="391" y="300" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Bacillus subtilis</text>
-</a><text x="1060" y="300" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Bacterial reference</text>
-<line x1="270" y1="329" x2="364" y2="329" stroke="#777" stroke-width="1.3" />
-<circle cx="375" cy="329" r="5.5" fill="#222" />
-<a href="../organisms/chlamydia-trachomatis.html" class="organism-tip" aria-label="Research profile: Chlamydia trachomatis"><title>Open Chlamydia trachomatis research profile</title><text x="391" y="334" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Chlamydia trachomatis</text>
-</a><text x="1060" y="334" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Trachoma</text>
-<line x1="270" y1="363" x2="364" y2="363" stroke="#777" stroke-width="1.3" />
-<path d="M375 357 L381 368 L369 368 Z" fill="white" stroke="#777" stroke-width="1.5" />
-<a href="../organisms/burkholderia-pseudomallei.html" class="organism-tip" aria-label="Research profile: Burkholderia pseudomallei"><title>Open Burkholderia pseudomallei research profile</title><text x="391" y="368" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Burkholderia pseudomallei</text>
-</a><text x="1060" y="368" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Melioidosis</text>
-<line x1="270" y1="397" x2="364" y2="397" stroke="#777" stroke-width="1.3" />
-<circle cx="375" cy="397" r="5.5" fill="white" stroke="#999" stroke-width="1.5" />
-<a href="../organisms/escherichia-coli.html" class="organism-tip" aria-label="Research profile: Escherichia coli"><title>Open Escherichia coli research profile</title><text x="391" y="402" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Escherichia coli</text>
-</a><text x="1060" y="402" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Bacterial reference</text>
-<line x1="270" y1="431" x2="364" y2="431" stroke="#777" stroke-width="1.3" />
-<path d="M375 425 L381 436 L369 436 Z" fill="white" stroke="#777" stroke-width="1.5" />
-<a href="../organisms/leptospira-interrogans.html" class="organism-tip" aria-label="Research profile: Leptospira interrogans"><title>Open Leptospira interrogans research profile</title><text x="391" y="436" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="normal" fill="#1b1b1b">Leptospira interrogans</text>
-</a><text x="1060" y="436" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Leptospirosis</text>
-<line x1="270" y1="465" x2="364" y2="465" stroke="#777" stroke-width="1.3" />
-<circle cx="375" cy="465" r="5.5" fill="#222" />
-<a href="../organisms/treponema-pallidum.html" class="organism-tip" aria-label="Research profile: Treponema pallidum"><title>Open Treponema pallidum research profile</title><text x="391" y="470" font-family="Arial, Helvetica, sans-serif" font-size="19" font-weight="bold" fill="#1b1b1b">Treponema pallidum</text>
-</a><text x="1060" y="470" font-family="Arial, Helvetica, sans-serif" font-size="16" font-weight="normal" fill="#666">Yaws</text>
-<path d="M180 142.0 H210 V125 M210 125 V159" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="138.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Actinomycetales</text>
-<line x1="210" y1="125" x2="270" y2="125" stroke="#777" stroke-width="1.3" />
-<line x1="210" y1="159" x2="270" y2="159" stroke="#777" stroke-width="1.3" />
-<path d="M180 227.0 H210 V193 M210 193 V261" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="223.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Mycobacterium</text>
-<line x1="210" y1="193" x2="270" y2="193" stroke="#777" stroke-width="1.3" />
-<line x1="210" y1="227" x2="270" y2="227" stroke="#777" stroke-width="1.3" />
-<line x1="210" y1="261" x2="270" y2="261" stroke="#777" stroke-width="1.3" />
-<path d="M54 184.5 H125 V142.0 M125 142.0 V227.0" fill="none" stroke="#444" stroke-width="1.7" />
-<text x="63" y="176.5" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1b1b1b">Actinomycetota</text>
-<line x1="125" y1="142.0" x2="180" y2="142.0" stroke="#666" stroke-width="1.3" />
-<line x1="125" y1="227.0" x2="180" y2="227.0" stroke="#666" stroke-width="1.3" />
-<path d="M180 295.0 H210 V295 M210 295 V295" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="291.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Bacillus</text>
-<line x1="210" y1="295" x2="270" y2="295" stroke="#777" stroke-width="1.3" />
-<path d="M54 295.0 H125 V295.0 M125 295.0 V295.0" fill="none" stroke="#444" stroke-width="1.7" />
-<text x="63" y="287.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1b1b1b">Bacillota</text>
-<line x1="125" y1="295.0" x2="180" y2="295.0" stroke="#666" stroke-width="1.3" />
-<path d="M180 329.0 H210 V329 M210 329 V329" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="325.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Chlamydia</text>
-<line x1="210" y1="329" x2="270" y2="329" stroke="#777" stroke-width="1.3" />
-<path d="M54 329.0 H125 V329.0 M125 329.0 V329.0" fill="none" stroke="#444" stroke-width="1.7" />
-<text x="63" y="321.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1b1b1b">Chlamydiota</text>
-<line x1="125" y1="329.0" x2="180" y2="329.0" stroke="#666" stroke-width="1.3" />
-<path d="M180 363.0 H210 V363 M210 363 V363" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="359.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Burkholderia</text>
-<line x1="210" y1="363" x2="270" y2="363" stroke="#777" stroke-width="1.3" />
-<path d="M180 397.0 H210 V397 M210 397 V397" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="393.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Escherichia</text>
-<line x1="210" y1="397" x2="270" y2="397" stroke="#777" stroke-width="1.3" />
-<path d="M54 380.0 H125 V363.0 M125 363.0 V397.0" fill="none" stroke="#444" stroke-width="1.7" />
-<text x="63" y="372.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1b1b1b">Pseudomonadota</text>
-<line x1="125" y1="363.0" x2="180" y2="363.0" stroke="#666" stroke-width="1.3" />
-<line x1="125" y1="397.0" x2="180" y2="397.0" stroke="#666" stroke-width="1.3" />
-<path d="M180 431.0 H210 V431 M210 431 V431" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="427.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Leptospira</text>
-<line x1="210" y1="431" x2="270" y2="431" stroke="#777" stroke-width="1.3" />
-<path d="M180 465.0 H210 V465 M210 465 V465" fill="none" stroke="#666" stroke-width="1.3" />
-<text x="220" y="461.0" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#555">Treponema</text>
-<line x1="210" y1="465" x2="270" y2="465" stroke="#777" stroke-width="1.3" />
-<path d="M54 448.0 H125 V431.0 M125 431.0 V465.0" fill="none" stroke="#444" stroke-width="1.7" />
-<text x="63" y="440.0" font-family="Arial, Helvetica, sans-serif" font-size="13" font-weight="bold" fill="#1b1b1b">Spirochaetota</text>
-<line x1="125" y1="431.0" x2="180" y2="431.0" stroke="#666" stroke-width="1.3" />
-<line x1="125" y1="465.0" x2="180" y2="465.0" stroke="#666" stroke-width="1.3" />
-<line x1="35" y1="527" x2="1550" y2="527" stroke="#d4d4d4" />
-<text x="44" y="554" font-family="Arial, Helvetica, sans-serif" font-size="12" font-weight="normal" fill="#666">Curated taxonomy overview • topology represents labels and containment, not genetic distance or divergence time.</text>
+<text x="22" y="31" font-size="22" fill="#213f42" font-weight="700">16S rRNA   /   11 sequences</text>
+<text x="22" y="57" font-size="15" fill="#213f42" font-weight="400">Neighbor joining   ·   1,377 retained columns   ·   200 bootstrap replicates</text>
+<text x="22" y="85" font-size="14" fill="#526b72" font-weight="400">Solid ≥70% support or terminal branch     Dashed &lt;70%</text>
+<text x="480" y="85" font-size="14" fill="#526b72" font-weight="700">ORGANISM</text>
+<text x="792" y="85" font-size="14" fill="#526b72" font-weight="700">ACCESSION</text>
+<text x="977" y="85" font-size="14" fill="#526b72" font-weight="700">BEST MATCH</text>
+<line x1="449.000" y1="112" x2="465.000" y2="112" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="449.000" cy="112" r="3" fill="#16756d" />
+<a href="../organisms/chlamydia-trachomatis.html" class="organism-tip" aria-label="Research profile: Chlamydia trachomatis"><title>Open Chlamydia trachomatis research profile</title><text x="480" y="118" font-size="18" fill="#213f42" font-weight="700">Chlamydia trachomatis</text>
+</a><text x="792" y="118" font-size="16" fill="#4a606b" font-weight="400">PQ790013.1</text>
+<text x="977" y="118" font-size="17" fill="#213f42" font-weight="400">74.56%</text>
+<line x1="22.000" y1="112" x2="449.000" y2="112" stroke="#274f55" stroke-width="1.8" />
+<line x1="432.947" y1="145" x2="465.000" y2="145" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="432.947" cy="145" r="3" fill="#16756d" />
+<a href="../organisms/burkholderia-pseudomallei.html" class="organism-tip" aria-label="Research profile: Burkholderia pseudomallei"><title>Open Burkholderia pseudomallei research profile</title><text x="480" y="151" font-size="18" fill="#213f42" font-weight="400">Burkholderia pseudomallei</text>
+</a><text x="792" y="151" font-size="16" fill="#4a606b" font-weight="400">PX765487.1</text>
+<text x="977" y="151" font-size="17" fill="#213f42" font-weight="400">81.04%</text>
+<line x1="140.288" y1="145" x2="432.947" y2="145" stroke="#274f55" stroke-width="1.8" />
+<line x1="440.908" y1="178" x2="465.000" y2="178" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="440.908" cy="178" r="3" fill="#16756d" />
+<a href="../organisms/escherichia-coli.html" class="organism-tip" aria-label="Research profile: Escherichia coli"><title>Open Escherichia coli research profile</title><text x="480" y="184" font-size="18" fill="#213f42" font-weight="400">Escherichia coli</text>
+</a><text x="792" y="184" font-size="16" fill="#4a606b" font-weight="400">QB489237.1</text>
+<text x="977" y="184" font-size="17" fill="#213f42" font-weight="400">81.04%</text>
+<line x1="140.288" y1="178" x2="440.908" y2="178" stroke="#274f55" stroke-width="1.8" />
+<line x1="140.288" y1="145" x2="140.288" y2="178" stroke="#274f55" stroke-width="1.8" />
+<line x1="45.314" y1="161.5" x2="140.288" y2="161.5" stroke="#274f55" stroke-width="1.8" />
+<line x1="449.000" y1="211" x2="465.000" y2="211" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="449.000" cy="211" r="3" fill="#16756d" />
+<a href="../organisms/treponema-pallidum.html" class="organism-tip" aria-label="Research profile: Treponema pallidum"><title>Open Treponema pallidum research profile</title><text x="480" y="217" font-size="18" fill="#213f42" font-weight="700">Treponema pallidum</text>
+</a><text x="792" y="217" font-size="16" fill="#4a606b" font-weight="400">AF426102.1</text>
+<text x="977" y="217" font-size="17" fill="#213f42" font-weight="400">77.13%</text>
+<line x1="68.300" y1="211" x2="449.000" y2="211" stroke="#274f55" stroke-width="1.8" />
+<line x1="403.187" y1="244" x2="465.000" y2="244" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="403.187" cy="244" r="3" fill="#16756d" />
+<a href="../organisms/leptospira-interrogans.html" class="organism-tip" aria-label="Research profile: Leptospira interrogans"><title>Open Leptospira interrogans research profile</title><text x="480" y="250" font-size="18" fill="#213f42" font-weight="400">Leptospira interrogans</text>
+</a><text x="792" y="250" font-size="16" fill="#4a606b" font-weight="400">LC681481.1</text>
+<text x="977" y="250" font-size="17" fill="#213f42" font-weight="400">79.81%</text>
+<line x1="68.300" y1="244" x2="403.187" y2="244" stroke="#274f55" stroke-width="1.8" />
+<line x1="68.300" y1="211" x2="68.300" y2="244" stroke="#274f55" stroke-width="1.8" />
+<line x1="50.869" y1="227.5" x2="68.300" y2="227.5" stroke="#927040" stroke-width="1.8" stroke-dasharray="4 3" />
+<line x1="373.409" y1="277" x2="465.000" y2="277" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="373.409" cy="277" r="3" fill="#16756d" />
+<a href="../organisms/bacillus-subtilis.html" class="organism-tip" aria-label="Research profile: Bacillus subtilis"><title>Open Bacillus subtilis research profile</title><text x="480" y="283" font-size="18" fill="#213f42" font-weight="400">Bacillus subtilis</text>
+</a><text x="792" y="283" font-size="16" fill="#4a606b" font-weight="400">NR_112116.2</text>
+<text x="977" y="283" font-size="17" fill="#213f42" font-weight="400">80.90%</text>
+<line x1="84.801" y1="277" x2="373.409" y2="277" stroke="#274f55" stroke-width="1.8" />
+<line x1="416.521" y1="310" x2="465.000" y2="310" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="416.521" cy="310" r="3" fill="#16756d" />
+<a href="../organisms/actinomadura-madurae.html" class="organism-tip" aria-label="Research profile: Actinomadura madurae"><title>Open Actinomadura madurae research profile</title><text x="480" y="316" font-size="18" fill="#213f42" font-weight="700">Actinomadura madurae</text>
+</a><text x="792" y="316" font-size="16" fill="#4a606b" font-weight="400">NR_026343.1</text>
+<text x="977" y="316" font-size="17" fill="#213f42" font-weight="400">89.18%</text>
+<line x1="241.729" y1="310" x2="416.521" y2="310" stroke="#274f55" stroke-width="1.8" />
+<line x1="411.680" y1="343" x2="465.000" y2="343" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="411.680" cy="343" r="3" fill="#16756d" />
+<a href="../organisms/nocardia-brasiliensis.html" class="organism-tip" aria-label="Research profile: Nocardia brasiliensis"><title>Open Nocardia brasiliensis research profile</title><text x="480" y="349" font-size="18" fill="#213f42" font-weight="700">Nocardia brasiliensis</text>
+</a><text x="792" y="349" font-size="16" fill="#4a606b" font-weight="400">PX945055.1</text>
+<text x="977" y="349" font-size="17" fill="#213f42" font-weight="400">92.38%</text>
+<line x1="293.138" y1="343" x2="411.680" y2="343" stroke="#274f55" stroke-width="1.8" />
+<line x1="420.688" y1="376" x2="465.000" y2="376" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="420.688" cy="376" r="3" fill="#16756d" />
+<a href="../organisms/mycobacterium-leprae.html" class="organism-tip" aria-label="Research profile: Mycobacterium leprae"><title>Open Mycobacterium leprae research profile</title><text x="480" y="382" font-size="18" fill="#213f42" font-weight="700">Mycobacterium leprae</text>
+</a><text x="792" y="382" font-size="16" fill="#4a606b" font-weight="400">X53999.1</text>
+<text x="977" y="382" font-size="17" fill="#213f42" font-weight="400">98.51%</text>
+<line x1="393.487" y1="376" x2="420.688" y2="376" stroke="#274f55" stroke-width="1.8" />
+<line x1="419.435" y1="409" x2="465.000" y2="409" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="419.435" cy="409" r="3" fill="#16756d" />
+<a href="../organisms/mycobacterium-ulcerans.html" class="organism-tip" aria-label="Research profile: Mycobacterium ulcerans"><title>Open Mycobacterium ulcerans research profile</title><text x="480" y="415" font-size="18" fill="#213f42" font-weight="700">Mycobacterium ulcerans</text>
+</a><text x="792" y="415" font-size="16" fill="#4a606b" font-weight="400">AB548729.1</text>
+<text x="977" y="415" font-size="17" fill="#213f42" font-weight="400">99.33%</text>
+<line x1="406.409" y1="409" x2="419.435" y2="409" stroke="#274f55" stroke-width="1.8" />
+<line x1="414.426" y1="442" x2="465.000" y2="442" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="414.426" cy="442" r="3" fill="#16756d" />
+<a href="../organisms/mycobacterium-tuberculosis.html" class="organism-tip" aria-label="Research profile: Mycobacterium tuberculosis"><title>Open Mycobacterium tuberculosis research profile</title><text x="480" y="448" font-size="18" fill="#213f42" font-weight="400">Mycobacterium tuberculosis</text>
+</a><text x="792" y="448" font-size="16" fill="#4a606b" font-weight="400">QB297046.1</text>
+<text x="977" y="448" font-size="17" fill="#213f42" font-weight="400">99.33%</text>
+<line x1="406.409" y1="442" x2="414.426" y2="442" stroke="#274f55" stroke-width="1.8" />
+<line x1="406.409" y1="409" x2="406.409" y2="442" stroke="#274f55" stroke-width="1.8" />
+<line x1="393.487" y1="425.5" x2="406.409" y2="425.5" stroke="#274f55" stroke-width="1.8" />
+<line x1="393.487" y1="376" x2="393.487" y2="425.5" stroke="#274f55" stroke-width="1.8" />
+<line x1="293.138" y1="400.75" x2="393.487" y2="400.75" stroke="#274f55" stroke-width="1.8" />
+<line x1="293.138" y1="343" x2="293.138" y2="400.75" stroke="#274f55" stroke-width="1.8" />
+<line x1="241.729" y1="371.875" x2="293.138" y2="371.875" stroke="#274f55" stroke-width="1.8" />
+<line x1="241.729" y1="310" x2="241.729" y2="371.875" stroke="#274f55" stroke-width="1.8" />
+<line x1="84.801" y1="340.9375" x2="241.729" y2="340.9375" stroke="#274f55" stroke-width="1.8" />
+<line x1="84.801" y1="277" x2="84.801" y2="340.9375" stroke="#274f55" stroke-width="1.8" />
+<line x1="50.869" y1="308.96875" x2="84.801" y2="308.96875" stroke="#274f55" stroke-width="1.8" />
+<line x1="50.869" y1="227.5" x2="50.869" y2="308.96875" stroke="#274f55" stroke-width="1.8" />
+<line x1="45.314" y1="268.234375" x2="50.869" y2="268.234375" stroke="#927040" stroke-width="1.8" stroke-dasharray="4 3" />
+<line x1="45.314" y1="161.5" x2="45.314" y2="268.234375" stroke="#274f55" stroke-width="1.8" />
+<line x1="22.000" y1="214.8671875" x2="45.314" y2="214.8671875" stroke="#927040" stroke-width="1.8" stroke-dasharray="4 3" />
+<line x1="22.000" y1="112" x2="22.000" y2="214.8671875" stroke="#274f55" stroke-width="1.8" />
+<line x1="22.000" y1="475" x2="178.420" y2="475" stroke="#274f55" stroke-width="1.8" />
+<text x="22" y="498" font-size="14" fill="#213f42" font-weight="400">0.05 distance units</text>
+<text x="480" y="483" font-size="15" fill="#213f42" font-weight="400">Best match = highest pairwise identity in this panel</text>
 </svg>
