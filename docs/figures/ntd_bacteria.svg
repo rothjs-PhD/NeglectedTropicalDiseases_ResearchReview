@@ -89,7 +89,7 @@
 <line x1="50.869" y1="227.5" x2="50.869" y2="308.96875" stroke="#274f55" stroke-width="1.8" />
 <line x1="45.314" y1="268.234375" x2="50.869" y2="268.234375" stroke="#927040" stroke-width="1.8" stroke-dasharray="4 3" />
 <line x1="45.314" y1="161.5" x2="45.314" y2="268.234375" stroke="#274f55" stroke-width="1.8" />
-<line x1="22.000" y1="214.8671875" x2="45.314" y2="214.8671875" stroke="#927040" stroke-width="1.8" stroke-dasharray="4 3" />
+<line x1="22.000" y1="214.8671875" x2="45.314" y2="214.8671875" stroke="#274f55" stroke-width="1.8" />
 <line x1="22.000" y1="112" x2="22.000" y2="214.8671875" stroke="#274f55" stroke-width="1.8" />
 <line x1="22.000" y1="475" x2="178.420" y2="475" stroke="#274f55" stroke-width="1.8" />
 <text x="22" y="498" font-size="14" fill="#213f42" font-weight="400">0.05 distance units</text>
