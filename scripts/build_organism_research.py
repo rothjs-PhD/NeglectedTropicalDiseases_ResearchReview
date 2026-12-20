@@ -133,6 +133,8 @@ def main():
         sections = author_panel(taxon, snapshot) + resource_panel(resources)
         html = html.replace(anchor, sections + anchor, 1).replace("</style>", styles + "</style>", 1)
         path.write_text(add_profile_navigation(html), encoding="utf-8")
+    from build_leishmania import build
+    build(ROOT)
     print(f"Added organism researcher and resource sections from {len(entries)} resource associations.")
 
 
