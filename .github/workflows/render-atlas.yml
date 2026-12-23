@@ -233,7 +233,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f outputs/*.png outputs/*.pdf docs/index.html docs/leishmania.html docs/genome-assemblies.html docs/figures/*.svg docs/organisms/ docs/publications/ docs/researchers/
+          git add -f outputs/*.png outputs/*.pdf docs/index.html docs/leishmania.html docs/cryptosporidium.html docs/schistosoma.html docs/genome-assemblies.html docs/figures/*.svg docs/organisms/ docs/publications/ docs/researchers/
           if ! git diff --cached --quiet; then
             git commit -m "Publish NTD research dashboard and organism pages [skip ci]"
             # Branch might have advanced since checkout (e.g. a README edit).

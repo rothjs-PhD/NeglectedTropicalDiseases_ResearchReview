@@ -25,8 +25,8 @@ const focusSpecies=filterLinks.some(a=>a.dataset.key===requested)?requested:'';
 for(const a of filterLinks){
  if(a.dataset.key===focusSpecies)a.setAttribute('aria-current','page');
 }
-document.querySelector('#scope').textContent=focusSpecies?'Showing L. '+focusSpecies:'Showing all species · Tree reference is L. donovani';
-const tree=document.querySelector('#tree-'+(focusSpecies||'donovani'));
+document.querySelector('#scope').textContent=focusSpecies?'Showing {initial}. '+focusSpecies:'Showing all species · Tree reference is {initial}. {reference}';
+const tree=document.querySelector('#tree-'+(focusSpecies||'{reference}'));
 tree.replaceWith(document.importNode(tree.content,true));
 for(const el of document.querySelectorAll('[data-members]')){
  el.hidden=!!focusSpecies && !el.dataset.members.split(' ').includes(focusSpecies);
@@ -54,8 +54,8 @@ window.addEventListener('load',jump);
 </script>"""
 
 
-def labels(keys):
-    return '<span class="labels">' + ''.join(f'<em>L. {k}</em>' for k in keys) + '</span>'
+def labels(keys, initial):
+    return '<span class="labels">' + ''.join(f'<em>{initial}. {k}</em>' for k in keys) + '</span>'
 
 
 def group(items):
@@ -65,13 +65,13 @@ def group(items):
     return result.items()
 
 
-def pipeline(pages):
+def pipeline(pages, reference, initial):
     agents = {}
     for key, sections in pages.items():
         for article in re.findall(r'<article class="pipeline-candidate">.*?</article>', sections[7], re.S):
             name = re.search(r'<h3>(.*?) <span', article)[1]
             agents.setdefault(name, []).append((key, article))
-    original = pages['donovani'][7]
+    original = pages[reference][7]
     chart = re.search(r'<figure class="pipeline-count-chart">.*?</figure>', original, re.S)[0]
     yield chart.replace('<figure ', '<figure hidden ')
     yield ('<p>Each agent counts once at its furthest displayed milestone in this view. '
@@ -79,21 +79,21 @@ def pipeline(pages):
            'A program listing alone does not establish efficacy in each species.</p>')
     for name, items in agents.items():
         keys = [k for k, _ in items]
-        yield f'<details class="agent" data-members="{" ".join(keys)}"><summary>{name}{labels(keys)}</summary>'
+        yield f'<details class="agent" data-members="{" ".join(keys)}"><summary>{name}{labels(keys, initial)}</summary>'
         for article, members in group(items):
             stage = re.search(r'Reported milestone: <strong>(.*?)</strong>', article)[1]
             if stage.startswith('Phase II ('):
                 stage = 'Phase II (unspecified)'
             if f'>{stage}</div>' not in chart:
                 raise ValueError(stage)
-            yield f'<div data-members="{" ".join(members)}" data-stage="{stage}">{labels(members)}{article}</div>'
+            yield f'<div data-members="{" ".join(members)}" data-stage="{stage}">{labels(members, initial)}{article}</div>'
         yield '</details>'
 
 
-def matrix(pages):
+def matrix(pages, reference, initial):
     yield '<div class="matrix"><table><thead><tr><th>Species</th>'
     pattern = r'<div class="cap( yes)?"><strong>(.*?)</strong><small>(.*?)</small>'
-    columns = [x[1] for x in re.findall(pattern, pages['donovani'][2])]
+    columns = [x[1] for x in re.findall(pattern, pages[reference][2])]
     for name in columns:
         yield f'<th>{name}</th>'
     yield '<th>Agents</th></tr></thead><tbody>'
@@ -101,7 +101,7 @@ def matrix(pages):
         caps = re.findall(pattern, sections[2])
         if len(columns) != 6 or columns != [x[1] for x in caps]:
             raise ValueError(key)
-        yield f'<tr><th><a href="?species={key}#experimental-capabilities"><em>L. {key}</em></a></th>'
+        yield f'<tr><th><a href="?species={key}#experimental-capabilities"><em>{initial}. {key}</em></a></th>'
         for yes, _, status in caps:
             yield '<td class="positive">Yes</td>' if yes else f'<td>{status}</td>'
         count = sections[7].count('<article class="pipeline-candidate">')
@@ -109,22 +109,33 @@ def matrix(pages):
     yield '</tbody></table></div>'
 
 
-def relocate(match):
+def relocate(match, slug):
     attr, url = match.groups()
     if url.startswith('../'):
         url = url[3:]
-    elif url.startswith('leishmania-') and url.endswith('.html'):
-        url = '?species=' + url[11:-5]
+    elif url.startswith(slug + '-') and url.endswith('.html'):
+        url = '?species=' + url[len(slug)+1:-5]
     elif not url.startswith(('#', '/', '?')) and ':' not in url:
         url = 'organisms/' + url
     return f'{attr}="{url}"'
 
 
 def build(root):
+    for genus, reference, heading in (
+        ("Leishmania", "donovani", "Leishmaniasis · WHO NTD"),
+        ("Cryptosporidium", "parvum", "Cryptosporidiosis · Candidate / context"),
+        ("Schistosoma", "mansoni", "Schistosomiasis · WHO NTD"),
+    ):
+        build_genus(root, genus, reference, heading)
+
+
+def build_genus(root, genus, reference, heading):
+    slug, initial = genus.lower(), genus[0]
+    script = SCRIPT.replace("{reference}", reference).replace("{initial}", initial)
     docs = root / 'docs'
     pages = {}
     originals = {}
-    for path in sorted((docs / 'organisms').glob('leishmania-*.html')):
+    for path in sorted((docs / 'organisms').glob(f'{slug}-*.html')):
         key = path.stem.split('-', 1)[1]
         html = re.sub(r'<!-- genus -->.*?<!-- /genus -->', '', path.read_text(), flags=re.S)
         originals[key] = path, html
@@ -135,44 +146,44 @@ def build(root):
         sections[2] = caps + '</section>'
         sections.append('<section>' + assays.removesuffix('</section>').removesuffix('</div>') + '</section>')
         pages[key] = sections
-    source = originals['donovani'][1]
-    header = source.split('<div class="profile-header">')[0].replace('Leishmania donovani |', 'Leishmania |')
+    source = originals[reference][1]
+    header = source.split('<div class="profile-header">')[0].replace(f'{genus} {reference} |', f'{genus} |')
     out = [header.replace('</head>', STYLE + '</head>'),
-           '<div class="profile-header"><span class="eyebrow">Leishmaniasis · WHO NTD</span>'
-           '<h1><em>Leishmania</em></h1><strong id="scope">All species</strong>'
+           f'<div class="profile-header"><span class="eyebrow">{heading}</span>'
+           f'<h1><em>{genus}</em></h1><strong id="scope">All species</strong>'
            '<div class="filters"><a data-key="" href="?all">All species</a>']
     for key in pages:
-        out.append(f'<a data-key="{key}" href="?species={key}"><em>L. {key}</em></a>')
+        out.append(f'<a data-key="{key}" href="?species={key}"><em>{initial}. {key}</em></a>')
     out.append('</div><p>Species labels show where the Atlas records evidence. A single label does not imply biological exclusivity.</p></div>'
                '<section class="card"><h2>Species comparison</h2><p>Yes indicates a catalogued demonstration. '
                'Select a species for supporting studies or an agent count for its pipeline.</p>')
-    out.extend(matrix(pages))
+    out.extend(matrix(pages, reference, initial))
     out.append('</section>')
     for key, sections in pages.items():
         out.append(f'<template id="tree-{key}">{sections[0]}</template>')
     out.append('<noscript>Use the individual organism pages for interactive trees.</noscript>')
     for i in (1, 2, 10, 3, 4, 5, 6, 7, 8, 9):
-        example = pages['donovani'][i]
+        example = pages[reference][i]
         ident = 'organism-assays' if i == 10 else re.search(r'id="([^"]+)"', example)[1]
         title = re.search(r'<h[23][^>]*>(.*?)</h[23]>', example)[1]
         css = re.search(r'class="([^"]*)"', example.split('>')[0])
         classes = css[1] if css else 'card experimental-assays'
         out.append(f'<section class="{classes} joined" id="{ident}"><h2>{title}</h2>')
         if i == 7:
-            out.extend(pipeline(pages))
+            out.extend(pipeline(pages, reference, initial))
         else:
             if i == 6:
                 out.append('<span id="clinical-literature"></span>')
             for block, keys in group((k, v[i]) for k, v in pages.items()):
                 body = re.sub(r'^.*?</h[23]>', '', block, count=1, flags=re.S).removesuffix('</section>')
                 body = body.replace(' id="clinical-literature"', '')
-                out.append(f'<details data-members="{" ".join(keys)}"><summary>{labels(keys)}</summary>{body}</details>')
+                out.append(f'<details data-members="{" ".join(keys)}"><summary>{labels(keys, initial)}</summary>{body}</details>')
         out.append('</section>')
-    out.extend(['</main>', SCRIPT, source[source.rindex('<script>'):]])
-    result = re.sub(r'(href|src)="([^"]+)"', relocate, ''.join(out))
-    (docs / 'leishmania.html').write_text(result)
+    out.extend(['</main>', script, source[source.rindex('<script>'):]])
+    result = re.sub(r'(href|src)="([^"]+)"', lambda m: relocate(m, slug), ''.join(out))
+    (docs / f'{slug}.html').write_text(result)
     for key, (path, html) in originals.items():
-        redirect = (f'<!-- genus --><script>location.replace("../leishmania.html?species={key}"+location.hash)</script><!-- /genus -->')
+        redirect = (f'<!-- genus --><script>location.replace("../{slug}.html?species={key}"+location.hash)</script><!-- /genus -->')
         path.write_text(html.replace('</head>', redirect + '</head>'))
 
 
