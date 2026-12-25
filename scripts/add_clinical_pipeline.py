@@ -13,7 +13,7 @@ import json
 import re
 from urllib.parse import urlsplit
 
-from atlas_pipeline_stages import STAGES
+from atlas_pipeline_stages import STAGES, pipeline_key
 
 ROOT=Path(__file__).resolve().parents[1]
 DOCS=ROOT/"docs"
@@ -415,6 +415,7 @@ def milestone_history(name,molecule):
 
 def development(name):
     candidates = [(row, extra[(name, row["molecule"])]) for row in pipeline_by.get(name, [])]
+    candidates.sort(key=lambda item: pipeline_key(item[1]["stage_detail"], item[0]["molecule"]))
     if not candidates:
         content=(
             '<div class="clinical-empty">No pipeline molecules have been curated for this organism yet. '
@@ -460,7 +461,7 @@ def development(name):
         '<section class="pipeline-panel" id="development-pipeline">'
         '<div class="pipeline-head"><div><span class="eyebrow">Research and development</span>'
         '<h2>Therapeutic development pipeline</h2>'
-        '<p class="subtitle">Therapeutic evidence across journals, research programs and trial registries.</p>'
+        '<p class="subtitle">Most advanced stage first, then alphabetical by agent. Unspecified Phase II follows the named Phase II subphases.</p>'
         f'<p class="subtitle"><strong>{E(review["evidence_status"])}</strong> · {E(review["remaining_work"])}</p>'
         '</div></div>'
         +stage_count_chart(candidates)+content+

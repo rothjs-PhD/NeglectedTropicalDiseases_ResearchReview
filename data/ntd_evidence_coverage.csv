@@ -18,11 +18,8 @@ Clonorchis sinensis,Not yet assessed,0,No inference about whether methods exist
 Echinococcus granulosus,Not yet assessed,0,No inference about whether methods exist
 Echinococcus multilocularis,Not yet assessed,0,No inference about whether methods exist
 Taenia solium,Not yet assessed,0,No inference about whether methods exist
-Brugia malayi,Partial evidence curated,1,Examples documented; full capability audit pending
-Wuchereria bancrofti,Not yet assessed,0,No inference about whether methods exist
 Onchocerca volvulus,Not yet assessed,0,No inference about whether methods exist
 Dracunculus medinensis,Not yet assessed,0,No inference about whether methods exist
-Ascaris lumbricoides,Not yet assessed,0,No inference about whether methods exist
 Trichuris trichiura,Not yet assessed,0,No inference about whether methods exist
 Necator americanus,Not yet assessed,0,No inference about whether methods exist
 Strongyloides stercoralis,Partial evidence curated,1,Examples documented; full capability audit pending
@@ -49,7 +46,6 @@ Ancylostoma ceylanicum,Partial evidence curated,6,Species-specific primary refer
 Leishmania mexicana,Partial evidence curated,3,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
 Leishmania panamensis,Partial evidence curated,4,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
 Leishmania braziliensis,Partial evidence curated,5,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
-Brugia timori,Partial evidence curated,1,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
 Leishmania guyanensis,Partial evidence curated,5,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
 Leishmania tropica,Partial evidence curated,5,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
 Plasmodium falciparum,All capability categories reviewed,11,Six DOI-backed categories. CRISPRi supports the combined RNAi / CRISPRi field. Counts include distinct assay publications.
@@ -58,3 +54,7 @@ Schistosoma haematobium,Species review,6,RNA interference is documented. Diagnos
 Schistosoma japonicum,Species review,13,Targeted editing and selected-gene screening are documented. Heritability and genome-wide coverage require separate evidence.
 Schistosoma mekongi,Species review,6,The chromosome-scale assembly and expression studies establish genomic resources. They do not by themselves demonstrate a functional genetic screen.
 Mycobacterium tuberculosis,Treatment model review,5,This update covers published treatment models and drug assay examples. Genetic methods were not reassessed. The method count reflects Atlas coverage only.
+Ascaris lumbricoides,Species review,3,Human Ascaris evidence is separated from pig Ascaris studies. Trial phases include secondary ascariasis endpoints. Regional approvals and population deworming are distinguished.
+Brugia malayi,Species review,10,Direct B. malayi studies support the tool ratings. Clinical stages for other filarial diseases are excluded. Healthy-volunteer safety is distinguished from efficacy.
+Wuchereria bancrofti,Species review,6,Regimen evidence includes community use and species-specific trials. Microfilarial clearance and clinical improvement are distinct outcomes. Regional LF studies are labeled separately.
+Brugia timori,Species review,4,Direct evidence includes a host model and Indonesian community and treatment studies. No methods or drug candidates were inferred from B. malayi.

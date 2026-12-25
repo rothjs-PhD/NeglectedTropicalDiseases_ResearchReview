@@ -18,11 +18,8 @@ Clonorchis sinensis,0,0,Not yet assessed,Missing entries do not imply the assay 
 Echinococcus granulosus,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Echinococcus multilocularis,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Taenia solium,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
-Brugia malayi,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
-Wuchereria bancrofti,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Onchocerca volvulus,1,0,Selected primary studies curated,Missing entries do not imply the assay type is unavailable
 Dracunculus medinensis,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
-Ascaris lumbricoides,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Trichuris trichiura,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Necator americanus,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Strongyloides stercoralis,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
@@ -49,7 +46,6 @@ Ancylostoma ceylanicum,0,3,Selected primary studies reviewed,"Counts represent l
 Leishmania mexicana,1,0,Selected primary studies reviewed,"Counts represent linked assays, with wider assay availability still unresolved."
 Leishmania panamensis,0,2,Selected primary studies reviewed,"Counts represent linked assays, with wider assay availability still unresolved."
 Leishmania braziliensis,0,2,Selected primary studies reviewed,"Counts represent linked assays, with wider assay availability still unresolved."
-Brugia timori,0,0,Selected primary studies reviewed,"Counts represent linked assays, with wider assay availability still unresolved."
 Leishmania guyanensis,0,0,Selected primary studies reviewed,"Counts represent linked assays, with wider assay availability still unresolved."
 Leishmania tropica,0,1,Selected primary studies reviewed,"Counts represent linked assays, with wider assay availability still unresolved."
 Plasmodium falciparum,2,3,Source-linked examples reviewed,Counts reflect curated studies and do not estimate the total assay literature.
@@ -58,3 +54,7 @@ Schistosoma haematobium,1,2,Selected primary studies reviewed,Distinct published
 Schistosoma japonicum,2,2,Selected primary studies reviewed,Distinct published examples. Counts do not measure total literature volume.
 Schistosoma mekongi,1,1,Selected primary studies reviewed,Distinct published examples. Counts do not measure total literature volume.
 Mycobacterium tuberculosis,1,2,Selected primary studies reviewed,Distinct published examples. Counts do not measure total literature volume.
+Ascaris lumbricoides,1,1,Selected primary studies reviewed,Published examples only. Unverified categories remain open.
+Brugia malayi,1,1,Selected primary studies reviewed,Published examples only. Unverified categories remain open.
+Wuchereria bancrofti,1,1,Selected primary studies reviewed,Published examples only. Unverified categories remain open.
+Brugia timori,0,0,Selected primary studies reviewed,Published examples only. Unverified categories remain open.

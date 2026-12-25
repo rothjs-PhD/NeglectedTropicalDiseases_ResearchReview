@@ -18,11 +18,8 @@ Clonorchis sinensis,Foodborne trematodiases,WHO NTD,0,No named candidate curated
 Echinococcus granulosus,Echinococcosis,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Echinococcus multilocularis,Echinococcosis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Taenia solium,Taeniasis / cysticercosis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Brugia malayi,Lymphatic filariasis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Wuchereria bancrofti,Lymphatic filariasis,WHO NTD,2,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Onchocerca volvulus,Onchocerciasis,WHO NTD,3,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Dracunculus medinensis,Dracunculiasis,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
-Ascaris lumbricoides,Soil-transmitted helminthiases,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Trichuris trichiura,Soil-transmitted helminthiases,WHO NTD,2,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Necator americanus,Soil-transmitted helminthiases,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Strongyloides stercoralis,Soil-transmitted helminthiases,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
@@ -45,7 +42,6 @@ Dengue virus,Dengue,WHO NTD,2,Selective source-reviewed molecules curated,System
 Chikungunya virus,Chikungunya,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Rabies lyssavirus,Rabies,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Yellow fever virus,Yellow fever,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
-Brugia timori,Lymphatic filariasis,WHO NTD,2,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
 Leishmania mexicana,Leishmaniasis,WHO NTD,1,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
 Leishmania guyanensis,Leishmaniasis,WHO NTD,2,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
 Leishmania braziliensis,Leishmaniasis,WHO NTD,3,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
@@ -58,3 +54,7 @@ Schistosoma haematobium,Schistosomiasis,WHO NTD,9,Small-molecule evidence review
 Schistosoma japonicum,Schistosomiasis,WHO NTD,3,Small-molecule evidence reviewed 25 December 2026,Includes species-specific laboratory studies. An unphased artemether field trial appears in the bibliography.,2026-12-25
 Schistosoma mekongi,Schistosomiasis,WHO NTD,2,Small-molecule evidence reviewed 25 December 2026,The review retained the existing two records. No clinical phase was transferred from another species.,2026-12-25
 Mycobacterium tuberculosis,Tuberculosis,Context,29,Small-molecule evidence reviewed 25 December 2026,"WHO Table 6.2 supplies 20 new chemical entities. Other records cover selected approvals, repurposing and regimens. Counts include historical trials and protocols. Components and regimens can overlap.",2026-12-25
+Ascaris lumbricoides,Soil-transmitted helminthiases,WHO NTD,11,Small-molecule evidence reviewed 25 December 2026,Human Ascaris evidence is separated from pig Ascaris studies. Trial phases include secondary ascariasis endpoints. Regional approvals and population deworming are distinguished.,2026-12-25
+Brugia malayi,Lymphatic filariasis,WHO NTD,7,Small-molecule evidence reviewed 25 December 2026,Direct B. malayi studies support the tool ratings. Clinical stages for other filarial diseases are excluded. Healthy-volunteer safety is distinguished from efficacy.,2026-12-25
+Wuchereria bancrofti,Lymphatic filariasis,WHO NTD,9,Small-molecule evidence reviewed 25 December 2026,Regimen evidence includes community use and species-specific trials. Microfilarial clearance and clinical improvement are distinct outcomes. Regional LF studies are labeled separately.,2026-12-25
+Brugia timori,Lymphatic filariasis,WHO NTD,3,Small-molecule evidence reviewed 25 December 2026,Direct evidence includes a host model and Indonesian community and treatment studies. No methods or drug candidates were inferred from B. malayi.,2026-12-25

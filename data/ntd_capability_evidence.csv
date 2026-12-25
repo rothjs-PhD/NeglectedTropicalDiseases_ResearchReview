@@ -60,3 +60,9 @@ Schistosoma haematobium,Host infection model,Demonstrated in cited study,10.1046
 Schistosoma japonicum,Targeted editing,Demonstrated in cited study,10.1096/fj.202200600RR,The authors report targeted editing in S. japonicum. Stable transmission is a separate question.
 Schistosoma mekongi,Host infection model,Demonstrated in cited study,10.1017/S0031182010000806,The study documented a murine infection model for S. mekongi.
 Mycobacterium tuberculosis,Host infection model,Demonstrated in cited study,10.1128/AAC.01793-21,A cross-study review evaluated an animal model used to compare TB regimens.
+Ascaris lumbricoides,Host infection model,Demonstrated in cited study,10.1017/S0022149X20000127,The comparative host study included human-derived Ascaris. Results from pig worms alone were excluded.
+Wuchereria bancrofti,Host infection model,Demonstrated in cited study,10.4269/ajtmh.1979.28.56,Historical experimental infection supports the model category. It does not establish routine availability.
+Brugia malayi,Stable transgenesis / transformation,Demonstrated in cited study,10.1371/journal.pntd.0006509,Stable integration was reported. This rating does not imply routine multigenerational lines.
+Brugia malayi,RNAi or CRISPRi,Demonstrated in cited study,10.1016/s0166-6851(03)00092-6,Evidence supports RNA interference only within the combined category.
+Brugia malayi,Host infection model,Demonstrated in cited study,10.1126/scitranslmed.aau2086,The ABBV-4083 program included an animal model of B. malayi infection.
+Brugia timori,Host infection model,Demonstrated in cited study,10.2307/3280019,The species description included experimentally infected jirds.

@@ -1,6 +1,8 @@
 """Compose the genus view from the final source-linked organism profiles."""
 from pathlib import Path
 import re
+from html import unescape
+from atlas_pipeline_stages import STAGE_ORDER, pipeline_key
 
 STYLE = """<style>
 .joined summary{cursor:pointer;padding:12px 0;font-weight:600}
@@ -36,10 +38,14 @@ const chart=document.querySelector('.pipeline-count-chart');
 const cols=[...chart.querySelectorAll('.pipeline-count-column')];
 const stages=cols.map(c=>c.querySelector('.pipeline-stage').textContent);
 const totals=cols.map(()=>0);
-for(const group of document.querySelectorAll('.agent:not([hidden])')){
- const indices=[...group.querySelectorAll('[data-stage]:not([hidden])')].map(el=>stages.indexOf(el.dataset.stage));
- totals[Math.max(...indices)]++;
-}
+const agents=Array.from(document.querySelectorAll('.agent:not([hidden])'),group=>{
+ const first=group.querySelector('[data-stage]:not([hidden])');
+ totals[stages.indexOf(first.dataset.stage)]++;
+ return {group,rank:Number(first.dataset.rank),name:group.querySelector('summary').firstChild.textContent};
+});
+const alpha=new Intl.Collator('en',{sensitivity:'base'});
+agents.sort((a,b)=>a.rank-b.rank||alpha.compare(a.name,b.name));
+for(const {group} of agents)group.parentElement.appendChild(group);
 cols.forEach((col,i)=>{
  col.querySelector('.pipeline-count-number').textContent='n='+totals[i];
  col.querySelector('.pipeline-count-track').style.setProperty('--bar-height',100*totals[i]/Math.max(1,...totals)+'%');
@@ -74,19 +80,29 @@ def pipeline(pages, reference, initial):
     original = pages[reference][7]
     chart = re.search(r'<figure class="pipeline-count-chart">.*?</figure>', original, re.S)[0]
     yield chart.replace('<figure ', '<figure hidden ')
-    yield ('<p>Each agent counts once at its furthest displayed milestone in this view. '
+    yield ('<p>Each agent counts once at its furthest displayed milestone in this view. Agents appear by descending stage, then alphabetically. Unspecified Phase II follows the named subphases. '
            'Expand an agent to compare indications, species evidence and individual stages. '
            'A program listing alone does not establish efficacy in each species.</p>')
-    for name, items in agents.items():
+    def stage_of(article):
+        stage = re.search(r'Reported milestone: <strong>(.*?)</strong>', article)[1]
+        return 'Phase II' if stage.startswith('Phase II (') else stage
+
+    def agent_key(entry):
+        name, items = entry
+        return min(pipeline_key(stage_of(article), unescape(name)) for _, article in items)
+
+    for name, items in sorted(agents.items(), key=agent_key):
+        items.sort(key=lambda item: STAGE_ORDER[stage_of(item[1])])
         keys = [k for k, _ in items]
         yield f'<details class="agent" data-members="{" ".join(keys)}"><summary>{name}{labels(keys, initial)}</summary>'
         for article, members in group(items):
-            stage = re.search(r'Reported milestone: <strong>(.*?)</strong>', article)[1]
-            if stage.startswith('Phase II ('):
+            stage = stage_of(article)
+            rank = STAGE_ORDER[stage]
+            if stage == 'Phase II':
                 stage = 'Phase II (unspecified)'
             if f'>{stage}</div>' not in chart:
                 raise ValueError(stage)
-            yield f'<div data-members="{" ".join(members)}" data-stage="{stage}">{labels(members, initial)}{article}</div>'
+            yield f'<div data-members="{" ".join(members)}" data-stage="{stage}" data-rank="{rank}">{labels(members, initial)}{article}</div>'
         yield '</details>'
 
 
