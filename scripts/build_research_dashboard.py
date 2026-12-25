@@ -145,12 +145,12 @@ css=r"""
 #capabilities .matrix{width:max-content;min-width:100%}
 #capabilities .matrix :is(th,td){padding-inline:.4rem}
 #capabilities .matrix tbody tr{cursor:pointer}
-#capabilities .matrix :is(.heatmap-columns,tbody tr) th:first-child{position:sticky;left:0;background:#f5faf7;z-index:2;min-width:11.75rem}
+#capabilities .matrix :is(.heatmap-columns,tbody tr) th:first-child{position:sticky;left:0;background:#fafafb;z-index:2;min-width:11.75rem}
 #capabilities .matrix tbody th:first-child{max-width:13rem}
 #capabilities .matrix thead{position:sticky;top:0;z-index:3}
 #capabilities .matrix thead th{position:relative;top:auto;z-index:auto;vertical-align:bottom;text-align:left}
-#capabilities .matrix .heatmap-columns th:first-child{background:#e7f1ec}
-#capabilities .matrix .heatmap-groups > *{background:#e9f0ed;color:#3e5750;text-align:center;padding-block:.45rem}
+#capabilities .matrix .heatmap-columns th:first-child{background:#eef0f2}
+#capabilities .matrix .heatmap-groups > *{background:#eef0f2;color:#41474f;text-align:center;padding-block:.45rem}
 #capabilities .matrix th:has(.angled-heading){height:9.5rem;min-width:2.2rem}
 #capabilities .matrix td.method{min-width:2.2rem}
 #capabilities .matrix td.funding-coverage{width:5rem;white-space:normal}
@@ -169,45 +169,45 @@ css=r"""
 #capabilities .matrix td.genome-assembly[data-value="2"]{background:#d8daeb}
 #capabilities .matrix td.genome-assembly[data-value="3"]{background:#542788;color:#fff}
 #capabilities .matrix .heatmap-groups th + th,
-#capabilities .matrix :is(.heatmap-columns,tbody tr) > :is(:nth-child(12),:nth-child(26)){border-left:1px solid #d8e2dd}
+#capabilities .matrix :is(.heatmap-columns,tbody tr) > :is(:nth-child(12),:nth-child(26)){border-left:1px solid #dfe1e5}
 .heatmap-jumps{display:flex;gap:8px;flex-wrap:wrap;margin:.7rem 0}
-.heatmap-jumps button{background:#e8f4ee;color:#175b4b;border:1px solid #abcbbd;border-radius:6px;padding:.4rem .65rem;cursor:pointer}
-#capabilities .matrix tbody tr:hover td,#capabilities .matrix tbody tr:hover th{outline:1px solid #385a57;outline-offset:-1px}
+.heatmap-jumps button{background:#f2f3f5;color:#41474f;border:1px solid #cdd0d5;border-radius:6px;padding:.4rem .65rem;cursor:pointer}
+#capabilities .matrix tbody tr:hover td,#capabilities .matrix tbody tr:hover th{outline:1px solid #41474f;outline-offset:-1px}
 #capabilities .matrix tbody tr:focus-visible{outline:3px solid #163f78;outline-offset:-3px}
 #capabilities .matrix tbody tr a{pointer-events:none;text-decoration:none;color:inherit}
 #capabilities .matrix tbody th a{font-weight:400}
 #capabilities .matrix tbody .who-ntd{font-weight:700}
 #capabilities .matrix tbody td.evidence-level.high{background:#542788;color:#fff;font-weight:800}
-#capabilities .matrix tbody td.evidence-missing{background:repeating-linear-gradient(135deg,#f0f2f1,#f0f2f1 5px,#e5eae7 5px,#e5eae7 10px);color:#5b6a66}
+#capabilities .matrix tbody td.evidence-missing{background:repeating-linear-gradient(135deg,#f2f3f5,#f2f3f5 5px,#e8eaed 5px,#e8eaed 10px);color:#4b515a}
 #capabilities .matrix tbody td[data-evidence]{font-variant-numeric:tabular-nums}
 #capabilities .matrix tbody td.evidence-level.high a{color:inherit}
-.heatmap-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;margin:12px 0;color:#526b65}
-.swatch{display:inline-block;width:20px;height:13px;border-radius:2px;border:1px solid #ccd4d1}
+.heatmap-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;margin:12px 0;color:#4b515a}
+.swatch{display:inline-block;width:20px;height:13px;border-radius:2px;border:1px solid #dfe1e5}
 .swatch.orange{background:#b35806}.swatch.midpoint{background:#f7f7f7}.swatch.purple{background:#542788}
-.swatch.missing{background:repeating-linear-gradient(135deg,#f0f2f1,#f0f2f1 4px,#d9e3df 4px,#d9e3df 8px)}
+.swatch.missing{background:repeating-linear-gradient(135deg,#f2f3f5,#f2f3f5 4px,#dfe1e5 4px,#dfe1e5 8px)}
 #heatmap-settings :is(input,select,button){max-width:100%;min-width:0}
-.heatmap-filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#f4f8f6;padding:12px;border-radius:8px;margin:12px 0}
+.heatmap-filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#f6f7f8;padding:12px;border-radius:8px;margin:12px 0}
 .heatmap-filters label{font-size:12px;font-weight:650}
 #capabilities .matrix thead th[role=button]{cursor:pointer}
-#capabilities .matrix thead th[aria-sort=ascending]::after{content:' ▲';color:#155c50}
-#capabilities .matrix thead th[aria-sort=descending]::after{content:' ▼';color:#155c50}.heatmap-filters input[type=number]{max-width:66px}
+#capabilities .matrix thead th[aria-sort=ascending]::after{content:' ▲';color:#41474f}
+#capabilities .matrix thead th[aria-sort=descending]::after{content:' ▼';color:#41474f}.heatmap-filters input[type=number]{max-width:66px}
 .review-layout{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.review-block{padding:19px;border:1px solid var(--edge);border-radius:11px;margin:15px 0;background:#fafcfb}
+.review-block{padding:19px;border:1px solid var(--edge);border-radius:11px;margin:15px 0;background:#fafafb}
 .review-block h3{font-size:18px;margin:3px 0 8px}
 .research-summary{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.research-summary>div{padding:16px;background:#f1f8f5;border-radius:9px}
-.research-summary strong{font-size:29px;display:block;color:#20695c}
-.research-summary span{font-size:11px;color:#5b6e68}
+.research-summary>div{padding:16px;background:#f6f7f8;border-radius:9px}
+.research-summary strong{font-size:29px;display:block;color:#41474f}
+.research-summary span{font-size:11px;color:#4b515a}
 .featured-people{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px;margin:15px 0}
-.featured-people a{display:block;border:1px solid #d2e3db;border-radius:8px;padding:13px;background:white;text-decoration:none}
-.featured-people small{display:block;color:#5b7069;font-size:11px}
+.featured-people a{display:block;border:1px solid #dfe1e5;border-radius:8px;padding:13px;background:white;text-decoration:none}
+.featured-people small{display:block;color:#585f68;font-size:11px}
 .review-mini-chart svg{width:100%;height:auto}
 .review-drug-bars .barline{display:grid;grid-template-columns:140px 1fr 34px;align-items:center;gap:8px;margin:9px 0;font-size:12px}
-.review-drug-bars .bartrack{height:11px;background:#e5ece9;border-radius:5px}
-.review-drug-bars .barfill{height:100%;background:#2b8b70;border-radius:5px}
+.review-drug-bars .bartrack{height:11px;background:#e8eaed;border-radius:5px}
+.review-drug-bars .barfill{height:100%;background:#585f68;border-radius:5px}
 #opportunity-plot{overflow-x:auto}
 #opportunity-plot svg{width:100%;min-width:420px;max-height:500px}
-#opportunity-plot circle{cursor:pointer;stroke:#1f5048;stroke-width:1.5;fill:#318a76;fill-opacity:.68}
+#opportunity-plot circle{cursor:pointer;stroke:#363b41;stroke-width:1.5;fill:#585f68;fill-opacity:.68}
 #opportunity-plot circle:hover,#opportunity-plot circle:focus{stroke:#9d2578;stroke-width:3;fill:#bd77a5}
 .opportunity-controls{display:flex;gap:15px;align-items:center;margin:12px 0}
 @media(max-width:850px){.review-layout{grid-template-columns:1fr}.featured-people{grid-template-columns:repeat(2,minmax(0,1fr))}.research-summary{grid-template-columns:repeat(2,minmax(0,1fr))}}
@@ -360,7 +360,7 @@ const pub=document.getElementById('home-publications-chart');
 if(ann.length){
  const arr=[...ann].sort((a,b)=>a.year-b.year),max=Math.max(1,...arr.map(x=>x.count));
  const path=arr.map((v,i)=>(i?'L':'M')+(36+i/Math.max(arr.length-1,1)*520).toFixed(1)+','+(145-v.count/max*125).toFixed(1)).join(' ');
- pub.innerHTML='<svg viewBox="0 0 585 170" role="img" aria-label="Indexed PLOS NTD annual article counts"><path d="M36 10V145H568" fill="none" stroke="#9ab2a8"/><path d="'+path+'" fill="none" stroke="#207766" stroke-width="3"/><text x="38" y="163" font-size="11">'+arr[0].year+'</text><text x="535" y="163" font-size="11">'+arr[arr.length-1].year+'</text></svg>'
+ pub.innerHTML='<svg viewBox="0 0 585 170" role="img" aria-label="Indexed PLOS NTD annual article counts"><path d="M36 10V145H568" fill="none" stroke="#9ca1a8"/><path d="'+path+'" fill="none" stroke="#4b515a" stroke-width="3"/><text x="38" y="163" font-size="11">'+arr[0].year+'</text><text x="535" y="163" font-size="11">'+arr[arr.length-1].year+'</text></svg>'
 }else pub.innerHTML='<p class="tree-note">Publication snapshot not yet collected. No counts inferred.</p>';
 const bars=document.getElementById('home-pipeline-bars');
 const top=[...D.organisms].filter(x=>x.pipeline).sort((a,b)=>b.pipeline-a.pipeline).slice(0,6),maximum=Math.max(1,...top.map(x=>x.pipeline));
@@ -375,12 +375,12 @@ function draw(){
  const maxY=Math.max(1,...D.organisms.map(x=>x.active));
  const X=x=>62+750*(x.methods+x.assays+x.screen)/maxX;
  const Y=x=>370-310*x.active/maxY;
- const lines='<path d="M62 20V370H830" fill="none" stroke="#647b72"/>'+
+ const lines='<path d="M62 20V370H830" fill="none" stroke="#585f68"/>'+
   '<text x="450" y="431" text-anchor="middle" font-size="16">Documented capabilities + assay + screening records →</text>'+
   '<text transform="translate(17 202) rotate(-90)" text-anchor="middle" font-size="16">Investigational organism–drug records →</text>';
  const nodes=records.map(x=>'<g><a href="organisms/'+x.slug+'.html" aria-label="Open '+x.taxon+' profile">'+
   '<circle cx="'+X(x)+'" cy="'+Y(x)+'" r="'+(6+Math.min(8,x.screen*2))+'"><title>'+x.taxon+': '+x.methods+' methods, '+x.assays+' assays, '+x.screen+' screening datasets, '+x.active+' investigational associations</title></circle>'+
-  (labels?'<text x="'+(X(x)+12)+'" y="'+(Y(x)-9)+'" font-size="11" fill="#34584f">'+x.taxon+'</text>':'')+
+  (labels?'<text x="'+(X(x)+12)+'" y="'+(Y(x)-9)+'" font-size="11" fill="#41474f">'+x.taxon+'</text>':'')+
   '</a></g>').join('');
  plot.innerHTML='<svg viewBox="0 0 900 455" role="img" aria-label="Evidence readiness versus investigational program associations">'+lines+nodes+'</svg>';
  detail.textContent='Showing '+records.length+' organisms. Both axes are documented inventory counts; this is NOT a burden-adjusted neglect score.';

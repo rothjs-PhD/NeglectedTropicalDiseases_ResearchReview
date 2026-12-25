@@ -24,15 +24,15 @@ def rank(items):
 people=[]
 with (R/"data/ntd_researcher_seeds.csv").open(encoding="utf-8",newline="") as f:people=list(csv.DictReader(f))
 css="""
-body{font:14px/1.6 system-ui,Arial,sans-serif;margin:0;color:#25362f;background:#f5f7f6}
-.wrap{max-width:1300px;margin:auto;padding:27px}a{color:#126d61}
+body{font:14px/1.6 system-ui,Arial,sans-serif;margin:0;color:#30343a;background:#f6f7f8}
+.wrap{max-width:1300px;margin:auto;padding:27px}a{color:#41474f}
 h1{font-size:clamp(28px,4vw,42px)}h2{font-size:23px}
-.card{background:white;border:1px solid #dbe7e1;border-radius:12px;padding:24px;margin:16px 0}
+.card{background:white;border:1px solid #e8eaed;border-radius:12px;padding:24px;margin:16px 0}
 .warn{background:#fff9e8;border-left:4px solid #b8a15c;padding:14px}
 .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:17px}
 .bar{display:grid;grid-template-columns:155px 1fr 60px;align-items:center;gap:10px;padding:7px 0;font-size:12px}
-.track{background:#edf1ef;height:11px;border-radius:6px}.fill{height:100%;background:#278273;border-radius:6px}
-.note{color:#647975;font-size:12px}select,input{border:1px solid #b0c6bf;border-radius:7px;padding:9px;background:white;max-width:100%}
+.track{background:#eef0f2;height:11px;border-radius:6px}.fill{height:100%;background:#585f68;border-radius:6px}
+.note{color:#585f68;font-size:12px}select,input{border:1px solid #b7bbc1;border-radius:7px;padding:9px;background:white;max-width:100%}
 svg{display:block;width:100%;height:270px}
 @media(max-width:850px){.grid{grid-template-columns:1fr}}
 """
@@ -49,11 +49,11 @@ function render(){
  const px=i=>45+i/(vals.length-1)*870,py=n=>220-200*n/max;
  const path=vals.map((p,i)=>(i?'L':'M')+px(i).toFixed(1)+','+py(p.count).toFixed(1)).join(' ');
  const ticks=vals.filter(v=>v.year%5===0||v.year===2026).map(v=>{
-  const x=px(v.year-years[0]);return '<text x="'+x+'" y="247" text-anchor="middle" font-size="12" fill="#647975">'+v.year+'</text>'
+  const x=px(v.year-years[0]);return '<text x="'+x+'" y="247" text-anchor="middle" font-size="12" fill="#585f68">'+v.year+'</text>'
  }).join('');
- const dots=vals.map((v,i)=>'<circle cx="'+px(i)+'" cy="'+py(v.count)+'" r="3.5" fill="#18776a"><title>'+v.year+': '+v.count+' indexed works</title></circle>').join('');
- result.innerHTML='<svg viewBox="0 0 940 270" role="img" aria-label="Annual publication trend"><path d="M45 20V220H915" fill="none" stroke="#90aaa0"/>'+
- '<text x="4" y="20" font-size="11">'+max+'</text><path d="'+path+'" stroke="#18776a" stroke-width="2.5" fill="none"/>'+dots+ticks+'</svg>';
+ const dots=vals.map((v,i)=>'<circle cx="'+px(i)+'" cy="'+py(v.count)+'" r="3.5" fill="#4b515a"><title>'+v.year+': '+v.count+' indexed works</title></circle>').join('');
+ result.innerHTML='<svg viewBox="0 0 940 270" role="img" aria-label="Annual publication trend"><path d="M45 20V220H915" fill="none" stroke="#9ca1a8"/>'+
+ '<text x="4" y="20" font-size="11">'+max+'</text><path d="'+path+'" stroke="#4b515a" stroke-width="2.5" fill="none"/>'+dots+ticks+'</svg>';
  sub.textContent=key==='journal'?'PLOS NTD indexed journal works, 2007–2026':
   key+' — cross-journal keyword search, 2000–2026 (not a complete disease bibliography)';
 }

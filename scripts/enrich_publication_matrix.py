@@ -87,7 +87,7 @@ html=html.replace(needle,needle+"""
           a.dataset.name.localeCompare(b.dataset.name);
       }
 """,1)
-card=('<section class="card" id="research-publications" style="border-left:4px solid #238172">'
+card=('<section class="card" id="research-publications" style="border-left:4px solid #585f68">'
  '<span class="eyebrow">Bibliometrics and research gaps</span>'
  '<h2>NTD Research Review</h2><p>Explore research trends from the PLOS NTD journal census, '
  'PLOS journal author and institutional rankings, and researcher history maps.</p>'

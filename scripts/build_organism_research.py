@@ -124,7 +124,7 @@ def main():
 .organism-research table th:first-child{min-width:8rem}
 .organism-research li{margin:.55rem 0}
 .organism-research li p{margin:.15rem 0}
-.research-category{color:#52665f;font-size:.86em}
+.research-category{color:#4b515a;font-size:.86em}
 .profile-navigation{position:sticky;top:0;z-index:20;background:var(--paper)}
 .profile-navigation>.shell{padding-block:0}
 html{scroll-padding-top:calc(var(--profile-height, 115px) + 10px)}
@@ -134,8 +134,8 @@ html{scroll-padding-top:calc(var(--profile-height, 115px) + 10px)}
 }
 .organism-nav{display:flex;flex-wrap:nowrap;gap:4px;
  overflow-x:auto;scrollbar-width:thin;padding:5px 8px;background:#fff;
- border:1px solid var(--edge);border-radius:0 0 10px 10px;box-shadow:0 3px 12px #1c484214}
-.organism-nav a{flex:none;white-space:nowrap;padding:9px 8px;border-radius:6px;color:#245f52}
+ border:1px solid var(--edge);border-radius:0 0 10px 10px;box-shadow:0 3px 12px #363b4114}
+.organism-nav a{flex:none;white-space:nowrap;padding:9px 8px;border-radius:6px;color:#41474f}
 .organism-nav a:hover,.organism-nav a:focus-visible{background:var(--soft);color:var(--ink)}
 .organism-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 

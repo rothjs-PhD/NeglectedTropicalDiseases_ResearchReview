@@ -34,11 +34,11 @@ style="""
 .screen-datasets{border:1px solid var(--edge);background:white;border-radius:12px;padding:22px;margin:20px 0}
 .screen-datasets .dataset-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .screen-datasets h3{font-size:15px;margin:12px 0}
-.screen-datasets .dataset-item{border:1px solid var(--edge);border-radius:8px;padding:13px;margin:10px 0;background:#f7faf9}
-.screen-datasets .dataset-item p{margin:6px 0;font-size:12px;color:#405552}
+.screen-datasets .dataset-item{border:1px solid var(--edge);border-radius:8px;padding:13px;margin:10px 0;background:#fafafb}
+.screen-datasets .dataset-item p{margin:6px 0;font-size:12px;color:#41474f}
 .screen-datasets .dataset-item a{font-size:13px;font-weight:700;overflow-wrap:anywhere}
-.screen-datasets .dataset-label{font-size:11px;color:#55716c}
-.screen-datasets .dataset-access{display:inline-block;font-size:10px;border-radius:4px;padding:3px 7px;background:#e6f1ee;color:#235f57;margin:5px 0}
+.screen-datasets .dataset-label{font-size:11px;color:#585f68}
+.screen-datasets .dataset-access{display:inline-block;font-size:10px;border-radius:4px;padding:3px 7px;background:#eef0f2;color:#41474f;margin:5px 0}
 .screen-datasets .empty-dataset{background:#faf8f1;border-left:3px solid #d0b26b;padding:10px;font-size:12px;color:#675b3e}
 @media(max-width:800px){.screen-datasets .dataset-groups{grid-template-columns:1fr}.screen-datasets{padding:15px}}
 """

@@ -24,14 +24,14 @@ for seed in read("ntd_researcher_seeds.csv"):
    "identity_status":d.get("identity_status") or "Not yet author-verified",
    "selection":"Editorial profile — therapeutic-research relevance"})
 css="""
-body{font:14px/1.55 system-ui,Arial,sans-serif;background:#f5f7f6;color:#22342f;margin:0}
-main{max-width:1180px;margin:auto;padding:24px}a{color:#157065}
-h1{font-size:35px}.card{border:1px solid #d7e4dd;border-radius:12px;background:white;padding:23px;margin:17px 0}
-.note{font-size:12px;color:#697b74}.history{display:flex;gap:9px;overflow-x:auto}
-.era{min-width:152px;flex:1;padding:10px;border:1px solid #c9dcd3;border-radius:8px;background:#f7fbf9}
+body{font:14px/1.55 system-ui,Arial,sans-serif;background:#f6f7f8;color:#30343a;margin:0}
+main{max-width:1180px;margin:auto;padding:24px}a{color:#4b515a}
+h1{font-size:35px}.card{border:1px solid #dfe1e5;border-radius:12px;background:white;padding:23px;margin:17px 0}
+.note{font-size:12px;color:#585f68}.history{display:flex;gap:9px;overflow-x:auto}
+.era{min-width:152px;flex:1;padding:10px;border:1px solid #dfe1e5;border-radius:8px;background:#fafafb}
 .era ul{padding-left:17px}.era li{font-size:11px;margin:8px 0}
 .directory{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
-.directory a{background:white;border:1px solid #d7e4dd;padding:14px;border-radius:8px}
+.directory a{background:white;border:1px solid #dfe1e5;padding:14px;border-radius:8px}
 @media(max-width:750px){.directory{grid-template-columns:1fr}}
 """
 def doc(title,body,custom_css=""):

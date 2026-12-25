@@ -55,7 +55,7 @@ css = """
 .contextual-tree{margin:15px 0 0}
 .contextual-tree .tree-frame{height:min(62vh,620px);min-height:260px}
 .contextual-tree .tree-frame svg{width:100%;height:auto;min-width:850px;display:block}
-.contextual-tree svg a.organism-tip text{cursor:pointer;fill:#166c61;text-decoration:underline}
+.contextual-tree svg a.organism-tip text{cursor:pointer;fill:#41474f;text-decoration:underline}
 .contextual-tree svg a.selected-tip text{
  fill:#9a391b!important;font-weight:900!important;
  stroke:#fff0aa;stroke-width:9px;stroke-linejoin:round;paint-order:stroke fill;
@@ -67,9 +67,9 @@ css = """
 .single-row table{min-width:840px}
 .single-row th,.single-row td{padding:11px;text-align:center}
 .single-row thead th:first-child,.single-row tbody th{text-align:left}
-.single-row td.demonstrated{background:#d9eee6}
-.single-row td.demonstrated a{color:#11594e;font-weight:750}
-.single-row td.unassessed{background:#f4f7f6;color:#8b9c99}
+.single-row td.demonstrated{background:#e8eaed}
+.single-row td.demonstrated a{color:#41474f;font-weight:750}
+.single-row td.unassessed{background:#f6f7f8;color:#9ca1a8}
 .site-directory ul{columns:3;column-gap:25px;padding-left:19px}
 .site-directory li{break-inside:avoid;margin:0 0 9px;font-size:13px}
 .site-directory li small{display:block;color:var(--muted)}

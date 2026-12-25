@@ -117,9 +117,9 @@ css="""
 #phylogeny .tree-frame{overflow-x:auto!important}
 #phylogeny .tree-tabs{margin-bottom:12px}
 .return-to-tree{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;
- border:1px solid #c7dcd6;border-radius:8px;background:#eff8f4;text-decoration:none;
- color:#17695e;font-weight:700;font-size:13px}
-.return-to-tree:hover{background:#dff1e9}
+ border:1px solid #dfe1e5;border-radius:8px;background:#f6f7f8;text-decoration:none;
+ color:#41474f;font-weight:700;font-size:13px}
+.return-to-tree:hover{background:#eef0f2}
 .clinical-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
 .clinical-panel{border:1px solid var(--edge);border-radius:12px;padding:22px;background:#fff;min-width:0}
 .clinical-panel h2{font-size:21px;line-height:1.2}
@@ -136,34 +136,34 @@ css="""
 .pipeline-head{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:start}
 .pipeline-stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:14px 0 6px}
 .pipeline-stage{min-width:0;padding:11px 3px;text-align:center;font-size:11px;font-weight:650;
- background:#eef2f1;color:#687a75;border:1px solid #dfe6e3;border-radius:5px}
-.pipeline-stage.current{background:#176d63;color:#fff;border-color:#176d63;
- box-shadow:0 0 0 2px #d6eae1;font-weight:800}
+ background:#f2f3f5;color:#585f68;border:1px solid #e8eaed;border-radius:5px}
+.pipeline-stage.current{background:#41474f;color:#fff;border-color:#41474f;
+ box-shadow:0 0 0 2px #e8eaed;font-weight:800}
 .pipeline-stage.approved.current{background:#255f89;border-color:#255f89}
 .pipeline-candidate{padding:18px 0;border-bottom:1px solid var(--edge)}
 .pipeline-candidate:last-child{border-bottom:0}
 .pipeline-candidate h3{margin:0 0 5px;font-size:18px}
-.pipeline-candidate p{margin:8px 0;color:#465955;font-size:13px}
+.pipeline-candidate p{margin:8px 0;color:#41474f;font-size:13px}
 .pipeline-candidate .stage-note{font-size:12px;color:var(--muted)}
 .pipeline-pill{font-size:11px;font-weight:750;padding:4px 9px;border-radius:20px;
- background:#e5f1ed;color:#265c52;display:inline-block}
+ background:#eef0f2;color:#41474f;display:inline-block}
 .pipeline-pill.established{background:#e5edf4;color:#315a7c}
 .pipeline-pill.research-lead{background:#f5ebd8;color:#665324}
-.pipeline-scope{font-size:12px;background:#f4f7f6;border-radius:6px;padding:10px;margin:9px 0}
+.pipeline-scope{font-size:12px;background:#f6f7f8;border-radius:6px;padding:10px;margin:9px 0}
 .pipeline-legend{font-size:12px;color:var(--muted)}
 .pipeline-stage-scroll{overflow-x:auto;max-width:100%;padding:5px 0}
 .pipeline-stages{grid-template-columns:repeat(13,minmax(82px,1fr));min-width:1090px}
 .pipeline-stage.undifferentiated{background:#d9e5f1;color:#275671;border:1px dashed #5682a2}
 .pipeline-stage{font-size:10px;padding:12px 6px;white-space:normal}
 .pipeline-count-chart{margin:16px 0 10px}
-.pipeline-count-chart figcaption{font-size:13px;font-weight:700;color:#465955}
+.pipeline-count-chart figcaption{font-size:13px;font-weight:700;color:#41474f}
 .pipeline-counts{grid-template-columns:repeat(14,minmax(82px,1fr));min-width:1213px;margin-top:0}
 .pipeline-count-column{display:grid;grid-template-rows:72px 1fr;gap:5px;padding-top:20px}
 .pipeline-count-track{position:relative;display:flex;justify-content:center;align-items:flex-end;
- border-bottom:1px solid #c7dcd6}
+ border-bottom:1px solid #dfe1e5}
 .pipeline-count-number{position:absolute;bottom:calc(var(--bar-height) + 3px);
- font-size:11px;font-weight:750;color:#465955}
-.pipeline-count-bar{height:var(--bar-height);width:52%;background:#176d63;border-radius:4px 4px 0 0}
+ font-size:11px;font-weight:750;color:#41474f}
+.pipeline-count-bar{height:var(--bar-height);width:52%;background:#41474f;border-radius:4px 4px 0 0}
 .pipeline-count-bar.approved{background:#255f89}
 .pipeline-count-column .pipeline-stage{display:grid;place-items:center}
 .molecule-detail{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;margin:14px 0}
@@ -175,15 +175,15 @@ css="""
 .molecule-structure > div + div{border-top:1px solid var(--edge);margin-top:10px;padding-top:10px}
 .pipeline-meta{display:grid;grid-template-columns:110px 1fr;gap:7px;font-size:12px;line-height:1.55}
 .pipeline-meta dt{font-weight:700;color:var(--muted)}.pipeline-meta dd{margin:0;overflow-wrap:anywhere}
-.pipeline-status{display:inline-block;font-size:11px;background:#e9f2f0;border-radius:20px;padding:3px 9px;margin-left:7px}
+.pipeline-status{display:inline-block;font-size:11px;background:#eef0f2;border-radius:20px;padding:3px 9px;margin-left:7px}
 .pipeline-status.terminated{background:#fae5e3;color:#883a31}
 .experimental-assays{border-top:1px solid var(--edge);margin-top:18px;padding-top:18px}
 .experimental-assays h3{font-size:17px;margin:14px 0 10px}
-.experimental-assays .assay{padding:12px;background:#f7faf9;border:1px solid var(--edge);border-radius:8px;margin:9px 0}
+.experimental-assays .assay{padding:12px;background:#fafafb;border:1px solid var(--edge);border-radius:8px;margin:9px 0}
 .experimental-assays .assay strong{font-size:13px}
 .experimental-assays .assay p{font-size:12px;margin:5px 0}
-.assay-kind{font-size:10px;font-weight:700;color:#27736a;text-transform:uppercase;letter-spacing:.05em}
-.resistance-detail{background:#f6f8f8;border:1px solid var(--edge);border-radius:8px;padding:12px;margin:12px 0}
+.assay-kind{font-size:10px;font-weight:700;color:#4b515a;text-transform:uppercase;letter-spacing:.05em}
+.resistance-detail{background:#f6f7f8;border:1px solid var(--edge);border-radius:8px;padding:12px;margin:12px 0}
 .resistance-detail h4{margin:0 0 7px;font-size:14px}
 .resistance-detail p{margin:7px 0;font-size:12px;line-height:1.5}
 .resistance-detail small{display:block;color:var(--muted);font-size:11px}

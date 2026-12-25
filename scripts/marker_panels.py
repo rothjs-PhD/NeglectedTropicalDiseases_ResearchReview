@@ -60,14 +60,14 @@ def render(panel, data):
     scale=427/extent(d['tree'])
     height=174+len(names)*33+(58+len(missing)*33 if missing else 0)+(48 if panel=='Viruses' else 0)
     parts=[f'<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 {height}" width="1140" height="{height}" role="img" aria-label="{MARKERS[panel]} neighbor-joining tree" font-family="Arial,sans-serif">', '<rect width="100%" height="100%" fill="white"/>']
-    def label(x,y,s,size=16,color='#213f42',weight=400):
+    def label(x,y,s,size=16,color='#30343a',weight=400):
         parts.append(f'<text x="{x}" y="{y}" font-size="{size}" fill="{color}" font-weight="{weight}">{esc(s)}</text>')
-    def line(x,y,u,v,color='#274f55',style=''):
+    def line(x,y,u,v,color='#363b41',style=''):
         parts.append(f'<line x1="{x:.3f}" y1="{y}" x2="{u:.3f}" y2="{v}" stroke="{color}" stroke-width="1.8" {style}/>')
     label(22,31,MARKERS[panel]+'   /   '+str(len(names))+' sequences',22,weight=700)
     label(22,57,f"Neighbor joining   ·   {d['retained']:,} retained columns   ·   200 bootstrap replicates",15)
-    label(22,85,'Solid ≥70% support or terminal branch     Dashed <70%',14,'#526b72')
-    for x,s in [(480,'ORGANISM'),(792,'ACCESSION'),(977,'BEST MATCH')]:label(x,85,s,14,'#526b72',700)
+    label(22,85,'Solid ≥70% support or terminal branch     Dashed <70%',14,'#4b515a')
+    for x,s in [(480,'ORGANISM'),(792,'ACCESSION'),(977,'BEST MATCH')]:label(x,85,s,14,'#4b515a',700)
     seen=[]
     def draw(n,start):
         x=start+n[0]*scale
@@ -75,10 +75,10 @@ def render(panel, data):
             a=n[1]
             y=112+len(seen)*33
             seen.append(a)
-            line(x,y,465,y,'#c1d1d2','stroke-dasharray="1 4"')
-            parts.append(f'<circle cx="{x:.3f}" cy="{y}" r="3" fill="#16756d"/>')
+            line(x,y,465,y,'#cdd0d5','stroke-dasharray="1 4"')
+            parts.append(f'<circle cx="{x:.3f}" cy="{y}" r="3" fill="#4b515a"/>')
             label(480,y+6,labels[a],18,weight=700 if rows[names[a]]['status']=='WHO NTD' else 400)
-            label(792,y+6,a,16,'#4a606b')
+            label(792,y+6,a,16,'#4b515a')
             label(977,y+6,f'{100*(1-nearest[a]):.2f}%',17)
         else:
             yy=[draw(c,x) for c in n[2]]
@@ -86,7 +86,7 @@ def render(panel, data):
             line(x,min(yy),x,max(yy))
         if n is not d['tree']:
             weak=informative(n) and n[1]<70
-            line(start,y,x,y,'#927040' if weak else '#274f55','stroke-dasharray="4 3"' if weak else '')
+            line(start,y,x,y,'#927040' if weak else '#363b41','stroke-dasharray="4 3"' if weak else '')
         return y
     draw(d['tree'],22)
     assert sorted(seen)==sorted(names)
@@ -145,7 +145,7 @@ def comparison(stem,selected):
                         for i,name in sorted(enumerate(choices),key=lambda item:item[1]))
         return f'<select style="max-width:100%;padding:6px" aria-label="Sequence {idx+1}">{options}</select>'
     pairs=json.dumps({f'{i}-{j}':[n,m] for i,j,n,m in d['pairs']},separators=(',',':'))
-    return (f'<div data-pairs="{esc(pairs)}" style="padding:12px;background:#edf6f3;margin:10px 0">'
+    return (f'<div data-pairs="{esc(pairs)}" style="padding:12px;background:#f2f3f5;margin:10px 0">'
             f'<strong>{intro}</strong> &nbsp; {select(0)} and {select(1)}'
             '<output style="display:block;margin-top:8px" aria-live="polite"></output>'
             """<script>

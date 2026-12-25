@@ -72,28 +72,28 @@ html=r"""<!doctype html>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PLOS NTD Complete Article Corpus | Research Atlas</title>
 <style>
-:root{font-family:system-ui,-apple-system,sans-serif;color:#22382f;background:#f4f7f5}
+:root{font-family:system-ui,-apple-system,sans-serif;color:#30343a;background:#f6f7f8}
 *{box-sizing:border-box}
 main{max-width:1450px;margin:auto;padding:24px}
-a{color:#15766a}
+a{color:#4b515a}
 h1{font-size:clamp(25px,3.5vw,39px)}
 p{line-height:1.65}
-.card{background:#fff;border:1px solid #dbe8e1;border-radius:12px;padding:21px;margin:16px 0}
-.meta{color:#62776e;font-size:13px}
+.card{background:#fff;border:1px solid #e8eaed;border-radius:12px;padding:21px;margin:16px 0}
+.meta{color:#585f68;font-size:13px}
 .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-.metric{padding:16px;background:#ebf4ef;border-radius:9px}
+.metric{padding:16px;background:#f2f3f5;border-radius:9px}
 .metric b{display:block;font-size:26px}
 .filters{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px}
-input,select{width:100%;padding:11px;border:1px solid #a9c5b7;border-radius:7px;background:white}
+input,select{width:100%;padding:11px;border:1px solid #b7bbc1;border-radius:7px;background:white}
 table{width:100%;border-collapse:collapse;font-size:13px}
-th{text-align:left;background:#f1f6f3;position:sticky;top:0}
-td,th{border-bottom:1px solid #e5ece8;padding:11px;vertical-align:top}
+th{text-align:left;background:#f2f3f5;position:sticky;top:0}
+td,th{border-bottom:1px solid #e8eaed;padding:11px;vertical-align:top}
 td:first-child{min-width:70px} td:nth-child(2){min-width:270px}
 #article-table{overflow-x:auto}
-button{cursor:pointer;border:1px solid #acc9be;background:#f3f8f5;padding:9px 15px;border-radius:7px}
+button{cursor:pointer;border:1px solid #b7bbc1;background:#f6f7f8;padding:9px 15px;border-radius:7px}
 button:disabled{opacity:.45;cursor:default}
 .warn{padding:15px;border-left:4px solid #b69948;background:#fff9e9}
-.tag{font-size:11px;background:#ecf1ed;padding:3px 6px;border-radius:4px}
+.tag{font-size:11px;background:#eef0f2;padding:3px 6px;border-radius:4px}
 @media(max-width:800px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:1fr}}
 </style></head><body><main>
 <nav><a href="../index.html">← Atlas home</a> · <a href="index.html">Research publications overview</a> · <a href="landscape.html">Journal research landscape</a> · <a href="../researchers/index.html">Researcher profiles</a></nav>

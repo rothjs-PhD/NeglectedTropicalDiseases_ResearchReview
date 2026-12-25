@@ -9,12 +9,12 @@ STYLE = """<style>
 .joined>details{border-top:1px solid var(--edge)}
 .joined .labels,.filters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
 .joined .labels{display:inline-flex;margin-left:10px}
-.labels em,.filters a{padding:5px 9px;border-radius:6px;background:var(--soft);color:#15534d;font-size:14px}
-.filters a[aria-current],.filters a:hover{background:#15534d;color:white}
+.labels em,.filters a{padding:5px 9px;border-radius:6px;background:var(--soft);color:#363b41;font-size:14px}
+.filters a[aria-current],.filters a:hover{background:#363b41;color:white}
 .matrix{overflow:auto}.matrix table{width:100%;font-size:14px;border-collapse:collapse}
 .matrix th,.matrix td{padding:9px;text-align:center;border-bottom:1px solid var(--edge)}
 .matrix th:first-child{text-align:left;white-space:nowrap;position:sticky;left:0;background:white}
-.matrix .positive{background:var(--soft);color:#15534d;font-weight:bold}
+.matrix .positive{background:var(--soft);color:#363b41;font-weight:bold}
 .joined [hidden]{display:none!important}
 .joined article{margin-bottom:16px}
 #clinical-literature{scroll-margin-top:155px}

@@ -16,14 +16,14 @@ DOI_PREFIX = "10.1371/journal.pntd."
 PLOS_STYLE = """
 .profile-stats{display:flex;flex-wrap:wrap;gap:1.4rem;padding:0;list-style:none}
 .profile-stats strong{display:block;font-size:1.45rem}
-.career-lane{border-left:4px solid #287c69;padding:.2rem 0 .4rem .9rem;margin:1.2rem 0}
+.career-lane{border-left:4px solid #4b515a;padding:.2rem 0 .4rem .9rem;margin:1.2rem 0}
 .career-lane h3{margin:0}
 .career-lane ol{display:grid;grid-template-columns:repeat(auto-fit,minmax(165px,1fr));gap:9px;padding:0;list-style:none}
-.career-lane li{background:#f1f7f4;border-radius:6px;padding:.65rem;overflow-wrap:anywhere}
+.career-lane li{background:#f6f7f8;border-radius:6px;padding:.65rem;overflow-wrap:anywhere}
 .career-lane small{display:block;font-weight:650;margin-bottom:.35rem}
 .activity{display:flex;gap:4px;overflow:auto;align-items:flex-end;padding:.75rem 0;list-style:none}
 .activity li{flex:1;min-width:42px;text-align:center;font-size:.74rem}
-.activity span{display:block;background:#287c69;border-radius:3px 3px 0 0;margin:2px 3px}
+.activity span{display:block;background:#4b515a;border-radius:3px 3px 0 0;margin:2px 3px}
 """
 
 

@@ -48,31 +48,31 @@ def svg_genealogy(records):
       f'width="{width}" height="{height}" role="img" aria-label="Historical publication genealogy with {len(branches)} research branches" '
       'style="display:block;width:100%;height:auto">']
  out.append('<defs><marker id="genealogy-arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">'
-            '<path d="M1,1L7,4L1,7" fill="none" stroke="#517f75" stroke-width="1.5"/></marker></defs>')
- out.append(f'<text x="{margin}" y="26" font-size="18" font-weight="750" fill="#1b4e45">'
+            '<path d="M1,1L7,4L1,7" fill="none" stroke="#585f68" stroke-width="1.5"/></marker></defs>')
+ out.append(f'<text x="{margin}" y="26" font-size="18" font-weight="750" fill="#363b41">'
             'PUBLICATION-DERIVED RESEARCH GENEALOGY</text>')
- out.append(f'<text x="{margin}" y="48" font-size="12" fill="#5c7069">'
+ out.append(f'<text x="{margin}" y="48" font-size="12" fill="#585f68">'
             'Solid arrows follow documented papers in the same research theme; time intervals are schematic, not calibrated.</text>')
  for col,(name,items) in enumerate(branches):
   x=margin+col*wcol
-  out.append(f'<rect x="{x}" y="64" rx="6" width="{wcol-14}" height="42" fill="#234f4b"/>')
+  out.append(f'<rect x="{x}" y="64" rx="6" width="{wcol-14}" height="42" fill="#363b41"/>')
   for i,line in enumerate(fit_lines(name,width=29,limit=2)):
    out.append(f'<text x="{x+9}" y="{81+i*15}" font-size="12" font-weight="700" fill="#fff">{E(line)}</text>')
   for i,r in enumerate(items):
    y=header+i*unit; recent=int(r["year"])>=2025
    if i:
-    out.append(f'<path d="M{x+123} {y-26} V{y-7}" stroke="#517f75" '
+    out.append(f'<path d="M{x+123} {y-26} V{y-7}" stroke="#585f68" '
                'stroke-width="1.8" fill="none" marker-end="url(#genealogy-arrow)"/>')
-   fill="#e2f3e8" if recent else "#f5f8f6"
-   border="#398467" if recent else "#c2d7ce"
+   fill="#eef0f2" if recent else "#f6f7f8"
+   border="#585f68" if recent else "#cdd0d5"
    out.append(f'<a href="{E(r["source_url"])}" target="_blank" rel="noopener noreferrer">')
    out.append(f'<rect x="{x+2}" y="{y}" width="{wcol-18}" height="95" rx="7" fill="{fill}" '
               f'stroke="{border}" stroke-width="1.5"/>')
-   out.append(f'<text x="{x+11}" y="{y+18}" font-size="12" font-weight="750" fill="#246555">{E(r["year"])}</text>')
+   out.append(f'<text x="{x+11}" y="{y+18}" font-size="12" font-weight="750" fill="#41474f">{E(r["year"])}</text>')
    lines=fit_lines(r["milestone"],width=32,limit=3)
    for j,line in enumerate(lines):
-    out.append(f'<text x="{x+11}" y="{y+37+j*15}" font-size="11.3" font-weight="600" fill="#203831">{E(line)}</text>')
-   out.append(f'<text x="{x+11}" y="{y+88}" font-size="10" fill="#386b5b">Open publication ↗</text>')
+    out.append(f'<text x="{x+11}" y="{y+37+j*15}" font-size="11.3" font-weight="600" fill="#30343a">{E(line)}</text>')
+   out.append(f'<text x="{x+11}" y="{y+88}" font-size="10" fill="#4b515a">Open publication ↗</text>')
    out.append('</a>')
   last=items[-1]
   ty=header+(len(items))*unit+8
@@ -80,17 +80,17 @@ def svg_genealogy(records):
   out.append(f'<text x="{x+11}" y="{ty+18}" font-size="11" font-weight="750" fill="#6e544c">LATEST OBSERVED ENDPOINT</text>')
   out.append(f'<text x="{x+11}" y="{ty+35}" font-size="12" fill="#423e39">{E(last["year"])}</text>')
   for j,line in enumerate(fit_lines(last["documented_endpoint"],width=31,limit=3)):
-   out.append(f'<text x="{x+11}" y="{ty+53+j*13}" font-size="10.5" fill="#4c5550">{E(line)}</text>')
+   out.append(f'<text x="{x+11}" y="{ty+53+j*13}" font-size="10.5" fill="#41474f">{E(line)}</text>')
  out.append('</svg>')
  return "".join(out),len(branches)
 style="""
-.genealogy-figure{border:1px solid #c9dbd3;border-radius:12px;padding:15px;background:#fff;margin:16px 0}
+.genealogy-figure{border:1px solid #dfe1e5;border-radius:12px;padding:15px;background:#fff;margin:16px 0}
 .genealogy-scroll{overflow-x:auto;max-width:100%;border-radius:8px}
 .genealogy-scroll svg{min-width:700px;max-width:none}
-.genealogy-figure figcaption{font-size:12px;color:#526960;margin:10px 0}
+.genealogy-figure figcaption{font-size:12px;color:#4b515a;margin:10px 0}
 .genealogy-status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin:15px 0}
-.genealogy-status>div{border:1px solid #d1e2d9;border-radius:8px;background:#f9fbf9;padding:12px;font-size:12px}
-.genealogy-status b{display:block;color:#205e50}
+.genealogy-status>div{border:1px solid #dfe1e5;border-radius:8px;background:#fafafb;padding:12px;font-size:12px}
+.genealogy-status b{display:block;color:#41474f}
 @media(max-width:750px){.genealogy-status{grid-template-columns:1fr}}
 """
 n=0
