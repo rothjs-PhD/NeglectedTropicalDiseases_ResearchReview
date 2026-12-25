@@ -48,3 +48,8 @@ Cryptosporidium hominis,RNAi or CRISPRi,Reviewed; direct evidence unverified,10.
 Cryptosporidium hominis,Pooled screening,Reviewed; direct evidence unverified,10.1038/s41467-024-54995-4,Individually characterized lines do not establish a pooled parasite screen.
 Cryptosporidium hominis,Genome-scale screening,Reviewed; direct evidence unverified,10.1038/s41467-024-54995-4,Genome sequencing does not establish a genome-scale functional screen.
 Cryptosporidium hominis,Host infection model,Demonstrated in cited study,10.4269/ajtmh.2006.75.851,Human challenge study documented infection in healthy adults.
+Plasmodium falciparum,Targeted editing,Demonstrated in cited study,10.1038/nbt.2925,The authors demonstrated targeted genome editing in P. falciparum.
+Plasmodium falciparum,Stable transgenesis / transformation,Demonstrated in cited study,10.1073/pnas.93.3.1130,The study documented stable genomic integration in this species.
+Plasmodium falciparum,RNAi or CRISPRi,Demonstrated in cited study,10.1016/j.isci.2026.117704,The study demonstrated CRISPR interference in P. falciparum. The combined category is supported by CRISPRi alone.
+Plasmodium falciparum,Pooled screening,Demonstrated in cited study,10.1128/spectrum.04164-22,The authors reported a pooled mutant screen of sexual development. This is distinct from the genome-wide essentiality study.
+Plasmodium falciparum,Host infection model,Demonstrated in cited study,10.1371/journal.pone.0002252,The study documented P. falciparum infection in a humanized mouse model.

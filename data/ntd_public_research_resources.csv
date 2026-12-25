@@ -75,3 +75,4 @@ taxon,Schistosoma mekongi,Praziquantel exposure proteomics,Drug-response data,St
 taxon,Leishmania guyanensis,M4147 genome and proteome,Genome resource,"Reference sequence and protein downloads for the M4147 background, GCA_024970365.1.",https://zenodo.org/records/19331333
 taxon,Leishmania tropica,CDC216-162 genome,Genome resource,"Human clinical-isolate assembly and sequence availability, GCA_014139745.1.",https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_014139745.1/
 taxon,Schistosoma japonicum,jaV3_Hu reference genome,Genome resource,"Chromosome-scale reference assembly GCA_021461655.1, with eight chromosome records.",https://www.ncbi.nlm.nih.gov/datasets/genome/GCA_021461655.1/
+taxon,Plasmodium falciparum,3D7 reference genome,Genome assembly,The heatmap uses the complete 3D7 RefSeq assembly GCF_000002765.6 as its representative reference.,https://www.ncbi.nlm.nih.gov/datasets/genome/GCF_000002765.6/

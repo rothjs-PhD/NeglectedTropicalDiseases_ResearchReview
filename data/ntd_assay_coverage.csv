@@ -1,7 +1,6 @@
 taxon,biochemical_assays,phenotypic_screens,assessment,interpretation
 Cryptosporidium parvum,1,3,Selected primary studies curated,Missing entries do not imply the assay type is unavailable
 Cryptosporidium hominis,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
-Plasmodium falciparum,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Toxoplasma gondii,1,0,Selected primary studies curated,Missing entries do not imply the assay type is unavailable
 Trypanosoma cruzi,0,2,Selected primary studies curated,Missing entries do not imply the assay type is unavailable
 Trypanosoma brucei,0,2,Selected primary studies curated,Missing entries do not imply the assay type is unavailable
@@ -58,3 +57,4 @@ Brugia timori,0,0,Selected primary studies reviewed,"Counts represent linked ass
 Schistosoma mekongi,0,1,Selected primary studies reviewed,"Counts represent linked assays, with wider assay availability still unresolved."
 Leishmania guyanensis,0,0,Selected primary studies reviewed,"Counts represent linked assays, with wider assay availability still unresolved."
 Leishmania tropica,0,1,Selected primary studies reviewed,"Counts represent linked assays, with wider assay availability still unresolved."
+Plasmodium falciparum,2,3,Source-linked examples reviewed,Counts reflect curated studies and do not estimate the total assay literature.

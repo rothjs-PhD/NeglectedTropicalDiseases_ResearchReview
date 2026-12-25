@@ -3,7 +3,7 @@
 
 Run after enrich_publication_matrix.py. Heatmap rows navigate to organism
 profiles; no cell opens an unrelated external DOI. Missing metadata is never
-recoded as "little known". Diverging palette: Okabe-Ito-ish green/magenta,
+recoded as "little known". Diverging palette: orange to purple,
 with neutral missing-state hatching and printed values.
 """
 import csv,json,re,math
@@ -53,8 +53,8 @@ matrix=matrix.replace("Capability evidence matrix","NTD Review Heatmap")
 matrix=matrix.replace("Search, filter, sort, and click evidence cells for supporting DOI records.",
  "Compare evidence coverage across organisms. Click any row to open its organism profile and all primary sources.")
 matrix=matrix.replace('<p id="matrix-count"',(
- '<div class="heatmap-legend"><span class="swatch magenta"></span> Higher burden or neglect · lower research coverage '
- '<span class="swatch green"></span> Higher research coverage · lower burden or neglect '
+ '<div class="heatmap-legend"><span class="swatch orange"></span> Higher burden or neglect · lower research coverage '
+ '<span class="swatch purple"></span> Higher research coverage · lower burden or neglect '
  '<span class="swatch missing"></span> Unassessed or unavailable · <strong>Bold names indicate WHO NTDs</strong></div>'
  '<p class="tree-note">Burden and reported R&amp;D funding use 2023 disease-level estimates. '
  'Milestones count curated programs at the indicated stage. <a href="heatmap-methods.html">Sources and comparisons</a></p>'
@@ -161,13 +161,13 @@ css=r"""
 }
 #capabilities .matrix th:has(.angled-heading)::after{position:absolute;right:.2rem;bottom:.15rem}
 #capabilities .matrix td small{display:block;font-size:.68rem;opacity:.85}
-#capabilities .matrix th[data-green="lower"]{background:#f2e9f0}
+#capabilities .matrix th[data-green="lower"]{background:#fff0da}
 #capabilities .matrix td[data-value]{text-align:right}
 #capabilities .matrix td.genome-assembly{text-align:center;white-space:nowrap}
-#capabilities .matrix td.genome-assembly[data-value="0"]{background:#a54387;color:#fff}
-#capabilities .matrix td.genome-assembly[data-value="1"]{background:#e6cadc}
-#capabilities .matrix td.genome-assembly[data-value="2"]{background:#d8eae2}
-#capabilities .matrix td.genome-assembly[data-value="3"]{background:#25836c;color:#fff}
+#capabilities .matrix td.genome-assembly[data-value="0"]{background:#b35806;color:#fff}
+#capabilities .matrix td.genome-assembly[data-value="1"]{background:#fee0b6}
+#capabilities .matrix td.genome-assembly[data-value="2"]{background:#d8daeb}
+#capabilities .matrix td.genome-assembly[data-value="3"]{background:#542788;color:#fff}
 #capabilities .matrix .heatmap-groups th + th,
 #capabilities .matrix :is(.heatmap-columns,tbody tr) > :is(:nth-child(12),:nth-child(26)){border-left:1px solid #d8e2dd}
 .heatmap-jumps{display:flex;gap:8px;flex-wrap:wrap;margin:.7rem 0}
@@ -177,12 +177,13 @@ css=r"""
 #capabilities .matrix tbody tr a{pointer-events:none;text-decoration:none;color:inherit}
 #capabilities .matrix tbody th a{font-weight:400}
 #capabilities .matrix tbody .who-ntd{font-weight:700}
-#capabilities .matrix tbody td.evidence-level.high{background:#25836c;color:#fff;font-weight:800}
+#capabilities .matrix tbody td.evidence-level.high{background:#542788;color:#fff;font-weight:800}
 #capabilities .matrix tbody td.evidence-missing{background:repeating-linear-gradient(135deg,#f0f2f1,#f0f2f1 5px,#e5eae7 5px,#e5eae7 10px);color:#5b6a66}
 #capabilities .matrix tbody td[data-evidence]{font-variant-numeric:tabular-nums}
+#capabilities .matrix tbody td.evidence-level.high a{color:inherit}
 .heatmap-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;margin:12px 0;color:#526b65}
 .swatch{display:inline-block;width:20px;height:13px;border-radius:2px;border:1px solid #ccd4d1}
-.swatch.magenta{background:#a54387}.swatch.midpoint{background:#f3eef1}.swatch.green{background:#25836c}
+.swatch.orange{background:#b35806}.swatch.midpoint{background:#f7f7f7}.swatch.purple{background:#542788}
 .swatch.missing{background:repeating-linear-gradient(135deg,#f0f2f1,#f0f2f1 4px,#d9e3df 4px,#d9e3df 8px)}
 #heatmap-settings :is(input,select,button){max-width:100%;min-width:0}
 .heatmap-filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#f4f8f6;padding:12px;border-radius:8px;margin:12px 0}
@@ -319,10 +320,10 @@ document.getElementById('clear-heatmap-filters').addEventListener('click',()=>{
  colFilter.value='';stateFilter.value='all';lowFilter.value='';highFilter.value='';headerSort=null;
  headings.forEach(h=>h.setAttribute('aria-sort','none'));update();
 });
-const stops=['#a54387','#ce9cba','#f3eef1','#a6d1bd','#25836c'];
+const stops=['#b35806','#f1a340','#fee0b6','#f7f7f7','#d8daeb','#998ec3','#542788'];
 function rgb(hex){return [1,3,5].map(i=>parseInt(hex.slice(i,i+2),16))}
 function color(t){
- const n=Math.max(0,Math.min(4,t*4)),i=Math.min(3,Math.floor(n)),f=n-i;
+ const last=stops.length-1,n=Math.max(0,Math.min(last,t*last)),i=Math.min(last-1,Math.floor(n)),f=n-i;
  return '#'+rgb(stops[i]).map((v,j)=>Math.round(v*(1-f)+rgb(stops[i+1])[j]*f).toString(16).padStart(2,'0')).join('');
 }
 for(const [index, heading] of headings.entries()){
@@ -336,7 +337,11 @@ for(const [index, heading] of headings.entries()){
   if(!Number.isFinite(v)){td.classList.add('evidence-missing');return}
   const normalized=max===0?0:measure(v)/max;
   const rank=heading.dataset.green==='lower'?1-normalized:normalized;
-  td.style.background=color(rank);td.style.color=rank>.82||rank<.13?'#fff':'#24332e';
+  const fill=color(rank);
+  const [red,green,blue]=rgb(fill).map(c=>c/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4);
+  const luminance=.2126*red+.7152*green+.0722*blue;
+  td.style.background=fill;
+  td.style.color=luminance>.179?'#000':'#fff';
  });
 }
 for(const button of document.querySelectorAll('[data-column-jump]')){

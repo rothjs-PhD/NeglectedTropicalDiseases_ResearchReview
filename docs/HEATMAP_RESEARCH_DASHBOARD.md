@@ -11,8 +11,8 @@ Homepage research sections, in order:
 
 ### Heatmap visual semantics
 
-- Magenta ↔ off-white ↔ green is a **within-column** normalized count/evidence scale among **observed entries**, not a validated, across-column weighted scientific-knowledge index.
-- Six genetic-method cells with a primary paper are green; **not assessed** cells have gray diagonal stripes, *not* magenta or a fabricated zero.
+- Orange ↔ off-white ↔ purple is a **within-column** normalized count/evidence scale among **observed entries**, not a validated, across-column weighted scientific-knowledge index.
+- Demonstrated capabilities appear in purple with a check mark. Gray diagonal stripes indicate missing or unassessed evidence. Orange marks the low end of documented coverage and the high end of burden or neglect.
 - Numeric columns are individually normalized based on the displayed curated records. Numbers are printed alongside color; colors are never the only information.
 - A pipeline count of 0 means **zero curated program records**, not proof that a species lacks drug research. The experimental-assay and screening sections are also incomplete.
 - Disease-level publication counts are keyword proxies, and must not be conflated with species-specific article counts.

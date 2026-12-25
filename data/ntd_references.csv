@@ -68,3 +68,13 @@ Cryptosporidium parvum,RNA-guided silencing,Infection study,Argonaute-mediated r
 Cryptosporidium parvum,Genome-wide host genetic screen,Host cells,Screen assessed host genes rather than the parasite genome,10.1371/journal.ppat.1010003,2022,Primary publication reviewed
 Cryptosporidium hominis,Genetic analysis of divergent subtypes,Selected C. hominis isolates,Study reports targeted editing and genetically modified lines,10.1038/s41467-024-54995-4,2024,Primary publication reviewed
 Cryptosporidium hominis,Human challenge study,Healthy adults,Experimental human infection documented,10.4269/ajtmh.2006.75.851,2006,Primary publication reviewed
+Plasmodium falciparum,Genome editing,Parasite genetics,The authors demonstrated targeted genome editing in P. falciparum.,10.1038/nbt.2925,2014,Primary study
+Plasmodium falciparum,Stable transformation,Parasite genetics,The study documented stable genomic integration in this species.,10.1073/pnas.93.3.1130,1996,Primary study
+Plasmodium falciparum,Transcriptional interference,Gene regulation,The study demonstrated CRISPR interference in P. falciparum. The combined category is supported by CRISPRi alone.,10.1016/j.isci.2026.117704,2026,Primary study
+Plasmodium falciparum,Pooled genetic screen,Gametocyte development,The authors reported a pooled mutant screen of sexual development. This is distinct from the genome-wide essentiality study.,10.1128/spectrum.04164-22,2023,Primary study
+Plasmodium falciparum,Humanized mouse model,Experimental infection,The study documented P. falciparum infection in a humanized mouse model.,10.1371/journal.pone.0002252,2008,Primary study
+Plasmodium falciparum,DHODH inhibition,P. falciparum enzyme,A biochemical study of triazolopyrimidines provided early evidence for the DHODH program.,10.1021/jm8001026,2008,Primary study
+Plasmodium falciparum,Proteasome inhibitor screen,P. falciparum proteasome,This study included biochemical confirmation and a separate parasite growth assessment.,10.1021/acsinfecdis.1c00110,2021,Primary study
+Plasmodium falciparum,GSK chemical library screen,P. falciparum blood stages,The study reported the GSK collection of antimalarial starting points.,10.1038/nature09107,2010,Primary study
+Plasmodium falciparum,St. Jude chemical genetics screen,P. falciparum blood stages,An independent chemical library screen identified compounds with whole-parasite activity.,10.1038/nature09099,2010,Primary study
+Plasmodium falciparum,Pyrazine-2-carboxamide series,P. falciparum blood stages,The study traces a phenotypic series through lead optimization to IWY357.,10.1021/acs.jmedchem.6c01710,2026,Primary study

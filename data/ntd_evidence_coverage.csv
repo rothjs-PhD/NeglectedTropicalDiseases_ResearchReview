@@ -1,7 +1,6 @@
 taxon,review_status,curated_primary_studies,interpretation
 Cryptosporidium parvum,All capability categories reviewed,4,Five categories supported including exogenous RNA silencing. Genome-wide host screening excluded.
 Cryptosporidium hominis,All capability categories reviewed,2,Three categories supported. Evidence restricted to the studied isolates.
-Plasmodium falciparum,Partial evidence curated,1,Examples documented; full capability audit pending
 Toxoplasma gondii,Partial evidence curated,1,Examples documented; full capability audit pending
 Trypanosoma cruzi,Partial evidence curated,1,Examples documented; full capability audit pending
 Trypanosoma brucei,Partial evidence curated,1,Examples documented; full capability audit pending
@@ -58,3 +57,4 @@ Brugia timori,Partial evidence curated,1,Species-specific primary references rev
 Schistosoma mekongi,Partial evidence curated,3,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
 Leishmania guyanensis,Partial evidence curated,5,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
 Leishmania tropica,Partial evidence curated,5,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
+Plasmodium falciparum,All capability categories reviewed,11,Six DOI-backed categories. CRISPRi supports the combined RNAi / CRISPRi field. Counts include distinct assay publications.
