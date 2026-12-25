@@ -64,6 +64,21 @@ matrix=matrix.replace('<p id="matrix-count"',(
  + "".join(f'<button type="button" data-column-jump="{E(columns[0])}">{E(label)}</button>'
            for label, columns in COLUMN_GROUPS)
  + '</div>'
+ '<a href="#heatmap-settings">Filter and sort organisms ↓</a>'
+ '<p id="matrix-count"'))
+genome_assemblies = load_genome_assemblies(ROOT/"data", taxa)
+matrix, method_scores, scored_diseases = render_matrix(
+ matrix, taxa, ROOT/"data", pipeline_active, assays, genomic + hts, genome_assemblies
+)
+(DOCS/"genome-assemblies.html").write_text(render_genome_audit(genome_assemblies), encoding="utf-8")
+matrix=matrix.replace('<option value="publications">', '<option value="authors">Most first or corresponding authors</option><option value="publications">',1)
+# Retain the existing input IDs and live handlers at the end of the dashboard.
+toolbar_start = matrix.index('<div class="toolbar"><input id="species-search"')
+toolbar_end = matrix.index('</div>', toolbar_start) + len('</div>')
+settings = (
+ '<section class="card" id="heatmap-settings" aria-labelledby="settings-title">'
+ '<h2 id="settings-title">Heatmap filters and sorting</h2>'
+ + matrix[toolbar_start:toolbar_end] +
  '<div class="heatmap-filters"><label for="min-method">Documented capabilities ≥ '
  '<output id="min-method-label">0</output></label><input type="range" min="0" max="6" value="0" id="min-method">'
  '<label for="min-pipeline">Pipeline records ≥</label><input id="min-pipeline" type="number" min="0" step="1" value="0">'
@@ -76,13 +91,10 @@ matrix=matrix.replace('<p id="matrix-count"',(
  '<option value="screen">Public HTS or genetic-screen record present</option>'
  '<option value="assay">Documented biochemical or phenotypic assay</option></select>'
  '<button type="button" id="clear-heatmap-filters">Reset filters</button></div>'
- '<p id="matrix-count"'))
-genome_assemblies = load_genome_assemblies(ROOT/"data", taxa)
-matrix, method_scores, scored_diseases = render_matrix(
- matrix, taxa, ROOT/"data", pipeline_active, assays, genomic + hts, genome_assemblies
+ '<p id="filter-count" aria-live="polite"></p>'
+ '<a href="#capabilities">↑ Return to NTD Review Heatmap</a></section>'
 )
-(DOCS/"genome-assemblies.html").write_text(render_genome_audit(genome_assemblies), encoding="utf-8")
-matrix=matrix.replace('<option value="publications">', '<option value="authors">Most first or corresponding authors</option><option value="publications">',1)
+matrix = matrix[:toolbar_start] + matrix[toolbar_end:]
 dashboard=( '<section class="card" id="research-publications">'
  '<div class="card-header"><div><span class="eyebrow">Research landscape · 2000–present</span>'
  '<h2>NTD Research Review</h2>'
@@ -172,6 +184,7 @@ css=r"""
 .swatch{display:inline-block;width:20px;height:13px;border-radius:2px;border:1px solid #ccd4d1}
 .swatch.magenta{background:#a54387}.swatch.midpoint{background:#f3eef1}.swatch.green{background:#25836c}
 .swatch.missing{background:repeating-linear-gradient(135deg,#f0f2f1,#f0f2f1 4px,#d9e3df 4px,#d9e3df 8px)}
+#heatmap-settings :is(input,select,button){max-width:100%;min-width:0}
 .heatmap-filters{display:flex;flex-wrap:wrap;align-items:center;gap:12px;background:#f4f8f6;padding:12px;border-radius:8px;margin:12px 0}
 .heatmap-filters label{font-size:12px;font-weight:650}
 #capabilities .matrix thead th[role=button]{cursor:pointer}
@@ -296,6 +309,7 @@ function update(){
   r.hidden=!ok;tbody.appendChild(r);if(ok)shown++;
  }
  counter.textContent=shown+' of '+rows.length+' organisms';
+ document.getElementById('filter-count').textContent=counter.textContent;
 }
 for(const input of [search,group,sort,method,minPipeline,stage,colFilter,stateFilter,lowFilter,highFilter]){
  input.addEventListener('input',update);input.addEventListener('change',update)
@@ -390,6 +404,8 @@ if between.strip():raise RuntimeError("Unexpected content between dashboard feat
 reordered=matrix+dashboard+tree
 html=html[:start]+reordered+html[end:]
 script='<script type="application/json" id="ntd-home-data">'+js_data+'</script><script>'+js+'</script>'
+footer = html.index('<footer class="footer">')
+html = html[:footer] + settings + html[footer:]
 html=html.replace('</main>',script+'</main>',1)
 PAGE.write_text(html,encoding="utf-8")
 print("Reordered homepage heatmap → research review → interactive tree.")

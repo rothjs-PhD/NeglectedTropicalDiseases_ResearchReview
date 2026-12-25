@@ -99,7 +99,18 @@ def add_profile_navigation(html):
     )
     main = '<main class="shell">'
     nav = f'<nav class="organism-nav" aria-label="On this page">{links}</nav>'
-    return html.replace(main, main + nav, 1)
+    # Keep both rows in one sticky container even when the site links wrap.
+    measure = """<script>
+(() => {
+ const bar = document.querySelector('.profile-navigation');
+ const measure = () => document.documentElement.style.setProperty(
+   '--profile-height', Math.ceil(bar.getBoundingClientRect().height) + 'px');
+ measure();
+ new ResizeObserver(measure).observe(bar);
+})();
+</script>"""
+    return html.replace('<header class="topbar">', '<div class="profile-navigation"><header class="topbar">', 1).replace(
+        main, '<div class="shell">' + nav + '</div></div>' + measure + main, 1)
 
 
 def main():
@@ -114,13 +125,20 @@ def main():
 .organism-research li{margin:.55rem 0}
 .organism-research li p{margin:.15rem 0}
 .research-category{color:#52665f;font-size:.86em}
-.organism-nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:nowrap;gap:4px;
+.profile-navigation{position:sticky;top:0;z-index:20;background:var(--paper)}
+.profile-navigation>.shell{padding-block:0}
+html{scroll-padding-top:calc(var(--profile-height, 115px) + 10px)}
+@media(max-width:760px){
+ .profile-navigation .topbar-inner{padding-block:8px;gap:6px}
+ .profile-navigation .topbar nav{flex-wrap:nowrap;white-space:nowrap;overflow-x:auto;max-width:100%;padding-block:4px}
+}
+.organism-nav{display:flex;flex-wrap:nowrap;gap:4px;
  overflow-x:auto;scrollbar-width:thin;padding:5px 8px;background:#fff;
  border:1px solid var(--edge);border-radius:0 0 10px 10px;box-shadow:0 3px 12px #1c484214}
 .organism-nav a{flex:none;white-space:nowrap;padding:9px 8px;border-radius:6px;color:#245f52}
 .organism-nav a:hover,.organism-nav a:focus-visible{background:var(--soft);color:var(--ink)}
 .organism-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
-.organism-nav ~ *:target,.organism-nav ~ * :target{scroll-margin-top:4.5rem}
+
 """
     for row in read("ntd_taxa.csv"):
         taxon = row["taxon"]
