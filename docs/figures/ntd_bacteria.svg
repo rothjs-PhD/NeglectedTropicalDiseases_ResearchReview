@@ -1,97 +1,97 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 537" width="1140" height="537" role="img" aria-label="16S rRNA neighbor-joining tree" font-family="Arial,sans-serif">
 <rect width="100%" height="100%" fill="white" />
-<text x="22" y="31" font-size="22" fill="#213f42" font-weight="700">16S rRNA   /   11 sequences</text>
-<text x="22" y="57" font-size="15" fill="#213f42" font-weight="400">Neighbor joining   ·   1,377 retained columns   ·   200 bootstrap replicates</text>
-<text x="22" y="85" font-size="14" fill="#526b72" font-weight="400">Solid ≥70% support or terminal branch     Dashed &lt;70%</text>
-<text x="480" y="85" font-size="14" fill="#526b72" font-weight="700">ORGANISM</text>
-<text x="792" y="85" font-size="14" fill="#526b72" font-weight="700">ACCESSION</text>
-<text x="977" y="85" font-size="14" fill="#526b72" font-weight="700">BEST MATCH</text>
-<line x1="449.000" y1="112" x2="465.000" y2="112" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="449.000" cy="112" r="3" fill="#16756d" />
-<a href="../organisms/chlamydia-trachomatis.html" class="organism-tip" aria-label="Research profile: Chlamydia trachomatis"><title>Open Chlamydia trachomatis research profile</title><text x="480" y="118" font-size="18" fill="#213f42" font-weight="700">Chlamydia trachomatis</text>
-</a><text x="792" y="118" font-size="16" fill="#4a606b" font-weight="400">PQ790013.1</text>
-<text x="977" y="118" font-size="17" fill="#213f42" font-weight="400">74.56%</text>
-<line x1="22.000" y1="112" x2="449.000" y2="112" stroke="#274f55" stroke-width="1.8" />
-<line x1="432.947" y1="145" x2="465.000" y2="145" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="432.947" cy="145" r="3" fill="#16756d" />
-<a href="../organisms/burkholderia-pseudomallei.html" class="organism-tip" aria-label="Research profile: Burkholderia pseudomallei"><title>Open Burkholderia pseudomallei research profile</title><text x="480" y="151" font-size="18" fill="#213f42" font-weight="400">Burkholderia pseudomallei</text>
-</a><text x="792" y="151" font-size="16" fill="#4a606b" font-weight="400">PX765487.1</text>
-<text x="977" y="151" font-size="17" fill="#213f42" font-weight="400">81.04%</text>
-<line x1="140.288" y1="145" x2="432.947" y2="145" stroke="#274f55" stroke-width="1.8" />
-<line x1="440.908" y1="178" x2="465.000" y2="178" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="440.908" cy="178" r="3" fill="#16756d" />
-<a href="../organisms/escherichia-coli.html" class="organism-tip" aria-label="Research profile: Escherichia coli"><title>Open Escherichia coli research profile</title><text x="480" y="184" font-size="18" fill="#213f42" font-weight="400">Escherichia coli</text>
-</a><text x="792" y="184" font-size="16" fill="#4a606b" font-weight="400">QB489237.1</text>
-<text x="977" y="184" font-size="17" fill="#213f42" font-weight="400">81.04%</text>
-<line x1="140.288" y1="178" x2="440.908" y2="178" stroke="#274f55" stroke-width="1.8" />
-<line x1="140.288" y1="145" x2="140.288" y2="178" stroke="#274f55" stroke-width="1.8" />
-<line x1="45.314" y1="161.5" x2="140.288" y2="161.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="449.000" y1="211" x2="465.000" y2="211" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="449.000" cy="211" r="3" fill="#16756d" />
-<a href="../organisms/treponema-pallidum.html" class="organism-tip" aria-label="Research profile: Treponema pallidum"><title>Open Treponema pallidum research profile</title><text x="480" y="217" font-size="18" fill="#213f42" font-weight="700">Treponema pallidum</text>
-</a><text x="792" y="217" font-size="16" fill="#4a606b" font-weight="400">AF426102.1</text>
-<text x="977" y="217" font-size="17" fill="#213f42" font-weight="400">77.13%</text>
-<line x1="68.300" y1="211" x2="449.000" y2="211" stroke="#274f55" stroke-width="1.8" />
-<line x1="403.187" y1="244" x2="465.000" y2="244" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="403.187" cy="244" r="3" fill="#16756d" />
-<a href="../organisms/leptospira-interrogans.html" class="organism-tip" aria-label="Research profile: Leptospira interrogans"><title>Open Leptospira interrogans research profile</title><text x="480" y="250" font-size="18" fill="#213f42" font-weight="400">Leptospira interrogans</text>
-</a><text x="792" y="250" font-size="16" fill="#4a606b" font-weight="400">LC681481.1</text>
-<text x="977" y="250" font-size="17" fill="#213f42" font-weight="400">79.81%</text>
-<line x1="68.300" y1="244" x2="403.187" y2="244" stroke="#274f55" stroke-width="1.8" />
-<line x1="68.300" y1="211" x2="68.300" y2="244" stroke="#274f55" stroke-width="1.8" />
+<text x="22" y="31" font-size="22" fill="#30343a" font-weight="700">16S rRNA   /   11 sequences</text>
+<text x="22" y="57" font-size="15" fill="#30343a" font-weight="400">Neighbor joining   ·   1,377 retained columns   ·   200 bootstrap replicates</text>
+<text x="22" y="85" font-size="14" fill="#4b515a" font-weight="400">Solid ≥70% support or terminal branch     Dashed &lt;70%</text>
+<text x="480" y="85" font-size="14" fill="#4b515a" font-weight="700">ORGANISM</text>
+<text x="792" y="85" font-size="14" fill="#4b515a" font-weight="700">ACCESSION</text>
+<text x="977" y="85" font-size="14" fill="#4b515a" font-weight="700">BEST MATCH</text>
+<line x1="449.000" y1="112" x2="465.000" y2="112" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="449.000" cy="112" r="3" fill="#4b515a" />
+<a href="../organisms/chlamydia-trachomatis.html" class="organism-tip" aria-label="Research profile: Chlamydia trachomatis"><title>Open Chlamydia trachomatis research profile</title><text x="480" y="118" font-size="18" fill="#30343a" font-weight="700">Chlamydia trachomatis</text>
+</a><text x="792" y="118" font-size="16" fill="#4b515a" font-weight="400">PQ790013.1</text>
+<text x="977" y="118" font-size="17" fill="#30343a" font-weight="400">74.56%</text>
+<line x1="22.000" y1="112" x2="449.000" y2="112" stroke="#363b41" stroke-width="1.8" />
+<line x1="432.947" y1="145" x2="465.000" y2="145" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="432.947" cy="145" r="3" fill="#4b515a" />
+<a href="../organisms/burkholderia-pseudomallei.html" class="organism-tip" aria-label="Research profile: Burkholderia pseudomallei"><title>Open Burkholderia pseudomallei research profile</title><text x="480" y="151" font-size="18" fill="#30343a" font-weight="400">Burkholderia pseudomallei</text>
+</a><text x="792" y="151" font-size="16" fill="#4b515a" font-weight="400">PX765487.1</text>
+<text x="977" y="151" font-size="17" fill="#30343a" font-weight="400">81.04%</text>
+<line x1="140.288" y1="145" x2="432.947" y2="145" stroke="#363b41" stroke-width="1.8" />
+<line x1="440.908" y1="178" x2="465.000" y2="178" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="440.908" cy="178" r="3" fill="#4b515a" />
+<a href="../organisms/escherichia-coli.html" class="organism-tip" aria-label="Research profile: Escherichia coli"><title>Open Escherichia coli research profile</title><text x="480" y="184" font-size="18" fill="#30343a" font-weight="400">Escherichia coli</text>
+</a><text x="792" y="184" font-size="16" fill="#4b515a" font-weight="400">QB489237.1</text>
+<text x="977" y="184" font-size="17" fill="#30343a" font-weight="400">81.04%</text>
+<line x1="140.288" y1="178" x2="440.908" y2="178" stroke="#363b41" stroke-width="1.8" />
+<line x1="140.288" y1="145" x2="140.288" y2="178" stroke="#363b41" stroke-width="1.8" />
+<line x1="45.314" y1="161.5" x2="140.288" y2="161.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="449.000" y1="211" x2="465.000" y2="211" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="449.000" cy="211" r="3" fill="#4b515a" />
+<a href="../organisms/treponema-pallidum.html" class="organism-tip" aria-label="Research profile: Treponema pallidum"><title>Open Treponema pallidum research profile</title><text x="480" y="217" font-size="18" fill="#30343a" font-weight="700">Treponema pallidum</text>
+</a><text x="792" y="217" font-size="16" fill="#4b515a" font-weight="400">AF426102.1</text>
+<text x="977" y="217" font-size="17" fill="#30343a" font-weight="400">77.13%</text>
+<line x1="68.300" y1="211" x2="449.000" y2="211" stroke="#363b41" stroke-width="1.8" />
+<line x1="403.187" y1="244" x2="465.000" y2="244" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="403.187" cy="244" r="3" fill="#4b515a" />
+<a href="../organisms/leptospira-interrogans.html" class="organism-tip" aria-label="Research profile: Leptospira interrogans"><title>Open Leptospira interrogans research profile</title><text x="480" y="250" font-size="18" fill="#30343a" font-weight="400">Leptospira interrogans</text>
+</a><text x="792" y="250" font-size="16" fill="#4b515a" font-weight="400">LC681481.1</text>
+<text x="977" y="250" font-size="17" fill="#30343a" font-weight="400">79.81%</text>
+<line x1="68.300" y1="244" x2="403.187" y2="244" stroke="#363b41" stroke-width="1.8" />
+<line x1="68.300" y1="211" x2="68.300" y2="244" stroke="#363b41" stroke-width="1.8" />
 <line x1="50.869" y1="227.5" x2="68.300" y2="227.5" stroke="#927040" stroke-width="1.8" stroke-dasharray="4 3" />
-<line x1="373.409" y1="277" x2="465.000" y2="277" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="373.409" cy="277" r="3" fill="#16756d" />
-<a href="../organisms/bacillus-subtilis.html" class="organism-tip" aria-label="Research profile: Bacillus subtilis"><title>Open Bacillus subtilis research profile</title><text x="480" y="283" font-size="18" fill="#213f42" font-weight="400">Bacillus subtilis</text>
-</a><text x="792" y="283" font-size="16" fill="#4a606b" font-weight="400">NR_112116.2</text>
-<text x="977" y="283" font-size="17" fill="#213f42" font-weight="400">80.90%</text>
-<line x1="84.801" y1="277" x2="373.409" y2="277" stroke="#274f55" stroke-width="1.8" />
-<line x1="416.521" y1="310" x2="465.000" y2="310" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="416.521" cy="310" r="3" fill="#16756d" />
-<a href="../organisms/actinomadura-madurae.html" class="organism-tip" aria-label="Research profile: Actinomadura madurae"><title>Open Actinomadura madurae research profile</title><text x="480" y="316" font-size="18" fill="#213f42" font-weight="700">Actinomadura madurae</text>
-</a><text x="792" y="316" font-size="16" fill="#4a606b" font-weight="400">NR_026343.1</text>
-<text x="977" y="316" font-size="17" fill="#213f42" font-weight="400">89.18%</text>
-<line x1="241.729" y1="310" x2="416.521" y2="310" stroke="#274f55" stroke-width="1.8" />
-<line x1="411.680" y1="343" x2="465.000" y2="343" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="411.680" cy="343" r="3" fill="#16756d" />
-<a href="../organisms/nocardia-brasiliensis.html" class="organism-tip" aria-label="Research profile: Nocardia brasiliensis"><title>Open Nocardia brasiliensis research profile</title><text x="480" y="349" font-size="18" fill="#213f42" font-weight="700">Nocardia brasiliensis</text>
-</a><text x="792" y="349" font-size="16" fill="#4a606b" font-weight="400">PX945055.1</text>
-<text x="977" y="349" font-size="17" fill="#213f42" font-weight="400">92.38%</text>
-<line x1="293.138" y1="343" x2="411.680" y2="343" stroke="#274f55" stroke-width="1.8" />
-<line x1="420.688" y1="376" x2="465.000" y2="376" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="420.688" cy="376" r="3" fill="#16756d" />
-<a href="../organisms/mycobacterium-leprae.html" class="organism-tip" aria-label="Research profile: Mycobacterium leprae"><title>Open Mycobacterium leprae research profile</title><text x="480" y="382" font-size="18" fill="#213f42" font-weight="700">Mycobacterium leprae</text>
-</a><text x="792" y="382" font-size="16" fill="#4a606b" font-weight="400">X53999.1</text>
-<text x="977" y="382" font-size="17" fill="#213f42" font-weight="400">98.51%</text>
-<line x1="393.487" y1="376" x2="420.688" y2="376" stroke="#274f55" stroke-width="1.8" />
-<line x1="419.435" y1="409" x2="465.000" y2="409" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="419.435" cy="409" r="3" fill="#16756d" />
-<a href="../organisms/mycobacterium-ulcerans.html" class="organism-tip" aria-label="Research profile: Mycobacterium ulcerans"><title>Open Mycobacterium ulcerans research profile</title><text x="480" y="415" font-size="18" fill="#213f42" font-weight="700">Mycobacterium ulcerans</text>
-</a><text x="792" y="415" font-size="16" fill="#4a606b" font-weight="400">AB548729.1</text>
-<text x="977" y="415" font-size="17" fill="#213f42" font-weight="400">99.33%</text>
-<line x1="406.409" y1="409" x2="419.435" y2="409" stroke="#274f55" stroke-width="1.8" />
-<line x1="414.426" y1="442" x2="465.000" y2="442" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="414.426" cy="442" r="3" fill="#16756d" />
-<a href="../organisms/mycobacterium-tuberculosis.html" class="organism-tip" aria-label="Research profile: Mycobacterium tuberculosis"><title>Open Mycobacterium tuberculosis research profile</title><text x="480" y="448" font-size="18" fill="#213f42" font-weight="400">Mycobacterium tuberculosis</text>
-</a><text x="792" y="448" font-size="16" fill="#4a606b" font-weight="400">QB297046.1</text>
-<text x="977" y="448" font-size="17" fill="#213f42" font-weight="400">99.33%</text>
-<line x1="406.409" y1="442" x2="414.426" y2="442" stroke="#274f55" stroke-width="1.8" />
-<line x1="406.409" y1="409" x2="406.409" y2="442" stroke="#274f55" stroke-width="1.8" />
-<line x1="393.487" y1="425.5" x2="406.409" y2="425.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="393.487" y1="376" x2="393.487" y2="425.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="293.138" y1="400.75" x2="393.487" y2="400.75" stroke="#274f55" stroke-width="1.8" />
-<line x1="293.138" y1="343" x2="293.138" y2="400.75" stroke="#274f55" stroke-width="1.8" />
-<line x1="241.729" y1="371.875" x2="293.138" y2="371.875" stroke="#274f55" stroke-width="1.8" />
-<line x1="241.729" y1="310" x2="241.729" y2="371.875" stroke="#274f55" stroke-width="1.8" />
-<line x1="84.801" y1="340.9375" x2="241.729" y2="340.9375" stroke="#274f55" stroke-width="1.8" />
-<line x1="84.801" y1="277" x2="84.801" y2="340.9375" stroke="#274f55" stroke-width="1.8" />
-<line x1="50.869" y1="308.96875" x2="84.801" y2="308.96875" stroke="#274f55" stroke-width="1.8" />
-<line x1="50.869" y1="227.5" x2="50.869" y2="308.96875" stroke="#274f55" stroke-width="1.8" />
+<line x1="373.409" y1="277" x2="465.000" y2="277" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="373.409" cy="277" r="3" fill="#4b515a" />
+<a href="../organisms/bacillus-subtilis.html" class="organism-tip" aria-label="Research profile: Bacillus subtilis"><title>Open Bacillus subtilis research profile</title><text x="480" y="283" font-size="18" fill="#30343a" font-weight="400">Bacillus subtilis</text>
+</a><text x="792" y="283" font-size="16" fill="#4b515a" font-weight="400">NR_112116.2</text>
+<text x="977" y="283" font-size="17" fill="#30343a" font-weight="400">80.90%</text>
+<line x1="84.801" y1="277" x2="373.409" y2="277" stroke="#363b41" stroke-width="1.8" />
+<line x1="416.521" y1="310" x2="465.000" y2="310" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="416.521" cy="310" r="3" fill="#4b515a" />
+<a href="../organisms/actinomadura-madurae.html" class="organism-tip" aria-label="Research profile: Actinomadura madurae"><title>Open Actinomadura madurae research profile</title><text x="480" y="316" font-size="18" fill="#30343a" font-weight="700">Actinomadura madurae</text>
+</a><text x="792" y="316" font-size="16" fill="#4b515a" font-weight="400">NR_026343.1</text>
+<text x="977" y="316" font-size="17" fill="#30343a" font-weight="400">89.18%</text>
+<line x1="241.729" y1="310" x2="416.521" y2="310" stroke="#363b41" stroke-width="1.8" />
+<line x1="411.680" y1="343" x2="465.000" y2="343" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="411.680" cy="343" r="3" fill="#4b515a" />
+<a href="../organisms/nocardia-brasiliensis.html" class="organism-tip" aria-label="Research profile: Nocardia brasiliensis"><title>Open Nocardia brasiliensis research profile</title><text x="480" y="349" font-size="18" fill="#30343a" font-weight="700">Nocardia brasiliensis</text>
+</a><text x="792" y="349" font-size="16" fill="#4b515a" font-weight="400">PX945055.1</text>
+<text x="977" y="349" font-size="17" fill="#30343a" font-weight="400">92.38%</text>
+<line x1="293.138" y1="343" x2="411.680" y2="343" stroke="#363b41" stroke-width="1.8" />
+<line x1="420.688" y1="376" x2="465.000" y2="376" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="420.688" cy="376" r="3" fill="#4b515a" />
+<a href="../organisms/mycobacterium-leprae.html" class="organism-tip" aria-label="Research profile: Mycobacterium leprae"><title>Open Mycobacterium leprae research profile</title><text x="480" y="382" font-size="18" fill="#30343a" font-weight="700">Mycobacterium leprae</text>
+</a><text x="792" y="382" font-size="16" fill="#4b515a" font-weight="400">X53999.1</text>
+<text x="977" y="382" font-size="17" fill="#30343a" font-weight="400">98.51%</text>
+<line x1="393.487" y1="376" x2="420.688" y2="376" stroke="#363b41" stroke-width="1.8" />
+<line x1="419.435" y1="409" x2="465.000" y2="409" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="419.435" cy="409" r="3" fill="#4b515a" />
+<a href="../organisms/mycobacterium-ulcerans.html" class="organism-tip" aria-label="Research profile: Mycobacterium ulcerans"><title>Open Mycobacterium ulcerans research profile</title><text x="480" y="415" font-size="18" fill="#30343a" font-weight="700">Mycobacterium ulcerans</text>
+</a><text x="792" y="415" font-size="16" fill="#4b515a" font-weight="400">AB548729.1</text>
+<text x="977" y="415" font-size="17" fill="#30343a" font-weight="400">99.33%</text>
+<line x1="406.409" y1="409" x2="419.435" y2="409" stroke="#363b41" stroke-width="1.8" />
+<line x1="414.426" y1="442" x2="465.000" y2="442" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="414.426" cy="442" r="3" fill="#4b515a" />
+<a href="../organisms/mycobacterium-tuberculosis.html" class="organism-tip" aria-label="Research profile: Mycobacterium tuberculosis"><title>Open Mycobacterium tuberculosis research profile</title><text x="480" y="448" font-size="18" fill="#30343a" font-weight="400">Mycobacterium tuberculosis</text>
+</a><text x="792" y="448" font-size="16" fill="#4b515a" font-weight="400">QB297046.1</text>
+<text x="977" y="448" font-size="17" fill="#30343a" font-weight="400">99.33%</text>
+<line x1="406.409" y1="442" x2="414.426" y2="442" stroke="#363b41" stroke-width="1.8" />
+<line x1="406.409" y1="409" x2="406.409" y2="442" stroke="#363b41" stroke-width="1.8" />
+<line x1="393.487" y1="425.5" x2="406.409" y2="425.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="393.487" y1="376" x2="393.487" y2="425.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="293.138" y1="400.75" x2="393.487" y2="400.75" stroke="#363b41" stroke-width="1.8" />
+<line x1="293.138" y1="343" x2="293.138" y2="400.75" stroke="#363b41" stroke-width="1.8" />
+<line x1="241.729" y1="371.875" x2="293.138" y2="371.875" stroke="#363b41" stroke-width="1.8" />
+<line x1="241.729" y1="310" x2="241.729" y2="371.875" stroke="#363b41" stroke-width="1.8" />
+<line x1="84.801" y1="340.9375" x2="241.729" y2="340.9375" stroke="#363b41" stroke-width="1.8" />
+<line x1="84.801" y1="277" x2="84.801" y2="340.9375" stroke="#363b41" stroke-width="1.8" />
+<line x1="50.869" y1="308.96875" x2="84.801" y2="308.96875" stroke="#363b41" stroke-width="1.8" />
+<line x1="50.869" y1="227.5" x2="50.869" y2="308.96875" stroke="#363b41" stroke-width="1.8" />
 <line x1="45.314" y1="268.234375" x2="50.869" y2="268.234375" stroke="#927040" stroke-width="1.8" stroke-dasharray="4 3" />
-<line x1="45.314" y1="161.5" x2="45.314" y2="268.234375" stroke="#274f55" stroke-width="1.8" />
-<line x1="22.000" y1="214.8671875" x2="45.314" y2="214.8671875" stroke="#274f55" stroke-width="1.8" />
-<line x1="22.000" y1="112" x2="22.000" y2="214.8671875" stroke="#274f55" stroke-width="1.8" />
-<line x1="22.000" y1="475" x2="178.420" y2="475" stroke="#274f55" stroke-width="1.8" />
-<text x="22" y="498" font-size="14" fill="#213f42" font-weight="400">0.05 distance units</text>
-<text x="480" y="483" font-size="15" fill="#213f42" font-weight="400">Best match = highest pairwise identity in this panel</text>
+<line x1="45.314" y1="161.5" x2="45.314" y2="268.234375" stroke="#363b41" stroke-width="1.8" />
+<line x1="22.000" y1="214.8671875" x2="45.314" y2="214.8671875" stroke="#363b41" stroke-width="1.8" />
+<line x1="22.000" y1="112" x2="22.000" y2="214.8671875" stroke="#363b41" stroke-width="1.8" />
+<line x1="22.000" y1="475" x2="178.420" y2="475" stroke="#363b41" stroke-width="1.8" />
+<text x="22" y="498" font-size="14" fill="#30343a" font-weight="400">0.05 distance units</text>
+<text x="480" y="483" font-size="15" fill="#30343a" font-weight="400">Best match = highest pairwise identity in this panel</text>
 </svg>

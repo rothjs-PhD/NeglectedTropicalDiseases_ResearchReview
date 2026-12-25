@@ -1,56 +1,56 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 511" width="1140" height="511" role="img" aria-label="Flavivirus NS5 protein neighbor-joining tree" font-family="Arial,sans-serif">
 <rect width="100%" height="100%" fill="white" />
-<text x="22" y="31" font-size="22" fill="#213f42" font-weight="700">Flavivirus NS5 protein   /   5 sequences</text>
-<text x="22" y="57" font-size="15" fill="#213f42" font-weight="400">Neighbor joining   ·   897 retained columns   ·   200 bootstrap replicates</text>
-<text x="22" y="85" font-size="14" fill="#526b72" font-weight="400">Solid ≥70% support or terminal branch     Dashed &lt;70%</text>
-<text x="480" y="85" font-size="14" fill="#526b72" font-weight="700">ORGANISM</text>
-<text x="792" y="85" font-size="14" fill="#526b72" font-weight="700">ACCESSION</text>
-<text x="977" y="85" font-size="14" fill="#526b72" font-weight="700">BEST MATCH</text>
-<line x1="449.000" y1="112" x2="465.000" y2="112" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="449.000" cy="112" r="3" fill="#16756d" />
-<a href="../organisms/yellow-fever-virus.html" class="organism-tip" aria-label="Research profile: Yellow fever virus"><title>Open Yellow fever virus research profile</title><text x="480" y="118" font-size="18" fill="#213f42" font-weight="400">Yellow fever virus</text>
-</a><text x="792" y="118" font-size="16" fill="#4a606b" font-weight="400">NC_002031.1</text>
-<text x="977" y="118" font-size="17" fill="#213f42" font-weight="400">60.87%</text>
-<line x1="22.000" y1="112" x2="449.000" y2="112" stroke="#274f55" stroke-width="1.8" />
-<line x1="418.877" y1="145" x2="465.000" y2="145" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="418.877" cy="145" r="3" fill="#16756d" />
-<text x="480" y="151" font-size="18" fill="#213f42" font-weight="700">DENV-4</text>
-<text x="792" y="151" font-size="16" fill="#4a606b" font-weight="400">NC_002640.1</text>
-<text x="977" y="151" font-size="17" fill="#213f42" font-weight="400">76.92%</text>
-<line x1="174.374" y1="145" x2="418.877" y2="145" stroke="#274f55" stroke-width="1.8" />
-<line x1="449.000" y1="178" x2="465.000" y2="178" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="449.000" cy="178" r="3" fill="#16756d" />
-<text x="480" y="184" font-size="18" fill="#213f42" font-weight="700">DENV-2</text>
-<text x="792" y="184" font-size="16" fill="#4a606b" font-weight="400">NC_001474.2</text>
-<text x="977" y="184" font-size="17" fill="#213f42" font-weight="400">79.26%</text>
-<line x1="219.852" y1="178" x2="449.000" y2="178" stroke="#274f55" stroke-width="1.8" />
-<line x1="428.755" y1="211" x2="465.000" y2="211" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="428.755" cy="211" r="3" fill="#16756d" />
-<text x="480" y="217" font-size="18" fill="#213f42" font-weight="700">DENV-1</text>
-<text x="792" y="217" font-size="16" fill="#4a606b" font-weight="400">NC_001477.1</text>
-<text x="977" y="217" font-size="17" fill="#213f42" font-weight="400">81.49%</text>
-<line x1="233.642" y1="211" x2="428.755" y2="211" stroke="#274f55" stroke-width="1.8" />
-<line x1="428.168" y1="244" x2="465.000" y2="244" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="428.168" cy="244" r="3" fill="#16756d" />
-<text x="480" y="250" font-size="18" fill="#213f42" font-weight="700">DENV-3</text>
-<text x="792" y="250" font-size="16" fill="#4a606b" font-weight="400">NC_001475.2</text>
-<text x="977" y="250" font-size="17" fill="#213f42" font-weight="400">81.49%</text>
-<line x1="233.642" y1="244" x2="428.168" y2="244" stroke="#274f55" stroke-width="1.8" />
-<line x1="233.642" y1="211" x2="233.642" y2="244" stroke="#274f55" stroke-width="1.8" />
-<line x1="219.852" y1="227.5" x2="233.642" y2="227.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="219.852" y1="178" x2="219.852" y2="227.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="174.374" y1="202.75" x2="219.852" y2="202.75" stroke="#274f55" stroke-width="1.8" />
-<line x1="174.374" y1="145" x2="174.374" y2="202.75" stroke="#274f55" stroke-width="1.8" />
-<line x1="22.000" y1="173.875" x2="174.374" y2="173.875" stroke="#274f55" stroke-width="1.8" />
-<line x1="22.000" y1="112" x2="22.000" y2="173.875" stroke="#274f55" stroke-width="1.8" />
-<line x1="22.000" y1="277" x2="127.273" y2="277" stroke="#274f55" stroke-width="1.8" />
-<text x="22" y="300" font-size="14" fill="#213f42" font-weight="400">0.05 distance units</text>
-<text x="480" y="285" font-size="15" fill="#213f42" font-weight="400">Best match = highest pairwise identity in this panel</text>
-<text x="22" y="325" font-size="16" fill="#213f42" font-weight="400">DENV-1 through DENV-4 share one profile</text>
-<a href="../organisms/dengue-virus.html" class="organism-tip" aria-label="Research profile: Dengue virus"><title>Open Dengue virus research profile</title><text x="480" y="325" font-size="18" fill="#213f42" font-weight="400">Dengue virus</text>
+<text x="22" y="31" font-size="22" fill="#30343a" font-weight="700">Flavivirus NS5 protein   /   5 sequences</text>
+<text x="22" y="57" font-size="15" fill="#30343a" font-weight="400">Neighbor joining   ·   897 retained columns   ·   200 bootstrap replicates</text>
+<text x="22" y="85" font-size="14" fill="#4b515a" font-weight="400">Solid ≥70% support or terminal branch     Dashed &lt;70%</text>
+<text x="480" y="85" font-size="14" fill="#4b515a" font-weight="700">ORGANISM</text>
+<text x="792" y="85" font-size="14" fill="#4b515a" font-weight="700">ACCESSION</text>
+<text x="977" y="85" font-size="14" fill="#4b515a" font-weight="700">BEST MATCH</text>
+<line x1="449.000" y1="112" x2="465.000" y2="112" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="449.000" cy="112" r="3" fill="#4b515a" />
+<a href="../organisms/yellow-fever-virus.html" class="organism-tip" aria-label="Research profile: Yellow fever virus"><title>Open Yellow fever virus research profile</title><text x="480" y="118" font-size="18" fill="#30343a" font-weight="400">Yellow fever virus</text>
+</a><text x="792" y="118" font-size="16" fill="#4b515a" font-weight="400">NC_002031.1</text>
+<text x="977" y="118" font-size="17" fill="#30343a" font-weight="400">60.87%</text>
+<line x1="22.000" y1="112" x2="449.000" y2="112" stroke="#363b41" stroke-width="1.8" />
+<line x1="418.877" y1="145" x2="465.000" y2="145" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="418.877" cy="145" r="3" fill="#4b515a" />
+<text x="480" y="151" font-size="18" fill="#30343a" font-weight="700">DENV-4</text>
+<text x="792" y="151" font-size="16" fill="#4b515a" font-weight="400">NC_002640.1</text>
+<text x="977" y="151" font-size="17" fill="#30343a" font-weight="400">76.92%</text>
+<line x1="174.374" y1="145" x2="418.877" y2="145" stroke="#363b41" stroke-width="1.8" />
+<line x1="449.000" y1="178" x2="465.000" y2="178" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="449.000" cy="178" r="3" fill="#4b515a" />
+<text x="480" y="184" font-size="18" fill="#30343a" font-weight="700">DENV-2</text>
+<text x="792" y="184" font-size="16" fill="#4b515a" font-weight="400">NC_001474.2</text>
+<text x="977" y="184" font-size="17" fill="#30343a" font-weight="400">79.26%</text>
+<line x1="219.852" y1="178" x2="449.000" y2="178" stroke="#363b41" stroke-width="1.8" />
+<line x1="428.755" y1="211" x2="465.000" y2="211" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="428.755" cy="211" r="3" fill="#4b515a" />
+<text x="480" y="217" font-size="18" fill="#30343a" font-weight="700">DENV-1</text>
+<text x="792" y="217" font-size="16" fill="#4b515a" font-weight="400">NC_001477.1</text>
+<text x="977" y="217" font-size="17" fill="#30343a" font-weight="400">81.49%</text>
+<line x1="233.642" y1="211" x2="428.755" y2="211" stroke="#363b41" stroke-width="1.8" />
+<line x1="428.168" y1="244" x2="465.000" y2="244" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="428.168" cy="244" r="3" fill="#4b515a" />
+<text x="480" y="250" font-size="18" fill="#30343a" font-weight="700">DENV-3</text>
+<text x="792" y="250" font-size="16" fill="#4b515a" font-weight="400">NC_001475.2</text>
+<text x="977" y="250" font-size="17" fill="#30343a" font-weight="400">81.49%</text>
+<line x1="233.642" y1="244" x2="428.168" y2="244" stroke="#363b41" stroke-width="1.8" />
+<line x1="233.642" y1="211" x2="233.642" y2="244" stroke="#363b41" stroke-width="1.8" />
+<line x1="219.852" y1="227.5" x2="233.642" y2="227.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="219.852" y1="178" x2="219.852" y2="227.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="174.374" y1="202.75" x2="219.852" y2="202.75" stroke="#363b41" stroke-width="1.8" />
+<line x1="174.374" y1="145" x2="174.374" y2="202.75" stroke="#363b41" stroke-width="1.8" />
+<line x1="22.000" y1="173.875" x2="174.374" y2="173.875" stroke="#363b41" stroke-width="1.8" />
+<line x1="22.000" y1="112" x2="22.000" y2="173.875" stroke="#363b41" stroke-width="1.8" />
+<line x1="22.000" y1="277" x2="127.273" y2="277" stroke="#363b41" stroke-width="1.8" />
+<text x="22" y="300" font-size="14" fill="#30343a" font-weight="400">0.05 distance units</text>
+<text x="480" y="285" font-size="15" fill="#30343a" font-weight="400">Best match = highest pairwise identity in this panel</text>
+<text x="22" y="325" font-size="16" fill="#30343a" font-weight="400">DENV-1 through DENV-4 share one profile</text>
+<a href="../organisms/dengue-virus.html" class="organism-tip" aria-label="Research profile: Dengue virus"><title>Open Dengue virus research profile</title><text x="480" y="325" font-size="18" fill="#30343a" font-weight="400">Dengue virus</text>
 </a><text x="22" y="373" font-size="16" fill="#80522b" font-weight="700">UNPLACED   /   No comparable sequence included</text>
-<text x="22" y="406" font-size="16" fill="#213f42" font-weight="400">Outside the flavivirus comparison</text>
-<a href="../organisms/chikungunya-virus.html" class="organism-tip" aria-label="Research profile: Chikungunya virus"><title>Open Chikungunya virus research profile</title><text x="480" y="406" font-size="18" fill="#213f42" font-weight="400">Chikungunya virus</text>
-</a><text x="22" y="439" font-size="16" fill="#213f42" font-weight="400">Outside the flavivirus comparison</text>
-<a href="../organisms/rabies-lyssavirus.html" class="organism-tip" aria-label="Research profile: Rabies lyssavirus"><title>Open Rabies lyssavirus research profile</title><text x="480" y="439" font-size="18" fill="#213f42" font-weight="400">Rabies lyssavirus</text>
+<text x="22" y="406" font-size="16" fill="#30343a" font-weight="400">Outside the flavivirus comparison</text>
+<a href="../organisms/chikungunya-virus.html" class="organism-tip" aria-label="Research profile: Chikungunya virus"><title>Open Chikungunya virus research profile</title><text x="480" y="406" font-size="18" fill="#30343a" font-weight="400">Chikungunya virus</text>
+</a><text x="22" y="439" font-size="16" fill="#30343a" font-weight="400">Outside the flavivirus comparison</text>
+<a href="../organisms/rabies-lyssavirus.html" class="organism-tip" aria-label="Research profile: Rabies lyssavirus"><title>Open Rabies lyssavirus research profile</title><text x="480" y="439" font-size="18" fill="#30343a" font-weight="400">Rabies lyssavirus</text>
 </a></svg>

@@ -1,62 +1,62 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
-:root{--paper:#f5f7f6;--card:#fff;--ink:#172526;--muted:#687879;--edge:#dce5e3;--accent:#17726c;--soft:#e1f2ed;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+:root{--paper:#f6f7f8;--card:#fff;--ink:#24272b;--muted:#585f68;--edge:#dfe1e5;--accent:#4b515a;--soft:#eef0f2;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
 *{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;line-height:1.5}
-a{color:#116b65;text-underline-offset:3px}a:hover{color:#0b4944}
+a{color:#41474f;text-underline-offset:3px}a:hover{color:#30343a}
 .shell{max-width:1380px;margin:auto;padding:0 24px 80px}
 .topbar{background:white;border-bottom:1px solid var(--edge)}
 .topbar-inner{max-width:1380px;margin:auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 .brand{font-weight:800;letter-spacing:-.03em;font-size:19px;text-decoration:none;color:var(--ink)}
 .brand span{color:var(--accent)}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
-nav a{color:#526866;text-decoration:none;font-weight:650}nav a:hover{text-decoration:underline}
+nav a{color:#4b515a;text-decoration:none;font-weight:650}nav a:hover{text-decoration:underline}
 .hero{padding:45px 0 26px}.eyebrow{font-size:11px;text-transform:uppercase;font-weight:800;letter-spacing:.12em;color:var(--accent)}
 h1{font-size:clamp(2rem,3.6vw,3.4rem);line-height:1.06;letter-spacing:-.045em;margin:10px 0 17px}
 h2{font-size:25px;letter-spacing:-.03em;margin:0 0 8px}h3{margin:0 0 10px;font-size:16px}
 .lead{color:var(--muted);font-size:16px;max-width:830px;margin:0 0 18px}
-.subtitle{color:var(--muted);font-size:13px}.tag{display:inline-block;background:var(--soft);border:1px solid #bdded4;color:#245950;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700}
-.card{border:1px solid var(--edge);background:var(--card);border-radius:12px;padding:22px;margin:22px 0;box-shadow:0 4px 16px #1c48420a}
+.subtitle{color:var(--muted);font-size:13px}.tag{display:inline-block;background:var(--soft);border:1px solid #dfe1e5;color:#41474f;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700}
+.card{border:1px solid var(--edge);background:var(--card);border-radius:12px;padding:22px;margin:22px 0;box-shadow:0 4px 16px #363b410a}
 .card-header{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin-bottom:13px}
 .card-header p{margin:0;font-size:13px;color:var(--muted)}
 .metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
 .metric{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:19px}
-.metric strong{display:block;color:#205751;font-size:32px;line-height:1.2}.metric span{font-size:12px;color:var(--muted)}
+.metric strong{display:block;color:#41474f;font-size:32px;line-height:1.2}.metric span{font-size:12px;color:var(--muted)}
 .toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
-input,select,button{font:inherit}input,select{background:white;border:1px solid #b9c8c5;border-radius:7px;padding:10px 12px;color:var(--ink)}
+input,select,button{font:inherit}input,select{background:white;border:1px solid #cdd0d5;border-radius:7px;padding:10px 12px;color:var(--ink)}
 input[type="search"]{flex:2;min-width:230px}select{flex:1;min-width:165px}
-button{cursor:pointer;border:1px solid #b7cbc6;border-radius:7px;padding:7px 12px;color:#245e58;background:white}
+button{cursor:pointer;border:1px solid #cdd0d5;border-radius:7px;padding:7px 12px;color:#41474f;background:white}
 button:hover{background:var(--soft)}
 .tree-tabs{display:flex;gap:7px;flex-wrap:wrap}
-.tree-tabs button[aria-pressed="true"]{color:white;background:#226f66;border-color:#226f66}
+.tree-tabs button[aria-pressed="true"]{color:white;background:#4b515a;border-color:#4b515a}
 .tree-frame{overflow:auto;border:1px solid var(--edge);border-radius:8px;background:#fff;height:min(70vh,720px);min-height:370px}
 .tree-frame svg{display:block;height:auto;width:100%;min-width:850px}
-.tree-frame svg a text{cursor:pointer;fill:#0d6b60;text-decoration:underline}
-.tree-frame svg a:hover text{fill:#075046;font-weight:bold}
-.tree-frame svg a:focus{outline:2px solid #1c756c}
+.tree-frame svg a text{cursor:pointer;fill:#41474f;text-decoration:underline}
+.tree-frame svg a:hover text{fill:#363b41;font-weight:bold}
+.tree-frame svg a:focus{outline:2px solid #4b515a}
 .tree-note{font-size:12px;color:var(--muted);margin:12px 0 0}
 .view[hidden]{display:none!important}
 .table-wrap{overflow:auto;max-height:680px;border:1px solid var(--edge);border-radius:8px}
 table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px}
-thead th{background:#edf3f1;position:sticky;top:0;z-index:1;text-align:left;font-size:11px}
-th,td{padding:10px;border-bottom:1px solid #e7eeec;vertical-align:middle}
-tbody tr:hover{background:#f4faf8}tbody th{text-align:left;font-weight:650;min-width:185px}
+thead th{background:#f2f3f5;position:sticky;top:0;z-index:1;text-align:left;font-size:11px}
+th,td{padding:10px;border-bottom:1px solid #eef0f2;vertical-align:middle}
+tbody tr:hover{background:#fafafb}tbody th{text-align:left;font-weight:650;min-width:185px}
 tbody th small{display:block;color:var(--muted);font-weight:400}
 .matrix td.method{text-align:center;min-width:92px}
-.matrix td.yes{background:#d9eee6}
-.matrix td.yes a{display:block;font-weight:750;color:#145f51;text-decoration:none}
-.matrix td.unknown{background:#f5f7f6;color:#a2aca9}
+.matrix td.yes{background:#e8eaed}
+.matrix td.yes a{display:block;font-weight:750;color:#41474f;text-decoration:none}
+.matrix td.unknown{background:#f6f7f8;color:#9ca1a8}
 .sr-only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);white-space:nowrap;overflow:hidden}
 .papers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
 .paper{background:white;border:1px solid var(--edge);border-radius:9px;padding:16px}
-.paper h3{margin:6px 0 7px;font-size:15px}.paper p{font-size:12px;color:#495a59;margin:6px 0}
+.paper h3{margin:6px 0 7px;font-size:15px}.paper p{font-size:12px;color:#41474f;margin:6px 0}
 .paper small{color:var(--muted)}.paper a.doi{display:inline-block;margin-top:6px;font-size:12px;overflow-wrap:anywhere}
-.dot{display:inline-block;background:#d9f0e6;padding:3px 8px;border-radius:7px;font-size:11px;color:#25665a;font-weight:700}
-.profile-header{padding:30px 0 4px}.breadcrumb{font-size:13px;color:#677a77}.breadcrumb a{color:var(--muted)}
+.dot{display:inline-block;background:#e8eaed;padding:3px 8px;border-radius:7px;font-size:11px;color:#41474f;font-weight:700}
+.profile-header{padding:30px 0 4px}.breadcrumb{font-size:13px;color:#585f68}.breadcrumb a{color:var(--muted)}
 .profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
 .detail{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;font-size:14px}
 .detail dt{color:var(--muted)}.detail dd{margin:0;overflow-wrap:anywhere}
 .cap-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.cap{border:1px solid var(--edge);padding:13px;border-radius:8px;background:#f8faf9}
+.cap{border:1px solid var(--edge);padding:13px;border-radius:8px;background:#fafafb}
 .cap strong{font-size:13px}.cap small{display:block;color:var(--muted);margin-top:5px}
-.cap.yes{border-color:#badcd3;background:#eaf7f2}.cap .doi{display:block;font-size:11px;margin-top:6px}
+.cap.yes{border-color:#dfe1e5;background:#f2f3f5}.cap .doi{display:block;font-size:11px;margin-top:6px}
 .related{display:flex;gap:8px;flex-wrap:wrap}.related a{padding:6px 10px;border:1px solid var(--edge);border-radius:6px;font-size:12px;text-decoration:none}
 .footer{border-top:1px solid var(--edge);padding:20px 0;margin-top:32px;color:var(--muted);font-size:12px}
 @media(max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}.profile-grid{grid-template-columns:1fr}.papers{grid-template-columns:1fr}}
@@ -66,7 +66,7 @@ tbody th small{display:block;color:var(--muted);font-weight:400}
 .contextual-tree{margin:15px 0 0}
 .contextual-tree .tree-frame{height:min(62vh,620px);min-height:260px}
 .contextual-tree .tree-frame svg{width:100%;height:auto;min-width:850px;display:block}
-.contextual-tree svg a.organism-tip text{cursor:pointer;fill:#166c61;text-decoration:underline}
+.contextual-tree svg a.organism-tip text{cursor:pointer;fill:#41474f;text-decoration:underline}
 .contextual-tree svg a.selected-tip text{
  fill:#9a391b!important;font-weight:900!important;
  stroke:#fff0aa;stroke-width:9px;stroke-linejoin:round;paint-order:stroke fill;
@@ -78,9 +78,9 @@ tbody th small{display:block;color:var(--muted);font-weight:400}
 .single-row table{min-width:840px}
 .single-row th,.single-row td{padding:11px;text-align:center}
 .single-row thead th:first-child,.single-row tbody th{text-align:left}
-.single-row td.demonstrated{background:#d9eee6}
-.single-row td.demonstrated a{color:#11594e;font-weight:750}
-.single-row td.unassessed{background:#f4f7f6;color:#8b9c99}
+.single-row td.demonstrated{background:#e8eaed}
+.single-row td.demonstrated a{color:#41474f;font-weight:750}
+.single-row td.unassessed{background:#f6f7f8;color:#9ca1a8}
 .site-directory ul{columns:3;column-gap:25px;padding-left:19px}
 .site-directory li{break-inside:avoid;margin:0 0 9px;font-size:13px}
 .site-directory li small{display:block;color:var(--muted)}
@@ -96,9 +96,9 @@ tbody th small{display:block;color:var(--muted);font-weight:400}
 #phylogeny .tree-frame{overflow-x:auto!important}
 #phylogeny .tree-tabs{margin-bottom:12px}
 .return-to-tree{display:inline-flex;align-items:center;gap:7px;padding:8px 12px;
- border:1px solid #c7dcd6;border-radius:8px;background:#eff8f4;text-decoration:none;
- color:#17695e;font-weight:700;font-size:13px}
-.return-to-tree:hover{background:#dff1e9}
+ border:1px solid #dfe1e5;border-radius:8px;background:#f6f7f8;text-decoration:none;
+ color:#41474f;font-weight:700;font-size:13px}
+.return-to-tree:hover{background:#eef0f2}
 .clinical-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:20px 0}
 .clinical-panel{border:1px solid var(--edge);border-radius:12px;padding:22px;background:#fff;min-width:0}
 .clinical-panel h2{font-size:21px;line-height:1.2}
@@ -115,34 +115,34 @@ tbody th small{display:block;color:var(--muted);font-weight:400}
 .pipeline-head{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;align-items:start}
 .pipeline-stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:14px 0 6px}
 .pipeline-stage{min-width:0;padding:11px 3px;text-align:center;font-size:11px;font-weight:650;
- background:#eef2f1;color:#687a75;border:1px solid #dfe6e3;border-radius:5px}
-.pipeline-stage.current{background:#176d63;color:#fff;border-color:#176d63;
- box-shadow:0 0 0 2px #d6eae1;font-weight:800}
+ background:#f2f3f5;color:#585f68;border:1px solid #e8eaed;border-radius:5px}
+.pipeline-stage.current{background:#41474f;color:#fff;border-color:#41474f;
+ box-shadow:0 0 0 2px #e8eaed;font-weight:800}
 .pipeline-stage.approved.current{background:#255f89;border-color:#255f89}
 .pipeline-candidate{padding:18px 0;border-bottom:1px solid var(--edge)}
 .pipeline-candidate:last-child{border-bottom:0}
 .pipeline-candidate h3{margin:0 0 5px;font-size:18px}
-.pipeline-candidate p{margin:8px 0;color:#465955;font-size:13px}
+.pipeline-candidate p{margin:8px 0;color:#41474f;font-size:13px}
 .pipeline-candidate .stage-note{font-size:12px;color:var(--muted)}
 .pipeline-pill{font-size:11px;font-weight:750;padding:4px 9px;border-radius:20px;
- background:#e5f1ed;color:#265c52;display:inline-block}
+ background:#eef0f2;color:#41474f;display:inline-block}
 .pipeline-pill.established{background:#e5edf4;color:#315a7c}
 .pipeline-pill.research-lead{background:#f5ebd8;color:#665324}
-.pipeline-scope{font-size:12px;background:#f4f7f6;border-radius:6px;padding:10px;margin:9px 0}
+.pipeline-scope{font-size:12px;background:#f6f7f8;border-radius:6px;padding:10px;margin:9px 0}
 .pipeline-legend{font-size:12px;color:var(--muted)}
 .pipeline-stage-scroll{overflow-x:auto;max-width:100%;padding:5px 0}
 .pipeline-stages{grid-template-columns:repeat(13,minmax(82px,1fr));min-width:1090px}
 .pipeline-stage.undifferentiated{background:#d9e5f1;color:#275671;border:1px dashed #5682a2}
 .pipeline-stage{font-size:10px;padding:12px 6px;white-space:normal}
 .pipeline-count-chart{margin:16px 0 10px}
-.pipeline-count-chart figcaption{font-size:13px;font-weight:700;color:#465955}
+.pipeline-count-chart figcaption{font-size:13px;font-weight:700;color:#41474f}
 .pipeline-counts{grid-template-columns:repeat(14,minmax(82px,1fr));min-width:1213px;margin-top:0}
 .pipeline-count-column{display:grid;grid-template-rows:72px 1fr;gap:5px;padding-top:20px}
 .pipeline-count-track{position:relative;display:flex;justify-content:center;align-items:flex-end;
- border-bottom:1px solid #c7dcd6}
+ border-bottom:1px solid #dfe1e5}
 .pipeline-count-number{position:absolute;bottom:calc(var(--bar-height) + 3px);
- font-size:11px;font-weight:750;color:#465955}
-.pipeline-count-bar{height:var(--bar-height);width:52%;background:#176d63;border-radius:4px 4px 0 0}
+ font-size:11px;font-weight:750;color:#41474f}
+.pipeline-count-bar{height:var(--bar-height);width:52%;background:#41474f;border-radius:4px 4px 0 0}
 .pipeline-count-bar.approved{background:#255f89}
 .pipeline-count-column .pipeline-stage{display:grid;place-items:center}
 .molecule-detail{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;margin:14px 0}
@@ -154,15 +154,15 @@ tbody th small{display:block;color:var(--muted);font-weight:400}
 .molecule-structure > div + div{border-top:1px solid var(--edge);margin-top:10px;padding-top:10px}
 .pipeline-meta{display:grid;grid-template-columns:110px 1fr;gap:7px;font-size:12px;line-height:1.55}
 .pipeline-meta dt{font-weight:700;color:var(--muted)}.pipeline-meta dd{margin:0;overflow-wrap:anywhere}
-.pipeline-status{display:inline-block;font-size:11px;background:#e9f2f0;border-radius:20px;padding:3px 9px;margin-left:7px}
+.pipeline-status{display:inline-block;font-size:11px;background:#eef0f2;border-radius:20px;padding:3px 9px;margin-left:7px}
 .pipeline-status.terminated{background:#fae5e3;color:#883a31}
 .experimental-assays{border-top:1px solid var(--edge);margin-top:18px;padding-top:18px}
 .experimental-assays h3{font-size:17px;margin:14px 0 10px}
-.experimental-assays .assay{padding:12px;background:#f7faf9;border:1px solid var(--edge);border-radius:8px;margin:9px 0}
+.experimental-assays .assay{padding:12px;background:#fafafb;border:1px solid var(--edge);border-radius:8px;margin:9px 0}
 .experimental-assays .assay strong{font-size:13px}
 .experimental-assays .assay p{font-size:12px;margin:5px 0}
-.assay-kind{font-size:10px;font-weight:700;color:#27736a;text-transform:uppercase;letter-spacing:.05em}
-.resistance-detail{background:#f6f8f8;border:1px solid var(--edge);border-radius:8px;padding:12px;margin:12px 0}
+.assay-kind{font-size:10px;font-weight:700;color:#4b515a;text-transform:uppercase;letter-spacing:.05em}
+.resistance-detail{background:#f6f7f8;border:1px solid var(--edge);border-radius:8px;padding:12px;margin:12px 0}
 .resistance-detail h4{margin:0 0 7px;font-size:14px}
 .resistance-detail p{margin:7px 0;font-size:12px;line-height:1.5}
 .resistance-detail small{display:block;color:var(--muted);font-size:11px}
@@ -177,11 +177,11 @@ tbody th small{display:block;color:var(--muted);font-weight:400}
 .screen-datasets{border:1px solid var(--edge);background:white;border-radius:12px;padding:22px;margin:20px 0}
 .screen-datasets .dataset-groups{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
 .screen-datasets h3{font-size:15px;margin:12px 0}
-.screen-datasets .dataset-item{border:1px solid var(--edge);border-radius:8px;padding:13px;margin:10px 0;background:#f7faf9}
-.screen-datasets .dataset-item p{margin:6px 0;font-size:12px;color:#405552}
+.screen-datasets .dataset-item{border:1px solid var(--edge);border-radius:8px;padding:13px;margin:10px 0;background:#fafafb}
+.screen-datasets .dataset-item p{margin:6px 0;font-size:12px;color:#41474f}
 .screen-datasets .dataset-item a{font-size:13px;font-weight:700;overflow-wrap:anywhere}
-.screen-datasets .dataset-label{font-size:11px;color:#55716c}
-.screen-datasets .dataset-access{display:inline-block;font-size:10px;border-radius:4px;padding:3px 7px;background:#e6f1ee;color:#235f57;margin:5px 0}
+.screen-datasets .dataset-label{font-size:11px;color:#585f68}
+.screen-datasets .dataset-access{display:inline-block;font-size:10px;border-radius:4px;padding:3px 7px;background:#eef0f2;color:#41474f;margin:5px 0}
 .screen-datasets .empty-dataset{background:#faf8f1;border-left:3px solid #d0b26b;padding:10px;font-size:12px;color:#675b3e}
 @media(max-width:800px){.screen-datasets .dataset-groups{grid-template-columns:1fr}.screen-datasets{padding:15px}}
 
@@ -191,7 +191,7 @@ tbody th small{display:block;color:var(--muted);font-weight:400}
 .organism-research table th:first-child{min-width:8rem}
 .organism-research li{margin:.55rem 0}
 .organism-research li p{margin:.15rem 0}
-.research-category{color:#52665f;font-size:.86em}
+.research-category{color:#4b515a;font-size:.86em}
 .profile-navigation{position:sticky;top:0;z-index:20;background:var(--paper)}
 .profile-navigation>.shell{padding-block:0}
 html{scroll-padding-top:calc(var(--profile-height, 115px) + 10px)}
@@ -201,8 +201,8 @@ html{scroll-padding-top:calc(var(--profile-height, 115px) + 10px)}
 }
 .organism-nav{display:flex;flex-wrap:nowrap;gap:4px;
  overflow-x:auto;scrollbar-width:thin;padding:5px 8px;background:#fff;
- border:1px solid var(--edge);border-radius:0 0 10px 10px;box-shadow:0 3px 12px #1c484214}
-.organism-nav a{flex:none;white-space:nowrap;padding:9px 8px;border-radius:6px;color:#245f52}
+ border:1px solid var(--edge);border-radius:0 0 10px 10px;box-shadow:0 3px 12px #363b4114}
+.organism-nav a{flex:none;white-space:nowrap;padding:9px 8px;border-radius:6px;color:#41474f}
 .organism-nav a:hover,.organism-nav a:focus-visible{background:var(--soft);color:var(--ink)}
 .organism-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
@@ -216,336 +216,336 @@ html{scroll-padding-top:calc(var(--profile-height, 115px) + 10px)}
 })();
 </script><main class="shell"><div style="padding-top:23px"><a class="return-to-tree" href="../index.html#phylogeny">← Return to organism tree</a></div><div class="profile-header"><p class="breadcrumb"><a href="../index.html">Atlas</a> / <a href="index.html">Organisms</a> / Leishmania major</p><span class="eyebrow">WHO NTD</span><h1><em>Leishmania major</em></h1><p class="lead">Leishmaniasis · Discoba / Euglenozoa</p><span class="tag">1 publication records</span></div><section class="card contextual-tree" id="phylogeny-context"><div class="card-header"><div><span class="eyebrow">Position in the organism tree</span><h2><em>Leishmania major</em> — phylogenetic context</h2><p>The highlighted name is your selected organism. Click neighboring tips to explore their profiles.</p></div></div><div class="tree-frame" id="context-tree"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1140 1684" width="1140" height="1684" role="img" aria-label="18S rRNA neighbor-joining tree" font-family="Arial,sans-serif">
 <rect width="100%" height="100%" fill="white" />
-<text x="22" y="31" font-size="22" fill="#213f42" font-weight="700">18S rRNA   /   39 sequences</text>
-<text x="22" y="57" font-size="15" fill="#213f42" font-weight="400">Neighbor joining   ·   1,553 retained columns   ·   200 bootstrap replicates</text>
-<text x="22" y="85" font-size="14" fill="#526b72" font-weight="400">Solid ≥70% support or terminal branch     Dashed &lt;70%</text>
-<text x="480" y="85" font-size="14" fill="#526b72" font-weight="700">ORGANISM</text>
-<text x="792" y="85" font-size="14" fill="#526b72" font-weight="700">ACCESSION</text>
-<text x="977" y="85" font-size="14" fill="#526b72" font-weight="700">BEST MATCH</text>
-<line x1="449.000" y1="112" x2="465.000" y2="112" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="449.000" cy="112" r="3" fill="#16756d" />
-<a href="giardia-duodenalis.html" class="organism-tip" aria-label="Research profile: Giardia duodenalis"><title>Open Giardia duodenalis research profile</title><text x="480" y="118" font-size="18" fill="#213f42" font-weight="400">Giardia duodenalis</text>
-</a><text x="792" y="118" font-size="16" fill="#4a606b" font-weight="400">AF473852.1</text>
-<text x="977" y="118" font-size="17" fill="#213f42" font-weight="400">64.12%</text>
-<line x1="22.000" y1="112" x2="449.000" y2="112" stroke="#274f55" stroke-width="1.8" />
-<line x1="424.819" y1="145" x2="465.000" y2="145" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="424.819" cy="145" r="3" fill="#16756d" />
-<a href="trypanosoma-brucei.html" class="organism-tip" aria-label="Research profile: Trypanosoma brucei"><title>Open Trypanosoma brucei research profile</title><text x="480" y="151" font-size="18" fill="#213f42" font-weight="700">Trypanosoma brucei</text>
-</a><text x="792" y="151" font-size="16" fill="#4a606b" font-weight="400">AJ009142.1</text>
-<text x="977" y="151" font-size="17" fill="#213f42" font-weight="400">93.49%</text>
-<line x1="349.421" y1="145" x2="424.819" y2="145" stroke="#274f55" stroke-width="1.8" />
-<line x1="419.105" y1="178" x2="465.000" y2="178" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="419.105" cy="178" r="3" fill="#16756d" />
-<a href="trypanosoma-cruzi.html" class="organism-tip" aria-label="Research profile: Trypanosoma cruzi"><title>Open Trypanosoma cruzi research profile</title><text x="480" y="184" font-size="18" fill="#213f42" font-weight="700">Trypanosoma cruzi</text>
-</a><text x="792" y="184" font-size="16" fill="#4a606b" font-weight="400">QB015199.1</text>
-<text x="977" y="184" font-size="17" fill="#213f42" font-weight="400">95.30%</text>
-<line x1="369.349" y1="178" x2="419.105" y2="178" stroke="#274f55" stroke-width="1.8" />
-<line x1="413.726" y1="211" x2="465.000" y2="211" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="413.726" cy="211" r="3" fill="#16756d" />
-<a href="leishmania-guyanensis.html" class="organism-tip" aria-label="Research profile: Leishmania guyanensis"><title>Open Leishmania guyanensis research profile</title><text x="480" y="217" font-size="18" fill="#213f42" font-weight="700">Leishmania guyanensis</text>
-</a><text x="792" y="217" font-size="16" fill="#4a606b" font-weight="400">X53913.1</text>
-<text x="977" y="217" font-size="17" fill="#213f42" font-weight="400">100.00%</text>
-<line x1="413.726" y1="211" x2="413.726" y2="211" stroke="#274f55" stroke-width="1.8" />
-<line x1="414.056" y1="244" x2="465.000" y2="244" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="414.056" cy="244" r="3" fill="#16756d" />
-<a href="leishmania-panamensis.html" class="organism-tip" aria-label="Research profile: Leishmania panamensis"><title>Open Leishmania panamensis research profile</title><text x="480" y="250" font-size="18" fill="#213f42" font-weight="700">Leishmania panamensis</text>
-</a><text x="792" y="250" font-size="16" fill="#4a606b" font-weight="400">JN003595.1</text>
-<text x="977" y="250" font-size="17" fill="#213f42" font-weight="400">100.00%</text>
-<line x1="414.056" y1="244" x2="414.056" y2="244" stroke="#274f55" stroke-width="1.8" />
-<line x1="414.056" y1="277" x2="465.000" y2="277" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="414.056" cy="277" r="3" fill="#16756d" />
-<a href="leishmania-braziliensis.html" class="organism-tip" aria-label="Research profile: Leishmania braziliensis"><title>Open Leishmania braziliensis research profile</title><text x="480" y="283" font-size="18" fill="#213f42" font-weight="700">Leishmania braziliensis</text>
-</a><text x="792" y="283" font-size="16" fill="#4a606b" font-weight="400">GQ332355.1</text>
-<text x="977" y="283" font-size="17" fill="#213f42" font-weight="400">100.00%</text>
-<line x1="414.056" y1="277" x2="414.056" y2="277" stroke="#274f55" stroke-width="1.8" />
-<line x1="414.056" y1="244" x2="414.056" y2="277" stroke="#274f55" stroke-width="1.8" />
-<line x1="413.726" y1="260.5" x2="414.056" y2="260.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="413.726" y1="211" x2="413.726" y2="260.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="412.657" y1="235.75" x2="413.726" y2="235.75" stroke="#274f55" stroke-width="1.8" />
-<line x1="415.135" y1="310" x2="465.000" y2="310" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="415.135" cy="310" r="3" fill="#16756d" />
-<a href="leishmania-mexicana.html" class="organism-tip" aria-label="Research profile: Leishmania mexicana"><title>Open Leishmania mexicana research profile</title><text x="480" y="316" font-size="18" fill="#213f42" font-weight="700">Leishmania mexicana</text>
-</a><text x="792" y="316" font-size="16" fill="#4a606b" font-weight="400">GQ332360.1</text>
-<text x="977" y="316" font-size="17" fill="#213f42" font-weight="400">99.94%</text>
-<line x1="414.136" y1="310" x2="415.135" y2="310" stroke="#274f55" stroke-width="1.8" />
-<line x1="415.157" y1="343" x2="465.000" y2="343" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="415.157" cy="343" r="3" fill="#16756d" />
-<a href="leishmania-donovani.html" class="organism-tip" aria-label="Research profile: Leishmania donovani"><title>Open Leishmania donovani research profile</title><text x="480" y="349" font-size="18" fill="#213f42" font-weight="700">Leishmania donovani</text>
-</a><text x="792" y="349" font-size="16" fill="#4a606b" font-weight="400">GQ332356.1</text>
-<text x="977" y="349" font-size="17" fill="#213f42" font-weight="400">100.00%</text>
-<line x1="415.157" y1="343" x2="415.157" y2="343" stroke="#274f55" stroke-width="1.8" />
-<line x1="415.157" y1="376" x2="465.000" y2="376" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="415.157" cy="376" r="3" fill="#16756d" />
-<a href="leishmania-infantum.html" class="organism-tip" aria-label="Research profile: Leishmania infantum"><title>Open Leishmania infantum research profile</title><text x="480" y="382" font-size="18" fill="#213f42" font-weight="700">Leishmania infantum</text>
-</a><text x="792" y="382" font-size="16" fill="#4a606b" font-weight="400">GQ332359.1</text>
-<text x="977" y="382" font-size="17" fill="#213f42" font-weight="400">100.00%</text>
-<line x1="415.157" y1="376" x2="415.157" y2="376" stroke="#274f55" stroke-width="1.8" />
-<line x1="415.157" y1="343" x2="415.157" y2="376" stroke="#274f55" stroke-width="1.8" />
-<line x1="414.411" y1="359.5" x2="415.157" y2="359.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="414.939" y1="409" x2="465.000" y2="409" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="414.939" cy="409" r="3" fill="#16756d" />
-<a href="leishmania-major.html" class="organism-tip selected-tip" aria-label="Research profile: Leishmania major" aria-current="page"><title>Open Leishmania major research profile</title><text x="480" y="415" font-size="18" fill="#213f42" font-weight="700">Leishmania major</text>
-</a><text x="792" y="415" font-size="16" fill="#4a606b" font-weight="400">X53915.1</text>
-<text x="977" y="415" font-size="17" fill="#213f42" font-weight="400">100.00%</text>
-<line x1="414.939" y1="409" x2="414.939" y2="409" stroke="#274f55" stroke-width="1.8" />
-<line x1="414.939" y1="442" x2="465.000" y2="442" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="414.939" cy="442" r="3" fill="#16756d" />
-<a href="leishmania-tropica.html" class="organism-tip" aria-label="Research profile: Leishmania tropica"><title>Open Leishmania tropica research profile</title><text x="480" y="448" font-size="18" fill="#213f42" font-weight="700">Leishmania tropica</text>
-</a><text x="792" y="448" font-size="16" fill="#4a606b" font-weight="400">GQ332363.1</text>
-<text x="977" y="448" font-size="17" fill="#213f42" font-weight="400">100.00%</text>
-<line x1="414.939" y1="442" x2="414.939" y2="442" stroke="#274f55" stroke-width="1.8" />
-<line x1="414.939" y1="409" x2="414.939" y2="442" stroke="#274f55" stroke-width="1.8" />
+<text x="22" y="31" font-size="22" fill="#30343a" font-weight="700">18S rRNA   /   39 sequences</text>
+<text x="22" y="57" font-size="15" fill="#30343a" font-weight="400">Neighbor joining   ·   1,553 retained columns   ·   200 bootstrap replicates</text>
+<text x="22" y="85" font-size="14" fill="#4b515a" font-weight="400">Solid ≥70% support or terminal branch     Dashed &lt;70%</text>
+<text x="480" y="85" font-size="14" fill="#4b515a" font-weight="700">ORGANISM</text>
+<text x="792" y="85" font-size="14" fill="#4b515a" font-weight="700">ACCESSION</text>
+<text x="977" y="85" font-size="14" fill="#4b515a" font-weight="700">BEST MATCH</text>
+<line x1="449.000" y1="112" x2="465.000" y2="112" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="449.000" cy="112" r="3" fill="#4b515a" />
+<a href="giardia-duodenalis.html" class="organism-tip" aria-label="Research profile: Giardia duodenalis"><title>Open Giardia duodenalis research profile</title><text x="480" y="118" font-size="18" fill="#30343a" font-weight="400">Giardia duodenalis</text>
+</a><text x="792" y="118" font-size="16" fill="#4b515a" font-weight="400">AF473852.1</text>
+<text x="977" y="118" font-size="17" fill="#30343a" font-weight="400">64.12%</text>
+<line x1="22.000" y1="112" x2="449.000" y2="112" stroke="#363b41" stroke-width="1.8" />
+<line x1="424.819" y1="145" x2="465.000" y2="145" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="424.819" cy="145" r="3" fill="#4b515a" />
+<a href="trypanosoma-brucei.html" class="organism-tip" aria-label="Research profile: Trypanosoma brucei"><title>Open Trypanosoma brucei research profile</title><text x="480" y="151" font-size="18" fill="#30343a" font-weight="700">Trypanosoma brucei</text>
+</a><text x="792" y="151" font-size="16" fill="#4b515a" font-weight="400">AJ009142.1</text>
+<text x="977" y="151" font-size="17" fill="#30343a" font-weight="400">93.49%</text>
+<line x1="349.421" y1="145" x2="424.819" y2="145" stroke="#363b41" stroke-width="1.8" />
+<line x1="419.105" y1="178" x2="465.000" y2="178" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="419.105" cy="178" r="3" fill="#4b515a" />
+<a href="trypanosoma-cruzi.html" class="organism-tip" aria-label="Research profile: Trypanosoma cruzi"><title>Open Trypanosoma cruzi research profile</title><text x="480" y="184" font-size="18" fill="#30343a" font-weight="700">Trypanosoma cruzi</text>
+</a><text x="792" y="184" font-size="16" fill="#4b515a" font-weight="400">QB015199.1</text>
+<text x="977" y="184" font-size="17" fill="#30343a" font-weight="400">95.30%</text>
+<line x1="369.349" y1="178" x2="419.105" y2="178" stroke="#363b41" stroke-width="1.8" />
+<line x1="413.726" y1="211" x2="465.000" y2="211" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="413.726" cy="211" r="3" fill="#4b515a" />
+<a href="leishmania-guyanensis.html" class="organism-tip" aria-label="Research profile: Leishmania guyanensis"><title>Open Leishmania guyanensis research profile</title><text x="480" y="217" font-size="18" fill="#30343a" font-weight="700">Leishmania guyanensis</text>
+</a><text x="792" y="217" font-size="16" fill="#4b515a" font-weight="400">X53913.1</text>
+<text x="977" y="217" font-size="17" fill="#30343a" font-weight="400">100.00%</text>
+<line x1="413.726" y1="211" x2="413.726" y2="211" stroke="#363b41" stroke-width="1.8" />
+<line x1="414.056" y1="244" x2="465.000" y2="244" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="414.056" cy="244" r="3" fill="#4b515a" />
+<a href="leishmania-panamensis.html" class="organism-tip" aria-label="Research profile: Leishmania panamensis"><title>Open Leishmania panamensis research profile</title><text x="480" y="250" font-size="18" fill="#30343a" font-weight="700">Leishmania panamensis</text>
+</a><text x="792" y="250" font-size="16" fill="#4b515a" font-weight="400">JN003595.1</text>
+<text x="977" y="250" font-size="17" fill="#30343a" font-weight="400">100.00%</text>
+<line x1="414.056" y1="244" x2="414.056" y2="244" stroke="#363b41" stroke-width="1.8" />
+<line x1="414.056" y1="277" x2="465.000" y2="277" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="414.056" cy="277" r="3" fill="#4b515a" />
+<a href="leishmania-braziliensis.html" class="organism-tip" aria-label="Research profile: Leishmania braziliensis"><title>Open Leishmania braziliensis research profile</title><text x="480" y="283" font-size="18" fill="#30343a" font-weight="700">Leishmania braziliensis</text>
+</a><text x="792" y="283" font-size="16" fill="#4b515a" font-weight="400">GQ332355.1</text>
+<text x="977" y="283" font-size="17" fill="#30343a" font-weight="400">100.00%</text>
+<line x1="414.056" y1="277" x2="414.056" y2="277" stroke="#363b41" stroke-width="1.8" />
+<line x1="414.056" y1="244" x2="414.056" y2="277" stroke="#363b41" stroke-width="1.8" />
+<line x1="413.726" y1="260.5" x2="414.056" y2="260.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="413.726" y1="211" x2="413.726" y2="260.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="412.657" y1="235.75" x2="413.726" y2="235.75" stroke="#363b41" stroke-width="1.8" />
+<line x1="415.135" y1="310" x2="465.000" y2="310" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="415.135" cy="310" r="3" fill="#4b515a" />
+<a href="leishmania-mexicana.html" class="organism-tip" aria-label="Research profile: Leishmania mexicana"><title>Open Leishmania mexicana research profile</title><text x="480" y="316" font-size="18" fill="#30343a" font-weight="700">Leishmania mexicana</text>
+</a><text x="792" y="316" font-size="16" fill="#4b515a" font-weight="400">GQ332360.1</text>
+<text x="977" y="316" font-size="17" fill="#30343a" font-weight="400">99.94%</text>
+<line x1="414.136" y1="310" x2="415.135" y2="310" stroke="#363b41" stroke-width="1.8" />
+<line x1="415.157" y1="343" x2="465.000" y2="343" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="415.157" cy="343" r="3" fill="#4b515a" />
+<a href="leishmania-donovani.html" class="organism-tip" aria-label="Research profile: Leishmania donovani"><title>Open Leishmania donovani research profile</title><text x="480" y="349" font-size="18" fill="#30343a" font-weight="700">Leishmania donovani</text>
+</a><text x="792" y="349" font-size="16" fill="#4b515a" font-weight="400">GQ332356.1</text>
+<text x="977" y="349" font-size="17" fill="#30343a" font-weight="400">100.00%</text>
+<line x1="415.157" y1="343" x2="415.157" y2="343" stroke="#363b41" stroke-width="1.8" />
+<line x1="415.157" y1="376" x2="465.000" y2="376" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="415.157" cy="376" r="3" fill="#4b515a" />
+<a href="leishmania-infantum.html" class="organism-tip" aria-label="Research profile: Leishmania infantum"><title>Open Leishmania infantum research profile</title><text x="480" y="382" font-size="18" fill="#30343a" font-weight="700">Leishmania infantum</text>
+</a><text x="792" y="382" font-size="16" fill="#4b515a" font-weight="400">GQ332359.1</text>
+<text x="977" y="382" font-size="17" fill="#30343a" font-weight="400">100.00%</text>
+<line x1="415.157" y1="376" x2="415.157" y2="376" stroke="#363b41" stroke-width="1.8" />
+<line x1="415.157" y1="343" x2="415.157" y2="376" stroke="#363b41" stroke-width="1.8" />
+<line x1="414.411" y1="359.5" x2="415.157" y2="359.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="414.939" y1="409" x2="465.000" y2="409" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="414.939" cy="409" r="3" fill="#4b515a" />
+<a href="leishmania-major.html" class="organism-tip selected-tip" aria-label="Research profile: Leishmania major" aria-current="page"><title>Open Leishmania major research profile</title><text x="480" y="415" font-size="18" fill="#30343a" font-weight="700">Leishmania major</text>
+</a><text x="792" y="415" font-size="16" fill="#4b515a" font-weight="400">X53915.1</text>
+<text x="977" y="415" font-size="17" fill="#30343a" font-weight="400">100.00%</text>
+<line x1="414.939" y1="409" x2="414.939" y2="409" stroke="#363b41" stroke-width="1.8" />
+<line x1="414.939" y1="442" x2="465.000" y2="442" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="414.939" cy="442" r="3" fill="#4b515a" />
+<a href="leishmania-tropica.html" class="organism-tip" aria-label="Research profile: Leishmania tropica"><title>Open Leishmania tropica research profile</title><text x="480" y="448" font-size="18" fill="#30343a" font-weight="700">Leishmania tropica</text>
+</a><text x="792" y="448" font-size="16" fill="#4b515a" font-weight="400">GQ332363.1</text>
+<text x="977" y="448" font-size="17" fill="#30343a" font-weight="400">100.00%</text>
+<line x1="414.939" y1="442" x2="414.939" y2="442" stroke="#363b41" stroke-width="1.8" />
+<line x1="414.939" y1="409" x2="414.939" y2="442" stroke="#363b41" stroke-width="1.8" />
 <line x1="414.411" y1="425.5" x2="414.939" y2="425.5" stroke="#927040" stroke-width="1.8" stroke-dasharray="4 3" />
-<line x1="414.411" y1="359.5" x2="414.411" y2="425.5" stroke="#274f55" stroke-width="1.8" />
+<line x1="414.411" y1="359.5" x2="414.411" y2="425.5" stroke="#363b41" stroke-width="1.8" />
 <line x1="414.136" y1="392.5" x2="414.411" y2="392.5" stroke="#927040" stroke-width="1.8" stroke-dasharray="4 3" />
-<line x1="414.136" y1="310" x2="414.136" y2="392.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="412.657" y1="351.25" x2="414.136" y2="351.25" stroke="#274f55" stroke-width="1.8" />
-<line x1="412.657" y1="235.75" x2="412.657" y2="351.25" stroke="#274f55" stroke-width="1.8" />
-<line x1="369.349" y1="293.5" x2="412.657" y2="293.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="369.349" y1="178" x2="369.349" y2="293.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="349.421" y1="235.75" x2="369.349" y2="235.75" stroke="#274f55" stroke-width="1.8" />
-<line x1="349.421" y1="145" x2="349.421" y2="235.75" stroke="#274f55" stroke-width="1.8" />
-<line x1="23.864" y1="190.375" x2="349.421" y2="190.375" stroke="#274f55" stroke-width="1.8" />
-<line x1="443.338" y1="475" x2="465.000" y2="475" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="443.338" cy="475" r="3" fill="#16756d" />
-<a href="entamoeba-histolytica.html" class="organism-tip" aria-label="Research profile: Entamoeba histolytica"><title>Open Entamoeba histolytica research profile</title><text x="480" y="481" font-size="18" fill="#213f42" font-weight="400">Entamoeba histolytica</text>
-</a><text x="792" y="481" font-size="16" fill="#4a606b" font-weight="400">OP808371.1</text>
-<text x="977" y="481" font-size="17" fill="#213f42" font-weight="400">69.46%</text>
-<line x1="66.581" y1="475" x2="443.338" y2="475" stroke="#274f55" stroke-width="1.8" />
-<line x1="449.000" y1="508" x2="465.000" y2="508" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="449.000" cy="508" r="3" fill="#16756d" />
-<a href="plasmodium-falciparum.html" class="organism-tip" aria-label="Research profile: Plasmodium falciparum"><title>Open Plasmodium falciparum research profile</title><text x="480" y="514" font-size="18" fill="#213f42" font-weight="400">Plasmodium falciparum</text>
-</a><text x="792" y="514" font-size="16" fill="#4a606b" font-weight="400">M19172.1</text>
-<text x="977" y="514" font-size="17" fill="#213f42" font-weight="400">78.46%</text>
-<line x1="175.989" y1="508" x2="449.000" y2="508" stroke="#274f55" stroke-width="1.8" />
-<line x1="354.214" y1="541" x2="465.000" y2="541" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="354.214" cy="541" r="3" fill="#16756d" />
-<a href="toxoplasma-gondii.html" class="organism-tip" aria-label="Research profile: Toxoplasma gondii"><title>Open Toxoplasma gondii research profile</title><text x="480" y="547" font-size="18" fill="#213f42" font-weight="400">Toxoplasma gondii</text>
-</a><text x="792" y="547" font-size="16" fill="#4a606b" font-weight="400">PZ112992.1</text>
-<text x="977" y="547" font-size="17" fill="#213f42" font-weight="400">86.14%</text>
-<line x1="212.573" y1="541" x2="354.214" y2="541" stroke="#274f55" stroke-width="1.8" />
-<line x1="346.209" y1="574" x2="465.000" y2="574" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="346.209" cy="574" r="3" fill="#16756d" />
-<a href="cryptosporidium-hominis.html" class="organism-tip" aria-label="Research profile: Cryptosporidium hominis"><title>Open Cryptosporidium hominis research profile</title><text x="480" y="580" font-size="18" fill="#213f42" font-weight="400">Cryptosporidium hominis</text>
-</a><text x="792" y="580" font-size="16" fill="#4a606b" font-weight="400">PQ834956.1</text>
-<text x="977" y="580" font-size="17" fill="#213f42" font-weight="400">99.74%</text>
-<line x1="343.334" y1="574" x2="346.209" y2="574" stroke="#274f55" stroke-width="1.8" />
-<line x1="345.600" y1="607" x2="465.000" y2="607" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="345.600" cy="607" r="3" fill="#16756d" />
-<a href="cryptosporidium-parvum.html" class="organism-tip" aria-label="Research profile: Cryptosporidium parvum"><title>Open Cryptosporidium parvum research profile</title><text x="480" y="613" font-size="18" fill="#213f42" font-weight="400">Cryptosporidium parvum</text>
-</a><text x="792" y="613" font-size="16" fill="#4a606b" font-weight="400">PZ944843.1</text>
-<text x="977" y="613" font-size="17" fill="#213f42" font-weight="400">99.74%</text>
-<line x1="343.334" y1="607" x2="345.600" y2="607" stroke="#274f55" stroke-width="1.8" />
-<line x1="343.334" y1="574" x2="343.334" y2="607" stroke="#274f55" stroke-width="1.8" />
-<line x1="212.573" y1="590.5" x2="343.334" y2="590.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="212.573" y1="541" x2="212.573" y2="590.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="175.989" y1="565.75" x2="212.573" y2="565.75" stroke="#274f55" stroke-width="1.8" />
-<line x1="175.989" y1="508" x2="175.989" y2="565.75" stroke="#274f55" stroke-width="1.8" />
-<line x1="131.899" y1="536.875" x2="175.989" y2="536.875" stroke="#274f55" stroke-width="1.8" />
-<line x1="302.119" y1="640" x2="465.000" y2="640" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="302.119" cy="640" r="3" fill="#16756d" />
-<a href="saccharomyces-cerevisiae.html" class="organism-tip" aria-label="Research profile: Saccharomyces cerevisiae"><title>Open Saccharomyces cerevisiae research profile</title><text x="480" y="646" font-size="18" fill="#213f42" font-weight="400">Saccharomyces cerevisiae</text>
-</a><text x="792" y="646" font-size="16" fill="#4a606b" font-weight="400">NR_132213.1</text>
-<text x="977" y="646" font-size="17" fill="#213f42" font-weight="400">90.53%</text>
-<line x1="210.393" y1="640" x2="302.119" y2="640" stroke="#274f55" stroke-width="1.8" />
-<line x1="308.326" y1="673" x2="465.000" y2="673" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="308.326" cy="673" r="3" fill="#16756d" />
-<a href="fonsecaea-pedrosoi.html" class="organism-tip" aria-label="Research profile: Fonsecaea pedrosoi"><title>Open Fonsecaea pedrosoi research profile</title><text x="480" y="679" font-size="18" fill="#213f42" font-weight="700">Fonsecaea pedrosoi</text>
-</a><text x="792" y="679" font-size="16" fill="#4a606b" font-weight="400">AY554290.1</text>
-<text x="977" y="679" font-size="17" fill="#213f42" font-weight="400">92.20%</text>
-<line x1="234.595" y1="673" x2="308.326" y2="673" stroke="#274f55" stroke-width="1.8" />
-<line x1="316.411" y1="706" x2="465.000" y2="706" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="316.411" cy="706" r="3" fill="#16756d" />
-<a href="madurella-mycetomatis.html" class="organism-tip" aria-label="Research profile: Madurella mycetomatis"><title>Open Madurella mycetomatis research profile</title><text x="480" y="712" font-size="18" fill="#213f42" font-weight="700">Madurella mycetomatis</text>
-</a><text x="792" y="712" font-size="16" fill="#4a606b" font-weight="400">AF527811.1</text>
-<text x="977" y="712" font-size="17" fill="#213f42" font-weight="400">96.39%</text>
-<line x1="281.340" y1="706" x2="316.411" y2="706" stroke="#274f55" stroke-width="1.8" />
-<line x1="317.604" y1="739" x2="465.000" y2="739" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="317.604" cy="739" r="3" fill="#16756d" />
-<a href="sporothrix-schenckii.html" class="organism-tip" aria-label="Research profile: Sporothrix schenckii"><title>Open Sporothrix schenckii research profile</title><text x="480" y="745" font-size="18" fill="#213f42" font-weight="700">Sporothrix schenckii</text>
-</a><text x="792" y="745" font-size="16" fill="#4a606b" font-weight="400">XR_001677158.1</text>
-<text x="977" y="745" font-size="17" fill="#213f42" font-weight="400">96.39%</text>
-<line x1="281.340" y1="739" x2="317.604" y2="739" stroke="#274f55" stroke-width="1.8" />
-<line x1="281.340" y1="706" x2="281.340" y2="739" stroke="#274f55" stroke-width="1.8" />
-<line x1="234.595" y1="722.5" x2="281.340" y2="722.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="234.595" y1="673" x2="234.595" y2="722.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="210.393" y1="697.75" x2="234.595" y2="697.75" stroke="#274f55" stroke-width="1.8" />
-<line x1="210.393" y1="640" x2="210.393" y2="697.75" stroke="#274f55" stroke-width="1.8" />
-<line x1="131.899" y1="668.875" x2="210.393" y2="668.875" stroke="#274f55" stroke-width="1.8" />
-<line x1="131.899" y1="536.875" x2="131.899" y2="668.875" stroke="#274f55" stroke-width="1.8" />
-<line x1="95.664" y1="602.875" x2="131.899" y2="602.875" stroke="#274f55" stroke-width="1.8" />
-<line x1="409.159" y1="772" x2="465.000" y2="772" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="409.159" cy="772" r="3" fill="#16756d" />
-<a href="strongyloides-stercoralis.html" class="organism-tip" aria-label="Research profile: Strongyloides stercoralis"><title>Open Strongyloides stercoralis research profile</title><text x="480" y="778" font-size="18" fill="#213f42" font-weight="700">Strongyloides stercoralis</text>
-</a><text x="792" y="778" font-size="16" fill="#4a606b" font-weight="400">M84229.1</text>
-<text x="977" y="778" font-size="17" fill="#213f42" font-weight="400">74.39%</text>
-<line x1="115.056" y1="772" x2="409.159" y2="772" stroke="#274f55" stroke-width="1.8" />
-<line x1="391.880" y1="805" x2="465.000" y2="805" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="391.880" cy="805" r="3" fill="#16756d" />
-<a href="necator-americanus.html" class="organism-tip" aria-label="Research profile: Necator americanus"><title>Open Necator americanus research profile</title><text x="480" y="811" font-size="18" fill="#213f42" font-weight="700">Necator americanus</text>
-</a><text x="792" y="811" font-size="16" fill="#4a606b" font-weight="400">AJ920348.1</text>
-<text x="977" y="811" font-size="17" fill="#213f42" font-weight="400">85.44%</text>
-<line x1="259.791" y1="805" x2="391.880" y2="805" stroke="#274f55" stroke-width="1.8" />
-<line x1="415.821" y1="838" x2="465.000" y2="838" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="415.821" cy="838" r="3" fill="#16756d" />
-<a href="caenorhabditis-elegans.html" class="organism-tip" aria-label="Research profile: Caenorhabditis elegans"><title>Open Caenorhabditis elegans research profile</title><text x="480" y="844" font-size="18" fill="#213f42" font-weight="400">Caenorhabditis elegans</text>
-</a><text x="792" y="844" font-size="16" fill="#4a606b" font-weight="400">NR_000054.1</text>
-<text x="977" y="844" font-size="17" fill="#213f42" font-weight="400">85.44%</text>
-<line x1="259.791" y1="838" x2="415.821" y2="838" stroke="#274f55" stroke-width="1.8" />
-<line x1="259.791" y1="805" x2="259.791" y2="838" stroke="#274f55" stroke-width="1.8" />
-<line x1="193.551" y1="821.5" x2="259.791" y2="821.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="363.524" y1="871" x2="465.000" y2="871" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="363.524" cy="871" r="3" fill="#16756d" />
-<a href="dracunculus-medinensis.html" class="organism-tip" aria-label="Research profile: Dracunculus medinensis"><title>Open Dracunculus medinensis research profile</title><text x="480" y="877" font-size="18" fill="#213f42" font-weight="700">Dracunculus medinensis</text>
-</a><text x="792" y="877" font-size="16" fill="#4a606b" font-weight="400">MK163617.1</text>
-<text x="977" y="877" font-size="17" fill="#213f42" font-weight="400">94.71%</text>
-<line x1="304.846" y1="871" x2="363.524" y2="871" stroke="#274f55" stroke-width="1.8" />
-<line x1="354.090" y1="904" x2="465.000" y2="904" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="354.090" cy="904" r="3" fill="#16756d" />
-<a href="ascaris-lumbricoides.html" class="organism-tip" aria-label="Research profile: Ascaris lumbricoides"><title>Open Ascaris lumbricoides research profile</title><text x="480" y="910" font-size="18" fill="#213f42" font-weight="700">Ascaris lumbricoides</text>
-</a><text x="792" y="910" font-size="16" fill="#4a606b" font-weight="400">U94366.1</text>
-<text x="977" y="910" font-size="17" fill="#213f42" font-weight="400">96.33%</text>
-<line x1="318.291" y1="904" x2="354.090" y2="904" stroke="#274f55" stroke-width="1.8" />
-<line x1="355.245" y1="937" x2="465.000" y2="937" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="355.245" cy="937" r="3" fill="#16756d" />
-<a href="brugia-malayi.html" class="organism-tip" aria-label="Research profile: Brugia malayi"><title>Open Brugia malayi research profile</title><text x="480" y="943" font-size="18" fill="#213f42" font-weight="700">Brugia malayi</text>
-</a><text x="792" y="943" font-size="16" fill="#4a606b" font-weight="400">AF036588.1</text>
-<text x="977" y="943" font-size="17" fill="#213f42" font-weight="400">99.74%</text>
-<line x1="352.595" y1="937" x2="355.245" y2="937" stroke="#274f55" stroke-width="1.8" />
-<line x1="355.046" y1="970" x2="465.000" y2="970" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="355.046" cy="970" r="3" fill="#16756d" />
-<a href="wuchereria-bancrofti.html" class="organism-tip" aria-label="Research profile: Wuchereria bancrofti"><title>Open Wuchereria bancrofti research profile</title><text x="480" y="976" font-size="18" fill="#213f42" font-weight="700">Wuchereria bancrofti</text>
-</a><text x="792" y="976" font-size="16" fill="#4a606b" font-weight="400">AY843438.1</text>
-<text x="977" y="976" font-size="17" fill="#213f42" font-weight="400">99.74%</text>
-<line x1="352.595" y1="970" x2="355.046" y2="970" stroke="#274f55" stroke-width="1.8" />
-<line x1="352.595" y1="937" x2="352.595" y2="970" stroke="#274f55" stroke-width="1.8" />
-<line x1="318.291" y1="953.5" x2="352.595" y2="953.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="318.291" y1="904" x2="318.291" y2="953.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="304.846" y1="928.75" x2="318.291" y2="928.75" stroke="#274f55" stroke-width="1.8" />
-<line x1="304.846" y1="871" x2="304.846" y2="928.75" stroke="#274f55" stroke-width="1.8" />
-<line x1="193.551" y1="899.875" x2="304.846" y2="899.875" stroke="#274f55" stroke-width="1.8" />
-<line x1="193.551" y1="821.5" x2="193.551" y2="899.875" stroke="#274f55" stroke-width="1.8" />
-<line x1="137.758" y1="860.6875" x2="193.551" y2="860.6875" stroke="#274f55" stroke-width="1.8" />
-<line x1="409.871" y1="1003" x2="465.000" y2="1003" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="409.871" cy="1003" r="3" fill="#16756d" />
-<a href="trichuris-trichiura.html" class="organism-tip" aria-label="Research profile: Trichuris trichiura"><title>Open Trichuris trichiura research profile</title><text x="480" y="1009" font-size="18" fill="#213f42" font-weight="700">Trichuris trichiura</text>
-</a><text x="792" y="1009" font-size="16" fill="#4a606b" font-weight="400">LC800304.1</text>
-<text x="977" y="1009" font-size="17" fill="#213f42" font-weight="400">78.65%</text>
-<line x1="167.560" y1="1003" x2="409.871" y2="1003" stroke="#274f55" stroke-width="1.8" />
-<line x1="347.173" y1="1036" x2="465.000" y2="1036" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="347.173" cy="1036" r="3" fill="#16756d" />
-<a href="tunga-penetrans.html" class="organism-tip" aria-label="Research profile: Tunga penetrans"><title>Open Tunga penetrans research profile</title><text x="480" y="1042" font-size="18" fill="#213f42" font-weight="700">Tunga penetrans</text>
-</a><text x="792" y="1042" font-size="16" fill="#4a606b" font-weight="400">EU336115.1</text>
-<text x="977" y="1042" font-size="17" fill="#213f42" font-weight="400">84.70%</text>
-<line x1="201.751" y1="1036" x2="347.173" y2="1036" stroke="#274f55" stroke-width="1.8" />
-<line x1="362.046" y1="1069" x2="465.000" y2="1069" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="362.046" cy="1069" r="3" fill="#16756d" />
-<a href="homo-sapiens.html" class="organism-tip" aria-label="Research profile: Homo sapiens"><title>Open Homo sapiens research profile</title><text x="480" y="1075" font-size="18" fill="#213f42" font-weight="400">Homo sapiens</text>
-</a><text x="792" y="1075" font-size="16" fill="#4a606b" font-weight="400">NR_003286.4</text>
-<text x="977" y="1075" font-size="17" fill="#213f42" font-weight="400">84.55%</text>
-<line x1="201.751" y1="1069" x2="362.046" y2="1069" stroke="#274f55" stroke-width="1.8" />
-<line x1="201.751" y1="1036" x2="201.751" y2="1069" stroke="#274f55" stroke-width="1.8" />
-<line x1="190.803" y1="1052.5" x2="201.751" y2="1052.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="379.799" y1="1102" x2="465.000" y2="1102" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="379.799" cy="1102" r="3" fill="#16756d" />
-<a href="taenia-solium.html" class="organism-tip" aria-label="Research profile: Taenia solium"><title>Open Taenia solium research profile</title><text x="480" y="1108" font-size="18" fill="#213f42" font-weight="700">Taenia solium</text>
-</a><text x="792" y="1108" font-size="16" fill="#4a606b" font-weight="400">GQ260091.1</text>
-<text x="977" y="1108" font-size="17" fill="#213f42" font-weight="400">96.48%</text>
-<line x1="349.934" y1="1102" x2="379.799" y2="1102" stroke="#274f55" stroke-width="1.8" />
-<line x1="401.345" y1="1135" x2="465.000" y2="1135" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="401.345" cy="1135" r="3" fill="#16756d" />
-<a href="echinococcus-granulosus.html" class="organism-tip" aria-label="Research profile: Echinococcus granulosus"><title>Open Echinococcus granulosus research profile</title><text x="480" y="1141" font-size="18" fill="#213f42" font-weight="700">Echinococcus granulosus</text>
-</a><text x="792" y="1141" font-size="16" fill="#4a606b" font-weight="400">U27015.1</text>
-<text x="977" y="1141" font-size="17" fill="#213f42" font-weight="400">97.05%</text>
-<line x1="368.601" y1="1135" x2="401.345" y2="1135" stroke="#274f55" stroke-width="1.8" />
-<line x1="394.117" y1="1168" x2="465.000" y2="1168" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="394.117" cy="1168" r="3" fill="#16756d" />
-<a href="echinococcus-multilocularis.html" class="organism-tip" aria-label="Research profile: Echinococcus multilocularis"><title>Open Echinococcus multilocularis research profile</title><text x="480" y="1174" font-size="18" fill="#213f42" font-weight="700">Echinococcus multilocularis</text>
-</a><text x="792" y="1174" font-size="16" fill="#4a606b" font-weight="400">AB731634.1</text>
-<text x="977" y="1174" font-size="17" fill="#213f42" font-weight="400">97.05%</text>
-<line x1="368.601" y1="1168" x2="394.117" y2="1168" stroke="#274f55" stroke-width="1.8" />
-<line x1="368.601" y1="1135" x2="368.601" y2="1168" stroke="#274f55" stroke-width="1.8" />
-<line x1="349.934" y1="1151.5" x2="368.601" y2="1151.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="349.934" y1="1102" x2="349.934" y2="1151.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="261.800" y1="1126.75" x2="349.934" y2="1126.75" stroke="#274f55" stroke-width="1.8" />
-<line x1="368.041" y1="1201" x2="465.000" y2="1201" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="368.041" cy="1201" r="3" fill="#16756d" />
-<a href="fasciola-hepatica.html" class="organism-tip" aria-label="Research profile: Fasciola hepatica"><title>Open Fasciola hepatica research profile</title><text x="480" y="1207" font-size="18" fill="#213f42" font-weight="700">Fasciola hepatica</text>
-</a><text x="792" y="1207" font-size="16" fill="#4a606b" font-weight="400">ON661086.1</text>
-<text x="977" y="1207" font-size="17" fill="#213f42" font-weight="400">97.23%</text>
-<line x1="338.573" y1="1201" x2="368.041" y2="1201" stroke="#274f55" stroke-width="1.8" />
-<line x1="363.880" y1="1234" x2="465.000" y2="1234" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="363.880" cy="1234" r="3" fill="#16756d" />
-<a href="clonorchis-sinensis.html" class="organism-tip" aria-label="Research profile: Clonorchis sinensis"><title>Open Clonorchis sinensis research profile</title><text x="480" y="1240" font-size="18" fill="#213f42" font-weight="700">Clonorchis sinensis</text>
-</a><text x="792" y="1240" font-size="16" fill="#4a606b" font-weight="400">MF077353.1</text>
-<text x="977" y="1240" font-size="17" fill="#213f42" font-weight="400">97.23%</text>
-<line x1="338.573" y1="1234" x2="363.880" y2="1234" stroke="#274f55" stroke-width="1.8" />
-<line x1="338.573" y1="1201" x2="338.573" y2="1234" stroke="#274f55" stroke-width="1.8" />
-<line x1="297.411" y1="1217.5" x2="338.573" y2="1217.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="342.652" y1="1267" x2="465.000" y2="1267" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="342.652" cy="1267" r="3" fill="#16756d" />
-<a href="schistosoma-japonicum.html" class="organism-tip" aria-label="Research profile: Schistosoma japonicum"><title>Open Schistosoma japonicum research profile</title><text x="480" y="1273" font-size="18" fill="#213f42" font-weight="700">Schistosoma japonicum</text>
-</a><text x="792" y="1273" font-size="16" fill="#4a606b" font-weight="400">OQ884005.1</text>
-<text x="977" y="1273" font-size="17" fill="#213f42" font-weight="400">99.61%</text>
-<line x1="342.652" y1="1267" x2="342.652" y2="1267" stroke="#274f55" stroke-width="1.8" />
-<line x1="371.852" y1="1300" x2="465.000" y2="1300" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="371.852" cy="1300" r="3" fill="#16756d" />
-<a href="schistosoma-mekongi.html" class="organism-tip" aria-label="Research profile: Schistosoma mekongi"><title>Open Schistosoma mekongi research profile</title><text x="480" y="1306" font-size="18" fill="#213f42" font-weight="700">Schistosoma mekongi</text>
-</a><text x="792" y="1306" font-size="16" fill="#4a606b" font-weight="400">AY157228.1</text>
-<text x="977" y="1306" font-size="17" fill="#213f42" font-weight="400">99.61%</text>
-<line x1="355.191" y1="1300" x2="371.852" y2="1300" stroke="#274f55" stroke-width="1.8" />
-<line x1="367.366" y1="1333" x2="465.000" y2="1333" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="367.366" cy="1333" r="3" fill="#16756d" />
-<a href="schistosoma-mansoni.html" class="organism-tip" aria-label="Research profile: Schistosoma mansoni"><title>Open Schistosoma mansoni research profile</title><text x="480" y="1339" font-size="18" fill="#213f42" font-weight="700">Schistosoma mansoni</text>
-</a><text x="792" y="1339" font-size="16" fill="#4a606b" font-weight="400">X53047.1</text>
-<text x="977" y="1339" font-size="17" fill="#213f42" font-weight="400">99.23%</text>
-<line x1="360.185" y1="1333" x2="367.366" y2="1333" stroke="#274f55" stroke-width="1.8" />
-<line x1="368.289" y1="1366" x2="465.000" y2="1366" stroke="#c1d1d2" stroke-width="1.8" stroke-dasharray="1 4" />
-<circle cx="368.289" cy="1366" r="3" fill="#16756d" />
-<a href="schistosoma-haematobium.html" class="organism-tip" aria-label="Research profile: Schistosoma haematobium"><title>Open Schistosoma haematobium research profile</title><text x="480" y="1372" font-size="18" fill="#213f42" font-weight="700">Schistosoma haematobium</text>
-</a><text x="792" y="1372" font-size="16" fill="#4a606b" font-weight="400">Z11976.1</text>
-<text x="977" y="1372" font-size="17" fill="#213f42" font-weight="400">99.23%</text>
-<line x1="360.185" y1="1366" x2="368.289" y2="1366" stroke="#274f55" stroke-width="1.8" />
-<line x1="360.185" y1="1333" x2="360.185" y2="1366" stroke="#274f55" stroke-width="1.8" />
-<line x1="355.191" y1="1349.5" x2="360.185" y2="1349.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="355.191" y1="1300" x2="355.191" y2="1349.5" stroke="#274f55" stroke-width="1.8" />
-<line x1="342.652" y1="1324.75" x2="355.191" y2="1324.75" stroke="#274f55" stroke-width="1.8" />
-<line x1="342.652" y1="1267" x2="342.652" y2="1324.75" stroke="#274f55" stroke-width="1.8" />
-<line x1="297.411" y1="1295.875" x2="342.652" y2="1295.875" stroke="#274f55" stroke-width="1.8" />
-<line x1="297.411" y1="1217.5" x2="297.411" y2="1295.875" stroke="#274f55" stroke-width="1.8" />
-<line x1="261.800" y1="1256.6875" x2="297.411" y2="1256.6875" stroke="#274f55" stroke-width="1.8" />
-<line x1="261.800" y1="1126.75" x2="261.800" y2="1256.6875" stroke="#274f55" stroke-width="1.8" />
-<line x1="190.803" y1="1191.71875" x2="261.800" y2="1191.71875" stroke="#274f55" stroke-width="1.8" />
-<line x1="190.803" y1="1052.5" x2="190.803" y2="1191.71875" stroke="#274f55" stroke-width="1.8" />
-<line x1="167.560" y1="1122.109375" x2="190.803" y2="1122.109375" stroke="#274f55" stroke-width="1.8" />
-<line x1="167.560" y1="1003" x2="167.560" y2="1122.109375" stroke="#274f55" stroke-width="1.8" />
-<line x1="137.758" y1="1062.5546875" x2="167.560" y2="1062.5546875" stroke="#274f55" stroke-width="1.8" />
-<line x1="137.758" y1="860.6875" x2="137.758" y2="1062.5546875" stroke="#274f55" stroke-width="1.8" />
+<line x1="414.136" y1="310" x2="414.136" y2="392.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="412.657" y1="351.25" x2="414.136" y2="351.25" stroke="#363b41" stroke-width="1.8" />
+<line x1="412.657" y1="235.75" x2="412.657" y2="351.25" stroke="#363b41" stroke-width="1.8" />
+<line x1="369.349" y1="293.5" x2="412.657" y2="293.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="369.349" y1="178" x2="369.349" y2="293.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="349.421" y1="235.75" x2="369.349" y2="235.75" stroke="#363b41" stroke-width="1.8" />
+<line x1="349.421" y1="145" x2="349.421" y2="235.75" stroke="#363b41" stroke-width="1.8" />
+<line x1="23.864" y1="190.375" x2="349.421" y2="190.375" stroke="#363b41" stroke-width="1.8" />
+<line x1="443.338" y1="475" x2="465.000" y2="475" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="443.338" cy="475" r="3" fill="#4b515a" />
+<a href="entamoeba-histolytica.html" class="organism-tip" aria-label="Research profile: Entamoeba histolytica"><title>Open Entamoeba histolytica research profile</title><text x="480" y="481" font-size="18" fill="#30343a" font-weight="400">Entamoeba histolytica</text>
+</a><text x="792" y="481" font-size="16" fill="#4b515a" font-weight="400">OP808371.1</text>
+<text x="977" y="481" font-size="17" fill="#30343a" font-weight="400">69.46%</text>
+<line x1="66.581" y1="475" x2="443.338" y2="475" stroke="#363b41" stroke-width="1.8" />
+<line x1="449.000" y1="508" x2="465.000" y2="508" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="449.000" cy="508" r="3" fill="#4b515a" />
+<a href="plasmodium-falciparum.html" class="organism-tip" aria-label="Research profile: Plasmodium falciparum"><title>Open Plasmodium falciparum research profile</title><text x="480" y="514" font-size="18" fill="#30343a" font-weight="400">Plasmodium falciparum</text>
+</a><text x="792" y="514" font-size="16" fill="#4b515a" font-weight="400">M19172.1</text>
+<text x="977" y="514" font-size="17" fill="#30343a" font-weight="400">78.46%</text>
+<line x1="175.989" y1="508" x2="449.000" y2="508" stroke="#363b41" stroke-width="1.8" />
+<line x1="354.214" y1="541" x2="465.000" y2="541" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="354.214" cy="541" r="3" fill="#4b515a" />
+<a href="toxoplasma-gondii.html" class="organism-tip" aria-label="Research profile: Toxoplasma gondii"><title>Open Toxoplasma gondii research profile</title><text x="480" y="547" font-size="18" fill="#30343a" font-weight="400">Toxoplasma gondii</text>
+</a><text x="792" y="547" font-size="16" fill="#4b515a" font-weight="400">PZ112992.1</text>
+<text x="977" y="547" font-size="17" fill="#30343a" font-weight="400">86.14%</text>
+<line x1="212.573" y1="541" x2="354.214" y2="541" stroke="#363b41" stroke-width="1.8" />
+<line x1="346.209" y1="574" x2="465.000" y2="574" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="346.209" cy="574" r="3" fill="#4b515a" />
+<a href="cryptosporidium-hominis.html" class="organism-tip" aria-label="Research profile: Cryptosporidium hominis"><title>Open Cryptosporidium hominis research profile</title><text x="480" y="580" font-size="18" fill="#30343a" font-weight="400">Cryptosporidium hominis</text>
+</a><text x="792" y="580" font-size="16" fill="#4b515a" font-weight="400">PQ834956.1</text>
+<text x="977" y="580" font-size="17" fill="#30343a" font-weight="400">99.74%</text>
+<line x1="343.334" y1="574" x2="346.209" y2="574" stroke="#363b41" stroke-width="1.8" />
+<line x1="345.600" y1="607" x2="465.000" y2="607" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="345.600" cy="607" r="3" fill="#4b515a" />
+<a href="cryptosporidium-parvum.html" class="organism-tip" aria-label="Research profile: Cryptosporidium parvum"><title>Open Cryptosporidium parvum research profile</title><text x="480" y="613" font-size="18" fill="#30343a" font-weight="400">Cryptosporidium parvum</text>
+</a><text x="792" y="613" font-size="16" fill="#4b515a" font-weight="400">PZ944843.1</text>
+<text x="977" y="613" font-size="17" fill="#30343a" font-weight="400">99.74%</text>
+<line x1="343.334" y1="607" x2="345.600" y2="607" stroke="#363b41" stroke-width="1.8" />
+<line x1="343.334" y1="574" x2="343.334" y2="607" stroke="#363b41" stroke-width="1.8" />
+<line x1="212.573" y1="590.5" x2="343.334" y2="590.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="212.573" y1="541" x2="212.573" y2="590.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="175.989" y1="565.75" x2="212.573" y2="565.75" stroke="#363b41" stroke-width="1.8" />
+<line x1="175.989" y1="508" x2="175.989" y2="565.75" stroke="#363b41" stroke-width="1.8" />
+<line x1="131.899" y1="536.875" x2="175.989" y2="536.875" stroke="#363b41" stroke-width="1.8" />
+<line x1="302.119" y1="640" x2="465.000" y2="640" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="302.119" cy="640" r="3" fill="#4b515a" />
+<a href="saccharomyces-cerevisiae.html" class="organism-tip" aria-label="Research profile: Saccharomyces cerevisiae"><title>Open Saccharomyces cerevisiae research profile</title><text x="480" y="646" font-size="18" fill="#30343a" font-weight="400">Saccharomyces cerevisiae</text>
+</a><text x="792" y="646" font-size="16" fill="#4b515a" font-weight="400">NR_132213.1</text>
+<text x="977" y="646" font-size="17" fill="#30343a" font-weight="400">90.53%</text>
+<line x1="210.393" y1="640" x2="302.119" y2="640" stroke="#363b41" stroke-width="1.8" />
+<line x1="308.326" y1="673" x2="465.000" y2="673" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="308.326" cy="673" r="3" fill="#4b515a" />
+<a href="fonsecaea-pedrosoi.html" class="organism-tip" aria-label="Research profile: Fonsecaea pedrosoi"><title>Open Fonsecaea pedrosoi research profile</title><text x="480" y="679" font-size="18" fill="#30343a" font-weight="700">Fonsecaea pedrosoi</text>
+</a><text x="792" y="679" font-size="16" fill="#4b515a" font-weight="400">AY554290.1</text>
+<text x="977" y="679" font-size="17" fill="#30343a" font-weight="400">92.20%</text>
+<line x1="234.595" y1="673" x2="308.326" y2="673" stroke="#363b41" stroke-width="1.8" />
+<line x1="316.411" y1="706" x2="465.000" y2="706" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="316.411" cy="706" r="3" fill="#4b515a" />
+<a href="madurella-mycetomatis.html" class="organism-tip" aria-label="Research profile: Madurella mycetomatis"><title>Open Madurella mycetomatis research profile</title><text x="480" y="712" font-size="18" fill="#30343a" font-weight="700">Madurella mycetomatis</text>
+</a><text x="792" y="712" font-size="16" fill="#4b515a" font-weight="400">AF527811.1</text>
+<text x="977" y="712" font-size="17" fill="#30343a" font-weight="400">96.39%</text>
+<line x1="281.340" y1="706" x2="316.411" y2="706" stroke="#363b41" stroke-width="1.8" />
+<line x1="317.604" y1="739" x2="465.000" y2="739" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="317.604" cy="739" r="3" fill="#4b515a" />
+<a href="sporothrix-schenckii.html" class="organism-tip" aria-label="Research profile: Sporothrix schenckii"><title>Open Sporothrix schenckii research profile</title><text x="480" y="745" font-size="18" fill="#30343a" font-weight="700">Sporothrix schenckii</text>
+</a><text x="792" y="745" font-size="16" fill="#4b515a" font-weight="400">XR_001677158.1</text>
+<text x="977" y="745" font-size="17" fill="#30343a" font-weight="400">96.39%</text>
+<line x1="281.340" y1="739" x2="317.604" y2="739" stroke="#363b41" stroke-width="1.8" />
+<line x1="281.340" y1="706" x2="281.340" y2="739" stroke="#363b41" stroke-width="1.8" />
+<line x1="234.595" y1="722.5" x2="281.340" y2="722.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="234.595" y1="673" x2="234.595" y2="722.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="210.393" y1="697.75" x2="234.595" y2="697.75" stroke="#363b41" stroke-width="1.8" />
+<line x1="210.393" y1="640" x2="210.393" y2="697.75" stroke="#363b41" stroke-width="1.8" />
+<line x1="131.899" y1="668.875" x2="210.393" y2="668.875" stroke="#363b41" stroke-width="1.8" />
+<line x1="131.899" y1="536.875" x2="131.899" y2="668.875" stroke="#363b41" stroke-width="1.8" />
+<line x1="95.664" y1="602.875" x2="131.899" y2="602.875" stroke="#363b41" stroke-width="1.8" />
+<line x1="409.159" y1="772" x2="465.000" y2="772" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="409.159" cy="772" r="3" fill="#4b515a" />
+<a href="strongyloides-stercoralis.html" class="organism-tip" aria-label="Research profile: Strongyloides stercoralis"><title>Open Strongyloides stercoralis research profile</title><text x="480" y="778" font-size="18" fill="#30343a" font-weight="700">Strongyloides stercoralis</text>
+</a><text x="792" y="778" font-size="16" fill="#4b515a" font-weight="400">M84229.1</text>
+<text x="977" y="778" font-size="17" fill="#30343a" font-weight="400">74.39%</text>
+<line x1="115.056" y1="772" x2="409.159" y2="772" stroke="#363b41" stroke-width="1.8" />
+<line x1="391.880" y1="805" x2="465.000" y2="805" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="391.880" cy="805" r="3" fill="#4b515a" />
+<a href="necator-americanus.html" class="organism-tip" aria-label="Research profile: Necator americanus"><title>Open Necator americanus research profile</title><text x="480" y="811" font-size="18" fill="#30343a" font-weight="700">Necator americanus</text>
+</a><text x="792" y="811" font-size="16" fill="#4b515a" font-weight="400">AJ920348.1</text>
+<text x="977" y="811" font-size="17" fill="#30343a" font-weight="400">85.44%</text>
+<line x1="259.791" y1="805" x2="391.880" y2="805" stroke="#363b41" stroke-width="1.8" />
+<line x1="415.821" y1="838" x2="465.000" y2="838" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="415.821" cy="838" r="3" fill="#4b515a" />
+<a href="caenorhabditis-elegans.html" class="organism-tip" aria-label="Research profile: Caenorhabditis elegans"><title>Open Caenorhabditis elegans research profile</title><text x="480" y="844" font-size="18" fill="#30343a" font-weight="400">Caenorhabditis elegans</text>
+</a><text x="792" y="844" font-size="16" fill="#4b515a" font-weight="400">NR_000054.1</text>
+<text x="977" y="844" font-size="17" fill="#30343a" font-weight="400">85.44%</text>
+<line x1="259.791" y1="838" x2="415.821" y2="838" stroke="#363b41" stroke-width="1.8" />
+<line x1="259.791" y1="805" x2="259.791" y2="838" stroke="#363b41" stroke-width="1.8" />
+<line x1="193.551" y1="821.5" x2="259.791" y2="821.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="363.524" y1="871" x2="465.000" y2="871" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="363.524" cy="871" r="3" fill="#4b515a" />
+<a href="dracunculus-medinensis.html" class="organism-tip" aria-label="Research profile: Dracunculus medinensis"><title>Open Dracunculus medinensis research profile</title><text x="480" y="877" font-size="18" fill="#30343a" font-weight="700">Dracunculus medinensis</text>
+</a><text x="792" y="877" font-size="16" fill="#4b515a" font-weight="400">MK163617.1</text>
+<text x="977" y="877" font-size="17" fill="#30343a" font-weight="400">94.71%</text>
+<line x1="304.846" y1="871" x2="363.524" y2="871" stroke="#363b41" stroke-width="1.8" />
+<line x1="354.090" y1="904" x2="465.000" y2="904" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="354.090" cy="904" r="3" fill="#4b515a" />
+<a href="ascaris-lumbricoides.html" class="organism-tip" aria-label="Research profile: Ascaris lumbricoides"><title>Open Ascaris lumbricoides research profile</title><text x="480" y="910" font-size="18" fill="#30343a" font-weight="700">Ascaris lumbricoides</text>
+</a><text x="792" y="910" font-size="16" fill="#4b515a" font-weight="400">U94366.1</text>
+<text x="977" y="910" font-size="17" fill="#30343a" font-weight="400">96.33%</text>
+<line x1="318.291" y1="904" x2="354.090" y2="904" stroke="#363b41" stroke-width="1.8" />
+<line x1="355.245" y1="937" x2="465.000" y2="937" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="355.245" cy="937" r="3" fill="#4b515a" />
+<a href="brugia-malayi.html" class="organism-tip" aria-label="Research profile: Brugia malayi"><title>Open Brugia malayi research profile</title><text x="480" y="943" font-size="18" fill="#30343a" font-weight="700">Brugia malayi</text>
+</a><text x="792" y="943" font-size="16" fill="#4b515a" font-weight="400">AF036588.1</text>
+<text x="977" y="943" font-size="17" fill="#30343a" font-weight="400">99.74%</text>
+<line x1="352.595" y1="937" x2="355.245" y2="937" stroke="#363b41" stroke-width="1.8" />
+<line x1="355.046" y1="970" x2="465.000" y2="970" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="355.046" cy="970" r="3" fill="#4b515a" />
+<a href="wuchereria-bancrofti.html" class="organism-tip" aria-label="Research profile: Wuchereria bancrofti"><title>Open Wuchereria bancrofti research profile</title><text x="480" y="976" font-size="18" fill="#30343a" font-weight="700">Wuchereria bancrofti</text>
+</a><text x="792" y="976" font-size="16" fill="#4b515a" font-weight="400">AY843438.1</text>
+<text x="977" y="976" font-size="17" fill="#30343a" font-weight="400">99.74%</text>
+<line x1="352.595" y1="970" x2="355.046" y2="970" stroke="#363b41" stroke-width="1.8" />
+<line x1="352.595" y1="937" x2="352.595" y2="970" stroke="#363b41" stroke-width="1.8" />
+<line x1="318.291" y1="953.5" x2="352.595" y2="953.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="318.291" y1="904" x2="318.291" y2="953.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="304.846" y1="928.75" x2="318.291" y2="928.75" stroke="#363b41" stroke-width="1.8" />
+<line x1="304.846" y1="871" x2="304.846" y2="928.75" stroke="#363b41" stroke-width="1.8" />
+<line x1="193.551" y1="899.875" x2="304.846" y2="899.875" stroke="#363b41" stroke-width="1.8" />
+<line x1="193.551" y1="821.5" x2="193.551" y2="899.875" stroke="#363b41" stroke-width="1.8" />
+<line x1="137.758" y1="860.6875" x2="193.551" y2="860.6875" stroke="#363b41" stroke-width="1.8" />
+<line x1="409.871" y1="1003" x2="465.000" y2="1003" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="409.871" cy="1003" r="3" fill="#4b515a" />
+<a href="trichuris-trichiura.html" class="organism-tip" aria-label="Research profile: Trichuris trichiura"><title>Open Trichuris trichiura research profile</title><text x="480" y="1009" font-size="18" fill="#30343a" font-weight="700">Trichuris trichiura</text>
+</a><text x="792" y="1009" font-size="16" fill="#4b515a" font-weight="400">LC800304.1</text>
+<text x="977" y="1009" font-size="17" fill="#30343a" font-weight="400">78.65%</text>
+<line x1="167.560" y1="1003" x2="409.871" y2="1003" stroke="#363b41" stroke-width="1.8" />
+<line x1="347.173" y1="1036" x2="465.000" y2="1036" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="347.173" cy="1036" r="3" fill="#4b515a" />
+<a href="tunga-penetrans.html" class="organism-tip" aria-label="Research profile: Tunga penetrans"><title>Open Tunga penetrans research profile</title><text x="480" y="1042" font-size="18" fill="#30343a" font-weight="700">Tunga penetrans</text>
+</a><text x="792" y="1042" font-size="16" fill="#4b515a" font-weight="400">EU336115.1</text>
+<text x="977" y="1042" font-size="17" fill="#30343a" font-weight="400">84.70%</text>
+<line x1="201.751" y1="1036" x2="347.173" y2="1036" stroke="#363b41" stroke-width="1.8" />
+<line x1="362.046" y1="1069" x2="465.000" y2="1069" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="362.046" cy="1069" r="3" fill="#4b515a" />
+<a href="homo-sapiens.html" class="organism-tip" aria-label="Research profile: Homo sapiens"><title>Open Homo sapiens research profile</title><text x="480" y="1075" font-size="18" fill="#30343a" font-weight="400">Homo sapiens</text>
+</a><text x="792" y="1075" font-size="16" fill="#4b515a" font-weight="400">NR_003286.4</text>
+<text x="977" y="1075" font-size="17" fill="#30343a" font-weight="400">84.55%</text>
+<line x1="201.751" y1="1069" x2="362.046" y2="1069" stroke="#363b41" stroke-width="1.8" />
+<line x1="201.751" y1="1036" x2="201.751" y2="1069" stroke="#363b41" stroke-width="1.8" />
+<line x1="190.803" y1="1052.5" x2="201.751" y2="1052.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="379.799" y1="1102" x2="465.000" y2="1102" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="379.799" cy="1102" r="3" fill="#4b515a" />
+<a href="taenia-solium.html" class="organism-tip" aria-label="Research profile: Taenia solium"><title>Open Taenia solium research profile</title><text x="480" y="1108" font-size="18" fill="#30343a" font-weight="700">Taenia solium</text>
+</a><text x="792" y="1108" font-size="16" fill="#4b515a" font-weight="400">GQ260091.1</text>
+<text x="977" y="1108" font-size="17" fill="#30343a" font-weight="400">96.48%</text>
+<line x1="349.934" y1="1102" x2="379.799" y2="1102" stroke="#363b41" stroke-width="1.8" />
+<line x1="401.345" y1="1135" x2="465.000" y2="1135" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="401.345" cy="1135" r="3" fill="#4b515a" />
+<a href="echinococcus-granulosus.html" class="organism-tip" aria-label="Research profile: Echinococcus granulosus"><title>Open Echinococcus granulosus research profile</title><text x="480" y="1141" font-size="18" fill="#30343a" font-weight="700">Echinococcus granulosus</text>
+</a><text x="792" y="1141" font-size="16" fill="#4b515a" font-weight="400">U27015.1</text>
+<text x="977" y="1141" font-size="17" fill="#30343a" font-weight="400">97.05%</text>
+<line x1="368.601" y1="1135" x2="401.345" y2="1135" stroke="#363b41" stroke-width="1.8" />
+<line x1="394.117" y1="1168" x2="465.000" y2="1168" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="394.117" cy="1168" r="3" fill="#4b515a" />
+<a href="echinococcus-multilocularis.html" class="organism-tip" aria-label="Research profile: Echinococcus multilocularis"><title>Open Echinococcus multilocularis research profile</title><text x="480" y="1174" font-size="18" fill="#30343a" font-weight="700">Echinococcus multilocularis</text>
+</a><text x="792" y="1174" font-size="16" fill="#4b515a" font-weight="400">AB731634.1</text>
+<text x="977" y="1174" font-size="17" fill="#30343a" font-weight="400">97.05%</text>
+<line x1="368.601" y1="1168" x2="394.117" y2="1168" stroke="#363b41" stroke-width="1.8" />
+<line x1="368.601" y1="1135" x2="368.601" y2="1168" stroke="#363b41" stroke-width="1.8" />
+<line x1="349.934" y1="1151.5" x2="368.601" y2="1151.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="349.934" y1="1102" x2="349.934" y2="1151.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="261.800" y1="1126.75" x2="349.934" y2="1126.75" stroke="#363b41" stroke-width="1.8" />
+<line x1="368.041" y1="1201" x2="465.000" y2="1201" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="368.041" cy="1201" r="3" fill="#4b515a" />
+<a href="fasciola-hepatica.html" class="organism-tip" aria-label="Research profile: Fasciola hepatica"><title>Open Fasciola hepatica research profile</title><text x="480" y="1207" font-size="18" fill="#30343a" font-weight="700">Fasciola hepatica</text>
+</a><text x="792" y="1207" font-size="16" fill="#4b515a" font-weight="400">ON661086.1</text>
+<text x="977" y="1207" font-size="17" fill="#30343a" font-weight="400">97.23%</text>
+<line x1="338.573" y1="1201" x2="368.041" y2="1201" stroke="#363b41" stroke-width="1.8" />
+<line x1="363.880" y1="1234" x2="465.000" y2="1234" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="363.880" cy="1234" r="3" fill="#4b515a" />
+<a href="clonorchis-sinensis.html" class="organism-tip" aria-label="Research profile: Clonorchis sinensis"><title>Open Clonorchis sinensis research profile</title><text x="480" y="1240" font-size="18" fill="#30343a" font-weight="700">Clonorchis sinensis</text>
+</a><text x="792" y="1240" font-size="16" fill="#4b515a" font-weight="400">MF077353.1</text>
+<text x="977" y="1240" font-size="17" fill="#30343a" font-weight="400">97.23%</text>
+<line x1="338.573" y1="1234" x2="363.880" y2="1234" stroke="#363b41" stroke-width="1.8" />
+<line x1="338.573" y1="1201" x2="338.573" y2="1234" stroke="#363b41" stroke-width="1.8" />
+<line x1="297.411" y1="1217.5" x2="338.573" y2="1217.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="342.652" y1="1267" x2="465.000" y2="1267" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="342.652" cy="1267" r="3" fill="#4b515a" />
+<a href="schistosoma-japonicum.html" class="organism-tip" aria-label="Research profile: Schistosoma japonicum"><title>Open Schistosoma japonicum research profile</title><text x="480" y="1273" font-size="18" fill="#30343a" font-weight="700">Schistosoma japonicum</text>
+</a><text x="792" y="1273" font-size="16" fill="#4b515a" font-weight="400">OQ884005.1</text>
+<text x="977" y="1273" font-size="17" fill="#30343a" font-weight="400">99.61%</text>
+<line x1="342.652" y1="1267" x2="342.652" y2="1267" stroke="#363b41" stroke-width="1.8" />
+<line x1="371.852" y1="1300" x2="465.000" y2="1300" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="371.852" cy="1300" r="3" fill="#4b515a" />
+<a href="schistosoma-mekongi.html" class="organism-tip" aria-label="Research profile: Schistosoma mekongi"><title>Open Schistosoma mekongi research profile</title><text x="480" y="1306" font-size="18" fill="#30343a" font-weight="700">Schistosoma mekongi</text>
+</a><text x="792" y="1306" font-size="16" fill="#4b515a" font-weight="400">AY157228.1</text>
+<text x="977" y="1306" font-size="17" fill="#30343a" font-weight="400">99.61%</text>
+<line x1="355.191" y1="1300" x2="371.852" y2="1300" stroke="#363b41" stroke-width="1.8" />
+<line x1="367.366" y1="1333" x2="465.000" y2="1333" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="367.366" cy="1333" r="3" fill="#4b515a" />
+<a href="schistosoma-mansoni.html" class="organism-tip" aria-label="Research profile: Schistosoma mansoni"><title>Open Schistosoma mansoni research profile</title><text x="480" y="1339" font-size="18" fill="#30343a" font-weight="700">Schistosoma mansoni</text>
+</a><text x="792" y="1339" font-size="16" fill="#4b515a" font-weight="400">X53047.1</text>
+<text x="977" y="1339" font-size="17" fill="#30343a" font-weight="400">99.23%</text>
+<line x1="360.185" y1="1333" x2="367.366" y2="1333" stroke="#363b41" stroke-width="1.8" />
+<line x1="368.289" y1="1366" x2="465.000" y2="1366" stroke="#cdd0d5" stroke-width="1.8" stroke-dasharray="1 4" />
+<circle cx="368.289" cy="1366" r="3" fill="#4b515a" />
+<a href="schistosoma-haematobium.html" class="organism-tip" aria-label="Research profile: Schistosoma haematobium"><title>Open Schistosoma haematobium research profile</title><text x="480" y="1372" font-size="18" fill="#30343a" font-weight="700">Schistosoma haematobium</text>
+</a><text x="792" y="1372" font-size="16" fill="#4b515a" font-weight="400">Z11976.1</text>
+<text x="977" y="1372" font-size="17" fill="#30343a" font-weight="400">99.23%</text>
+<line x1="360.185" y1="1366" x2="368.289" y2="1366" stroke="#363b41" stroke-width="1.8" />
+<line x1="360.185" y1="1333" x2="360.185" y2="1366" stroke="#363b41" stroke-width="1.8" />
+<line x1="355.191" y1="1349.5" x2="360.185" y2="1349.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="355.191" y1="1300" x2="355.191" y2="1349.5" stroke="#363b41" stroke-width="1.8" />
+<line x1="342.652" y1="1324.75" x2="355.191" y2="1324.75" stroke="#363b41" stroke-width="1.8" />
+<line x1="342.652" y1="1267" x2="342.652" y2="1324.75" stroke="#363b41" stroke-width="1.8" />
+<line x1="297.411" y1="1295.875" x2="342.652" y2="1295.875" stroke="#363b41" stroke-width="1.8" />
+<line x1="297.411" y1="1217.5" x2="297.411" y2="1295.875" stroke="#363b41" stroke-width="1.8" />
+<line x1="261.800" y1="1256.6875" x2="297.411" y2="1256.6875" stroke="#363b41" stroke-width="1.8" />
+<line x1="261.800" y1="1126.75" x2="261.800" y2="1256.6875" stroke="#363b41" stroke-width="1.8" />
+<line x1="190.803" y1="1191.71875" x2="261.800" y2="1191.71875" stroke="#363b41" stroke-width="1.8" />
+<line x1="190.803" y1="1052.5" x2="190.803" y2="1191.71875" stroke="#363b41" stroke-width="1.8" />
+<line x1="167.560" y1="1122.109375" x2="190.803" y2="1122.109375" stroke="#363b41" stroke-width="1.8" />
+<line x1="167.560" y1="1003" x2="167.560" y2="1122.109375" stroke="#363b41" stroke-width="1.8" />
+<line x1="137.758" y1="1062.5546875" x2="167.560" y2="1062.5546875" stroke="#363b41" stroke-width="1.8" />
+<line x1="137.758" y1="860.6875" x2="137.758" y2="1062.5546875" stroke="#363b41" stroke-width="1.8" />
 <line x1="115.056" y1="961.62109375" x2="137.758" y2="961.62109375" stroke="#927040" stroke-width="1.8" stroke-dasharray="4 3" />
-<line x1="115.056" y1="772" x2="115.056" y2="961.62109375" stroke="#274f55" stroke-width="1.8" />
+<line x1="115.056" y1="772" x2="115.056" y2="961.62109375" stroke="#363b41" stroke-width="1.8" />
 <line x1="95.664" y1="866.810546875" x2="115.056" y2="866.810546875" stroke="#927040" stroke-width="1.8" stroke-dasharray="4 3" />
-<line x1="95.664" y1="602.875" x2="95.664" y2="866.810546875" stroke="#274f55" stroke-width="1.8" />
-<line x1="66.581" y1="734.8427734375" x2="95.664" y2="734.8427734375" stroke="#274f55" stroke-width="1.8" />
-<line x1="66.581" y1="475" x2="66.581" y2="734.8427734375" stroke="#274f55" stroke-width="1.8" />
-<line x1="23.864" y1="604.92138671875" x2="66.581" y2="604.92138671875" stroke="#274f55" stroke-width="1.8" />
-<line x1="23.864" y1="190.375" x2="23.864" y2="604.92138671875" stroke="#274f55" stroke-width="1.8" />
-<line x1="22.000" y1="397.648193359375" x2="23.864" y2="397.648193359375" stroke="#274f55" stroke-width="1.8" />
-<line x1="22.000" y1="112" x2="22.000" y2="397.648193359375" stroke="#274f55" stroke-width="1.8" />
-<line x1="22.000" y1="1399" x2="120.912" y2="1399" stroke="#274f55" stroke-width="1.8" />
-<text x="22" y="1422" font-size="14" fill="#213f42" font-weight="400">0.05 distance units</text>
-<text x="480" y="1407" font-size="15" fill="#213f42" font-weight="400">Best match = highest pairwise identity in this panel</text>
+<line x1="95.664" y1="602.875" x2="95.664" y2="866.810546875" stroke="#363b41" stroke-width="1.8" />
+<line x1="66.581" y1="734.8427734375" x2="95.664" y2="734.8427734375" stroke="#363b41" stroke-width="1.8" />
+<line x1="66.581" y1="475" x2="66.581" y2="734.8427734375" stroke="#363b41" stroke-width="1.8" />
+<line x1="23.864" y1="604.92138671875" x2="66.581" y2="604.92138671875" stroke="#363b41" stroke-width="1.8" />
+<line x1="23.864" y1="190.375" x2="23.864" y2="604.92138671875" stroke="#363b41" stroke-width="1.8" />
+<line x1="22.000" y1="397.648193359375" x2="23.864" y2="397.648193359375" stroke="#363b41" stroke-width="1.8" />
+<line x1="22.000" y1="112" x2="22.000" y2="397.648193359375" stroke="#363b41" stroke-width="1.8" />
+<line x1="22.000" y1="1399" x2="120.912" y2="1399" stroke="#363b41" stroke-width="1.8" />
+<text x="22" y="1422" font-size="14" fill="#30343a" font-weight="400">0.05 distance units</text>
+<text x="480" y="1407" font-size="15" fill="#30343a" font-weight="400">Best match = highest pairwise identity in this panel</text>
 <text x="22" y="1447" font-size="16" fill="#80522b" font-weight="700">UNPLACED   /   No comparable sequence included</text>
-<text x="22" y="1480" font-size="16" fill="#213f42" font-weight="400">18S fragment too short</text>
-<a href="ancylostoma-ceylanicum.html" class="organism-tip" aria-label="Research profile: Ancylostoma ceylanicum"><title>Open Ancylostoma ceylanicum research profile</title><text x="480" y="1480" font-size="18" fill="#213f42" font-weight="400">Ancylostoma ceylanicum</text>
-</a><text x="22" y="1513" font-size="16" fill="#213f42" font-weight="400">No vetted 18S record in this analysis</text>
-<a href="brugia-timori.html" class="organism-tip" aria-label="Research profile: Brugia timori"><title>Open Brugia timori research profile</title><text x="480" y="1513" font-size="18" fill="#213f42" font-weight="400">Brugia timori</text>
-</a><text x="22" y="1546" font-size="16" fill="#213f42" font-weight="400">No vetted 18S record in this analysis</text>
-<a href="naja-naja.html" class="organism-tip" aria-label="Research profile: Naja naja"><title>Open Naja naja research profile</title><text x="480" y="1546" font-size="18" fill="#213f42" font-weight="400">Naja naja</text>
-</a><text x="22" y="1579" font-size="16" fill="#213f42" font-weight="400">18S fragment too short</text>
-<a href="onchocerca-volvulus.html" class="organism-tip" aria-label="Research profile: Onchocerca volvulus"><title>Open Onchocerca volvulus research profile</title><text x="480" y="1579" font-size="18" fill="#213f42" font-weight="400">Onchocerca volvulus</text>
-</a><text x="22" y="1612" font-size="16" fill="#213f42" font-weight="400">No vetted 18S record in this analysis</text>
-<a href="sarcoptes-scabiei.html" class="organism-tip" aria-label="Research profile: Sarcoptes scabiei"><title>Open Sarcoptes scabiei research profile</title><text x="480" y="1612" font-size="18" fill="#213f42" font-weight="400">Sarcoptes scabiei</text>
-</a></svg></div><div class="selected-caption"><strong>Selected:</strong> <em>Leishmania major</em> · Kinetoplastida · Discoba / Euglenozoa</div><div data-pairs="{&quot;0-1&quot;:[1539,4],&quot;0-2&quot;:[1523,328],&quot;0-3&quot;:[1535,214],&quot;0-4&quot;:[1539,550],&quot;0-5&quot;:[1539,562],&quot;0-6&quot;:[1540,545],&quot;0-7&quot;:[1540,545],&quot;0-8&quot;:[1540,545],&quot;0-9&quot;:[1282,513],&quot;0-10&quot;:[1506,460],&quot;0-11&quot;:[1540,298],&quot;0-12&quot;:[1539,284],&quot;0-13&quot;:[1540,298],&quot;0-14&quot;:[1540,277],&quot;0-15&quot;:[1540,387],&quot;0-16&quot;:[1540,386],&quot;0-17&quot;:[1540,388],&quot;0-18&quot;:[1540,385],&quot;0-19&quot;:[1533,415],&quot;0-20&quot;:[1522,410],&quot;0-21&quot;:[1540,408],&quot;0-22&quot;:[1539,409],&quot;0-23&quot;:[1539,409],&quot;0-24&quot;:[1538,410],&quot;0-25&quot;:[1540,420],&quot;0-26&quot;:[1528,445],&quot;0-27&quot;:[1535,439],&quot;0-28&quot;:[1511,406],&quot;0-29&quot;:[1529,462],&quot;0-30&quot;:[1540,362],&quot;0-31&quot;:[1540,407],&quot;0-32&quot;:[1013,226],&quot;0-33&quot;:[1540,544],&quot;0-34&quot;:[1540,545],&quot;0-35&quot;:[1540,545],&quot;0-36&quot;:[1540,393],&quot;0-37&quot;:[1539,544],&quot;0-38&quot;:[1540,545],&quot;1-2&quot;:[1525,329],&quot;1-3&quot;:[1537,213],&quot;1-4&quot;:[1541,551],&quot;1-5&quot;:[1541,564],&quot;1-6&quot;:[1542,546],&quot;1-7&quot;:[1542,546],&quot;1-8&quot;:[1542,546],&quot;1-9&quot;:[1282,513],&quot;1-10&quot;:[1508,462],&quot;1-11&quot;:[1542,298],&quot;1-12&quot;:[1541,286],&quot;1-13&quot;:[1542,299],&quot;1-14&quot;:[1542,279],&quot;1-15&quot;:[1542,388],&quot;1-16&quot;:[1542,387],&quot;1-17&quot;:[1542,389],&quot;1-18&quot;:[1542,386],&quot;1-19&quot;:[1535,416],&quot;1-20&quot;:[1524,411],&quot;1-21&quot;:[1542,409],&quot;1-22&quot;:[1541,411],&quot;1-23&quot;:[1541,411],&quot;1-24&quot;:[1540,412],&quot;1-25&quot;:[1542,422],&quot;1-26&quot;:[1530,447],&quot;1-27&quot;:[1537,436],&quot;1-28&quot;:[1513,407],&quot;1-29&quot;:[1531,462],&quot;1-30&quot;:[1542,363],&quot;1-31&quot;:[1542,407],&quot;1-32&quot;:[1015,227],&quot;1-33&quot;:[1542,545],&quot;1-34&quot;:[1542,546],&quot;1-35&quot;:[1542,546],&quot;1-36&quot;:[1542,394],&quot;1-37&quot;:[1541,545],&quot;1-38&quot;:[1542,546],&quot;2-3&quot;:[1531,362],&quot;2-4&quot;:[1535,572],&quot;2-5&quot;:[1535,593],&quot;2-6&quot;:[1536,570],&quot;2-7&quot;:[1536,570],&quot;2-8&quot;:[1536,570],&quot;2-9&quot;:[1272,547],&quot;2-10&quot;:[1502,505],&quot;2-11&quot;:[1536,419],&quot;2-12&quot;:[1535,403],&quot;2-13&quot;:[1536,418],&quot;2-14&quot;:[1536,395],&quot;2-15&quot;:[1536,484],&quot;2-16&quot;:[1536,483],&quot;2-17&quot;:[1536,499],&quot;2-18&quot;:[1536,490],&quot;2-19&quot;:[1529,515],&quot;2-20&quot;:[1518,502],&quot;2-21&quot;:[1536,497],&quot;2-22&quot;:[1535,501],&quot;2-23&quot;:[1535,503],&quot;2-24&quot;:[1534,496],&quot;2-25&quot;:[1536,506],&quot;2-26&quot;:[1524,509],&quot;2-27&quot;:[1531,500],&quot;2-28&quot;:[1507,489],&quot;2-29&quot;:[1526,501],&quot;2-30&quot;:[1536,471],&quot;2-31&quot;:[1536,499],&quot;2-32&quot;:[1010,290],&quot;2-33&quot;:[1536,570],&quot;2-34&quot;:[1536,572],&quot;2-35&quot;:[1536,572],&quot;2-36&quot;:[1536,485],&quot;2-37&quot;:[1535,571],&quot;2-38&quot;:[1536,570],&quot;3-4&quot;:[1547,570],&quot;3-5&quot;:[1547,572],&quot;3-6&quot;:[1548,570],&quot;3-7&quot;:[1548,570],&quot;3-8&quot;:[1548,570],&quot;3-9&quot;:[1282,489],&quot;3-10&quot;:[1514,495],&quot;3-11&quot;:[1548,304],&quot;3-12&quot;:[1547,286],&quot;3-13&quot;:[1548,301],&quot;3-14&quot;:[1548,283],&quot;3-15&quot;:[1548,392],&quot;3-16&quot;:[1548,385],&quot;3-17&quot;:[1548,393],&quot;3-18&quot;:[1548,385],&quot;3-19&quot;:[1541,422],&quot;3-20&quot;:[1530,417],&quot;3-21&quot;:[1548,418],&quot;3-22&quot;:[1547,418],&quot;3-23&quot;:[1547,420],&quot;3-24&quot;:[1546,425],&quot;3-25&quot;:[1548,416],&quot;3-26&quot;:[1536,456],&quot;3-27&quot;:[1543,444],&quot;3-28&quot;:[1519,436],&quot;3-29&quot;:[1537,455],&quot;3-30&quot;:[1548,368],&quot;3-31&quot;:[1548,386],&quot;3-32&quot;:[1021,241],&quot;3-33&quot;:[1548,569],&quot;3-34&quot;:[1548,568],&quot;3-35&quot;:[1548,568],&quot;3-36&quot;:[1548,400],&quot;3-37&quot;:[1547,567],&quot;3-38&quot;:[1548,570],&quot;4-5&quot;:[1551,101],&quot;4-6&quot;:[1552,74],&quot;4-7&quot;:[1552,74],&quot;4-8&quot;:[1552,73],&quot;4-9&quot;:[1282,539],&quot;4-10&quot;:[1518,613],&quot;4-11&quot;:[1552,561],&quot;4-12&quot;:[1551,546],&quot;4-13&quot;:[1552,550],&quot;4-14&quot;:[1552,556],&quot;4-15&quot;:[1552,578],&quot;4-16&quot;:[1552,583],&quot;4-17&quot;:[1552,584],&quot;4-18&quot;:[1552,586],&quot;4-19&quot;:[1545,577],&quot;4-20&quot;:[1534,569],&quot;4-21&quot;:[1552,581],&quot;4-22&quot;:[1551,593],&quot;4-23&quot;:[1551,592],&quot;4-24&quot;:[1550,587],&quot;4-25&quot;:[1552,596],&quot;4-26&quot;:[1540,606],&quot;4-27&quot;:[1547,592],&quot;4-28&quot;:[1523,608],&quot;4-29&quot;:[1541,600],&quot;4-30&quot;:[1552,583],&quot;4-31&quot;:[1552,578],&quot;4-32&quot;:[1025,352],&quot;4-33&quot;:[1552,74],&quot;4-34&quot;:[1552,75],&quot;4-35&quot;:[1552,75],&quot;4-36&quot;:[1552,583],&quot;4-37&quot;:[1551,75],&quot;4-38&quot;:[1552,73],&quot;5-6&quot;:[1552,124],&quot;5-7&quot;:[1552,124],&quot;5-8&quot;:[1552,123],&quot;5-9&quot;:[1282,530],&quot;5-10&quot;:[1518,615],&quot;5-11&quot;:[1552,563],&quot;5-12&quot;:[1551,550],&quot;5-13&quot;:[1552,556],&quot;5-14&quot;:[1552,558],&quot;5-15&quot;:[1552,582],&quot;5-16&quot;:[1552,584],&quot;5-17&quot;:[1552,590],&quot;5-18&quot;:[1552,583],&quot;5-19&quot;:[1545,578],&quot;5-20&quot;:[1534,571],&quot;5-21&quot;:[1552,580],&quot;5-22&quot;:[1551,597],&quot;5-23&quot;:[1551,594],&quot;5-24&quot;:[1550,596],&quot;5-25&quot;:[1552,603],&quot;5-26&quot;:[1540,596],&quot;5-27&quot;:[1547,604],&quot;5-28&quot;:[1523,635],&quot;5-29&quot;:[1541,604],&quot;5-30&quot;:[1552,575],&quot;5-31&quot;:[1552,567],&quot;5-32&quot;:[1025,360],&quot;5-33&quot;:[1552,124],&quot;5-34&quot;:[1552,122],&quot;5-35&quot;:[1552,122],&quot;5-36&quot;:[1552,588],&quot;5-37&quot;:[1551,122],&quot;5-38&quot;:[1552,123],&quot;6-7&quot;:[1553,0],&quot;6-8&quot;:[1553,1],&quot;6-9&quot;:[1282,542],&quot;6-10&quot;:[1519,615],&quot;6-11&quot;:[1553,549],&quot;6-12&quot;:[1552,534],&quot;6-13&quot;:[1553,541],&quot;6-14&quot;:[1553,551],&quot;6-15&quot;:[1553,572],&quot;6-16&quot;:[1553,576],&quot;6-17&quot;:[1553,577],&quot;6-18&quot;:[1553,580],&quot;6-19&quot;:[1546,579],&quot;6-20&quot;:[1535,571],&quot;6-21&quot;:[1553,577],&quot;6-22&quot;:[1552,586],&quot;6-23&quot;:[1552,585],&quot;6-24&quot;:[1551,578],&quot;6-25&quot;:[1553,588],&quot;6-26&quot;:[1541,613],&quot;6-27&quot;:[1548,604],&quot;6-28&quot;:[1524,612],&quot;6-29&quot;:[1542,607],&quot;6-30&quot;:[1553,574],&quot;6-31&quot;:[1553,566],&quot;6-32&quot;:[1026,346],&quot;6-33&quot;:[1553,2],&quot;6-34&quot;:[1553,3],&quot;6-35&quot;:[1553,3],&quot;6-36&quot;:[1553,579],&quot;6-37&quot;:[1552,3],&quot;6-38&quot;:[1553,1],&quot;7-8&quot;:[1553,1],&quot;7-9&quot;:[1282,542],&quot;7-10&quot;:[1519,615],&quot;7-11&quot;:[1553,549],&quot;7-12&quot;:[1552,534],&quot;7-13&quot;:[1553,541],&quot;7-14&quot;:[1553,551],&quot;7-15&quot;:[1553,572],&quot;7-16&quot;:[1553,576],&quot;7-17&quot;:[1553,577],&quot;7-18&quot;:[1553,580],&quot;7-19&quot;:[1546,579],&quot;7-20&quot;:[1535,571],&quot;7-21&quot;:[1553,577],&quot;7-22&quot;:[1552,586],&quot;7-23&quot;:[1552,585],&quot;7-24&quot;:[1551,578],&quot;7-25&quot;:[1553,588],&quot;7-26&quot;:[1541,613],&quot;7-27&quot;:[1548,604],&quot;7-28&quot;:[1524,612],&quot;7-29&quot;:[1542,607],&quot;7-30&quot;:[1553,574],&quot;7-31&quot;:[1553,566],&quot;7-32&quot;:[1026,346],&quot;7-33&quot;:[1553,2],&quot;7-34&quot;:[1553,3],&quot;7-35&quot;:[1553,3],&quot;7-36&quot;:[1553,579],&quot;7-37&quot;:[1552,3],&quot;7-38&quot;:[1553,1],&quot;8-9&quot;:[1282,542],&quot;8-10&quot;:[1519,615],&quot;8-11&quot;:[1553,549],&quot;8-12&quot;:[1552,534],&quot;8-13&quot;:[1553,541],&quot;8-14&quot;:[1553,551],&quot;8-15&quot;:[1553,572],&quot;8-16&quot;:[1553,576],&quot;8-17&quot;:[1553,577],&quot;8-18&quot;:[1553,580],&quot;8-19&quot;:[1546,579],&quot;8-20&quot;:[1535,571],&quot;8-21&quot;:[1553,577],&quot;8-22&quot;:[1552,586],&quot;8-23&quot;:[1552,585],&quot;8-24&quot;:[1551,578],&quot;8-25&quot;:[1553,588],&quot;8-26&quot;:[1541,613],&quot;8-27&quot;:[1548,604],&quot;8-28&quot;:[1524,612],&quot;8-29&quot;:[1542,607],&quot;8-30&quot;:[1553,574],&quot;8-31&quot;:[1553,566],&quot;8-32&quot;:[1026,346],&quot;8-33&quot;:[1553,1],&quot;8-34&quot;:[1553,2],&quot;8-35&quot;:[1553,2],&quot;8-36&quot;:[1553,579],&quot;8-37&quot;:[1552,2],&quot;8-38&quot;:[1553,0],&quot;9-10&quot;:[1273,556],&quot;9-11&quot;:[1282,496],&quot;9-12&quot;:[1282,498],&quot;9-13&quot;:[1282,494],&quot;9-14&quot;:[1282,496],&quot;9-15&quot;:[1282,497],&quot;9-16&quot;:[1282,496],&quot;9-17&quot;:[1282,496],&quot;9-18&quot;:[1282,494],&quot;9-19&quot;:[1277,486],&quot;9-20&quot;:[1264,482],&quot;9-21&quot;:[1282,496],&quot;9-22&quot;:[1282,490],&quot;9-23&quot;:[1281,489],&quot;9-24&quot;:[1280,493],&quot;9-25&quot;:[1282,489],&quot;9-26&quot;:[1270,490],&quot;9-27&quot;:[1282,510],&quot;9-28&quot;:[1271,543],&quot;9-29&quot;:[1280,507],&quot;9-30&quot;:[1282,491],&quot;9-31&quot;:[1282,460],&quot;9-32&quot;:[851,315],&quot;9-33&quot;:[1282,541],&quot;9-34&quot;:[1282,542],&quot;9-35&quot;:[1282,542],&quot;9-36&quot;:[1282,496],&quot;9-37&quot;:[1281,541],&quot;9-38&quot;:[1282,542],&quot;10-11&quot;:[1519,520],&quot;10-12&quot;:[1518,506],&quot;10-13&quot;:[1519,524],&quot;10-14&quot;:[1519,496],&quot;10-15&quot;:[1519,510],&quot;10-16&quot;:[1519,512],&quot;10-17&quot;:[1519,536],&quot;10-18&quot;:[1519,529],&quot;10-19&quot;:[1512,530],&quot;10-20&quot;:[1501,527],&quot;10-21&quot;:[1519,513],&quot;10-22&quot;:[1518,529],&quot;10-23&quot;:[1518,530],&quot;10-24&quot;:[1517,541],&quot;10-25&quot;:[1519,535],&quot;10-26&quot;:[1507,543],&quot;10-27&quot;:[1515,537],&quot;10-28&quot;:[1505,532],&quot;10-29&quot;:[1512,541],&quot;10-30&quot;:[1519,506],&quot;10-31&quot;:[1519,536],&quot;10-32&quot;:[992,318],&quot;10-33&quot;:[1519,616],&quot;10-34&quot;:[1519,615],&quot;10-35&quot;:[1519,615],&quot;10-36&quot;:[1519,512],&quot;10-37&quot;:[1518,614],&quot;10-38&quot;:[1519,615],&quot;11-12&quot;:[1552,121],&quot;11-13&quot;:[1553,56],&quot;11-14&quot;:[1553,158],&quot;11-15&quot;:[1553,341],&quot;11-16&quot;:[1553,339],&quot;11-17&quot;:[1553,343],&quot;11-18&quot;:[1553,334],&quot;11-19&quot;:[1546,382],&quot;11-20&quot;:[1535,369],&quot;11-21&quot;:[1553,357],&quot;11-22&quot;:[1552,405],&quot;11-23&quot;:[1552,405],&quot;11-24&quot;:[1551,406],&quot;11-25&quot;:[1553,401],&quot;11-26&quot;:[1541,411],&quot;11-27&quot;:[1548,435],&quot;11-28&quot;:[1524,433],&quot;11-29&quot;:[1542,451],&quot;11-30&quot;:[1553,329],&quot;11-31&quot;:[1553,330],&quot;11-32&quot;:[1026,215],&quot;11-33&quot;:[1553,549],&quot;11-34&quot;:[1553,547],&quot;11-35&quot;:[1553,547],&quot;11-36&quot;:[1553,353],&quot;11-37&quot;:[1552,546],&quot;11-38&quot;:[1553,549],&quot;12-13&quot;:[1552,124],&quot;12-14&quot;:[1552,147],&quot;12-15&quot;:[1552,339],&quot;12-16&quot;:[1552,338],&quot;12-17&quot;:[1552,338],&quot;12-18&quot;:[1552,331],&quot;12-19&quot;:[1545,373],&quot;12-20&quot;:[1534,365],&quot;12-21&quot;:[1552,354],&quot;12-22&quot;:[1551,399],&quot;12-23&quot;:[1551,397],&quot;12-24&quot;:[1550,406],&quot;12-25&quot;:[1552,397],&quot;12-26&quot;:[1540,399],&quot;12-27&quot;:[1548,437],&quot;12-28&quot;:[1523,414],&quot;12-29&quot;:[1541,437],&quot;12-30&quot;:[1552,336],&quot;12-31&quot;:[1552,331],&quot;12-32&quot;:[1025,213],&quot;12-33&quot;:[1552,534],&quot;12-34&quot;:[1552,532],&quot;12-35&quot;:[1552,532],&quot;12-36&quot;:[1552,352],&quot;12-37&quot;:[1551,531],&quot;12-38&quot;:[1552,534],&quot;13-14&quot;:[1553,157],&quot;13-15&quot;:[1553,343],&quot;13-16&quot;:[1553,341],&quot;13-17&quot;:[1553,347],&quot;13-18&quot;:[1553,337],&quot;13-19&quot;:[1546,388],&quot;13-20&quot;:[1535,373],&quot;13-21&quot;:[1553,364],&quot;13-22&quot;:[1552,398],&quot;13-23&quot;:[1552,398],&quot;13-24&quot;:[1551,403],&quot;13-25&quot;:[1553,394],&quot;13-26&quot;:[1541,414],&quot;13-27&quot;:[1548,436],&quot;13-28&quot;:[1524,432],&quot;13-29&quot;:[1542,449],&quot;13-30&quot;:[1553,328],&quot;13-31&quot;:[1553,334],&quot;13-32&quot;:[1026,216],&quot;13-33&quot;:[1553,541],&quot;13-34&quot;:[1553,539],&quot;13-35&quot;:[1553,539],&quot;13-36&quot;:[1553,355],&quot;13-37&quot;:[1552,538],&quot;13-38&quot;:[1553,541],&quot;14-15&quot;:[1553,331],&quot;14-16&quot;:[1553,330],&quot;14-17&quot;:[1553,334],&quot;14-18&quot;:[1553,329],&quot;14-19&quot;:[1546,374],&quot;14-20&quot;:[1535,363],&quot;14-21&quot;:[1553,358],&quot;14-22&quot;:[1552,393],&quot;14-23&quot;:[1552,395],&quot;14-24&quot;:[1551,402],&quot;14-25&quot;:[1553,393],&quot;14-26&quot;:[1541,402],&quot;14-27&quot;:[1548,420],&quot;14-28&quot;:[1524,406],&quot;14-29&quot;:[1542,437],&quot;14-30&quot;:[1553,323],&quot;14-31&quot;:[1553,327],&quot;14-32&quot;:[1026,209],&quot;14-33&quot;:[1553,552],&quot;14-34&quot;:[1553,549],&quot;14-35&quot;:[1553,549],&quot;14-36&quot;:[1553,342],&quot;14-37&quot;:[1552,548],&quot;14-38&quot;:[1553,551],&quot;15-16&quot;:[1553,12],&quot;15-17&quot;:[1553,103],&quot;15-18&quot;:[1553,100],&quot;15-19&quot;:[1546,201],&quot;15-20&quot;:[1535,193],&quot;15-21&quot;:[1553,175],&quot;15-22&quot;:[1552,356],&quot;15-23&quot;:[1552,354],&quot;15-24&quot;:[1551,363],&quot;15-25&quot;:[1553,352],&quot;15-26&quot;:[1541,357],&quot;15-27&quot;:[1548,387],&quot;15-28&quot;:[1524,453],&quot;15-29&quot;:[1542,407],&quot;15-30&quot;:[1553,253],&quot;15-31&quot;:[1553,270],&quot;15-32&quot;:[1026,11],&quot;15-33&quot;:[1553,572],&quot;15-34&quot;:[1553,570],&quot;15-35&quot;:[1553,570],&quot;15-36&quot;:[1553,20],&quot;15-37&quot;:[1552,569],&quot;15-38&quot;:[1553,572],&quot;16-17&quot;:[1553,106],&quot;16-18&quot;:[1553,102],&quot;16-19&quot;:[1546,207],&quot;16-20&quot;:[1535,199],&quot;16-21&quot;:[1553,180],&quot;16-22&quot;:[1552,356],&quot;16-23&quot;:[1552,356],&quot;16-24&quot;:[1551,367],&quot;16-25&quot;:[1553,352],&quot;16-26&quot;:[1541,355],&quot;16-27&quot;:[1548,384],&quot;16-28&quot;:[1524,447],&quot;16-29&quot;:[1542,410],&quot;16-30&quot;:[1553,255],&quot;16-31&quot;:[1553,271],&quot;16-32&quot;:[1026,16],&quot;16-33&quot;:[1553,576],&quot;16-34&quot;:[1553,574],&quot;16-35&quot;:[1553,574],&quot;16-36&quot;:[1553,26],&quot;16-37&quot;:[1552,573],&quot;16-38&quot;:[1553,576],&quot;17-18&quot;:[1553,43],&quot;17-19&quot;:[1546,188],&quot;17-20&quot;:[1535,180],&quot;17-21&quot;:[1553,160],&quot;17-22&quot;:[1552,339],&quot;17-23&quot;:[1552,339],&quot;17-24&quot;:[1551,346],&quot;17-25&quot;:[1553,335],&quot;17-26&quot;:[1541,354],&quot;17-27&quot;:[1548,388],&quot;17-28&quot;:[1524,443],&quot;17-29&quot;:[1542,401],&quot;17-30&quot;:[1553,249],&quot;17-31&quot;:[1553,263],&quot;17-32&quot;:[1026,59],&quot;17-33&quot;:[1553,577],&quot;17-34&quot;:[1553,575],&quot;17-35&quot;:[1553,575],&quot;17-36&quot;:[1553,109],&quot;17-37&quot;:[1552,574],&quot;17-38&quot;:[1553,577],&quot;18-19&quot;:[1546,179],&quot;18-20&quot;:[1535,173],&quot;18-21&quot;:[1553,154],&quot;18-22&quot;:[1552,340],&quot;18-23&quot;:[1552,340],&quot;18-24&quot;:[1551,345],&quot;18-25&quot;:[1553,340],&quot;18-26&quot;:[1541,359],&quot;18-27&quot;:[1548,384],&quot;18-28&quot;:[1524,449],&quot;18-29&quot;:[1542,401],&quot;18-30&quot;:[1553,245],&quot;18-31&quot;:[1553,261],&quot;18-32&quot;:[1026,55],&quot;18-33&quot;:[1553,580],&quot;18-34&quot;:[1553,578],&quot;18-35&quot;:[1553,578],&quot;18-36&quot;:[1553,108],&quot;18-37&quot;:[1552,577],&quot;18-38&quot;:[1553,580],&quot;19-20&quot;:[1528,45],&quot;19-21&quot;:[1546,67],&quot;19-22&quot;:[1545,377],&quot;19-23&quot;:[1545,375],&quot;19-24&quot;:[1544,383],&quot;19-25&quot;:[1546,375],&quot;19-26&quot;:[1534,366],&quot;19-27&quot;:[1541,409],&quot;19-28&quot;:[1517,465],&quot;19-29&quot;:[1535,441],&quot;19-30&quot;:[1546,296],&quot;19-31&quot;:[1546,296],&quot;19-32&quot;:[1021,118],&quot;19-33&quot;:[1546,579],&quot;19-34&quot;:[1546,580],&quot;19-35&quot;:[1546,580],&quot;19-36&quot;:[1546,205],&quot;19-37&quot;:[1545,579],&quot;19-38&quot;:[1546,579],&quot;20-21&quot;:[1535,54],&quot;20-22&quot;:[1534,369],&quot;20-23&quot;:[1534,367],&quot;20-24&quot;:[1533,374],&quot;20-25&quot;:[1535,362],&quot;20-26&quot;:[1535,351],&quot;20-27&quot;:[1530,394],&quot;20-28&quot;:[1506,463],&quot;20-29&quot;:[1524,421],&quot;20-30&quot;:[1535,288],&quot;20-31&quot;:[1535,289],&quot;20-32&quot;:[1026,124],&quot;20-33&quot;:[1535,571],&quot;20-34&quot;:[1535,572],&quot;20-35&quot;:[1535,572],&quot;20-36&quot;:[1535,195],&quot;20-37&quot;:[1534,571],&quot;20-38&quot;:[1535,571],&quot;21-22&quot;:[1552,368],&quot;21-23&quot;:[1552,367],&quot;21-24&quot;:[1551,371],&quot;21-25&quot;:[1553,363],&quot;21-26&quot;:[1541,350],&quot;21-27&quot;:[1548,394],&quot;21-28&quot;:[1524,459],&quot;21-29&quot;:[1542,417],&quot;21-30&quot;:[1553,285],&quot;21-31&quot;:[1553,282],&quot;21-32&quot;:[1026,109],&quot;21-33&quot;:[1553,577],&quot;21-34&quot;:[1553,576],&quot;21-35&quot;:[1553,576],&quot;21-36&quot;:[1553,178],&quot;21-37&quot;:[1552,575],&quot;21-38&quot;:[1553,577],&quot;22-23&quot;:[1551,4],&quot;22-24&quot;:[1550,88],&quot;22-25&quot;:[1552,57],&quot;22-26&quot;:[1540,373],&quot;22-27&quot;:[1547,270],&quot;22-28&quot;:[1523,390],&quot;22-29&quot;:[1541,301],&quot;22-30&quot;:[1552,305],&quot;22-31&quot;:[1552,351],&quot;22-32&quot;:[1025,193],&quot;22-33&quot;:[1552,586],&quot;22-34&quot;:[1552,584],&quot;22-35&quot;:[1552,584],&quot;22-36&quot;:[1552,352],&quot;22-37&quot;:[1551,583],&quot;22-38&quot;:[1552,586],&quot;23-24&quot;:[1550,88],&quot;23-25&quot;:[1552,57],&quot;23-26&quot;:[1540,373],&quot;23-27&quot;:[1547,272],&quot;23-28&quot;:[1523,391],&quot;23-29&quot;:[1541,301],&quot;23-30&quot;:[1552,308],&quot;23-31&quot;:[1552,349],&quot;23-32&quot;:[1025,192],&quot;23-33&quot;:[1552,585],&quot;23-34&quot;:[1552,583],&quot;23-35&quot;:[1552,583],&quot;23-36&quot;:[1552,350],&quot;23-37&quot;:[1551,582],&quot;23-38&quot;:[1552,585],&quot;24-25&quot;:[1551,82],&quot;24-26&quot;:[1539,382],&quot;24-27&quot;:[1546,291],&quot;24-28&quot;:[1522,393],&quot;24-29&quot;:[1540,306],&quot;24-30&quot;:[1551,314],&quot;24-31&quot;:[1551,369],&quot;24-32&quot;:[1025,198],&quot;24-33&quot;:[1551,578],&quot;24-34&quot;:[1551,578],&quot;24-35&quot;:[1551,578],&quot;24-36&quot;:[1551,356],&quot;24-37&quot;:[1550,577],&quot;24-38&quot;:[1551,578],&quot;25-26&quot;:[1541,371],&quot;25-27&quot;:[1548,275],&quot;25-28&quot;:[1524,393],&quot;25-29&quot;:[1542,305],&quot;25-30&quot;:[1553,298],&quot;25-31&quot;:[1553,345],&quot;25-32&quot;:[1026,197],&quot;25-33&quot;:[1553,588],&quot;25-34&quot;:[1553,587],&quot;25-35&quot;:[1553,587],&quot;25-36&quot;:[1553,350],&quot;25-37&quot;:[1552,586],&quot;25-38&quot;:[1553,588],&quot;26-27&quot;:[1536,409],&quot;26-28&quot;:[1512,466],&quot;26-29&quot;:[1530,439],&quot;26-30&quot;:[1541,333],&quot;26-31&quot;:[1541,329],&quot;26-32&quot;:[1026,222],&quot;26-33&quot;:[1541,613],&quot;26-34&quot;:[1541,613],&quot;26-35&quot;:[1541,613],&quot;26-36&quot;:[1541,355],&quot;26-37&quot;:[1540,612],&quot;26-38&quot;:[1541,613],&quot;27-28&quot;:[1519,411],&quot;27-29&quot;:[1538,224],&quot;27-30&quot;:[1548,367],&quot;27-31&quot;:[1548,381],&quot;27-32&quot;:[1021,237],&quot;27-33&quot;:[1548,605],&quot;27-34&quot;:[1548,604],&quot;27-35&quot;:[1548,604],&quot;27-36&quot;:[1548,389],&quot;27-37&quot;:[1547,604],&quot;27-38&quot;:[1548,604],&quot;28-29&quot;:[1513,442],&quot;28-30&quot;:[1524,430],&quot;28-31&quot;:[1524,446],&quot;28-32&quot;:[1005,273],&quot;28-33&quot;:[1524,613],&quot;28-34&quot;:[1524,610],&quot;28-35&quot;:[1524,610],&quot;28-36&quot;:[1524,449],&quot;28-37&quot;:[1523,609],&quot;28-38&quot;:[1524,612],&quot;29-30&quot;:[1542,390],&quot;29-31&quot;:[1542,399],&quot;29-32&quot;:[1015,250],&quot;29-33&quot;:[1542,606],&quot;29-34&quot;:[1542,607],&quot;29-35&quot;:[1542,607],&quot;29-36&quot;:[1542,407],&quot;29-37&quot;:[1541,607],&quot;29-38&quot;:[1542,607],&quot;30-31&quot;:[1553,240],&quot;30-32&quot;:[1026,157],&quot;30-33&quot;:[1553,574],&quot;30-34&quot;:[1553,575],&quot;30-35&quot;:[1553,575],&quot;30-36&quot;:[1553,263],&quot;30-37&quot;:[1552,574],&quot;30-38&quot;:[1553,574],&quot;31-32&quot;:[1026,167],&quot;31-33&quot;:[1553,567],&quot;31-34&quot;:[1553,566],&quot;31-35&quot;:[1553,566],&quot;31-36&quot;:[1553,279],&quot;31-37&quot;:[1552,565],&quot;31-38&quot;:[1553,566],&quot;32-33&quot;:[1026,346],&quot;32-34&quot;:[1026,345],&quot;32-35&quot;:[1026,345],&quot;32-36&quot;:[1026,4],&quot;32-37&quot;:[1025,344],&quot;32-38&quot;:[1026,346],&quot;33-34&quot;:[1553,3],&quot;33-35&quot;:[1553,3],&quot;33-36&quot;:[1553,579],&quot;33-37&quot;:[1552,3],&quot;33-38&quot;:[1553,1],&quot;34-35&quot;:[1553,0],&quot;34-36&quot;:[1553,577],&quot;34-37&quot;:[1552,0],&quot;34-38&quot;:[1553,2],&quot;35-36&quot;:[1553,577],&quot;35-37&quot;:[1552,0],&quot;35-38&quot;:[1553,2],&quot;36-37&quot;:[1552,576],&quot;36-38&quot;:[1553,579],&quot;37-38&quot;:[1552,2]}" style="padding:12px;background:#edf6f3;margin:10px 0"><strong>Compare markers · closest match preselected</strong> &nbsp; <select style="max-width:100%;padding:6px" aria-label="Sequence 1"><option value="25">Ascaris lumbricoides</option><option value="22">Brugia malayi</option><option value="29">Caenorhabditis elegans</option><option value="18">Clonorchis sinensis</option><option value="1">Cryptosporidium hominis</option><option value="0">Cryptosporidium parvum</option><option value="24">Dracunculus medinensis</option><option value="19">Echinococcus granulosus</option><option value="20">Echinococcus multilocularis</option><option value="10">Entamoeba histolytica</option><option value="17">Fasciola hepatica</option><option value="12">Fonsecaea pedrosoi</option><option value="9">Giardia duodenalis</option><option value="31">Homo sapiens</option><option value="35">Leishmania braziliensis</option><option value="6">Leishmania donovani</option><option value="37">Leishmania guyanensis</option><option value="7">Leishmania infantum</option><option value="8" selected>Leishmania major</option><option value="33">Leishmania mexicana</option><option value="34">Leishmania panamensis</option><option value="38">Leishmania tropica</option><option value="11">Madurella mycetomatis</option><option value="27">Necator americanus</option><option value="2">Plasmodium falciparum</option><option value="14">Saccharomyces cerevisiae</option><option value="16">Schistosoma haematobium</option><option value="32">Schistosoma japonicum</option><option value="15">Schistosoma mansoni</option><option value="36">Schistosoma mekongi</option><option value="13">Sporothrix schenckii</option><option value="28">Strongyloides stercoralis</option><option value="21">Taenia solium</option><option value="3">Toxoplasma gondii</option><option value="26">Trichuris trichiura</option><option value="5">Trypanosoma brucei</option><option value="4">Trypanosoma cruzi</option><option value="30">Tunga penetrans</option><option value="23">Wuchereria bancrofti</option></select> and <select style="max-width:100%;padding:6px" aria-label="Sequence 2"><option value="25">Ascaris lumbricoides</option><option value="22">Brugia malayi</option><option value="29">Caenorhabditis elegans</option><option value="18">Clonorchis sinensis</option><option value="1">Cryptosporidium hominis</option><option value="0">Cryptosporidium parvum</option><option value="24">Dracunculus medinensis</option><option value="19">Echinococcus granulosus</option><option value="20">Echinococcus multilocularis</option><option value="10">Entamoeba histolytica</option><option value="17">Fasciola hepatica</option><option value="12">Fonsecaea pedrosoi</option><option value="9">Giardia duodenalis</option><option value="31">Homo sapiens</option><option value="35">Leishmania braziliensis</option><option value="6">Leishmania donovani</option><option value="37">Leishmania guyanensis</option><option value="7">Leishmania infantum</option><option value="8">Leishmania major</option><option value="33">Leishmania mexicana</option><option value="34">Leishmania panamensis</option><option value="38" selected>Leishmania tropica</option><option value="11">Madurella mycetomatis</option><option value="27">Necator americanus</option><option value="2">Plasmodium falciparum</option><option value="14">Saccharomyces cerevisiae</option><option value="16">Schistosoma haematobium</option><option value="32">Schistosoma japonicum</option><option value="15">Schistosoma mansoni</option><option value="36">Schistosoma mekongi</option><option value="13">Sporothrix schenckii</option><option value="28">Strongyloides stercoralis</option><option value="21">Taenia solium</option><option value="3">Toxoplasma gondii</option><option value="26">Trichuris trichiura</option><option value="5">Trypanosoma brucei</option><option value="4">Trypanosoma cruzi</option><option value="30">Tunga penetrans</option><option value="23">Wuchereria bancrofti</option></select><output style="display:block;margin-top:8px" aria-live="polite"></output><script>
+<text x="22" y="1480" font-size="16" fill="#30343a" font-weight="400">18S fragment too short</text>
+<a href="ancylostoma-ceylanicum.html" class="organism-tip" aria-label="Research profile: Ancylostoma ceylanicum"><title>Open Ancylostoma ceylanicum research profile</title><text x="480" y="1480" font-size="18" fill="#30343a" font-weight="400">Ancylostoma ceylanicum</text>
+</a><text x="22" y="1513" font-size="16" fill="#30343a" font-weight="400">No vetted 18S record in this analysis</text>
+<a href="brugia-timori.html" class="organism-tip" aria-label="Research profile: Brugia timori"><title>Open Brugia timori research profile</title><text x="480" y="1513" font-size="18" fill="#30343a" font-weight="400">Brugia timori</text>
+</a><text x="22" y="1546" font-size="16" fill="#30343a" font-weight="400">No vetted 18S record in this analysis</text>
+<a href="naja-naja.html" class="organism-tip" aria-label="Research profile: Naja naja"><title>Open Naja naja research profile</title><text x="480" y="1546" font-size="18" fill="#30343a" font-weight="400">Naja naja</text>
+</a><text x="22" y="1579" font-size="16" fill="#30343a" font-weight="400">18S fragment too short</text>
+<a href="onchocerca-volvulus.html" class="organism-tip" aria-label="Research profile: Onchocerca volvulus"><title>Open Onchocerca volvulus research profile</title><text x="480" y="1579" font-size="18" fill="#30343a" font-weight="400">Onchocerca volvulus</text>
+</a><text x="22" y="1612" font-size="16" fill="#30343a" font-weight="400">No vetted 18S record in this analysis</text>
+<a href="sarcoptes-scabiei.html" class="organism-tip" aria-label="Research profile: Sarcoptes scabiei"><title>Open Sarcoptes scabiei research profile</title><text x="480" y="1612" font-size="18" fill="#30343a" font-weight="400">Sarcoptes scabiei</text>
+</a></svg></div><div class="selected-caption"><strong>Selected:</strong> <em>Leishmania major</em> · Kinetoplastida · Discoba / Euglenozoa</div><div data-pairs="{&quot;0-1&quot;:[1539,4],&quot;0-2&quot;:[1523,328],&quot;0-3&quot;:[1535,214],&quot;0-4&quot;:[1539,550],&quot;0-5&quot;:[1539,562],&quot;0-6&quot;:[1540,545],&quot;0-7&quot;:[1540,545],&quot;0-8&quot;:[1540,545],&quot;0-9&quot;:[1282,513],&quot;0-10&quot;:[1506,460],&quot;0-11&quot;:[1540,298],&quot;0-12&quot;:[1539,284],&quot;0-13&quot;:[1540,298],&quot;0-14&quot;:[1540,277],&quot;0-15&quot;:[1540,387],&quot;0-16&quot;:[1540,386],&quot;0-17&quot;:[1540,388],&quot;0-18&quot;:[1540,385],&quot;0-19&quot;:[1533,415],&quot;0-20&quot;:[1522,410],&quot;0-21&quot;:[1540,408],&quot;0-22&quot;:[1539,409],&quot;0-23&quot;:[1539,409],&quot;0-24&quot;:[1538,410],&quot;0-25&quot;:[1540,420],&quot;0-26&quot;:[1528,445],&quot;0-27&quot;:[1535,439],&quot;0-28&quot;:[1511,406],&quot;0-29&quot;:[1529,462],&quot;0-30&quot;:[1540,362],&quot;0-31&quot;:[1540,407],&quot;0-32&quot;:[1013,226],&quot;0-33&quot;:[1540,544],&quot;0-34&quot;:[1540,545],&quot;0-35&quot;:[1540,545],&quot;0-36&quot;:[1540,393],&quot;0-37&quot;:[1539,544],&quot;0-38&quot;:[1540,545],&quot;1-2&quot;:[1525,329],&quot;1-3&quot;:[1537,213],&quot;1-4&quot;:[1541,551],&quot;1-5&quot;:[1541,564],&quot;1-6&quot;:[1542,546],&quot;1-7&quot;:[1542,546],&quot;1-8&quot;:[1542,546],&quot;1-9&quot;:[1282,513],&quot;1-10&quot;:[1508,462],&quot;1-11&quot;:[1542,298],&quot;1-12&quot;:[1541,286],&quot;1-13&quot;:[1542,299],&quot;1-14&quot;:[1542,279],&quot;1-15&quot;:[1542,388],&quot;1-16&quot;:[1542,387],&quot;1-17&quot;:[1542,389],&quot;1-18&quot;:[1542,386],&quot;1-19&quot;:[1535,416],&quot;1-20&quot;:[1524,411],&quot;1-21&quot;:[1542,409],&quot;1-22&quot;:[1541,411],&quot;1-23&quot;:[1541,411],&quot;1-24&quot;:[1540,412],&quot;1-25&quot;:[1542,422],&quot;1-26&quot;:[1530,447],&quot;1-27&quot;:[1537,436],&quot;1-28&quot;:[1513,407],&quot;1-29&quot;:[1531,462],&quot;1-30&quot;:[1542,363],&quot;1-31&quot;:[1542,407],&quot;1-32&quot;:[1015,227],&quot;1-33&quot;:[1542,545],&quot;1-34&quot;:[1542,546],&quot;1-35&quot;:[1542,546],&quot;1-36&quot;:[1542,394],&quot;1-37&quot;:[1541,545],&quot;1-38&quot;:[1542,546],&quot;2-3&quot;:[1531,362],&quot;2-4&quot;:[1535,572],&quot;2-5&quot;:[1535,593],&quot;2-6&quot;:[1536,570],&quot;2-7&quot;:[1536,570],&quot;2-8&quot;:[1536,570],&quot;2-9&quot;:[1272,547],&quot;2-10&quot;:[1502,505],&quot;2-11&quot;:[1536,419],&quot;2-12&quot;:[1535,403],&quot;2-13&quot;:[1536,418],&quot;2-14&quot;:[1536,395],&quot;2-15&quot;:[1536,484],&quot;2-16&quot;:[1536,483],&quot;2-17&quot;:[1536,499],&quot;2-18&quot;:[1536,490],&quot;2-19&quot;:[1529,515],&quot;2-20&quot;:[1518,502],&quot;2-21&quot;:[1536,497],&quot;2-22&quot;:[1535,501],&quot;2-23&quot;:[1535,503],&quot;2-24&quot;:[1534,496],&quot;2-25&quot;:[1536,506],&quot;2-26&quot;:[1524,509],&quot;2-27&quot;:[1531,500],&quot;2-28&quot;:[1507,489],&quot;2-29&quot;:[1526,501],&quot;2-30&quot;:[1536,471],&quot;2-31&quot;:[1536,499],&quot;2-32&quot;:[1010,290],&quot;2-33&quot;:[1536,570],&quot;2-34&quot;:[1536,572],&quot;2-35&quot;:[1536,572],&quot;2-36&quot;:[1536,485],&quot;2-37&quot;:[1535,571],&quot;2-38&quot;:[1536,570],&quot;3-4&quot;:[1547,570],&quot;3-5&quot;:[1547,572],&quot;3-6&quot;:[1548,570],&quot;3-7&quot;:[1548,570],&quot;3-8&quot;:[1548,570],&quot;3-9&quot;:[1282,489],&quot;3-10&quot;:[1514,495],&quot;3-11&quot;:[1548,304],&quot;3-12&quot;:[1547,286],&quot;3-13&quot;:[1548,301],&quot;3-14&quot;:[1548,283],&quot;3-15&quot;:[1548,392],&quot;3-16&quot;:[1548,385],&quot;3-17&quot;:[1548,393],&quot;3-18&quot;:[1548,385],&quot;3-19&quot;:[1541,422],&quot;3-20&quot;:[1530,417],&quot;3-21&quot;:[1548,418],&quot;3-22&quot;:[1547,418],&quot;3-23&quot;:[1547,420],&quot;3-24&quot;:[1546,425],&quot;3-25&quot;:[1548,416],&quot;3-26&quot;:[1536,456],&quot;3-27&quot;:[1543,444],&quot;3-28&quot;:[1519,436],&quot;3-29&quot;:[1537,455],&quot;3-30&quot;:[1548,368],&quot;3-31&quot;:[1548,386],&quot;3-32&quot;:[1021,241],&quot;3-33&quot;:[1548,569],&quot;3-34&quot;:[1548,568],&quot;3-35&quot;:[1548,568],&quot;3-36&quot;:[1548,400],&quot;3-37&quot;:[1547,567],&quot;3-38&quot;:[1548,570],&quot;4-5&quot;:[1551,101],&quot;4-6&quot;:[1552,74],&quot;4-7&quot;:[1552,74],&quot;4-8&quot;:[1552,73],&quot;4-9&quot;:[1282,539],&quot;4-10&quot;:[1518,613],&quot;4-11&quot;:[1552,561],&quot;4-12&quot;:[1551,546],&quot;4-13&quot;:[1552,550],&quot;4-14&quot;:[1552,556],&quot;4-15&quot;:[1552,578],&quot;4-16&quot;:[1552,583],&quot;4-17&quot;:[1552,584],&quot;4-18&quot;:[1552,586],&quot;4-19&quot;:[1545,577],&quot;4-20&quot;:[1534,569],&quot;4-21&quot;:[1552,581],&quot;4-22&quot;:[1551,593],&quot;4-23&quot;:[1551,592],&quot;4-24&quot;:[1550,587],&quot;4-25&quot;:[1552,596],&quot;4-26&quot;:[1540,606],&quot;4-27&quot;:[1547,592],&quot;4-28&quot;:[1523,608],&quot;4-29&quot;:[1541,600],&quot;4-30&quot;:[1552,583],&quot;4-31&quot;:[1552,578],&quot;4-32&quot;:[1025,352],&quot;4-33&quot;:[1552,74],&quot;4-34&quot;:[1552,75],&quot;4-35&quot;:[1552,75],&quot;4-36&quot;:[1552,583],&quot;4-37&quot;:[1551,75],&quot;4-38&quot;:[1552,73],&quot;5-6&quot;:[1552,124],&quot;5-7&quot;:[1552,124],&quot;5-8&quot;:[1552,123],&quot;5-9&quot;:[1282,530],&quot;5-10&quot;:[1518,615],&quot;5-11&quot;:[1552,563],&quot;5-12&quot;:[1551,550],&quot;5-13&quot;:[1552,556],&quot;5-14&quot;:[1552,558],&quot;5-15&quot;:[1552,582],&quot;5-16&quot;:[1552,584],&quot;5-17&quot;:[1552,590],&quot;5-18&quot;:[1552,583],&quot;5-19&quot;:[1545,578],&quot;5-20&quot;:[1534,571],&quot;5-21&quot;:[1552,580],&quot;5-22&quot;:[1551,597],&quot;5-23&quot;:[1551,594],&quot;5-24&quot;:[1550,596],&quot;5-25&quot;:[1552,603],&quot;5-26&quot;:[1540,596],&quot;5-27&quot;:[1547,604],&quot;5-28&quot;:[1523,635],&quot;5-29&quot;:[1541,604],&quot;5-30&quot;:[1552,575],&quot;5-31&quot;:[1552,567],&quot;5-32&quot;:[1025,360],&quot;5-33&quot;:[1552,124],&quot;5-34&quot;:[1552,122],&quot;5-35&quot;:[1552,122],&quot;5-36&quot;:[1552,588],&quot;5-37&quot;:[1551,122],&quot;5-38&quot;:[1552,123],&quot;6-7&quot;:[1553,0],&quot;6-8&quot;:[1553,1],&quot;6-9&quot;:[1282,542],&quot;6-10&quot;:[1519,615],&quot;6-11&quot;:[1553,549],&quot;6-12&quot;:[1552,534],&quot;6-13&quot;:[1553,541],&quot;6-14&quot;:[1553,551],&quot;6-15&quot;:[1553,572],&quot;6-16&quot;:[1553,576],&quot;6-17&quot;:[1553,577],&quot;6-18&quot;:[1553,580],&quot;6-19&quot;:[1546,579],&quot;6-20&quot;:[1535,571],&quot;6-21&quot;:[1553,577],&quot;6-22&quot;:[1552,586],&quot;6-23&quot;:[1552,585],&quot;6-24&quot;:[1551,578],&quot;6-25&quot;:[1553,588],&quot;6-26&quot;:[1541,613],&quot;6-27&quot;:[1548,604],&quot;6-28&quot;:[1524,612],&quot;6-29&quot;:[1542,607],&quot;6-30&quot;:[1553,574],&quot;6-31&quot;:[1553,566],&quot;6-32&quot;:[1026,346],&quot;6-33&quot;:[1553,2],&quot;6-34&quot;:[1553,3],&quot;6-35&quot;:[1553,3],&quot;6-36&quot;:[1553,579],&quot;6-37&quot;:[1552,3],&quot;6-38&quot;:[1553,1],&quot;7-8&quot;:[1553,1],&quot;7-9&quot;:[1282,542],&quot;7-10&quot;:[1519,615],&quot;7-11&quot;:[1553,549],&quot;7-12&quot;:[1552,534],&quot;7-13&quot;:[1553,541],&quot;7-14&quot;:[1553,551],&quot;7-15&quot;:[1553,572],&quot;7-16&quot;:[1553,576],&quot;7-17&quot;:[1553,577],&quot;7-18&quot;:[1553,580],&quot;7-19&quot;:[1546,579],&quot;7-20&quot;:[1535,571],&quot;7-21&quot;:[1553,577],&quot;7-22&quot;:[1552,586],&quot;7-23&quot;:[1552,585],&quot;7-24&quot;:[1551,578],&quot;7-25&quot;:[1553,588],&quot;7-26&quot;:[1541,613],&quot;7-27&quot;:[1548,604],&quot;7-28&quot;:[1524,612],&quot;7-29&quot;:[1542,607],&quot;7-30&quot;:[1553,574],&quot;7-31&quot;:[1553,566],&quot;7-32&quot;:[1026,346],&quot;7-33&quot;:[1553,2],&quot;7-34&quot;:[1553,3],&quot;7-35&quot;:[1553,3],&quot;7-36&quot;:[1553,579],&quot;7-37&quot;:[1552,3],&quot;7-38&quot;:[1553,1],&quot;8-9&quot;:[1282,542],&quot;8-10&quot;:[1519,615],&quot;8-11&quot;:[1553,549],&quot;8-12&quot;:[1552,534],&quot;8-13&quot;:[1553,541],&quot;8-14&quot;:[1553,551],&quot;8-15&quot;:[1553,572],&quot;8-16&quot;:[1553,576],&quot;8-17&quot;:[1553,577],&quot;8-18&quot;:[1553,580],&quot;8-19&quot;:[1546,579],&quot;8-20&quot;:[1535,571],&quot;8-21&quot;:[1553,577],&quot;8-22&quot;:[1552,586],&quot;8-23&quot;:[1552,585],&quot;8-24&quot;:[1551,578],&quot;8-25&quot;:[1553,588],&quot;8-26&quot;:[1541,613],&quot;8-27&quot;:[1548,604],&quot;8-28&quot;:[1524,612],&quot;8-29&quot;:[1542,607],&quot;8-30&quot;:[1553,574],&quot;8-31&quot;:[1553,566],&quot;8-32&quot;:[1026,346],&quot;8-33&quot;:[1553,1],&quot;8-34&quot;:[1553,2],&quot;8-35&quot;:[1553,2],&quot;8-36&quot;:[1553,579],&quot;8-37&quot;:[1552,2],&quot;8-38&quot;:[1553,0],&quot;9-10&quot;:[1273,556],&quot;9-11&quot;:[1282,496],&quot;9-12&quot;:[1282,498],&quot;9-13&quot;:[1282,494],&quot;9-14&quot;:[1282,496],&quot;9-15&quot;:[1282,497],&quot;9-16&quot;:[1282,496],&quot;9-17&quot;:[1282,496],&quot;9-18&quot;:[1282,494],&quot;9-19&quot;:[1277,486],&quot;9-20&quot;:[1264,482],&quot;9-21&quot;:[1282,496],&quot;9-22&quot;:[1282,490],&quot;9-23&quot;:[1281,489],&quot;9-24&quot;:[1280,493],&quot;9-25&quot;:[1282,489],&quot;9-26&quot;:[1270,490],&quot;9-27&quot;:[1282,510],&quot;9-28&quot;:[1271,543],&quot;9-29&quot;:[1280,507],&quot;9-30&quot;:[1282,491],&quot;9-31&quot;:[1282,460],&quot;9-32&quot;:[851,315],&quot;9-33&quot;:[1282,541],&quot;9-34&quot;:[1282,542],&quot;9-35&quot;:[1282,542],&quot;9-36&quot;:[1282,496],&quot;9-37&quot;:[1281,541],&quot;9-38&quot;:[1282,542],&quot;10-11&quot;:[1519,520],&quot;10-12&quot;:[1518,506],&quot;10-13&quot;:[1519,524],&quot;10-14&quot;:[1519,496],&quot;10-15&quot;:[1519,510],&quot;10-16&quot;:[1519,512],&quot;10-17&quot;:[1519,536],&quot;10-18&quot;:[1519,529],&quot;10-19&quot;:[1512,530],&quot;10-20&quot;:[1501,527],&quot;10-21&quot;:[1519,513],&quot;10-22&quot;:[1518,529],&quot;10-23&quot;:[1518,530],&quot;10-24&quot;:[1517,541],&quot;10-25&quot;:[1519,535],&quot;10-26&quot;:[1507,543],&quot;10-27&quot;:[1515,537],&quot;10-28&quot;:[1505,532],&quot;10-29&quot;:[1512,541],&quot;10-30&quot;:[1519,506],&quot;10-31&quot;:[1519,536],&quot;10-32&quot;:[992,318],&quot;10-33&quot;:[1519,616],&quot;10-34&quot;:[1519,615],&quot;10-35&quot;:[1519,615],&quot;10-36&quot;:[1519,512],&quot;10-37&quot;:[1518,614],&quot;10-38&quot;:[1519,615],&quot;11-12&quot;:[1552,121],&quot;11-13&quot;:[1553,56],&quot;11-14&quot;:[1553,158],&quot;11-15&quot;:[1553,341],&quot;11-16&quot;:[1553,339],&quot;11-17&quot;:[1553,343],&quot;11-18&quot;:[1553,334],&quot;11-19&quot;:[1546,382],&quot;11-20&quot;:[1535,369],&quot;11-21&quot;:[1553,357],&quot;11-22&quot;:[1552,405],&quot;11-23&quot;:[1552,405],&quot;11-24&quot;:[1551,406],&quot;11-25&quot;:[1553,401],&quot;11-26&quot;:[1541,411],&quot;11-27&quot;:[1548,435],&quot;11-28&quot;:[1524,433],&quot;11-29&quot;:[1542,451],&quot;11-30&quot;:[1553,329],&quot;11-31&quot;:[1553,330],&quot;11-32&quot;:[1026,215],&quot;11-33&quot;:[1553,549],&quot;11-34&quot;:[1553,547],&quot;11-35&quot;:[1553,547],&quot;11-36&quot;:[1553,353],&quot;11-37&quot;:[1552,546],&quot;11-38&quot;:[1553,549],&quot;12-13&quot;:[1552,124],&quot;12-14&quot;:[1552,147],&quot;12-15&quot;:[1552,339],&quot;12-16&quot;:[1552,338],&quot;12-17&quot;:[1552,338],&quot;12-18&quot;:[1552,331],&quot;12-19&quot;:[1545,373],&quot;12-20&quot;:[1534,365],&quot;12-21&quot;:[1552,354],&quot;12-22&quot;:[1551,399],&quot;12-23&quot;:[1551,397],&quot;12-24&quot;:[1550,406],&quot;12-25&quot;:[1552,397],&quot;12-26&quot;:[1540,399],&quot;12-27&quot;:[1548,437],&quot;12-28&quot;:[1523,414],&quot;12-29&quot;:[1541,437],&quot;12-30&quot;:[1552,336],&quot;12-31&quot;:[1552,331],&quot;12-32&quot;:[1025,213],&quot;12-33&quot;:[1552,534],&quot;12-34&quot;:[1552,532],&quot;12-35&quot;:[1552,532],&quot;12-36&quot;:[1552,352],&quot;12-37&quot;:[1551,531],&quot;12-38&quot;:[1552,534],&quot;13-14&quot;:[1553,157],&quot;13-15&quot;:[1553,343],&quot;13-16&quot;:[1553,341],&quot;13-17&quot;:[1553,347],&quot;13-18&quot;:[1553,337],&quot;13-19&quot;:[1546,388],&quot;13-20&quot;:[1535,373],&quot;13-21&quot;:[1553,364],&quot;13-22&quot;:[1552,398],&quot;13-23&quot;:[1552,398],&quot;13-24&quot;:[1551,403],&quot;13-25&quot;:[1553,394],&quot;13-26&quot;:[1541,414],&quot;13-27&quot;:[1548,436],&quot;13-28&quot;:[1524,432],&quot;13-29&quot;:[1542,449],&quot;13-30&quot;:[1553,328],&quot;13-31&quot;:[1553,334],&quot;13-32&quot;:[1026,216],&quot;13-33&quot;:[1553,541],&quot;13-34&quot;:[1553,539],&quot;13-35&quot;:[1553,539],&quot;13-36&quot;:[1553,355],&quot;13-37&quot;:[1552,538],&quot;13-38&quot;:[1553,541],&quot;14-15&quot;:[1553,331],&quot;14-16&quot;:[1553,330],&quot;14-17&quot;:[1553,334],&quot;14-18&quot;:[1553,329],&quot;14-19&quot;:[1546,374],&quot;14-20&quot;:[1535,363],&quot;14-21&quot;:[1553,358],&quot;14-22&quot;:[1552,393],&quot;14-23&quot;:[1552,395],&quot;14-24&quot;:[1551,402],&quot;14-25&quot;:[1553,393],&quot;14-26&quot;:[1541,402],&quot;14-27&quot;:[1548,420],&quot;14-28&quot;:[1524,406],&quot;14-29&quot;:[1542,437],&quot;14-30&quot;:[1553,323],&quot;14-31&quot;:[1553,327],&quot;14-32&quot;:[1026,209],&quot;14-33&quot;:[1553,552],&quot;14-34&quot;:[1553,549],&quot;14-35&quot;:[1553,549],&quot;14-36&quot;:[1553,342],&quot;14-37&quot;:[1552,548],&quot;14-38&quot;:[1553,551],&quot;15-16&quot;:[1553,12],&quot;15-17&quot;:[1553,103],&quot;15-18&quot;:[1553,100],&quot;15-19&quot;:[1546,201],&quot;15-20&quot;:[1535,193],&quot;15-21&quot;:[1553,175],&quot;15-22&quot;:[1552,356],&quot;15-23&quot;:[1552,354],&quot;15-24&quot;:[1551,363],&quot;15-25&quot;:[1553,352],&quot;15-26&quot;:[1541,357],&quot;15-27&quot;:[1548,387],&quot;15-28&quot;:[1524,453],&quot;15-29&quot;:[1542,407],&quot;15-30&quot;:[1553,253],&quot;15-31&quot;:[1553,270],&quot;15-32&quot;:[1026,11],&quot;15-33&quot;:[1553,572],&quot;15-34&quot;:[1553,570],&quot;15-35&quot;:[1553,570],&quot;15-36&quot;:[1553,20],&quot;15-37&quot;:[1552,569],&quot;15-38&quot;:[1553,572],&quot;16-17&quot;:[1553,106],&quot;16-18&quot;:[1553,102],&quot;16-19&quot;:[1546,207],&quot;16-20&quot;:[1535,199],&quot;16-21&quot;:[1553,180],&quot;16-22&quot;:[1552,356],&quot;16-23&quot;:[1552,356],&quot;16-24&quot;:[1551,367],&quot;16-25&quot;:[1553,352],&quot;16-26&quot;:[1541,355],&quot;16-27&quot;:[1548,384],&quot;16-28&quot;:[1524,447],&quot;16-29&quot;:[1542,410],&quot;16-30&quot;:[1553,255],&quot;16-31&quot;:[1553,271],&quot;16-32&quot;:[1026,16],&quot;16-33&quot;:[1553,576],&quot;16-34&quot;:[1553,574],&quot;16-35&quot;:[1553,574],&quot;16-36&quot;:[1553,26],&quot;16-37&quot;:[1552,573],&quot;16-38&quot;:[1553,576],&quot;17-18&quot;:[1553,43],&quot;17-19&quot;:[1546,188],&quot;17-20&quot;:[1535,180],&quot;17-21&quot;:[1553,160],&quot;17-22&quot;:[1552,339],&quot;17-23&quot;:[1552,339],&quot;17-24&quot;:[1551,346],&quot;17-25&quot;:[1553,335],&quot;17-26&quot;:[1541,354],&quot;17-27&quot;:[1548,388],&quot;17-28&quot;:[1524,443],&quot;17-29&quot;:[1542,401],&quot;17-30&quot;:[1553,249],&quot;17-31&quot;:[1553,263],&quot;17-32&quot;:[1026,59],&quot;17-33&quot;:[1553,577],&quot;17-34&quot;:[1553,575],&quot;17-35&quot;:[1553,575],&quot;17-36&quot;:[1553,109],&quot;17-37&quot;:[1552,574],&quot;17-38&quot;:[1553,577],&quot;18-19&quot;:[1546,179],&quot;18-20&quot;:[1535,173],&quot;18-21&quot;:[1553,154],&quot;18-22&quot;:[1552,340],&quot;18-23&quot;:[1552,340],&quot;18-24&quot;:[1551,345],&quot;18-25&quot;:[1553,340],&quot;18-26&quot;:[1541,359],&quot;18-27&quot;:[1548,384],&quot;18-28&quot;:[1524,449],&quot;18-29&quot;:[1542,401],&quot;18-30&quot;:[1553,245],&quot;18-31&quot;:[1553,261],&quot;18-32&quot;:[1026,55],&quot;18-33&quot;:[1553,580],&quot;18-34&quot;:[1553,578],&quot;18-35&quot;:[1553,578],&quot;18-36&quot;:[1553,108],&quot;18-37&quot;:[1552,577],&quot;18-38&quot;:[1553,580],&quot;19-20&quot;:[1528,45],&quot;19-21&quot;:[1546,67],&quot;19-22&quot;:[1545,377],&quot;19-23&quot;:[1545,375],&quot;19-24&quot;:[1544,383],&quot;19-25&quot;:[1546,375],&quot;19-26&quot;:[1534,366],&quot;19-27&quot;:[1541,409],&quot;19-28&quot;:[1517,465],&quot;19-29&quot;:[1535,441],&quot;19-30&quot;:[1546,296],&quot;19-31&quot;:[1546,296],&quot;19-32&quot;:[1021,118],&quot;19-33&quot;:[1546,579],&quot;19-34&quot;:[1546,580],&quot;19-35&quot;:[1546,580],&quot;19-36&quot;:[1546,205],&quot;19-37&quot;:[1545,579],&quot;19-38&quot;:[1546,579],&quot;20-21&quot;:[1535,54],&quot;20-22&quot;:[1534,369],&quot;20-23&quot;:[1534,367],&quot;20-24&quot;:[1533,374],&quot;20-25&quot;:[1535,362],&quot;20-26&quot;:[1535,351],&quot;20-27&quot;:[1530,394],&quot;20-28&quot;:[1506,463],&quot;20-29&quot;:[1524,421],&quot;20-30&quot;:[1535,288],&quot;20-31&quot;:[1535,289],&quot;20-32&quot;:[1026,124],&quot;20-33&quot;:[1535,571],&quot;20-34&quot;:[1535,572],&quot;20-35&quot;:[1535,572],&quot;20-36&quot;:[1535,195],&quot;20-37&quot;:[1534,571],&quot;20-38&quot;:[1535,571],&quot;21-22&quot;:[1552,368],&quot;21-23&quot;:[1552,367],&quot;21-24&quot;:[1551,371],&quot;21-25&quot;:[1553,363],&quot;21-26&quot;:[1541,350],&quot;21-27&quot;:[1548,394],&quot;21-28&quot;:[1524,459],&quot;21-29&quot;:[1542,417],&quot;21-30&quot;:[1553,285],&quot;21-31&quot;:[1553,282],&quot;21-32&quot;:[1026,109],&quot;21-33&quot;:[1553,577],&quot;21-34&quot;:[1553,576],&quot;21-35&quot;:[1553,576],&quot;21-36&quot;:[1553,178],&quot;21-37&quot;:[1552,575],&quot;21-38&quot;:[1553,577],&quot;22-23&quot;:[1551,4],&quot;22-24&quot;:[1550,88],&quot;22-25&quot;:[1552,57],&quot;22-26&quot;:[1540,373],&quot;22-27&quot;:[1547,270],&quot;22-28&quot;:[1523,390],&quot;22-29&quot;:[1541,301],&quot;22-30&quot;:[1552,305],&quot;22-31&quot;:[1552,351],&quot;22-32&quot;:[1025,193],&quot;22-33&quot;:[1552,586],&quot;22-34&quot;:[1552,584],&quot;22-35&quot;:[1552,584],&quot;22-36&quot;:[1552,352],&quot;22-37&quot;:[1551,583],&quot;22-38&quot;:[1552,586],&quot;23-24&quot;:[1550,88],&quot;23-25&quot;:[1552,57],&quot;23-26&quot;:[1540,373],&quot;23-27&quot;:[1547,272],&quot;23-28&quot;:[1523,391],&quot;23-29&quot;:[1541,301],&quot;23-30&quot;:[1552,308],&quot;23-31&quot;:[1552,349],&quot;23-32&quot;:[1025,192],&quot;23-33&quot;:[1552,585],&quot;23-34&quot;:[1552,583],&quot;23-35&quot;:[1552,583],&quot;23-36&quot;:[1552,350],&quot;23-37&quot;:[1551,582],&quot;23-38&quot;:[1552,585],&quot;24-25&quot;:[1551,82],&quot;24-26&quot;:[1539,382],&quot;24-27&quot;:[1546,291],&quot;24-28&quot;:[1522,393],&quot;24-29&quot;:[1540,306],&quot;24-30&quot;:[1551,314],&quot;24-31&quot;:[1551,369],&quot;24-32&quot;:[1025,198],&quot;24-33&quot;:[1551,578],&quot;24-34&quot;:[1551,578],&quot;24-35&quot;:[1551,578],&quot;24-36&quot;:[1551,356],&quot;24-37&quot;:[1550,577],&quot;24-38&quot;:[1551,578],&quot;25-26&quot;:[1541,371],&quot;25-27&quot;:[1548,275],&quot;25-28&quot;:[1524,393],&quot;25-29&quot;:[1542,305],&quot;25-30&quot;:[1553,298],&quot;25-31&quot;:[1553,345],&quot;25-32&quot;:[1026,197],&quot;25-33&quot;:[1553,588],&quot;25-34&quot;:[1553,587],&quot;25-35&quot;:[1553,587],&quot;25-36&quot;:[1553,350],&quot;25-37&quot;:[1552,586],&quot;25-38&quot;:[1553,588],&quot;26-27&quot;:[1536,409],&quot;26-28&quot;:[1512,466],&quot;26-29&quot;:[1530,439],&quot;26-30&quot;:[1541,333],&quot;26-31&quot;:[1541,329],&quot;26-32&quot;:[1026,222],&quot;26-33&quot;:[1541,613],&quot;26-34&quot;:[1541,613],&quot;26-35&quot;:[1541,613],&quot;26-36&quot;:[1541,355],&quot;26-37&quot;:[1540,612],&quot;26-38&quot;:[1541,613],&quot;27-28&quot;:[1519,411],&quot;27-29&quot;:[1538,224],&quot;27-30&quot;:[1548,367],&quot;27-31&quot;:[1548,381],&quot;27-32&quot;:[1021,237],&quot;27-33&quot;:[1548,605],&quot;27-34&quot;:[1548,604],&quot;27-35&quot;:[1548,604],&quot;27-36&quot;:[1548,389],&quot;27-37&quot;:[1547,604],&quot;27-38&quot;:[1548,604],&quot;28-29&quot;:[1513,442],&quot;28-30&quot;:[1524,430],&quot;28-31&quot;:[1524,446],&quot;28-32&quot;:[1005,273],&quot;28-33&quot;:[1524,613],&quot;28-34&quot;:[1524,610],&quot;28-35&quot;:[1524,610],&quot;28-36&quot;:[1524,449],&quot;28-37&quot;:[1523,609],&quot;28-38&quot;:[1524,612],&quot;29-30&quot;:[1542,390],&quot;29-31&quot;:[1542,399],&quot;29-32&quot;:[1015,250],&quot;29-33&quot;:[1542,606],&quot;29-34&quot;:[1542,607],&quot;29-35&quot;:[1542,607],&quot;29-36&quot;:[1542,407],&quot;29-37&quot;:[1541,607],&quot;29-38&quot;:[1542,607],&quot;30-31&quot;:[1553,240],&quot;30-32&quot;:[1026,157],&quot;30-33&quot;:[1553,574],&quot;30-34&quot;:[1553,575],&quot;30-35&quot;:[1553,575],&quot;30-36&quot;:[1553,263],&quot;30-37&quot;:[1552,574],&quot;30-38&quot;:[1553,574],&quot;31-32&quot;:[1026,167],&quot;31-33&quot;:[1553,567],&quot;31-34&quot;:[1553,566],&quot;31-35&quot;:[1553,566],&quot;31-36&quot;:[1553,279],&quot;31-37&quot;:[1552,565],&quot;31-38&quot;:[1553,566],&quot;32-33&quot;:[1026,346],&quot;32-34&quot;:[1026,345],&quot;32-35&quot;:[1026,345],&quot;32-36&quot;:[1026,4],&quot;32-37&quot;:[1025,344],&quot;32-38&quot;:[1026,346],&quot;33-34&quot;:[1553,3],&quot;33-35&quot;:[1553,3],&quot;33-36&quot;:[1553,579],&quot;33-37&quot;:[1552,3],&quot;33-38&quot;:[1553,1],&quot;34-35&quot;:[1553,0],&quot;34-36&quot;:[1553,577],&quot;34-37&quot;:[1552,0],&quot;34-38&quot;:[1553,2],&quot;35-36&quot;:[1553,577],&quot;35-37&quot;:[1552,0],&quot;35-38&quot;:[1553,2],&quot;36-37&quot;:[1552,576],&quot;36-38&quot;:[1553,579],&quot;37-38&quot;:[1552,2]}" style="padding:12px;background:#f2f3f5;margin:10px 0"><strong>Compare markers · closest match preselected</strong> &nbsp; <select style="max-width:100%;padding:6px" aria-label="Sequence 1"><option value="25">Ascaris lumbricoides</option><option value="22">Brugia malayi</option><option value="29">Caenorhabditis elegans</option><option value="18">Clonorchis sinensis</option><option value="1">Cryptosporidium hominis</option><option value="0">Cryptosporidium parvum</option><option value="24">Dracunculus medinensis</option><option value="19">Echinococcus granulosus</option><option value="20">Echinococcus multilocularis</option><option value="10">Entamoeba histolytica</option><option value="17">Fasciola hepatica</option><option value="12">Fonsecaea pedrosoi</option><option value="9">Giardia duodenalis</option><option value="31">Homo sapiens</option><option value="35">Leishmania braziliensis</option><option value="6">Leishmania donovani</option><option value="37">Leishmania guyanensis</option><option value="7">Leishmania infantum</option><option value="8" selected>Leishmania major</option><option value="33">Leishmania mexicana</option><option value="34">Leishmania panamensis</option><option value="38">Leishmania tropica</option><option value="11">Madurella mycetomatis</option><option value="27">Necator americanus</option><option value="2">Plasmodium falciparum</option><option value="14">Saccharomyces cerevisiae</option><option value="16">Schistosoma haematobium</option><option value="32">Schistosoma japonicum</option><option value="15">Schistosoma mansoni</option><option value="36">Schistosoma mekongi</option><option value="13">Sporothrix schenckii</option><option value="28">Strongyloides stercoralis</option><option value="21">Taenia solium</option><option value="3">Toxoplasma gondii</option><option value="26">Trichuris trichiura</option><option value="5">Trypanosoma brucei</option><option value="4">Trypanosoma cruzi</option><option value="30">Tunga penetrans</option><option value="23">Wuchereria bancrofti</option></select> and <select style="max-width:100%;padding:6px" aria-label="Sequence 2"><option value="25">Ascaris lumbricoides</option><option value="22">Brugia malayi</option><option value="29">Caenorhabditis elegans</option><option value="18">Clonorchis sinensis</option><option value="1">Cryptosporidium hominis</option><option value="0">Cryptosporidium parvum</option><option value="24">Dracunculus medinensis</option><option value="19">Echinococcus granulosus</option><option value="20">Echinococcus multilocularis</option><option value="10">Entamoeba histolytica</option><option value="17">Fasciola hepatica</option><option value="12">Fonsecaea pedrosoi</option><option value="9">Giardia duodenalis</option><option value="31">Homo sapiens</option><option value="35">Leishmania braziliensis</option><option value="6">Leishmania donovani</option><option value="37">Leishmania guyanensis</option><option value="7">Leishmania infantum</option><option value="8">Leishmania major</option><option value="33">Leishmania mexicana</option><option value="34">Leishmania panamensis</option><option value="38" selected>Leishmania tropica</option><option value="11">Madurella mycetomatis</option><option value="27">Necator americanus</option><option value="2">Plasmodium falciparum</option><option value="14">Saccharomyces cerevisiae</option><option value="16">Schistosoma haematobium</option><option value="32">Schistosoma japonicum</option><option value="15">Schistosoma mansoni</option><option value="36">Schistosoma mekongi</option><option value="13">Sporothrix schenckii</option><option value="28">Strongyloides stercoralis</option><option value="21">Taenia solium</option><option value="3">Toxoplasma gondii</option><option value="26">Trichuris trichiura</option><option value="5">Trypanosoma brucei</option><option value="4">Trypanosoma cruzi</option><option value="30">Tunga penetrans</option><option value="23">Wuchereria bancrofti</option></select><output style="display:block;margin-top:8px" aria-live="polite"></output><script>
     (() => {
       const box=document.currentScript.parentElement, pairs=JSON.parse(box.dataset.pairs);
       const [a,b]=box.querySelectorAll('select'), out=box.querySelector('output');
