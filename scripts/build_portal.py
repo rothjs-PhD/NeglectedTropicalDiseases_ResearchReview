@@ -44,6 +44,9 @@ methods = rows("ntd_capability_evidence.csv")
 coverage = rows("ntd_evidence_coverage.csv")
 reviewed_capabilities = {r["taxon"] for r in coverage
                          if r["review_status"] == "All capability categories reviewed"}
+audit_notes = {r["taxon"]:r["interpretation"] for r in coverage
+               if r["review_status"] in {"Species review", "Treatment model review"}}
+species_reviews = {r["taxon"] for r in coverage if r["review_status"] == "Species review"}
 related_notes = defaultdict(list)
 for note in rows("ntd_related_taxa.csv"):
     related_notes[note["profile"]].append(note)
@@ -171,14 +174,16 @@ def evidence_section(name):
     cells = []
     for capability, short in CATEGORIES:
         e = groups.get(capability, [])
-        if not e:
+        if not e and name in species_reviews:
+            cells.append(f'<div class="cap"><strong>{E(short)}</strong><small>Reviewed · direct demonstration unverified</small></div>')
+        elif not e:
             cells.append(f'<div class="cap"><strong>{E(short)}</strong><small>Not yet assessed</small></div>')
         else:
             proven = any(row["assessment"] == "Demonstrated in cited study" for row in e)
             status = "Demonstrated in catalogued study" if proven else "Reviewed · direct evidence unverified"
             links = []
             for row in e:
-                if name in reviewed_capabilities:
+                if name in reviewed_capabilities or name in species_reviews:
                     links.append(f'<small>{E(row["evidence_note"])}</small>')
                 label = ("Supporting DOI" if row["assessment"] == "Demonstrated in cited study"
                          else "Review evidence DOI")
@@ -189,7 +194,8 @@ def evidence_section(name):
             css_class = "cap yes" if proven else "cap"
             cells.append(f'<div class="{css_class}"><strong>{E(short)}</strong><small>{status}</small>'
                          + "".join(links) + '</div>')
-    return '<div class="cap-list">' + ''.join(cells) + '</div>'
+    note = f'<p>{E(audit_notes[name])}</p>' if name in audit_notes else ''
+    return note + '<div class="cap-list">' + ''.join(cells) + '</div>'
 
 def papers_section(items):
     if not items:
@@ -308,6 +314,8 @@ for name in sorted(taxon_index, key=str.casefold):
         if proven:
             n += 1
             checks.append(f'<td class="method yes"><a href="https://doi.org/{E(proven["doi"])}" title="{E(proven["evidence_note"])}" target="_blank" rel="noopener noreferrer">✓<span class="sr-only">Demonstrated</span></a></td>')
+        elif not evidence and name in species_reviews:
+            checks.append('<td class="method reviewed evidence-missing" title="Reviewed. Direct evidence unverified.">Reviewed</td>')
         elif evidence:
             note = " ".join(row["evidence_note"] for row in evidence)
             checks.append(f'<td class="method reviewed evidence-missing" title="{E(note)}">Reviewed</td>')

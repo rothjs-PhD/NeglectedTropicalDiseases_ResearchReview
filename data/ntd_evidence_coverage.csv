@@ -13,8 +13,6 @@ Madurella mycetomatis,Partial evidence curated,1,Examples documented; full capab
 Fonsecaea pedrosoi,Not yet assessed,0,No inference about whether methods exist
 Sporothrix schenckii,Not yet assessed,0,No inference about whether methods exist
 Saccharomyces cerevisiae,Partial evidence curated,1,Examples documented; full capability audit pending
-Schistosoma mansoni,Partial evidence curated,2,Examples documented; full capability audit pending
-Schistosoma haematobium,Not yet assessed,0,No inference about whether methods exist
 Fasciola hepatica,Not yet assessed,0,No inference about whether methods exist
 Clonorchis sinensis,Not yet assessed,0,No inference about whether methods exist
 Echinococcus granulosus,Not yet assessed,0,No inference about whether methods exist
@@ -35,7 +33,6 @@ Naja naja,Not yet assessed,0,No inference about whether methods exist
 Homo sapiens,Not yet assessed,0,No inference about whether methods exist
 Mycobacterium ulcerans,Not yet assessed,0,No inference about whether methods exist
 Mycobacterium leprae,Not yet assessed,0,No inference about whether methods exist
-Mycobacterium tuberculosis,Partial evidence curated,1,Examples documented; full capability audit pending
 Actinomadura madurae,Not yet assessed,0,No inference about whether methods exist
 Nocardia brasiliensis,Not yet assessed,0,No inference about whether methods exist
 Chlamydia trachomatis,Partial evidence curated,1,Examples documented; full capability audit pending
@@ -48,13 +45,16 @@ Dengue virus,Not yet assessed,0,No inference about whether methods exist
 Chikungunya virus,Not yet assessed,0,No inference about whether methods exist
 Rabies lyssavirus,Not yet assessed,0,No inference about whether methods exist
 Yellow fever virus,Not yet assessed,0,No inference about whether methods exist
-Schistosoma japonicum,Partial evidence curated,6,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
 Ancylostoma ceylanicum,Partial evidence curated,6,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
 Leishmania mexicana,Partial evidence curated,3,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
 Leishmania panamensis,Partial evidence curated,4,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
 Leishmania braziliensis,Partial evidence curated,5,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
 Brugia timori,Partial evidence curated,1,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
-Schistosoma mekongi,Partial evidence curated,3,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
 Leishmania guyanensis,Partial evidence curated,5,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
 Leishmania tropica,Partial evidence curated,5,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
 Plasmodium falciparum,All capability categories reviewed,11,Six DOI-backed categories. CRISPRi supports the combined RNAi / CRISPRi field. Counts include distinct assay publications.
+Schistosoma mansoni,Species review,10,"The 2,216-gene study and the genome-scale computational analysis have distinct scopes. Neither alone establishes a genome-wide experimental screen."
+Schistosoma haematobium,Species review,6,RNA interference is documented. Diagnostic CRISPR tests do not establish editing of the parasite.
+Schistosoma japonicum,Species review,13,Targeted editing and selected-gene screening are documented. Heritability and genome-wide coverage require separate evidence.
+Schistosoma mekongi,Species review,6,The chromosome-scale assembly and expression studies establish genomic resources. They do not by themselves demonstrate a functional genetic screen.
+Mycobacterium tuberculosis,Treatment model review,5,This update covers published treatment models and drug assay examples. Genetic methods were not reassessed. The method count reflects Atlas coverage only.

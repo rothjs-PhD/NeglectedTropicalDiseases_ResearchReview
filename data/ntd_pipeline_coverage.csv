@@ -13,8 +13,6 @@ Madurella mycetomatis,Eumycetoma,WHO NTD,1,Selective source-reviewed molecules c
 Fonsecaea pedrosoi,Chromoblastomycosis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Sporothrix schenckii,Sporotrichosis / deep mycoses,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Saccharomyces cerevisiae,Yeast reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
-Schistosoma mansoni,Schistosomiasis,WHO NTD,2,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Schistosoma haematobium,Schistosomiasis,WHO NTD,2,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Fasciola hepatica,Foodborne trematodiases,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Clonorchis sinensis,Foodborne trematodiases,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Echinococcus granulosus,Echinococcosis,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
@@ -35,7 +33,6 @@ Naja naja,Snakebite envenoming,WHO NTD,0,No named candidate curated yet,Targeted
 Homo sapiens,Human host reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Mycobacterium ulcerans,Buruli ulcer,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Mycobacterium leprae,Leprosy,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
-Mycobacterium tuberculosis,Tuberculosis,Context,2,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Actinomadura madurae,Actinomycetoma,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Nocardia brasiliensis,Actinomycetoma,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Chlamydia trachomatis,Trachoma,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
@@ -51,10 +48,13 @@ Yellow fever virus,Yellow fever,Context,0,No named candidate curated yet,Targete
 Brugia timori,Lymphatic filariasis,WHO NTD,2,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
 Leishmania mexicana,Leishmaniasis,WHO NTD,1,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
 Leishmania guyanensis,Leishmaniasis,WHO NTD,2,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
-Schistosoma japonicum,Schistosomiasis,WHO NTD,1,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
 Leishmania braziliensis,Leishmaniasis,WHO NTD,3,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
 Ancylostoma ceylanicum,Soil-transmitted helminthiases,WHO NTD,2,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
 Leishmania panamensis,Leishmaniasis,WHO NTD,3,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
-Schistosoma mekongi,Schistosomiasis,WHO NTD,2,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
 Leishmania tropica,Leishmaniasis,WHO NTD,1,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
 Plasmodium falciparum,Malaria,Context,38,Small-molecule programs reviewed 25 December 2026,"Each distinct agent, series or regimen counts once. A trial can evaluate several regimens. Stages include protocols, historical outcomes and established treatments. The selection does not measure the number of active trials or include vaccines and antibodies.",2026-12-25
+Schistosoma mansoni,Schistosomiasis,WHO NTD,15,Small-molecule evidence reviewed 25 December 2026,Historical use and trials are included. A series is counted once. Early laboratory observations do not imply active trials.,2026-12-25
+Schistosoma haematobium,Schistosomiasis,WHO NTD,9,Small-molecule evidence reviewed 25 December 2026,Program stages include pediatric rollout and historical trials. Shared records retain study-specific limitations.,2026-12-25
+Schistosoma japonicum,Schistosomiasis,WHO NTD,3,Small-molecule evidence reviewed 25 December 2026,Includes species-specific laboratory studies. An unphased artemether field trial appears in the bibliography.,2026-12-25
+Schistosoma mekongi,Schistosomiasis,WHO NTD,2,Small-molecule evidence reviewed 25 December 2026,The review retained the existing two records. No clinical phase was transferred from another species.,2026-12-25
+Mycobacterium tuberculosis,Tuberculosis,Context,29,Small-molecule evidence reviewed 25 December 2026,"WHO Table 6.2 supplies 20 new chemical entities. Other records cover selected approvals, repurposing and regimens. Counts include historical trials and protocols. Components and regimens can overlap.",2026-12-25

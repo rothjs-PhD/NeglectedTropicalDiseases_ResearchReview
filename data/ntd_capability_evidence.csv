@@ -53,3 +53,10 @@ Plasmodium falciparum,Stable transgenesis / transformation,Demonstrated in cited
 Plasmodium falciparum,RNAi or CRISPRi,Demonstrated in cited study,10.1016/j.isci.2026.117704,The study demonstrated CRISPR interference in P. falciparum. The combined category is supported by CRISPRi alone.
 Plasmodium falciparum,Pooled screening,Demonstrated in cited study,10.1128/spectrum.04164-22,The authors reported a pooled mutant screen of sexual development. This is distinct from the genome-wide essentiality study.
 Plasmodium falciparum,Host infection model,Demonstrated in cited study,10.1371/journal.pone.0002252,The study documented P. falciparum infection in a humanized mouse model.
+Schistosoma mansoni,Targeted editing,Demonstrated in cited study,10.7554/eLife.41337,A species-specific study demonstrated targeted genome editing.
+Schistosoma mansoni,Targeted editing,Demonstrated in cited study,10.1126/sciadv.aeh0455,A second independent report documents editing in this species.
+Schistosoma haematobium,RNAi or CRISPRi,Demonstrated in cited study,10.1371/journal.pntd.0001348,The study documented RNA interference. The evidence supports the RNAi component of the combined category.
+Schistosoma haematobium,Host infection model,Demonstrated in cited study,10.1046/j.1365-3156.1996.d01-52.x,The study evaluated infection models specific to S. haematobium.
+Schistosoma japonicum,Targeted editing,Demonstrated in cited study,10.1096/fj.202200600RR,The authors report targeted editing in S. japonicum. Stable transmission is a separate question.
+Schistosoma mekongi,Host infection model,Demonstrated in cited study,10.1017/S0031182010000806,The study documented a murine infection model for S. mekongi.
+Mycobacterium tuberculosis,Host infection model,Demonstrated in cited study,10.1128/AAC.01793-21,A cross-study review evaluated an animal model used to compare TB regimens.

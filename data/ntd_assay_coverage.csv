@@ -13,8 +13,6 @@ Madurella mycetomatis,0,1,Selected primary studies curated,Missing entries do no
 Fonsecaea pedrosoi,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Sporothrix schenckii,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Saccharomyces cerevisiae,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
-Schistosoma mansoni,2,1,Selected primary studies curated,Missing entries do not imply the assay type is unavailable
-Schistosoma haematobium,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Fasciola hepatica,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Clonorchis sinensis,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Echinococcus granulosus,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
@@ -35,7 +33,6 @@ Naja naja,0,0,Not yet assessed,Missing entries do not imply the assay type is un
 Homo sapiens,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Mycobacterium ulcerans,0,1,Selected primary studies curated,Missing entries do not imply the assay type is unavailable
 Mycobacterium leprae,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
-Mycobacterium tuberculosis,0,1,Selected primary studies curated,Missing entries do not imply the assay type is unavailable
 Actinomadura madurae,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Nocardia brasiliensis,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Chlamydia trachomatis,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
@@ -48,13 +45,16 @@ Dengue virus,0,2,Selected primary studies curated,Missing entries do not imply t
 Chikungunya virus,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Rabies lyssavirus,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Yellow fever virus,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
-Schistosoma japonicum,0,0,Selected primary studies reviewed,"Counts represent linked assays, with wider assay availability still unresolved."
 Ancylostoma ceylanicum,0,3,Selected primary studies reviewed,"Counts represent linked assays, with wider assay availability still unresolved."
 Leishmania mexicana,1,0,Selected primary studies reviewed,"Counts represent linked assays, with wider assay availability still unresolved."
 Leishmania panamensis,0,2,Selected primary studies reviewed,"Counts represent linked assays, with wider assay availability still unresolved."
 Leishmania braziliensis,0,2,Selected primary studies reviewed,"Counts represent linked assays, with wider assay availability still unresolved."
 Brugia timori,0,0,Selected primary studies reviewed,"Counts represent linked assays, with wider assay availability still unresolved."
-Schistosoma mekongi,0,1,Selected primary studies reviewed,"Counts represent linked assays, with wider assay availability still unresolved."
 Leishmania guyanensis,0,0,Selected primary studies reviewed,"Counts represent linked assays, with wider assay availability still unresolved."
 Leishmania tropica,0,1,Selected primary studies reviewed,"Counts represent linked assays, with wider assay availability still unresolved."
 Plasmodium falciparum,2,3,Source-linked examples reviewed,Counts reflect curated studies and do not estimate the total assay literature.
+Schistosoma mansoni,3,3,Selected primary studies reviewed,Distinct published examples. Counts do not measure total literature volume.
+Schistosoma haematobium,1,2,Selected primary studies reviewed,Distinct published examples. Counts do not measure total literature volume.
+Schistosoma japonicum,2,2,Selected primary studies reviewed,Distinct published examples. Counts do not measure total literature volume.
+Schistosoma mekongi,1,1,Selected primary studies reviewed,Distinct published examples. Counts do not measure total literature volume.
+Mycobacterium tuberculosis,1,2,Selected primary studies reviewed,Distinct published examples. Counts do not measure total literature volume.
