@@ -98,3 +98,16 @@ Echinococcus multilocularis,RNAi or CRISPRi,Demonstrated in cited study,10.1016/
 Taenia solium,Host infection model,Demonstrated in cited study,10.1016/s0304-4017(00)00369-1,Swine studies inform the host category. Findings restricted to T. crassiceps were excluded. Clinical evidence distinguishes intestinal and CNS disease.
 Sarcoptes scabiei,Host infection model,Demonstrated in cited study,10.1128/aac.02334-17,Includes a porcine infestation model and RNA interference. Animal findings are labeled separately from clinical use in people.
 Sarcoptes scabiei,RNAi or CRISPRi,Demonstrated in cited study,10.3390/ijms23020873,Includes a porcine infestation model and RNA interference. Animal findings are labeled separately from clinical use in people.
+Entamoeba histolytica,Host infection model,Demonstrated in cited study,10.1038/nm.2758,The original study included animal outcomes in intestinal and extraintestinal disease.
+Entamoeba histolytica,Stable transgenesis / transformation,Demonstrated in cited study,10.1016/0166-6851(95)00057-8,Published evidence of stable episomal expression.
+Entamoeba histolytica,RNAi or CRISPRi,Demonstrated in cited study,10.1016/j.molbiopara.2004.07.005,Evidence supports RNA interference only.
+Entamoeba histolytica,Genome-scale screening,Demonstrated in cited study,10.1371/journal.pone.0043025,A published genome-wide study. Coverage of every gene is not implied.
+Entamoeba histolytica,Pooled screening,Demonstrated in cited study,10.1128/ec.00329-13,The study analyzed a population representing a library.
+Fonsecaea pedrosoi,Stable transgenesis / transformation,Demonstrated in cited study,10.1016/j.micres.2018.01.001,The publication documents integrated reporter expression.
+Fonsecaea pedrosoi,Targeted editing,Demonstrated in cited study,10.3390/jof9020224,Targeted deletion was reported directly in this species.
+Fonsecaea pedrosoi,Host infection model,Demonstrated in cited study,10.1128/aac.01662-10,The mouse study found different activity across four antifungals. Human case reports are presented separately.
+Nocardia brasiliensis,Host infection model,Demonstrated in cited study,10.1007/s12602-026-11139-y,The published study evaluated animal outcomes alongside laboratory activity.
+Leishmania panamensis,Host infection model,Demonstrated in cited study,10.7705/biomedica.v24i4.1289,Animal study specific to L. panamensis.
+Leishmania panamensis,Stable transgenesis / transformation,Demonstrated in cited study,10.1016/j.actatropica.2011.11.015,Stable expression reported in New World Leishmania including L. panamensis.
+Leishmania tropica,Stable transgenesis / transformation,Demonstrated in cited study,10.1017/s0031182013001777,Stable expression was validated across four species including L. tropica.
+Leishmania tropica,Host infection model,Demonstrated in cited study,10.1645/0022-3395(2001)087[1177:cliibc]2.0.co;2,Animal study of L. tropica from Turkey.

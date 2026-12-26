@@ -105,6 +105,12 @@ def pipeline(pages, reference, initial):
     yield ('<p>Each agent counts once at its furthest displayed milestone. Conflicting outcomes at that stage appear under Other. Select a species to separate them. Agents appear by descending stage, then alphabetically. Unspecified Phase II follows the named subphases. '
            'Expand an agent to compare indications, species evidence and individual stages. '
            'A program listing alone does not establish efficacy in each species.</p>')
+    # Keep clinical reports without verified phases visible under species filters.
+    for key, sections in pages.items():
+        report = re.search(r'<h3>Additional human studies</h3>.*?</ul>', sections[7], re.S)
+        if report:
+            yield f'<div data-members="{key}">{labels([key], initial)}{report[0]}</div>'
+
     def stage_of(article):
         stage = re.search(r'Reported milestone: <strong>(.*?)</strong>', article)[1]
         return 'Phase II' if stage.startswith('Phase II (') else stage

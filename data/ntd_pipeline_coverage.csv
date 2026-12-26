@@ -8,15 +8,12 @@ Leishmania donovani,Leishmaniasis,WHO NTD,5,Selective source-reviewed molecules 
 Leishmania infantum,Leishmaniasis,WHO NTD,3,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Leishmania major,Leishmaniasis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Giardia duodenalis,Giardiasis,Candidate / context,4,Cross-journal pilot reviewed,Expand historical search and recheck program status and source coverage,2026-12-09
-Entamoeba histolytica,Amoebiasis,Candidate / context,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Madurella mycetomatis,Eumycetoma,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Fonsecaea pedrosoi,Chromoblastomycosis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Saccharomyces cerevisiae,Yeast reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Strongyloides stercoralis,Soil-transmitted helminthiases,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Caenorhabditis elegans,Roundworm reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Homo sapiens,Human host reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Mycobacterium ulcerans,Buruli ulcer,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Nocardia brasiliensis,Actinomycetoma,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Chlamydia trachomatis,Trachoma,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Burkholderia pseudomallei,Melioidosis,Candidate / context,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Bacillus subtilis,Bacterial reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
@@ -28,8 +25,6 @@ Leishmania mexicana,Leishmaniasis,WHO NTD,1,Selected programs and established ca
 Leishmania guyanensis,Leishmaniasis,WHO NTD,2,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
 Leishmania braziliensis,Leishmaniasis,WHO NTD,3,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
 Ancylostoma ceylanicum,Soil-transmitted helminthiases,WHO NTD,2,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
-Leishmania panamensis,Leishmaniasis,WHO NTD,3,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
-Leishmania tropica,Leishmaniasis,WHO NTD,1,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
 Plasmodium falciparum,Malaria,Context,38,Small-molecule programs reviewed 25 December 2026,"Each distinct agent, series or regimen counts once. A trial can evaluate several regimens. Stages include protocols, historical outcomes and established treatments. The selection does not measure the number of active trials or include vaccines and antibodies.",2026-12-25
 Schistosoma mansoni,Schistosomiasis,WHO NTD,15,Small-molecule evidence reviewed 25 December 2026,Historical use and trials are included. A series is counted once. Early laboratory observations do not imply active trials.,2026-12-25
 Schistosoma haematobium,Schistosomiasis,WHO NTD,9,Small-molecule evidence reviewed 25 December 2026,Program stages include pediatric rollout and historical trials. Shared records retain study-specific limitations.,2026-12-25
@@ -58,3 +53,8 @@ Onchocerca volvulus,Onchocerciasis,WHO NTD,19,Selected therapeutic evidence revi
 Echinococcus multilocularis,Echinococcosis,WHO NTD,10,Selected therapeutic evidence reviewed 26 December 2026,Alveolar disease only. Negative animal studies remain visible. Salvage case reports are outside the histogram.,2026-12-26
 Taenia solium,Taeniasis / cysticercosis,WHO NTD,6,Selected therapeutic evidence reviewed 26 December 2026,Intestinal taeniasis and neurocysticercosis are distinct indications. Single agents count once across indications. Animal treatment does not establish human access.,2026-12-26
 Sarcoptes scabiei,Scabies,WHO NTD,10,Selected therapeutic evidence reviewed 26 December 2026,Clinical access concerns human disease. Animal-only evidence remains preclinical. The combination for crusted disease is counted separately.,2026-12-26
+Entamoeba histolytica,Amoebiasis,Candidate / context,14,Selected therapeutic evidence reviewed 26 December 2026,Tissue and luminal treatments are listed separately. Auranofin enrollment was checked against actual study arms.,2026-12-26
+Fonsecaea pedrosoi,Chromoblastomycosis,WHO NTD,10,Selected therapeutic evidence reviewed 26 December 2026,Mixed clinical and animal evidence is labeled by study. The broad metal-complex series and one individually tested compound are related records.,2026-12-26
+Nocardia brasiliensis,Actinomycetoma,WHO NTD,14,Selected therapeutic evidence reviewed 26 December 2026,Clinical courses and combinations are separate entries. Other infections do not establish clinical stages in actinomycetoma.,2026-12-26
+Leishmania panamensis,Leishmaniasis,WHO NTD,4,Selected therapeutic evidence reviewed 26 December 2026,The Colombian topical trial involved multiple species. Unphased clinical studies are kept outside the chart.,2026-12-26
+Leishmania tropica,Leishmaniasis,WHO NTD,8,Selected therapeutic evidence reviewed 26 December 2026,Clinical use and study registration are distinguished. A US indication for other species was not inherited.,2026-12-26

@@ -201,3 +201,30 @@ Taenia solium,Praziquantel and albendazole metabolite,Published evidence,"Direct
 Sarcoptes scabiei,Tea tree oil comparison,Published evidence,Laboratory evidence only. This study does not establish clinical effectiveness.,10.1001/archderm.140.5.563,2004,Primary study
 Echinococcus multilocularis,MMV Pandemic Response Box,Published evidence,400-compound library. ESI-09 was characterized in vitro.,10.1016/j.ijpddr.2025.100609,2025,Primary study
 Echinococcus multilocularis,Isoalantolactone in experimental disease,Published evidence,The authors observed reduced lesion burden in mice. Human efficacy remains unverified.,10.3389/fphar.2026.1949982,2026,Primary study
+Entamoeba histolytica,Auranofin repurposing,Published evidence,The original study included animal outcomes in intestinal and extraintestinal disease.,10.1038/nm.2758,2012,Primary study
+Entamoeba histolytica,Stable expression study,Published evidence,Published evidence of stable episomal expression.,10.1016/0166-6851(95)00057-8,1995,Primary study
+Entamoeba histolytica,RNA interference,Published evidence,Evidence supports RNA interference only.,10.1016/j.molbiopara.2004.07.005,2004,Primary study
+Entamoeba histolytica,Targeted editing report · preprint,Published evidence,A June 2026 preprint reports targeted editing. Peer-reviewed confirmation was not verified.,10.64898/2026.06.08.731005,2026,Preprint · not peer reviewed
+Entamoeba histolytica,Genome-wide functional screen,Published evidence,A published genome-wide study. Coverage of every gene is not implied.,10.1371/journal.pone.0043025,2012,Primary study
+Entamoeba histolytica,Pooled functional screen,Published evidence,The study analyzed a population representing a library.,10.1128/ec.00329-13,2014,Primary study
+Fonsecaea pedrosoi,Genetic transformation study,Published evidence,The publication documents integrated reporter expression.,10.1016/j.micres.2018.01.001,2018,Primary study
+Fonsecaea pedrosoi,Targeted deletion study,Published evidence,Targeted deletion was reported directly in this species.,10.3390/jof9020224,2023,Primary study
+Fonsecaea pedrosoi,Comparative antifungal study,Published evidence,The mouse study found different activity across four antifungals. Human case reports are presented separately.,10.1128/aac.01662-10,2011,Primary study
+Nocardia brasiliensis,Reporter study,Published evidence,Reporter expression was documented. Persistence was not independently confirmed.,10.1016/j.plasmid.2010.09.005,2011,Primary study
+Nocardia brasiliensis,Dermaseptin DMS-DA6 in experimental actinomycetoma,Published evidence,The published study evaluated animal outcomes alongside laboratory activity.,10.1007/s12602-026-11139-y,2026,Primary study
+Leishmania panamensis,Comparative antimonial study,Published evidence,Animal study specific to L. panamensis.,10.7705/biomedica.v24i4.1289,2004,Primary study
+Leishmania panamensis,Stable reporter study,Published evidence,Stable expression reported in New World Leishmania including L. panamensis.,10.1016/j.actatropica.2011.11.015,2012,Primary study
+Leishmania tropica,Comparative reporter study,Published evidence,Stable expression was validated across four species including L. tropica.,10.1017/s0031182013001777,2014,Primary study
+Leishmania tropica,Experimental cutaneous leishmaniasis,Published evidence,Animal study of L. tropica from Turkey.,10.1645/0022-3395(2001)087[1177:cliibc]2.0.co;2,2001,Primary study
+Entamoeba histolytica,Cysteine synthase study,Published evidence,The biochemical screen and parasite follow-up measure different endpoints.,10.3389/fcimb.2018.00409,2018,Primary study
+Fonsecaea pedrosoi,Aspartyl peptidase,Published evidence,Species-specific enzyme characterization.,10.1016/j.resmic.2006.07.003,2006,Primary study
+Nocardia brasiliensis,Acid phosphatase,Published evidence,Species-specific biochemical study.,10.1007/bf00442536,1992,Primary study
+Leishmania panamensis,DNA topoisomerase II,Published evidence,Direct biochemical comparison in L. panamensis.,10.1016/j.exppara.2007.02.018,2007,Primary study
+Leishmania tropica,Zinc sulfate pharmacology,Published evidence,Multi-species study with direct L. tropica data.,10.1179/136485905x19937,2005,Primary study
+Entamoeba histolytica,ReFRAME repurposing screen,Published evidence,"11,948 compounds screened. The primary hit count is distinct from the number of advanced programs.",10.1128/aac.01207-21,2022,Primary study
+Entamoeba histolytica,Repurposing follow-up,Published evidence,Four previously identified compounds were examined. Follow-up is separate from the original screen.,10.1371/journal.pntd.0008150,2020,Primary study
+Fonsecaea pedrosoi,NIH Clinical Collection,Published evidence,The initial screen used F. pedrosoi. Follow-up included other agents of chromoblastomycosis.,10.3390/jof9070753,2023,Primary study
+Nocardia brasiliensis,Antimicrobial panel,Published evidence,Thirty N. brasiliensis isolates were compared. This was not a high-throughput screen.,10.1128/aac.48.2.602-604.2004,2004,Primary study
+Nocardia brasiliensis,Fluoroquinolone comparison,Published evidence,Only moxifloxacin showed a significant benefit in the accompanying animal comparison.,10.1128/aac.01023-08,2009,Primary study
+Leishmania panamensis,Reporter-based drug comparison,Published evidence,The paper compared reference drugs. It did not provide a large open compound dataset.,10.1016/j.exppara.2009.02.012,2009,Primary study
+Leishmania tropica,Topical amphotericin formulation,Published evidence,Direct L. tropica laboratory results. Animal efficacy in another species is excluded.,10.1016/j.ijpddr.2019.09.004,2019,Primary study
