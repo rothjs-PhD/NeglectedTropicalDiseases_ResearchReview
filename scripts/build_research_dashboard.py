@@ -49,35 +49,37 @@ matrix=html[slice(*ranges["capabilities"])]
 tree=html[slice(*ranges["phylogeny"])]
 # Leave the original marker, dataset fields, and class semantics intact for
 # existing search and sorting JS. The table remains a real accessible table.
-matrix=matrix.replace("Capability evidence matrix","NTD Review Heatmap")
-matrix=matrix.replace("Search, filter, sort, and click evidence cells for supporting DOI records.",
- "Compare evidence coverage across organisms. Click any row to open its organism profile and all primary sources.")
-matrix=matrix.replace('<p id="matrix-count"',(
- '<div class="heatmap-legend"><span class="swatch orange"></span> Higher burden or neglect · lower research coverage '
- '<span class="swatch purple"></span> Higher research coverage · lower burden or neglect '
- '<span class="swatch missing"></span> Unassessed or unavailable · <strong>Bold names indicate WHO NTDs</strong></div>'
- '<p class="tree-note">Burden and reported R&amp;D funding use 2023 disease-level estimates. '
- 'Milestones count curated programs at the indicated stage. <a href="heatmap-methods.html">Sources and comparisons</a></p>'
- '<p class="tree-note">Genome assembly reflects the best documented reference for a representative isolate. '
- '<a href="genome-assemblies.html">Assembly evidence and research gaps</a></p>'
+intro = (
+ '<div class="heatmap-intro"><h1>NTD Review Heatmap</h1>'
+ '<a href="#heatmap-settings">Filter and sort ↓</a></div>'
+ '<p class="guide">Select a row for its profile or a heading to sort. '
+ '<strong>Bold names</strong> indicate WHO neglected tropical diseases.</p>'
+ '<div class="heatmap-legend" role="group" aria-label="Heatmap legend">'
+ '<div><span class="swatch orange"></span><div><strong>Lower research coverage</strong><br>or higher burden or neglect</div></div>'
+ '<div><span class="swatch purple"></span><div><strong>Higher research coverage</strong><br>or lower burden or neglect</div></div>'
+ '<div><span class="swatch missing"></span><div><strong>Missing data (—)</strong><br>Unassessed or unavailable</div></div></div>'
  '<div class="heatmap-jumps" aria-label="Jump to heatmap columns">'
  + "".join(f'<button type="button" data-column-jump="{E(columns[0])}">{E(label)}</button>'
            for label, columns in COLUMN_GROUPS)
- + '</div>'
- '<a href="#heatmap-settings">Filter and sort organisms ↓</a>'
- '<p id="matrix-count"'))
+ + '<p id="matrix-count" class="subtitle" aria-live="polite"></p></div>'
+)
+header_start = matrix.index('<div class="card-header">')
+toolbar_start = matrix.index('<div class="toolbar">')
+toolbar_end = matrix.index('</div>', toolbar_start) + len('</div>')
+matrix = (matrix[:header_start] + intro + matrix[toolbar_start:toolbar_end]
+          + matrix[matrix.index('<div class="table-wrap">'):])
 genome_assemblies = load_genome_assemblies(ROOT/"data", taxa)
 matrix, method_scores, scored_diseases = render_matrix(
  matrix, taxa, ROOT/"data", pipeline_active, assays, genomic + hts, genome_assemblies
 )
 (DOCS/"genome-assemblies.html").write_text(render_genome_audit(genome_assemblies), encoding="utf-8")
 matrix=matrix.replace('<option value="publications">', '<option value="authors">Most first or corresponding authors</option><option value="publications">',1)
-# Retain the existing input IDs and live handlers at the end of the dashboard.
+# Retain the existing input IDs and live handlers directly below the table.
 toolbar_start = matrix.index('<div class="toolbar"><input id="species-search"')
 toolbar_end = matrix.index('</div>', toolbar_start) + len('</div>')
 settings = (
  '<section class="card" id="heatmap-settings" aria-labelledby="settings-title">'
- '<h2 id="settings-title">Heatmap filters and sorting</h2>'
+ '<h2 id="settings-title">Filter and sort organisms</h2>'
  + matrix[toolbar_start:toolbar_end] +
  '<div class="heatmap-filters"><label for="min-method">Documented capabilities ≥ '
  '<output id="min-method-label">0</output></label><input type="range" min="0" max="6" value="0" id="min-method">'
@@ -92,7 +94,12 @@ settings = (
  '<option value="assay">Documented biochemical or phenotypic assay</option></select>'
  '<button type="button" id="clear-heatmap-filters">Reset filters</button></div>'
  '<p id="filter-count" aria-live="polite"></p>'
- '<a href="#capabilities">↑ Return to NTD Review Heatmap</a></section>'
+ '<a href="#capabilities">↑ Return to NTD Review Heatmap</a>'
+ '<details><summary>How to interpret the data</summary>'
+ '<p>Compare colors within each column. Milestones count programs at each reported stage. Burden and R&amp;D funding use 2023 disease estimates. '
+ '<a href="heatmap-methods.html">Sources and comparisons</a></p>'
+ '<p>Genome assembly reflects the best documented reference for a representative isolate. '
+ '<a href="genome-assemblies.html">Assembly evidence and research gaps</a></p></details></section>'
 )
 matrix = matrix[:toolbar_start] + matrix[toolbar_end:]
 dashboard=( '<section class="card" id="research-publications">'
@@ -181,8 +188,48 @@ css=r"""
 #capabilities .matrix tbody td.evidence-missing{background:repeating-linear-gradient(135deg,#f2f3f5,#f2f3f5 5px,#e8eaed 5px,#e8eaed 10px);color:#4b515a}
 #capabilities .matrix tbody td[data-evidence]{font-variant-numeric:tabular-nums}
 #capabilities .matrix tbody td.evidence-level.high a{color:inherit}
-.heatmap-legend{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-size:12px;margin:12px 0;color:#4b515a}
-.swatch{display:inline-block;width:20px;height:13px;border-radius:2px;border:1px solid #dfe1e5}
+#capabilities .table-wrap{position:relative;contain:paint}
+body{font-size:17px}
+.topbar{position:sticky;top:0;z-index:50;box-shadow:0 2px 8px #24272b0a}
+.topbar-inner{padding-block:14px}
+.brand{font-size:21px}
+.topbar nav{font-size:16px}
+html{scroll-padding-top:var(--header-space,90px)}
+.heatmap-intro{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
+.heatmap-intro h1{font-size:clamp(1.8rem,3vw,2.6rem);margin:0;letter-spacing:-.035em}
+.heatmap-intro a,#clear-heatmap-filters{background:#41474f;color:white;padding:9px 16px;border-radius:7px;text-decoration:none;font-weight:650}
+.heatmap-intro a:hover,#clear-heatmap-filters:hover{background:#24272b}
+.guide{font-size:18px;margin:12px 0}
+.heatmap-legend{display:flex;flex-wrap:wrap;gap:14px;background:#f6f7f8;border-radius:9px;padding:16px;font-size:17px;line-height:1.35;color:#41474f}
+.heatmap-legend>div{display:flex;align-items:center;gap:13px;flex:1 1 265px}
+.swatch{flex:none;width:44px;height:38px;border-radius:5px;border:1px solid #cdd0d5}
+#matrix-count{margin:auto 0 auto auto;font-size:16px;font-weight:650}
+#capabilities .matrix{font-size:15px}
+#capabilities .matrix thead th{font-size:14px}
+#capabilities .matrix th:has(.angled-heading){height:10.5rem}
+#capabilities .matrix tbody small{font-size:13px}
+.card-header p,.tree-note,#heatmap-settings label,.research-summary div span{font-size:16px}
+#heatmap-settings details{margin-top:16px;border-top:1px solid var(--edge);padding-top:14px}
+#heatmap-settings summary{cursor:pointer;font-weight:650}
+#heatmap-settings .toolbar>*{flex:1 1 245px}
+#heatmap-settings .heatmap-filters{display:grid;grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}
+#heatmap-settings .heatmap-filters input{width:100%}
+@media(max-width:980px){
+ .topbar-inner{gap:6px;padding-block:8px}
+ .topbar nav{width:100%;overflow-x:auto;flex-wrap:nowrap;white-space:nowrap;padding:4px 0}
+ #heatmap-settings .heatmap-filters{grid-template-columns:1fr}
+ #heatmap-settings label{margin-bottom:-8px}
+}
+@media(max-width:600px){
+ .topbar nav{flex-wrap:wrap;gap:4px 14px;font-size:14px;justify-content:space-between}
+ #capabilities .heatmap-jumps{display:grid;grid-template-columns:1fr 1fr}
+ .heatmap-jumps button:last-of-type{grid-column:1/-1}
+ .heatmap-legend{padding:12px;font-size:16px;gap:10px}
+ .guide{font-size:16px}
+ #capabilities .matrix :is(.heatmap-columns,tbody tr) th:first-child{min-width:8rem;max-width:8rem;overflow-wrap:anywhere}
+ #matrix-count{margin:4px 0;grid-column:1/-1}
+ .heatmap-jumps button{font-size:15px}
+}
 .swatch.orange{background:#b35806}.swatch.midpoint{background:#f7f7f7}.swatch.purple{background:#542788}
 .swatch.missing{background:repeating-linear-gradient(135deg,#f2f3f5,#f2f3f5 4px,#dfe1e5 4px,#dfe1e5 8px)}
 #heatmap-settings :is(input,select,button){max-width:100%;min-width:0}
@@ -219,6 +266,8 @@ js=r"""
 (()=> {
 const D=JSON.parse(document.getElementById('ntd-home-data').textContent);
 const table=document.getElementById('matrix'),tbody=table.tBodies[0];
+const header=document.querySelector('.topbar');
+new ResizeObserver(()=>document.documentElement.style.setProperty('--header-space',(header.offsetHeight+10)+'px')).observe(header);
 const search=document.getElementById('species-search'),group=document.getElementById('group-filter');
 const sort=document.getElementById('sort-matrix'),counter=document.getElementById('matrix-count');
 const method=document.getElementById('min-method'),pl=document.getElementById('min-method-label');
@@ -406,11 +455,17 @@ for k in ranges:
  original=html[slice(*ranges[k])]
  between=between.replace(original,"",1)
 if between.strip():raise RuntimeError("Unexpected content between dashboard feature panels")
-reordered=matrix+dashboard+tree
+reordered=matrix+settings+dashboard+tree
 html=html[:start]+reordered+html[end:]
 script='<script type="application/json" id="ntd-home-data">'+js_data+'</script><script>'+js+'</script>'
-footer = html.index('<footer class="footer">')
-html = html[:footer] + settings + html[footer:]
+navigation = (
+ '<nav aria-label="Main"><a href="#capabilities">NTD Review Heatmap</a>'
+ '<a href="#research-publications">Research review</a>'
+ '<a href="#phylogeny">Organism tree</a>'
+ '<a href="researchers/index.html">Researchers</a>'
+ '<a href="#directory">Directory</a></nav>'
+)
+html = html[:html.index('<nav>')] + navigation + html[html.index('</nav>')+6:]
 html=html.replace('</main>',script+'</main>',1)
 PAGE.write_text(html,encoding="utf-8")
 print("Reordered homepage heatmap → research review → interactive tree.")

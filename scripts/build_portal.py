@@ -151,7 +151,7 @@ def navbar(root=True):
     return (f'<header class="topbar"><div class="topbar-inner">'
             f'<a class="brand" href="{prefix}index.html">NTD<span> Research Atlas</span></a>'
             f'<nav><a href="{prefix}index.html#phylogeny">Organism tree</a>'
-            f'<a href="{prefix}index.html#capabilities">Genetics matrix</a>'
+            f'<a href="{prefix}index.html#capabilities">NTD Review Heatmap</a>'
             f'<a href="{prefix}index.html#literature">Publications</a>'
             f'<a href="{prefix}organisms/index.html">All organisms</a></nav></div></header>')
 
@@ -335,22 +335,9 @@ pubcards = ''.join(
     f'<a class="doi" href="https://doi.org/{E(r["doi"])}" target="_blank" rel="noopener noreferrer">Primary-paper DOI: {E(r["doi"])}</a></article>'
     for r in all_papers)
 
-metrics = [
-    (len(taxa), "Organisms catalogued"),
-    (len({r["taxon"] for r in papers}), "With curated publication records"),
-    (len(all_papers), "Organism–paper records"),
-    (len(methods), "DOI-backed method observations")
-]
-metric_html = ''.join(f'<div class="metric"><strong>{v}</strong><span>{E(label)}</span></div>' for v, label in metrics)
 thead = ''.join(f'<th title="{E(full)}">{E(short)}</th>' for full, short in CATEGORIES)
 data_note = ('Hover over or select a scientific name to explore its profile. Each panel has its own marker and scale.')
 content = navbar() + '<main class="shell">' + (
-    '<section class="hero"><span class="eyebrow">Organism biology · Genetic tools · Model systems</span>'
-    '<h1>Explore neglected tropical disease research.</h1>'
-    '<p class="lead">Browse an organism tree, open dedicated species profiles, and compare'
-    ' experimentally demonstrated genetics and infection models. Published evidence remains linked to its source.</p>'
-    '<span class="tag">Research atlas — curated working dataset</span></section>'
-    f'<section aria-label="Atlas summary" class="metrics">{metric_html}</section>'
     '<section class="card" id="phylogeny"><div class="card-header"><div><span class="eyebrow">Explore organisms</span>'
     '<h2>Interactive organism tree</h2><p>Horizontal branches show marker distance. Unplaced profiles remain available below each tree.</p></div>'
     '<div><button id="zoom-out" type="button">− Zoom</button> '
