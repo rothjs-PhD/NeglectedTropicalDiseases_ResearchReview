@@ -274,14 +274,13 @@ def stage_count_chart(candidates):
         count = counts[stage]
         height = 100 * count / scale_max
         label = "Phase II (unspecified)" if stage == "Phase II" else stage
-        label_class = " undifferentiated" if stage == "Phase II" else ""
         bar_class = " approved" if stage == "Approved" else ""
         columns.append(
             '<div class="pipeline-count-column">'
             f'<div class="pipeline-count-track" style="--bar-height:{height:.6g}%">'
             f'<span class="pipeline-count-number">n={count}</span>'
             f'<span class="pipeline-count-bar{bar_class}" aria-hidden="true"></span></div>'
-            f'<div class="pipeline-stage{label_class}">{E(label)}</div></div>'
+            f'<div class="pipeline-stage">{E(label)}</div></div>'
         )
     return (
         '<figure class="pipeline-count-chart">'

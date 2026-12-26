@@ -61,7 +61,9 @@ intro = (
  '<div class="heatmap-jumps" aria-label="Jump to heatmap columns">'
  + "".join(f'<button type="button" data-column-jump="{E(columns[0])}">{E(label)}</button>'
            for label, columns in COLUMN_GROUPS)
- + '<p id="matrix-count" class="subtitle" aria-live="polite"></p></div>'
+ + '<details id="column-picker"><summary>Choose columns</summary>'
+ '<div id="column-options"></div><button type="button" id="show-columns">Show all columns</button></details>'
+ '<p id="matrix-count" class="subtitle" aria-live="polite"></p></div>'
 )
 header_start = matrix.index('<div class="card-header">')
 toolbar_start = matrix.index('<div class="toolbar">')
@@ -162,9 +164,9 @@ css=r"""
 #capabilities .matrix td.method{min-width:2.2rem}
 #capabilities .matrix td.funding-coverage{width:5rem;white-space:normal}
 #capabilities .matrix .angled-heading{
- position:absolute;left:50%;bottom:.85rem;z-index:1;
+ position:absolute;left:50%;bottom:.8rem;z-index:1;text-align:left;
  width:max-content;max-width:9rem;line-height:1.15;
- transform:rotate(-60deg);transform-origin:left .575em
+ transform:translateY(50%) rotate(-60deg);transform-origin:left center
 }
 #capabilities .matrix th:has(.angled-heading)::after{position:absolute;right:.2rem;bottom:.15rem}
 #capabilities .matrix td small{display:block;font-size:.68rem;opacity:.85}
@@ -188,7 +190,22 @@ css=r"""
 #capabilities .matrix tbody td.evidence-missing{background:repeating-linear-gradient(135deg,#f2f3f5,#f2f3f5 5px,#e8eaed 5px,#e8eaed 10px);color:#4b515a}
 #capabilities .matrix tbody td[data-evidence]{font-variant-numeric:tabular-nums}
 #capabilities .matrix tbody td.evidence-level.high a{color:inherit}
-#capabilities .table-wrap{position:relative;contain:paint}
+.atlas-overview{font-size:18px;line-height:1.55;margin:20px 0;color:#41474f}
+#capabilities .table-wrap{position:relative;contain:paint;max-height:none}
+#capabilities .matrix td.method.reviewed{font-size:11px;padding-inline:3px}
+#capabilities .matrix [hidden]{display:none!important}
+#capabilities .matrix thead{background:#f2f3f5;will-change:transform}
+#capabilities .matrix .heatmap-groups th{overflow-wrap:anywhere}
+#capabilities .matrix .heatmap-columns th:has(.angled-heading):not(:has(~ th:not([hidden]))){min-width:11rem}
+#column-picker summary{cursor:pointer;padding:.4rem .65rem;font-weight:650;border-radius:6px;border:1px solid #cdd0d5}
+#column-picker[open]{flex-basis:100%}
+#column-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px;margin:12px 0}
+#column-options fieldset{border:1px solid var(--edge);border-radius:8px;min-width:0}
+#column-options legend{font-weight:700}
+#column-options label{display:flex;align-items:baseline;gap:8px;font-size:15px;padding:3px}
+#column-options input{accent-color:#41474f;flex:none;width:16px;height:16px}
+#column-options label:hover{background:var(--soft)}
+.heatmap-jumps button:disabled{opacity:.5;cursor:default}
 body{font-size:17px}
 .topbar{position:sticky;top:0;z-index:50;box-shadow:0 2px 8px #24272b0a}
 .topbar-inner{padding-block:14px}
@@ -278,6 +295,61 @@ const colFilter=document.getElementById('heatmap-column-filter'),
  lowFilter=document.getElementById('heatmap-value-min'),
  highFilter=document.getElementById('heatmap-value-max');
 const headings=[...table.querySelector('.heatmap-columns').cells];
+// Keep headings in view while the page scrolls, including during horizontal pans.
+const wrap=table.closest('.table-wrap'), head=table.tHead;
+function pinHead(){
+ const top=header.getBoundingClientRect().bottom-table.getBoundingClientRect().top;
+ const offset=Math.max(0,Math.min(top,table.offsetHeight-head.offsetHeight));
+ head.style.transform='translateY('+offset+'px)';
+}
+window.addEventListener('scroll',pinHead,{passive:true});
+new ResizeObserver(pinHead).observe(table);
+new ResizeObserver(pinHead).observe(header);
+new ResizeObserver(pinHead).observe(document.querySelector("#capabilities"));
+const jumps=[...document.querySelectorAll('[data-column-jump]')];
+const options=document.getElementById('column-options');
+const checks=[];
+let start=0;
+const groups=[...head.rows[0].cells].map((cell,k)=>{
+ const first=start;
+ start+=cell.colSpan;
+ const fields=document.createElement('fieldset');
+ const legend=document.createElement('legend');
+ legend.textContent=cell.textContent||'Organism details';
+ fields.append(legend);
+ options.append(fields);
+ for(let i=Math.max(first,1);i<start;i++){
+  const label=document.createElement('label'),box=document.createElement('input');
+  box.type='checkbox';box.checked=true;
+  label.append(box,headings[i].textContent.trim());
+  fields.append(label);
+  checks[i]=box;
+ }
+ return {cell,cols:table.querySelectorAll('colgroup')[k],first,end:start,jump:jumps[k-1]};
+});
+function applyColumns(){
+ for(const {cell,cols,first,end,jump} of groups){
+  const visible=[];
+  for(let i=first;i<end;i++){
+   const hide=i>0&&!checks[i].checked;
+   headings[i].hidden=hide;
+   for(const row of rows)row.cells[i].hidden=hide;
+   if(!hide)visible.push(i);
+  }
+  cell.hidden=cols.hidden=!visible.length;
+  cell.colSpan=cols.span=visible.length||1;
+  if(jump){
+   jump.disabled=!visible.length;
+   jump.dataset.columnJump=visible.length?headings[visible[0]].textContent.trim():'';
+  }
+ }
+ pinHead();
+}
+options.addEventListener('change',applyColumns);
+document.getElementById('show-columns').addEventListener('click',()=>{
+ checks.forEach(box=>box.checked=true);
+ applyColumns();
+});
 let headerSort=null;
 function cellObservation(row,col){
  const cell=row.cells[col];if(!cell)return null;
@@ -455,17 +527,21 @@ for k in ranges:
  original=html[slice(*ranges[k])]
  between=between.replace(original,"",1)
 if between.strip():raise RuntimeError("Unexpected content between dashboard feature panels")
-reordered=matrix+settings+dashboard+tree
+overview = (
+ '<p class="atlas-overview">The NTD Research Atlas compares experimental tools, drug development and research coverage across neglected tropical diseases and related infections. '
+ 'Explore the <a href="#phylogeny">organism tree</a> to find related species or the <a href="#research-publications">research review</a> to discover studies and investigators.</p>'
+)
+reordered=overview+matrix+settings+tree+dashboard
 html=html[:start]+reordered+html[end:]
 script='<script type="application/json" id="ntd-home-data">'+js_data+'</script><script>'+js+'</script>'
 navigation = (
  '<nav aria-label="Main"><a href="#capabilities">NTD Review Heatmap</a>'
- '<a href="#research-publications">Research review</a>'
  '<a href="#phylogeny">Organism tree</a>'
+ '<a href="#research-publications">Research review</a>'
  '<a href="researchers/index.html">Researchers</a>'
  '<a href="#directory">Directory</a></nav>'
 )
 html = html[:html.index('<nav>')] + navigation + html[html.index('</nav>')+6:]
 html=html.replace('</main>',script+'</main>',1)
 PAGE.write_text(html,encoding="utf-8")
-print("Reordered homepage heatmap → research review → interactive tree.")
+print("Reordered homepage heatmap → filters → interactive tree → research review.")

@@ -107,6 +107,26 @@ def add_profile_navigation(html):
    '--profile-height', Math.ceil(bar.getBoundingClientRect().height) + 'px');
  measure();
  new ResizeObserver(measure).observe(bar);
+ document.addEventListener('DOMContentLoaded', () => {
+   const title = document.querySelector('.profile-header h1');
+   if (!title) return;
+   const compact = document.createElement('div');
+   compact.className = 'compact-name';
+   compact.setAttribute('aria-hidden','true');
+   const selected = document.querySelector('.filters a[aria-current="page"]');
+   compact.textContent = title.textContent + (selected?.dataset.key ? ' ' + selected.dataset.key : '');
+   bar.querySelector('.shell').prepend(compact);
+   const updateName = () => {
+     const edge = bar.getBoundingClientRect().bottom;
+     const box = title.getBoundingClientRect();
+     const progress = Math.max(0, Math.min(1, (edge + 80 - box.top) / 80));
+     title.style.transform = 'scale(' + (1 - progress * (1 - 21 / parseFloat(getComputedStyle(title).fontSize))) + ')';
+     bar.classList.toggle('pinned-name', box.top <= edge);
+   };
+   addEventListener('scroll', updateName, {passive:true});
+   addEventListener('resize', updateName);
+   updateName();
+ });
 })();
 </script>"""
     return html.replace('<header class="topbar">', '<div class="profile-navigation"><header class="topbar">', 1).replace(
@@ -127,6 +147,15 @@ def main():
 .research-category{color:#4b515a;font-size:.86em}
 .profile-navigation{position:sticky;top:0;z-index:20;background:var(--paper)}
 .profile-navigation>.shell{padding-block:0}
+.profile-header h1{transform-origin:top left}
+.compact-name{display:none;font-weight:750;font-size:21px;font-style:italic;padding:5px 10px;line-height:1.25}
+.pinned-name .compact-name{display:block}
+.pinned-name~main .profile-header h1{visibility:hidden}
+@media(min-width:850px){
+ .profile-navigation.pinned-name>.shell{display:flex;align-items:center}
+ .pinned-name .compact-name{flex:none;max-width:40%}
+ .pinned-name .organism-nav{min-width:0}
+}
 html{scroll-padding-top:calc(var(--profile-height, 115px) + 10px)}
 @media(max-width:760px){
  .profile-navigation .topbar-inner{padding-block:8px;gap:6px}
