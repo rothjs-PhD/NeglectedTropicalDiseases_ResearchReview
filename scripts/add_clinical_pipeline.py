@@ -33,6 +33,20 @@ enrichment=readcsv("ntd_pipeline_enrichment.csv")
 molecular=readcsv("ntd_molecular_resistance.csv")
 assays=readcsv("ntd_assays.csv")
 coverage={row["taxon"]: row for row in readcsv("ntd_pipeline_coverage.csv")}
+reviewed_empty = {r["taxon"] for r in readcsv("ntd_assay_coverage.csv")
+                  if r["assessment"] == "Reviewed without confirmed examples"}
+reports = readcsv("ntd_unphased_reports.csv")
+
+def unphased_html(name):
+    items = "".join(
+        f'<li><a href="{E(r["url"])}">{E(r["agent"])} ({E(r["year"])})</a> — {E(r["summary"])}</li>'
+        for r in reports if r["taxon"] == name
+    )
+    if not items:
+        return ""
+    return ('<h3>Additional human studies</h3><p>No numbered phase verified. '
+            'These reports are excluded from the stage counts.</p><ul>' + items + '</ul>')
+
 milestones=defaultdict(list)
 for row in readcsv("ntd_therapeutic_milestones.csv"):
     assert row["source_url"].startswith("https://") and row["year"].isdigit()
@@ -369,7 +383,9 @@ def assay_panel(name):
     for kind,heading in (("Biochemical","Biochemical and target-functional assays"),
                          ("Phenotypic","Phenotypic screening and susceptibility assays")):
         out+='<h3>'+heading+'</h3>'
-        if not groups[kind]:
+        if not groups[kind] and name in reviewed_empty:
+            out+='<p>Reviewed · no direct species-specific assay confirmed in the studies examined.</p>'
+        elif not groups[kind]:
             out+='<p class="subtitle">No '+kind.lower()+' assay curated for this species yet.</p>'
         for r in groups[kind]:
             out+='<div class="assay"><span class="assay-kind">'+E(r["assay_type"])+'</span>'
@@ -425,7 +441,7 @@ def development(name):
         for r, metadata in candidates:
             established=r["program_type"]=="Established treatment"
             status=metadata["program_status"]
-            pill=("Approved treatment benchmark" if established else
+            pill=("Established treatment" if established else
                   "Historical clinical trial" if r["program_type"]=="Historical trial" else
                   "Laboratory / research lead (not a clinical program)"
                   if r["program_type"]=="Research lead" else "Investigational program")
@@ -463,7 +479,7 @@ def development(name):
         '<p class="subtitle">Most advanced stage first, then alphabetical by agent. Unspecified Phase II follows the named Phase II subphases.</p>'
         f'<p class="subtitle"><strong>{E(review["evidence_status"])}</strong> · {E(review["remaining_work"])}</p>'
         '</div></div>'
-        +stage_count_chart(candidates)+content+
+        +stage_count_chart(candidates)+unphased_html(name)+content+
         '<p class="pipeline-legend">The marker is the last documented milestone, not proof '
         'that every earlier milestone was completed. Research leads may be far from candidate nomination. Phase II without explicit IIa/IIb '
         'designation is shown across the IIa–IIb region as unspecified, not two completed '

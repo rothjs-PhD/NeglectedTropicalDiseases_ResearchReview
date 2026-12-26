@@ -161,6 +161,8 @@ def render_matrix(matrix, taxa, data_dir, active, assay_counts, screen_counts, a
     for row in rows_by_taxon(data_dir / "ntd_pipeline_enrichment.csv"):
         stage = row["stage_detail"]
         pipeline[row["taxon"]]["Phase II (unspecified)" if stage == "Phase II" else stage].add(row["molecule"])
+    reviewed_empty = {r["taxon"] for r in rows_by_taxon(data_dir / "ntd_assay_coverage.csv")
+                      if r["assessment"] == "Reviewed without confirmed examples"}
     assays = defaultdict(lambda: defaultdict(set))
     for row in rows_by_taxon(data_dir / "ntd_assays.csv"):
         assays[row["taxon"]][row["assay_type"]].add(row["assay_name"])
@@ -223,6 +225,9 @@ def render_matrix(matrix, taxa, data_dir, active, assay_counts, screen_counts, a
                 values[label] = values[label].replace('class="method unknown"', 'class="method unknown evidence-missing"')
         for label, key in (("Biochemical assays", "Biochemical"), ("Phenotypic screening", "Phenotypic")):
             number_of_studies = len(assays[name][key])
+            if not number_of_studies and name in reviewed_empty:
+                values[label] = '<td class="method reviewed" title="Direct assay evidence unconfirmed in the reviewed sources">Reviewed</td>'
+                continue
             values[label] = numeric_cell(number_of_studies or None, "Source-linked Atlas examples; unassessed if blank.")
         stages = pipeline[name]
         for label in MILESTONES:

@@ -16,18 +16,13 @@ Sporothrix schenckii,0,0,0,No direct accession curated,No public screen link cur
 Saccharomyces cerevisiae,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
 Schistosoma mansoni,0,0,1,Selected external links reviewed,No public screen link curated does not imply no screen exists
 Schistosoma haematobium,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
-Fasciola hepatica,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
-Clonorchis sinensis,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
-Echinococcus granulosus,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
 Echinococcus multilocularis,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
 Taenia solium,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
 Brugia malayi,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
 Wuchereria bancrofti,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
 Onchocerca volvulus,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
-Dracunculus medinensis,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
 Ascaris lumbricoides,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
 Trichuris trichiura,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
-Necator americanus,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
 Strongyloides stercoralis,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
 Caenorhabditis elegans,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
 Sarcoptes scabiei,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
@@ -58,3 +53,8 @@ Brugia timori,0,0,0,No direct screen dataset curated,"Genome, transcriptome and 
 Schistosoma mekongi,0,0,0,No direct screen dataset curated,"Genome, transcriptome and clinical-trial archives are listed under public resources when available."
 Leishmania guyanensis,0,0,0,No direct screen dataset curated,"Genome, transcriptome and clinical-trial archives are listed under public resources when available."
 Leishmania tropica,0,0,0,No direct screen dataset curated,"Genome, transcriptome and clinical-trial archives are listed under public resources when available."
+Necator americanus,0,0,0,No direct accession curated,A missing accession does not establish absence.
+Fasciola hepatica,0,0,0,No direct accession curated,A missing accession does not establish absence.
+Clonorchis sinensis,0,0,1,Selected external links reviewed,A missing accession does not establish absence.
+Echinococcus granulosus,0,0,1,Selected external links reviewed,A missing accession does not establish absence.
+Dracunculus medinensis,0,0,0,No direct accession curated,A missing accession does not establish absence.

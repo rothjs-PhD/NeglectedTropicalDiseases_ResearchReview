@@ -13,15 +13,10 @@ Madurella mycetomatis,Partial evidence curated,1,Examples documented; full capab
 Fonsecaea pedrosoi,Not yet assessed,0,No inference about whether methods exist
 Sporothrix schenckii,Not yet assessed,0,No inference about whether methods exist
 Saccharomyces cerevisiae,Partial evidence curated,1,Examples documented; full capability audit pending
-Fasciola hepatica,Not yet assessed,0,No inference about whether methods exist
-Clonorchis sinensis,Not yet assessed,0,No inference about whether methods exist
-Echinococcus granulosus,Not yet assessed,0,No inference about whether methods exist
 Echinococcus multilocularis,Not yet assessed,0,No inference about whether methods exist
 Taenia solium,Not yet assessed,0,No inference about whether methods exist
 Onchocerca volvulus,Not yet assessed,0,No inference about whether methods exist
-Dracunculus medinensis,Not yet assessed,0,No inference about whether methods exist
 Trichuris trichiura,Not yet assessed,0,No inference about whether methods exist
-Necator americanus,Not yet assessed,0,No inference about whether methods exist
 Strongyloides stercoralis,Partial evidence curated,1,Examples documented; full capability audit pending
 Caenorhabditis elegans,Partial evidence curated,1,Examples documented; full capability audit pending
 Sarcoptes scabiei,Not yet assessed,0,No inference about whether methods exist
@@ -58,3 +53,8 @@ Ascaris lumbricoides,Species review,3,Human Ascaris evidence is separated from p
 Brugia malayi,Species review,10,Direct B. malayi studies support the tool ratings. Clinical stages for other filarial diseases are excluded. Healthy-volunteer safety is distinguished from efficacy.
 Wuchereria bancrofti,Species review,6,Regimen evidence includes community use and species-specific trials. Microfilarial clearance and clinical improvement are distinct outcomes. Regional LF studies are labeled separately.
 Brugia timori,Species review,4,Direct evidence includes a host model and Indonesian community and treatment studies. No methods or drug candidates were inferred from B. malayi.
+Necator americanus,Species review,3,Controlled human infection is documented. Evidence from other hookworms was excluded from the species assessment.
+Fasciola hepatica,Species review,4,RNA interference is documented. Diagnostic CRISPR tests do not establish parasite editing.
+Clonorchis sinensis,Species review,5,The combined silencing category reflects RNA interference only. Diagnostic detection does not establish editing.
+Echinococcus granulosus,Species review,5,Evidence includes E. granulosus in the broad sense. Transient expression does not establish stable integration. E. multilocularis alone was excluded.
+Dracunculus medinensis,Species review,1,The animal study directly concerns D. medinensis. Studies restricted to D. insignis and population sequencing do not establish additional capabilities.

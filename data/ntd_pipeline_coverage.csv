@@ -13,15 +13,10 @@ Madurella mycetomatis,Eumycetoma,WHO NTD,1,Selective source-reviewed molecules c
 Fonsecaea pedrosoi,Chromoblastomycosis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Sporothrix schenckii,Sporotrichosis / deep mycoses,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Saccharomyces cerevisiae,Yeast reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
-Fasciola hepatica,Foodborne trematodiases,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
-Clonorchis sinensis,Foodborne trematodiases,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
-Echinococcus granulosus,Echinococcosis,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Echinococcus multilocularis,Echinococcosis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Taenia solium,Taeniasis / cysticercosis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Onchocerca volvulus,Onchocerciasis,WHO NTD,3,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Dracunculus medinensis,Dracunculiasis,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Trichuris trichiura,Soil-transmitted helminthiases,WHO NTD,2,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Necator americanus,Soil-transmitted helminthiases,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Strongyloides stercoralis,Soil-transmitted helminthiases,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Caenorhabditis elegans,Roundworm reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Sarcoptes scabiei,Scabies,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
@@ -58,3 +53,8 @@ Ascaris lumbricoides,Soil-transmitted helminthiases,WHO NTD,11,Small-molecule ev
 Brugia malayi,Lymphatic filariasis,WHO NTD,7,Small-molecule evidence reviewed 25 December 2026,Direct B. malayi studies support the tool ratings. Clinical stages for other filarial diseases are excluded. Healthy-volunteer safety is distinguished from efficacy.,2026-12-25
 Wuchereria bancrofti,Lymphatic filariasis,WHO NTD,9,Small-molecule evidence reviewed 25 December 2026,Regimen evidence includes community use and species-specific trials. Microfilarial clearance and clinical improvement are distinct outcomes. Regional LF studies are labeled separately.,2026-12-25
 Brugia timori,Lymphatic filariasis,WHO NTD,3,Small-molecule evidence reviewed 25 December 2026,Direct evidence includes a host model and Indonesian community and treatment studies. No methods or drug candidates were inferred from B. malayi.,2026-12-25
+Necator americanus,Soil-transmitted helminthiases,WHO NTD,9,Selected small-molecule evidence reviewed 26 December 2026,"Includes hookworm endpoints across species, even when secondary. Trial phases describe the study, not Necator-specific efficacy.",2026-12-26
+Fasciola hepatica,Foodborne trematodiases,WHO NTD,3,Selected small-molecule evidence reviewed 26 December 2026,Includes human fascioliasis and species-specific animal data.,2026-12-26
+Clonorchis sinensis,Foodborne trematodiases,WHO NTD,7,Selected small-molecule evidence reviewed 26 December 2026,"Screen hits, animal studies and clinical use are counted separately by agent.",2026-12-26
+Echinococcus granulosus,Echinococcosis,WHO NTD,7,Selected small-molecule evidence reviewed 26 December 2026,Cystic disease only. Conditional perioperative use is distinct from routine treatment.,2026-12-26
+Dracunculus medinensis,Dracunculiasis,WHO NTD,1,Selected small-molecule evidence reviewed 26 December 2026,No established human drug treatment. The animal record includes negative findings.,2026-12-26
