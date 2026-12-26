@@ -146,3 +146,20 @@ Fasciola hepatica,Fasciolicide comparison,Published evidence,Study results are s
 Clonorchis sinensis,Historical drug comparison,Published evidence,Study results are specific to the parasite stage evaluated.,10.1142/s0192415x81000366,1981,Primary study
 Clonorchis sinensis,Screen of 320 compounds,Published evidence,Study results are specific to the parasite stage evaluated.,10.3390/antibiotics14080837,2025,Primary study
 Echinococcus granulosus,High-content repurposing screen,Published evidence,Study results are specific to the parasite stage evaluated.,10.1186/s13071-024-06456-6,2024,Primary study
+Mycobacterium leprae,Telacebec in experimental leprosy,Published evidence,Species-specific evidence only. Results for tuberculosis were excluded.,10.1371/journal.pntd.0013076,2025,Primary study
+Treponema pallidum,Historical rabbit study of yaws,Published evidence,"Restricted to yaws. Syphilis studies were excluded, including laboratory methods reported only for subsp. pallidum.",10.1084/jem.41.5.673,1925,Primary study
+Leptospira interrogans,Targeted genetic study,Published evidence,Pooled study documented. Genome-wide coverage was not inferred from use of sequencing.,10.1128/iai.00989-08,2008,Primary study
+Leptospira interrogans,Stable marker study,Published evidence,Pooled study documented. Genome-wide coverage was not inferred from use of sequencing.,10.1128/aem.02199-10,2010,Primary study
+Leptospira interrogans,CRISPR interference study,Published evidence,Pooled study documented. Genome-wide coverage was not inferred from use of sequencing.,10.3389/fmicb.2023.1199660,2023,Primary study
+Leptospira interrogans,Pooled study in experimental leptospirosis,Published evidence,Pooled study documented. Genome-wide coverage was not inferred from use of sequencing.,10.1371/journal.pntd.0005117,2016,Primary study
+Actinomadura madurae,Invertebrate model of actinomycetoma,Published evidence,Includes a published invertebrate model. Studies of Nocardia and fungal mycetoma were excluded.,10.1016/j.ijmm.2025.151679,2025,Primary study
+Sporothrix schenckii,Targeted genetic study,Published evidence,Distinguish S. schenckii sensu stricto from older complex-level records and from S. brasiliensis.,10.1128/spectrum.05078-22,2023,Primary study
+Sporothrix schenckii,Insertional genetics study,Published evidence,Distinguish S. schenckii sensu stricto from older complex-level records and from S. brasiliensis.,10.1016/j.mimet.2011.01.017,2011,Primary study
+Sporothrix schenckii,Comparative animal study of sporotrichosis,Published evidence,Distinguish S. schenckii sensu stricto from older complex-level records and from S. brasiliensis.,10.1111/myc.12112,2014,Primary study
+Sporothrix schenckii,Gene silencing study,Published evidence,Evidence for silencing by RNA interference only.,10.3390/jof11050352,2025,Primary study
+Mycobacterium leprae,WQ-3810,Published evidence,Laboratory endpoint only. Clinical benefit cannot be inferred.,10.1016/j.jiac.2019.10.013,2020,Primary study
+Leptospira interrogans,Leptospiral extract,Published evidence,Laboratory endpoint only. Clinical benefit cannot be inferred.,10.1128/iai.65.4.1557-1560.1997,1997,Primary study
+Sporothrix schenckii,Dextranase characterization,Published evidence,Laboratory endpoint only. Historical species label predates routine molecular identification.,10.1007/s002030050619,1998,Primary study
+Actinomadura madurae,Antibiotic panel,Published evidence,Laboratory endpoint only. Clinical benefit cannot be inferred.,10.1093/jac/dkac367,2022,Primary study
+Sporothrix schenckii,Six antifungal agents,Published evidence,Laboratory endpoint only. Historical species label predates routine molecular identification.,10.1128/aac.01176-06,2007,Primary study
+Sporothrix schenckii,Cerivastatin,Published evidence,Laboratory endpoint only. Clinical benefit cannot be inferred.,10.3390/ph19030479,2026,Primary study

@@ -11,7 +11,6 @@ Giardia duodenalis,Giardiasis,Candidate / context,4,Cross-journal pilot reviewed
 Entamoeba histolytica,Amoebiasis,Candidate / context,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Madurella mycetomatis,Eumycetoma,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Fonsecaea pedrosoi,Chromoblastomycosis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Sporothrix schenckii,Sporotrichosis / deep mycoses,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Saccharomyces cerevisiae,Yeast reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Echinococcus multilocularis,Echinococcosis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Taenia solium,Taeniasis / cysticercosis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
@@ -24,13 +23,9 @@ Tunga penetrans,Tungiasis,WHO NTD,0,No named candidate curated yet,Targeted prim
 Naja naja,Snakebite envenoming,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Homo sapiens,Human host reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Mycobacterium ulcerans,Buruli ulcer,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Mycobacterium leprae,Leprosy,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
-Actinomadura madurae,Actinomycetoma,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Nocardia brasiliensis,Actinomycetoma,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Chlamydia trachomatis,Trachoma,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Treponema pallidum,Yaws,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Burkholderia pseudomallei,Melioidosis,Candidate / context,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Leptospira interrogans,Leptospirosis,Candidate / context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Bacillus subtilis,Bacterial reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Escherichia coli,Bacterial reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Dengue virus,Dengue,WHO NTD,2,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
@@ -58,3 +53,8 @@ Fasciola hepatica,Foodborne trematodiases,WHO NTD,3,Selected small-molecule evid
 Clonorchis sinensis,Foodborne trematodiases,WHO NTD,7,Selected small-molecule evidence reviewed 26 December 2026,"Screen hits, animal studies and clinical use are counted separately by agent.",2026-12-26
 Echinococcus granulosus,Echinococcosis,WHO NTD,7,Selected small-molecule evidence reviewed 26 December 2026,Cystic disease only. Conditional perioperative use is distinct from routine treatment.,2026-12-26
 Dracunculus medinensis,Dracunculiasis,WHO NTD,1,Selected small-molecule evidence reviewed 26 December 2026,No established human drug treatment. The animal record includes negative findings.,2026-12-26
+Mycobacterium leprae,Leprosy,WHO NTD,6,Selected small-molecule evidence reviewed 26 December 2026,The standard three-drug course counts once. Adjuncts are identified separately. Contact prevention is labeled separately from treatment of active disease.,2026-12-26
+Treponema pallidum,Yaws,WHO NTD,3,Selected small-molecule evidence reviewed 26 December 2026,"Yaws only. Established treatments count once, including agents previously studied in trials.",2026-12-26
+Leptospira interrogans,Leptospirosis,Candidate / context,7,Selected small-molecule evidence reviewed 26 December 2026,Includes an adjunctive kidney injury study alongside antibiotics. Guidance covers multiple Leptospira species.,2026-12-26
+Actinomadura madurae,Actinomycetoma,WHO NTD,4,Selected small-molecule evidence reviewed 26 December 2026,"Counts reflect published combination courses, including sequential therapy. Case series cannot establish comparative efficacy.",2026-12-26
+Sporothrix schenckii,Sporotrichosis / deep mycoses,WHO NTD,7,Selected small-molecule evidence reviewed 26 December 2026,Clinical guidance applies to sporotrichosis across species. Historical isolates may represent the species complex.,2026-12-26

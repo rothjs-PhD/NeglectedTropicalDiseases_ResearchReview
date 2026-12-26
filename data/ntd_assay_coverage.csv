@@ -11,7 +11,6 @@ Giardia duodenalis,0,1,Selected primary studies curated,Missing entries do not i
 Entamoeba histolytica,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Madurella mycetomatis,0,1,Selected primary studies curated,Missing entries do not imply the assay type is unavailable
 Fonsecaea pedrosoi,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
-Sporothrix schenckii,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Saccharomyces cerevisiae,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Echinococcus multilocularis,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Taenia solium,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
@@ -24,13 +23,9 @@ Tunga penetrans,0,0,Not yet assessed,Missing entries do not imply the assay type
 Naja naja,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Homo sapiens,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Mycobacterium ulcerans,0,1,Selected primary studies curated,Missing entries do not imply the assay type is unavailable
-Mycobacterium leprae,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
-Actinomadura madurae,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Nocardia brasiliensis,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Chlamydia trachomatis,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
-Treponema pallidum,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Burkholderia pseudomallei,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
-Leptospira interrogans,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Bacillus subtilis,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Escherichia coli,0,0,Not yet assessed,Missing entries do not imply the assay type is unavailable
 Dengue virus,0,2,Selected primary studies curated,Missing entries do not imply the assay type is unavailable
@@ -58,3 +53,8 @@ Fasciola hepatica,1,1,Selected primary studies curated,Published examples only. 
 Clonorchis sinensis,1,2,Selected primary studies curated,Published examples only. Missing evidence does not establish absence.
 Echinococcus granulosus,1,1,Selected primary studies curated,Published examples only. Missing evidence does not establish absence.
 Dracunculus medinensis,0,0,Reviewed without confirmed examples,Published examples only. Missing evidence does not establish absence.
+Mycobacterium leprae,1,1,Both assay categories reviewed,Unconfirmed categories indicate limits of the species-specific review.
+Treponema pallidum,0,0,Both assay categories reviewed,Unconfirmed categories indicate limits of the species-specific review.
+Leptospira interrogans,1,1,Both assay categories reviewed,Unconfirmed categories indicate limits of the species-specific review.
+Actinomadura madurae,0,1,Both assay categories reviewed,Unconfirmed categories indicate limits of the species-specific review.
+Sporothrix schenckii,1,2,Both assay categories reviewed,Unconfirmed categories indicate limits of the species-specific review.

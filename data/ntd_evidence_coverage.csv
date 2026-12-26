@@ -11,7 +11,6 @@ Giardia duodenalis,Partial evidence curated,1,Examples documented; full capabili
 Entamoeba histolytica,Not yet assessed,0,No inference about whether methods exist
 Madurella mycetomatis,Partial evidence curated,1,Examples documented; full capability audit pending
 Fonsecaea pedrosoi,Not yet assessed,0,No inference about whether methods exist
-Sporothrix schenckii,Not yet assessed,0,No inference about whether methods exist
 Saccharomyces cerevisiae,Partial evidence curated,1,Examples documented; full capability audit pending
 Echinococcus multilocularis,Not yet assessed,0,No inference about whether methods exist
 Taenia solium,Not yet assessed,0,No inference about whether methods exist
@@ -24,13 +23,9 @@ Tunga penetrans,Not yet assessed,0,No inference about whether methods exist
 Naja naja,Not yet assessed,0,No inference about whether methods exist
 Homo sapiens,Not yet assessed,0,No inference about whether methods exist
 Mycobacterium ulcerans,Not yet assessed,0,No inference about whether methods exist
-Mycobacterium leprae,Not yet assessed,0,No inference about whether methods exist
-Actinomadura madurae,Not yet assessed,0,No inference about whether methods exist
 Nocardia brasiliensis,Not yet assessed,0,No inference about whether methods exist
 Chlamydia trachomatis,Partial evidence curated,1,Examples documented; full capability audit pending
-Treponema pallidum,Not yet assessed,0,No inference about whether methods exist
 Burkholderia pseudomallei,Not yet assessed,0,No inference about whether methods exist
-Leptospira interrogans,Not yet assessed,0,No inference about whether methods exist
 Bacillus subtilis,Not yet assessed,0,No inference about whether methods exist
 Escherichia coli,Not yet assessed,0,No inference about whether methods exist
 Dengue virus,Not yet assessed,0,No inference about whether methods exist
@@ -58,3 +53,8 @@ Fasciola hepatica,Species review,4,RNA interference is documented. Diagnostic CR
 Clonorchis sinensis,Species review,5,The combined silencing category reflects RNA interference only. Diagnostic detection does not establish editing.
 Echinococcus granulosus,Species review,5,Evidence includes E. granulosus in the broad sense. Transient expression does not establish stable integration. E. multilocularis alone was excluded.
 Dracunculus medinensis,Species review,1,The animal study directly concerns D. medinensis. Studies restricted to D. insignis and population sequencing do not establish additional capabilities.
+Mycobacterium leprae,Species review,2,Species-specific evidence only. Results for tuberculosis were excluded.
+Treponema pallidum,Species review,1,"Restricted to yaws. Syphilis studies were excluded, including laboratory methods reported only for subsp. pallidum."
+Leptospira interrogans,Species review,5,Pooled study documented. Genome-wide coverage was not inferred from use of sequencing.
+Actinomadura madurae,Species review,2,Includes a published invertebrate model. Studies of Nocardia and fungal mycetoma were excluded.
+Sporothrix schenckii,Species review,7,Distinguish S. schenckii sensu stricto from older complex-level records and from S. brasiliensis.

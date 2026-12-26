@@ -33,8 +33,8 @@ enrichment=readcsv("ntd_pipeline_enrichment.csv")
 molecular=readcsv("ntd_molecular_resistance.csv")
 assays=readcsv("ntd_assays.csv")
 coverage={row["taxon"]: row for row in readcsv("ntd_pipeline_coverage.csv")}
-reviewed_empty = {r["taxon"] for r in readcsv("ntd_assay_coverage.csv")
-                  if r["assessment"] == "Reviewed without confirmed examples"}
+reviewed_assays = {r["taxon"] for r in readcsv("ntd_assay_coverage.csv")
+                  if r["assessment"] in {"Reviewed without confirmed examples", "Both assay categories reviewed"}}
 reports = readcsv("ntd_unphased_reports.csv")
 
 def unphased_html(name):
@@ -383,7 +383,7 @@ def assay_panel(name):
     for kind,heading in (("Biochemical","Biochemical and target-functional assays"),
                          ("Phenotypic","Phenotypic screening and susceptibility assays")):
         out+='<h3>'+heading+'</h3>'
-        if not groups[kind] and name in reviewed_empty:
+        if not groups[kind] and name in reviewed_assays:
             out+='<p>Reviewed · no direct species-specific assay confirmed in the studies examined.</p>'
         elif not groups[kind]:
             out+='<p class="subtitle">No '+kind.lower()+' assay curated for this species yet.</p>'

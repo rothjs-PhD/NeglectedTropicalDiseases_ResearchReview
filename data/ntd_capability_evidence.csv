@@ -75,3 +75,15 @@ Clonorchis sinensis,Host infection model,Demonstrated in cited study,10.1128/AAC
 Echinococcus granulosus,RNAi or CRISPRi,Demonstrated in cited study,10.1186/s13071-015-0926-y,RNA interference reported. CRISPR interference was not established by this study.
 Echinococcus granulosus,Host infection model,Demonstrated in cited study,10.1371/journal.pntd.0005370,Animal efficacy study.
 Dracunculus medinensis,Host infection model,Demonstrated in cited study,10.4269/ajtmh.21-1222,The animal study directly concerns D. medinensis. Studies restricted to D. insignis and population sequencing do not establish additional capabilities.
+Mycobacterium leprae,Host infection model,Demonstrated in cited study,10.1371/journal.pntd.0013076,Species-specific evidence only. Results for tuberculosis were excluded.
+Treponema pallidum,Host infection model,Demonstrated in cited study,10.1084/jem.41.5.673,"Restricted to yaws. Syphilis studies were excluded, including laboratory methods reported only for subsp. pallidum."
+Leptospira interrogans,Targeted editing,Demonstrated in cited study,10.1128/iai.00989-08,Pooled study documented. Genome-wide coverage was not inferred from use of sequencing.
+Leptospira interrogans,Stable transgenesis / transformation,Demonstrated in cited study,10.1128/aem.02199-10,Pooled study documented. Genome-wide coverage was not inferred from use of sequencing.
+Leptospira interrogans,RNAi or CRISPRi,Demonstrated in cited study,10.3389/fmicb.2023.1199660,Pooled study documented. Genome-wide coverage was not inferred from use of sequencing.
+Leptospira interrogans,Pooled screening,Demonstrated in cited study,10.1371/journal.pntd.0005117,Pooled study documented. Genome-wide coverage was not inferred from use of sequencing.
+Actinomadura madurae,Host infection model,Demonstrated in cited study,10.1016/j.ijmm.2025.151679,Includes a published invertebrate model. Studies of Nocardia and fungal mycetoma were excluded.
+Sporothrix schenckii,Targeted editing,Demonstrated in cited study,10.1128/spectrum.05078-22,Distinguish S. schenckii sensu stricto from older complex-level records and from S. brasiliensis.
+Sporothrix schenckii,Stable transgenesis / transformation,Demonstrated in cited study,10.1016/j.mimet.2011.01.017,Distinguish S. schenckii sensu stricto from older complex-level records and from S. brasiliensis.
+Sporothrix schenckii,Host infection model,Demonstrated in cited study,10.1111/myc.12112,Distinguish S. schenckii sensu stricto from older complex-level records and from S. brasiliensis.
+Leptospira interrogans,Host infection model,Demonstrated in cited study,10.1371/journal.pntd.0005117,Published animal study of leptospirosis.
+Sporothrix schenckii,RNAi or CRISPRi,Demonstrated in cited study,10.3390/jof11050352,Evidence for silencing by RNA interference only.
