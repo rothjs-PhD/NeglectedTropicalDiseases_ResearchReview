@@ -19,8 +19,6 @@ Trichuris trichiura,Not yet assessed,0,No inference about whether methods exist
 Strongyloides stercoralis,Partial evidence curated,1,Examples documented; full capability audit pending
 Caenorhabditis elegans,Partial evidence curated,1,Examples documented; full capability audit pending
 Sarcoptes scabiei,Not yet assessed,0,No inference about whether methods exist
-Tunga penetrans,Not yet assessed,0,No inference about whether methods exist
-Naja naja,Not yet assessed,0,No inference about whether methods exist
 Homo sapiens,Not yet assessed,0,No inference about whether methods exist
 Mycobacterium ulcerans,Not yet assessed,0,No inference about whether methods exist
 Nocardia brasiliensis,Not yet assessed,0,No inference about whether methods exist
@@ -31,7 +29,6 @@ Escherichia coli,Not yet assessed,0,No inference about whether methods exist
 Dengue virus,Not yet assessed,0,No inference about whether methods exist
 Chikungunya virus,Not yet assessed,0,No inference about whether methods exist
 Rabies lyssavirus,Not yet assessed,0,No inference about whether methods exist
-Yellow fever virus,Not yet assessed,0,No inference about whether methods exist
 Ancylostoma ceylanicum,Partial evidence curated,6,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
 Leishmania mexicana,Partial evidence curated,3,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
 Leishmania panamensis,Partial evidence curated,4,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
@@ -58,3 +55,6 @@ Treponema pallidum,Species review,1,"Restricted to yaws. Syphilis studies were e
 Leptospira interrogans,Species review,5,Pooled study documented. Genome-wide coverage was not inferred from use of sequencing.
 Actinomadura madurae,Species review,2,Includes a published invertebrate model. Studies of Nocardia and fungal mycetoma were excluded.
 Sporothrix schenckii,Species review,7,Distinguish S. schenckii sensu stricto from older complex-level records and from S. brasiliensis.
+Tunga penetrans,Species review,6,The host category includes infestation. Flea viability was assessed in clinical studies. The animal treatment literature is listed separately from human use.
+Yellow fever virus,Treatment model review,5,"This review covers therapeutic studies, antibody binding and antiviral activity. The five genetic and pooled screening categories remain unassessed. Host studies are distinct from vaccine trials."
+Naja naja,Treatment model review,5,Envenoming is not an infection. Antivenom performance is recorded under assays. The genetic methods of venom-producing animals are outside this treatment review.

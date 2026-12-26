@@ -58,7 +58,7 @@ assert all(note["source_url"].startswith("https://") and note["summary"].strip()
            for notes in related_notes.values() for note in notes)
 assert all(r["taxon"] in taxon_index for r in papers + methods)
 assert {r["capability"] for r in methods}.issubset({c[0] for c in CATEGORIES})
-assert {r["assessment"] for r in methods} <= {"Demonstrated in cited study", "Reviewed; direct evidence unverified"}
+assert {r["assessment"] for r in methods} <= {"Not applicable", "Demonstrated in cited study", "Reviewed; direct evidence unverified"}
 for r in methods:
     assert any(p["taxon"] == r["taxon"] and p["doi"].casefold() == r["doi"].casefold() for p in papers)
 
@@ -175,7 +175,9 @@ def evidence_section(name):
     cells = []
     for capability, short in CATEGORIES:
         e = groups.get(capability, [])
-        if not e and name in species_reviews:
+        if e and all(row["assessment"] == "Not applicable" for row in e):
+            cells.append(f'<div class="cap"><strong>{E(short)}</strong><small>Not applicable</small><small>{E(e[0]["evidence_note"])}</small></div>')
+        elif not e and name in species_reviews:
             cells.append(f'<div class="cap"><strong>{E(short)}</strong><small>Reviewed · direct demonstration unverified</small></div>')
         elif not e:
             cells.append(f'<div class="cap"><strong>{E(short)}</strong><small>Not yet assessed</small></div>')
@@ -315,6 +317,8 @@ for name in sorted(taxon_index, key=str.casefold):
         if proven:
             n += 1
             checks.append(f'<td class="method yes"><a href="https://doi.org/{E(proven["doi"])}" title="{E(proven["evidence_note"])}" target="_blank" rel="noopener noreferrer">✓<span class="sr-only">Demonstrated</span></a></td>')
+        elif evidence and all(row["assessment"] == "Not applicable" for row in evidence):
+            checks.append(f'<td class="method reviewed evidence-missing" title="{E(evidence[0]["evidence_note"])}">N/A</td>')
         elif not evidence and name in species_reviews:
             checks.append('<td class="method reviewed evidence-missing" title="Reviewed. Direct evidence unverified.">Reviewed</td>')
         elif evidence:

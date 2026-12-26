@@ -19,8 +19,6 @@ Trichuris trichiura,Soil-transmitted helminthiases,WHO NTD,2,Selective source-re
 Strongyloides stercoralis,Soil-transmitted helminthiases,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Caenorhabditis elegans,Roundworm reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Sarcoptes scabiei,Scabies,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Tunga penetrans,Tungiasis,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
-Naja naja,Snakebite envenoming,WHO NTD,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Homo sapiens,Human host reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Mycobacterium ulcerans,Buruli ulcer,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Nocardia brasiliensis,Actinomycetoma,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
@@ -31,7 +29,6 @@ Escherichia coli,Bacterial reference,Context,0,No named candidate curated yet,Ta
 Dengue virus,Dengue,WHO NTD,2,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Chikungunya virus,Chikungunya,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Rabies lyssavirus,Rabies,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Yellow fever virus,Yellow fever,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Leishmania mexicana,Leishmaniasis,WHO NTD,1,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
 Leishmania guyanensis,Leishmaniasis,WHO NTD,2,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
 Leishmania braziliensis,Leishmaniasis,WHO NTD,3,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
@@ -58,3 +55,6 @@ Treponema pallidum,Yaws,WHO NTD,3,Selected small-molecule evidence reviewed 26 D
 Leptospira interrogans,Leptospirosis,Candidate / context,7,Selected small-molecule evidence reviewed 26 December 2026,Includes an adjunctive kidney injury study alongside antibiotics. Guidance covers multiple Leptospira species.,2026-12-26
 Actinomadura madurae,Actinomycetoma,WHO NTD,4,Selected small-molecule evidence reviewed 26 December 2026,"Counts reflect published combination courses, including sequential therapy. Case series cannot establish comparative efficacy.",2026-12-26
 Sporothrix schenckii,Sporotrichosis / deep mycoses,WHO NTD,7,Selected small-molecule evidence reviewed 26 December 2026,Clinical guidance applies to sporotrichosis across species. Historical isolates may represent the species complex.,2026-12-26
+Tunga penetrans,Tungiasis,WHO NTD,1,Selected therapeutic evidence reviewed 26 December 2026,Human treatment only. Comparators and historical studies without a numbered phase appear separately. Repellents and veterinary interventions are excluded from the counts.,2026-12-26
+Yellow fever virus,Yellow fever,Context,7,Selected therapeutic evidence reviewed 26 December 2026,"Includes investigational antibodies and antivirals plus one supportive adjunct. No antiviral has established routine use. Vaccination is preventive and excluded. A phase describes the registered study, including terminated studies.",2026-12-26
+Naja naja,Snakebite envenoming,WHO NTD,4,Selected therapeutic evidence reviewed 26 December 2026,"Includes conventional antivenom, experimental antibodies and a mixed-species snakebite trial. The latter does not establish Indian cobra efficacy. Different routes of the same varespladib program count once.",2026-12-26
