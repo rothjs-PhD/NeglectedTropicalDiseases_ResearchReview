@@ -1130,11 +1130,15 @@
   },
   "Strongyloides stercoralis": {
     "efficacy": {
-      "summary": "In the Strong Treat trial, one ivermectin dose produced roughly 86% response at 12 months in non-disseminated infection. Four scheduled doses did not improve response and caused more adverse events.",
+      "summary": "In the Strong Treat trial, one ivermectin dose produced roughly 86% response at 12 months in non-disseminated infection. Four scheduled doses did not improve response and caused more adverse events. A separate Thai randomized trial found parasitological cure in 96.8% with single-dose ivermectin and 63.3% with albendazole. Its endpoint differs from the 12-month Strong Treat assessment.",
       "sources": [
         {
           "label": "Buonfrate et al. 2019",
           "url": "https://pubmed.ncbi.nlm.nih.gov/31558376/"
+        },
+        {
+          "label": "Thai randomized comparison",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/21572981/"
         }
       ]
     },
@@ -1152,7 +1156,7 @@
       ]
     },
     "practice": {
-      "summary": "A phase 2b/3 trial in Laos and Cambodia found single-dose moxidectin noninferior to ivermectin for parasitological cure in adults. A phase 2a trial also found activity with emodepside. These studies concern uncomplicated infection. Disseminated disease still requires daily ivermectin and serial parasitological clearance.",
+      "summary": "A phase 2b/3 trial in Laos and Cambodia found single-dose moxidectin noninferior to ivermectin for parasitological cure in adults. A phase 2a trial also found activity with emodepside. These studies concern uncomplicated infection. Disseminated disease still requires daily ivermectin and serial parasitological clearance. A Fiji combination trial also tracks strongyloidiasis as a secondary question. It cannot establish the efficacy of moxidectin alone.",
       "sources": [
         {
           "label": "Moxidectin phase 2b/3 trial, 2024",
@@ -1165,6 +1169,10 @@
         {
           "label": "CDC Strongyloides clinical care",
           "url": "https://www.cdc.gov/strongyloides/hcp/clinical-care/index.html"
+        },
+        {
+          "label": "Fiji study announcement",
+          "url": "https://www.mcri.edu.au/news/news-stories/trial-to-strengthen-efforts-against-parasitic-diseases-in-fiji"
         }
       ]
     }
@@ -1344,11 +1352,19 @@
   },
   "Mycobacterium tuberculosis": {
     "efficacy": {
-      "summary": "Study 31/A5349 found a four-month rifapentine–moxifloxacin regimen noninferior to six-month standard therapy in eligible drug-susceptible pulmonary TB. The four-month rifapentine arm without moxifloxacin did not meet noninferiority.",
+      "summary": "Study 31/A5349 found a four-month rifapentine–moxifloxacin regimen noninferior to six-month standard therapy in eligible drug-susceptible pulmonary TB. The four-month rifapentine arm without moxifloxacin did not meet noninferiority. In REMoxTB, an earlier response did not translate into noninferiority of the shortened regimens. OFLOTUB also failed to demonstrate noninferiority of its four-month regimen.",
       "sources": [
         {
           "label": "Dorman et al. 2021",
           "url": "https://pubmed.ncbi.nlm.nih.gov/33951360/"
+        },
+        {
+          "label": "REMoxTB",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25196020/"
+        },
+        {
+          "label": "OFLOTUB",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25337748/"
         }
       ]
     },
@@ -1366,7 +1382,7 @@
       ]
     },
     "practice": {
-      "summary": "SHINE supports a separate four-month regimen for eligible children with nonsevere, drug-susceptible TB. For selected rifampicin-resistant disease, TB-PRACTECAL and current guidance support six-month BPaLM when eligible, with regimen choice tied to fluoroquinolone susceptibility and prior exposure. EndTB separately found noninferiority for three nine-month all-oral regimens in rifampicin-resistant, fluoroquinolone-susceptible TB.",
+      "summary": "SHINE supports a separate four-month regimen for eligible children with nonsevere, drug-susceptible TB. For selected rifampicin-resistant disease, TB-PRACTECAL and current guidance support six-month BPaLM when eligible, with regimen choice tied to fluoroquinolone susceptibility and prior exposure. EndTB separately found noninferiority for three nine-month all-oral regimens in rifampicin-resistant, fluoroquinolone-susceptible TB. HARVEST found no six-month survival benefit from higher-dose rifampicin in adults with TB meningitis. Pulmonary dose studies address a different clinical question.",
       "sources": [
         {
           "label": "Turkova et al., SHINE, 2022",
@@ -1383,6 +1399,10 @@
         {
           "label": "EndTB randomized trial, 2025",
           "url": "https://pubmed.ncbi.nlm.nih.gov/39879593/"
+        },
+        {
+          "label": "HARVEST",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41406445/"
         }
       ]
     }
@@ -1459,11 +1479,19 @@
   },
   "Chlamydia trachomatis": {
     "efficacy": {
-      "summary": "The Cochrane review supports antibiotic treatment for active trachoma and shows that community azithromycin can lower ocular infection prevalence. Individual clinical signs can persist after microbiological clearance, and the evidence here concerns ocular trachoma.",
+      "summary": "The Cochrane review supports antibiotic treatment for active trachoma and shows that community azithromycin can lower ocular infection prevalence. Individual clinical signs can persist after microbiological clearance, and the evidence here concerns ocular trachoma. Under operational conditions, clinical cure at six months was 88% with oral azithromycin and 73% with topical tetracycline. A separate pediatric trial found topical azithromycin noninferior to oral treatment for clinical cure at day 60 (96.3% versus 96.6%).",
       "sources": [
         {
           "label": "Evans et al., Cochrane review, 2019",
           "url": "https://pubmed.ncbi.nlm.nih.gov/31554017/"
+        },
+        {
+          "label": "Operational trial",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11095598/"
+        },
+        {
+          "label": "Pediatric trial",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17005549/"
         }
       ]
     },
@@ -1481,11 +1509,15 @@
       ]
     },
     "practice": {
-      "summary": "In Ethiopia, the 2026 Stronger SAFE cluster trial found no additional reduction in ocular C. trachomatis prevalence from an enhanced package including double-dose azithromycin compared with standard SAFE after three years.",
+      "summary": "In Ethiopia, the 2026 Stronger SAFE cluster trial found no additional reduction in ocular C. trachomatis prevalence from an enhanced package including double-dose azithromycin compared with standard SAFE after three years. The UK eye-drop authorization concerns individual trachomatous conjunctivitis. Community mass administration is a separate use.",
       "sources": [
         {
           "label": "Stronger SAFE trial, 2026",
           "url": "https://pubmed.ncbi.nlm.nih.gov/41895312/"
+        },
+        {
+          "label": "UK product information",
+          "url": "https://www.medicines.org.uk/emc/product/4671/smpc"
         }
       ]
     }
@@ -1878,11 +1910,19 @@
   },
   "Ancylostoma ceylanicum": {
     "efficacy": {
-      "summary": "A Cambodian field study reported 52.6% PCR-defined cure and 98.7% geometric mean egg reduction after single-dose albendazole in the small A. ceylanicum subgroup (19 infections). The study identified markedly different overall hookworm cure estimates by microscopy and PCR.",
+      "summary": "A Cambodian field study reported 52.6% PCR-defined cure and 98.7% geometric mean egg reduction after single-dose albendazole in the small A. ceylanicum subgroup (19 infections). The study identified markedly different overall hookworm cure estimates by microscopy and PCR. A Japanese case series recovered A. ceylanicum after pyrantel treatment. Worm identification supplies direct species evidence, but the series cannot estimate a population cure rate. In an older mebendazole trial, A. ceylanicum accounted for only 0.5% of identified adult worms. Aggregate efficacy mainly reflected other hookworms.",
       "sources": [
         {
           "label": "Colella et al. 2021",
           "url": "https://pubmed.ncbi.nlm.nih.gov/34590062/"
+        },
+        {
+          "label": "Returned traveler case series",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29563849/"
+        },
+        {
+          "label": "Mixed hookworm trial",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/3672183/"
         }
       ]
     },

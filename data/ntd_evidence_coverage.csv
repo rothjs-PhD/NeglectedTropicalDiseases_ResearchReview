@@ -10,7 +10,7 @@ Leishmania major,Species review,3,Stable reporters and targeted editing have dir
 Giardia duodenalis,Partial evidence curated,1,Examples documented; full capability audit pending
 Madurella mycetomatis,Partial evidence curated,1,Examples documented; full capability audit pending
 Saccharomyces cerevisiae,Partial evidence curated,1,Examples documented; full capability audit pending
-Strongyloides stercoralis,Partial evidence curated,1,Examples documented; full capability audit pending
+Strongyloides stercoralis,Species review,3,"Species-specific publications support targeted editing, stable transformation and an animal model. Results confined to S. ratti do not establish a capability here."
 Caenorhabditis elegans,Partial evidence curated,1,Examples documented; full capability audit pending
 Homo sapiens,Not yet assessed,0,No inference about whether methods exist
 Mycobacterium ulcerans,Not yet assessed,0,No inference about whether methods exist
@@ -21,7 +21,7 @@ Escherichia coli,Not yet assessed,0,No inference about whether methods exist
 Dengue virus,Not yet assessed,0,No inference about whether methods exist
 Chikungunya virus,Not yet assessed,0,No inference about whether methods exist
 Rabies lyssavirus,Not yet assessed,0,No inference about whether methods exist
-Ancylostoma ceylanicum,Partial evidence curated,6,Species-specific primary references reviewed. Unassessed capability cells indicate gaps in the curated evidence.
+Ancylostoma ceylanicum,Species review,6,Heritable transformation and an infection model have direct evidence. Chemical screens and population sequencing do not establish pooled genetic screening.
 Leishmania mexicana,Species review,4,The kinase collection supports pooled screening. A focused gene family does not establish genome-wide coverage.
 Leishmania braziliensis,Species review,7,RNA interference and targeted editing have separate evidence. Focused phenotyping alone does not demonstrate genome-wide coverage.
 Leishmania guyanensis,Species review,6,RNA interference is documented. The host evidence here is cellular. Findings in L. braziliensis were evaluated separately.
