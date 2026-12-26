@@ -13,14 +13,9 @@ Saccharomyces cerevisiae,Yeast reference,Context,0,No named candidate curated ye
 Strongyloides stercoralis,Soil-transmitted helminthiases,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Caenorhabditis elegans,Roundworm reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Homo sapiens,Human host reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
-Mycobacterium ulcerans,Buruli ulcer,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Chlamydia trachomatis,Trachoma,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Burkholderia pseudomallei,Melioidosis,Candidate / context,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Bacillus subtilis,Bacterial reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Escherichia coli,Bacterial reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
-Dengue virus,Dengue,WHO NTD,2,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Chikungunya virus,Chikungunya,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Rabies lyssavirus,Rabies,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Leishmania mexicana,Leishmaniasis,WHO NTD,1,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
 Leishmania guyanensis,Leishmaniasis,WHO NTD,2,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
 Leishmania braziliensis,Leishmaniasis,WHO NTD,3,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
@@ -58,3 +53,8 @@ Fonsecaea pedrosoi,Chromoblastomycosis,WHO NTD,10,Selected therapeutic evidence 
 Nocardia brasiliensis,Actinomycetoma,WHO NTD,14,Selected therapeutic evidence reviewed 26 December 2026,Clinical courses and combinations are separate entries. Other infections do not establish clinical stages in actinomycetoma.,2026-12-26
 Leishmania panamensis,Leishmaniasis,WHO NTD,4,Selected therapeutic evidence reviewed 26 December 2026,The Colombian topical trial involved multiple species. Unphased clinical studies are kept outside the chart.,2026-12-26
 Leishmania tropica,Leishmaniasis,WHO NTD,8,Selected therapeutic evidence reviewed 26 December 2026,Clinical use and study registration are distinguished. A US indication for other species was not inherited.,2026-12-26
+Mycobacterium ulcerans,Buruli ulcer,WHO NTD,4,Clinical pipeline reviewed,Track treatment shortening separately from established therapy.,2026-12-26
+Burkholderia pseudomallei,Melioidosis,Candidate / context,6,Clinical pipeline reviewed,Distinguish intensive and eradication treatment. Recheck adjunctive trial outcomes.,2026-12-26
+Dengue virus,Dengue,WHO NTD,7,Clinical pipeline reviewed,Follow antiviral and antibody results separately from prevention.,2026-12-26
+Chikungunya virus,Chikungunya,WHO NTD,6,Clinical pipeline reviewed,Separate acute illness from persistent arthritis. Recheck blinded confirmation.,2026-12-26
+Rabies lyssavirus,Rabies,WHO NTD,5,Clinical pipeline reviewed,Staged entries cover post-exposure prophylaxis. No symptomatic cure established. Check country-specific access.,2026-12-26
