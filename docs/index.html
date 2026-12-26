@@ -134,17 +134,28 @@ tbody th small{display:block;color:var(--muted);font-weight:400}
 .pipeline-stages{grid-template-columns:repeat(13,minmax(82px,1fr));min-width:1090px}
 .pipeline-stage.undifferentiated{background:#d9e5f1;color:#275671;border:1px dashed #5682a2}
 .pipeline-stage{font-size:10px;padding:12px 6px;white-space:normal}
-.pipeline-count-chart{margin:16px 0 10px}
-.pipeline-count-chart figcaption{font-size:13px;font-weight:700;color:#41474f}
-.pipeline-counts{grid-template-columns:repeat(14,minmax(82px,1fr));min-width:1213px;margin-top:0}
-.pipeline-count-column{display:grid;grid-template-rows:72px 1fr;gap:5px;padding-top:20px}
-.pipeline-count-track{position:relative;display:flex;justify-content:center;align-items:flex-end;
- border-bottom:1px solid #dfe1e5}
-.pipeline-count-number{position:absolute;bottom:calc(var(--bar-height) + 3px);
- font-size:11px;font-weight:750;color:#41474f}
-.pipeline-count-bar{height:var(--bar-height);width:52%;background:#41474f;border-radius:4px 4px 0 0}
-.pipeline-count-bar.approved{background:#255f89}
-.pipeline-count-column .pipeline-stage{display:grid;place-items:center}
+.pipeline-count-chart{margin:18px 0;padding:16px;border:1px solid var(--edge);border-radius:12px;background:white}
+.pipeline-count-chart figcaption{font-size:17px;font-weight:750;color:#30343a}
+.pipeline-count-chart .pipeline-counts{grid-template-columns:repeat(14,minmax(76px,1fr));min-width:1116px;margin:0;gap:4px}
+.pipeline-count-column{display:grid;grid-template-rows:76px 52px 76px;gap:0;padding:21px 0}
+.pipeline-counts:not(:has(.failure[tabindex="0"])) .pipeline-count-column{grid-template-rows:76px 52px 0;padding-bottom:2px}
+.pipeline-count-track{position:relative;display:flex;justify-content:center;align-items:flex-end;color:#572882}
+.pipeline-count-track.failure{align-items:flex-start;color:#ac5104}
+.pipeline-count-number{position:absolute;bottom:calc(var(--bar-height) + 2px);font-size:14px;line-height:18px;font-weight:750}
+.failure .pipeline-count-number{bottom:auto;top:calc(var(--bar-height) + 2px)}
+.pipeline-count-bar{height:var(--bar-height);width:54%;max-width:54px;background:#652d91;border-radius:4px 4px 0 0}
+.failure .pipeline-count-bar{background:#d96a0c;border-radius:0 0 4px 4px}
+.pipeline-count-column .pipeline-stage{display:grid;place-items:center;text-align:center;white-space:normal;overflow-wrap:anywhere;padding:4px 2px;font-size:12px;line-height:1.18;border-radius:4px;background:#eff0f3;color:#343940}
+.outcome-key{display:flex;gap:7px 15px;flex-wrap:wrap;margin:12px 0 3px;font-size:14px;font-weight:650}
+.outcome-key span{padding:5px 9px;border-radius:6px}
+.outcome-key b{margin-left:6px;font-variant-numeric:tabular-nums}
+.outcome-key .up,.pipeline-candidate [data-outcome=active]{background:#f3edfa;color:#562681}
+.outcome-key .down,.pipeline-candidate [data-outcome=failure]{background:#fff0e2;color:#994300}
+.outcome-key .other,.pipeline-candidate [data-outcome=other]{background:#eef0f2;color:#41474f}
+.pipeline-candidate .outcome-note{padding:9px 12px;border-radius:5px;border-left:4px solid currentColor;font-size:14px}
+.outcome-note a{color:inherit;text-decoration:underline}
+.pipeline-count-chart .outcome-help,.outcome-other{font-size:14px;line-height:1.5;margin:6px 0;color:#505760}
+.outcome-other summary{cursor:pointer;font-weight:650}
 .molecule-detail{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;margin:14px 0}
 .molecule-structure{border:1px solid var(--edge);border-radius:9px;padding:10px;text-align:center;align-self:start;background:#fff}
 .molecule-structure img{width:100%;height:auto;max-width:190px;aspect-ratio:1;object-fit:contain}
