@@ -444,18 +444,100 @@ def build_resource_guide():
         "Conferences": "Meeting dates and calls reviewed 25 December 2026. Check the organizer’s page for capacity and abstract deadlines.",
         "Funding opportunities": "A directory of calls and recurring programs, reviewed 25 December 2026. Confirm the current funding round and eligibility with the sponsor.",
         "Fellowships": "Training routes to watch across tropical medicine and clinical research. Application windows vary by program and host.",
-        "Landmark papers": "Read in pairs to compare discovery strategies and clinical outcomes. Each title opens its PubMed record. The final two papers use malaria as a comparator.",
+        "Landmark papers": "50 primary papers grouped by the main question each study addresses. Compare early findings with clinical outcomes and follow-up. Malaria studies provide a comparator for neglected diseases.",
     }
-    sections = []
-    for i, (topic, items) in enumerate(topics.items(), 1):
-        cards = "".join(
+    def cards(items):
+        return '<div class="resources">' + "".join(
             f'<a class="resource" href="{E(item["url"])}" target="_blank" rel="noopener noreferrer">'
             f'<span class="format">{E(item["format"])}<span aria-hidden="true">↗</span></span>'
             f'<h3>{E(item["title"])}</h3><p>{E(item["description"])}</p></a>'
-            for item in items)
+            for item in items) + '</div>'
+
+    sections = []
+    for i, (topic, items) in enumerate(topics.items(), 1):
+        if topic == "Landmark papers":
+            stages = defaultdict(list)
+            for item in items:
+                stage, cite = item["format"].split(" | ", 1)
+                stages[stage].append(dict(item, format=cite))
+            assert len(items)==50 and len(stages)==6
+            content = "".join(
+                f'<details class="stage"><summary>{E(stage)} ({len(group)})</summary>{cards(group)}</details>'
+                for stage, group in stages.items())
+        else:
+            content = cards(items)
         sections.append(f'<section id="{slug(topic)}"><h2><span>{i:02}</span>{E(topic)}</h2>'
                         + (f'<p class="topic-note">{E(notes[topic])}</p>' if topic in notes else '')
-                        + f'<div class="resources">{cards}</div></section>')
+                        + content + '<a class="back" href="#top">↑ Topics</a></section>')
+    calendar = """<section id="calendar">
+    <h2>Conference and grant calendar</h2>
+    <p>Daily checks at 11:17 UTC cover four GHIT funding platforms, the 2027 Tropical Infectious Diseases Gordon meeting and seminar, and ASTMH meeting dates. Other listings below are curated separately.</p>
+    <div class="calendar-actions"><label>Show <select id="event-kind"><option value="">All dates</option><option>Conference deadline</option><option>Grant deadline</option><option>Meeting</option></select></label>
+    <label><input type="checkbox" id="past"> Include past dates</label>
+    <a href="webcal://rothjs-phd.github.io/NeglectedTropicalDiseases_ResearchReview/deadlines.ics">Subscribe</a>
+    <a href="deadlines.ics" download>Download .ics</a></div>
+    <p class="topic-note" id="checked">See the organizer links below for current dates.</p>
+    <div id="events" aria-live="polite"></div>
+    <details><summary>Sources and update history</summary><p>Dates with a time show your local time and the organizer’s time. Deadlines without an announced hour appear as all-day events. Verify capacity and eligibility with the organizer. Subscribe for updates or download a one-time copy.</p><ul id="sources"></ul></details>
+    </section>
+    <script>
+    (()=>{
+      const get=id=>document.getElementById(id);
+      const fmt=(date,options)=>new Intl.DateTimeFormat('en-US',options).format(date);
+      const day={month:'short',day:'numeric',year:'numeric'};
+      let records=[];
+      function render(){
+        const now=new Date();
+        const list=get('events');
+        list.replaceChildren();
+        const dates=records.flatMap(r=>r.events.map(e=>({...e,source:r}))).sort((a,b)=>a.start.localeCompare(b.start));
+        for(const e of dates){
+          const timed=e.start.includes('T');
+          const expired=now>new Date(e.end+(timed?'':'T23:59:59.999'));
+          if((expired&&!get('past').checked)||(get('event-kind').value&&get('event-kind').value!==e.kind))continue;
+          const row=document.createElement('a');
+          row.className='event';row.href=e.source.url;row.target='_blank';row.rel='noopener noreferrer';
+          const when=document.createElement('strong');
+          const label=document.createElement('span');
+          const type=document.createElement('small');
+          type.textContent=(expired?'Past · ':'')+e.kind+(e.source.stale?' · Verify date':'');
+          label.textContent=e.label+' ↗';
+          if(timed){
+            const t=new Date(e.start), options={...day,hour:'numeric',minute:'2-digit',timeZoneName:'short'};
+            when.textContent=fmt(t,options);
+            const local=document.createElement('small');
+            local.textContent=fmt(t,{...options,timeZone:'Asia/Tokyo'});
+            when.append(local);
+          }else{
+            when.textContent=fmt(new Date(e.start+'T12:00'),day);
+            if(e.start!==e.end)when.textContent+=' – '+fmt(new Date(e.end+'T12:00'),day);
+          }
+          row.append(when,label,type);list.append(row);
+        }
+        if(!list.children.length)list.textContent='No matching dates. Check the organizer pages for additional calls.';
+      }
+      async function refresh(){
+        try{
+          const res=await fetch('deadlines.json',{cache:'no-cache'});
+          if(!res.ok)throw Error();
+          records=Object.values(await res.json());
+          const sources=get('sources');sources.replaceChildren();
+          const newest=records.map(r=>r.checked).sort().pop();
+          const delayed=Date.now()-Date.parse(newest)>3*86400000;
+          for(const r of records){
+            const li=document.createElement('li'),a=document.createElement('a');
+            a.href=r.url;a.textContent=r.name;
+            li.append(a,' · Last successful check '+r.checked+(r.stale?' · Refresh failed, confirm dates':''));
+            sources.append(li);
+          }
+          get('checked').textContent='Latest successful check '+newest+' UTC. '+(delayed?'Updates are overdue. Verify dates with organizers.':records.some(r=>r.stale)?'Some dates need verification. See sources below.':'Timed deadlines show local time first.');
+          render();
+        }catch{get('checked').textContent='Calendar unavailable. Use the sponsor links below to confirm dates.';}
+      }
+      get('past').onchange=get('event-kind').onchange=render;
+      refresh();setInterval(refresh,3600000);setInterval(()=>{if(records.length)render()},60000);
+    })();
+    </script>"""
     style = """<style>
     html{scroll-padding-top:105px}
     .topbar{position:sticky;top:0;z-index:5}
@@ -465,6 +547,16 @@ def build_resource_guide():
     .guide h1{font-size:clamp(2rem,3vw,2.7rem)}
     .guide>p{font-size:18px;color:var(--muted);max-width:75ch}
     .topic-note{color:var(--muted);max-width:82ch;font-size:16px}
+    .stage summary,.guide summary{cursor:pointer;font-weight:700;padding:14px 0}
+    .stage{border-top:1px solid var(--edge);font-size:18px}
+    .stage[open]{padding-bottom:18px}
+    .back{display:inline-block;margin-top:12px}
+    .calendar-actions{display:flex;flex-wrap:wrap;align-items:center;gap:15px;font-weight:650}
+    .event{background:white;display:grid;grid-template-columns:32% 1fr 20%;gap:10px;padding:15px;margin:7px 0;text-decoration:none;border:1px solid var(--edge);border-radius:8px}
+    .event:hover{border-color:#585f68}
+    .event small{display:block;color:var(--muted);font-weight:500}
+    .event strong{color:var(--ink)}
+    @media(max-width:760px){.event{grid-template-columns:1fr;gap:5px}.guide{overflow-wrap:anywhere}}
     .topics{gap:8px;font-size:16px}
     .topics a{border-radius:6px;border:1px solid #cdd0d5;padding:8px 13px;background:white}
     .topics a:hover{background:var(--soft)}
@@ -490,8 +582,9 @@ def build_resource_guide():
     top = navbar().replace('href="resources.html"', 'href="resources.html" aria-current="page"')
     body = (top + '<main class="shell guide"><h1>NTD resources</h1>'
             '<p>Explore tropical medicine, follow drugs from discovery to patients, find training and funding, or read landmark antiparasitic studies. Each resource opens in a new tab.</p>'
-            f'<nav class="topics" aria-label="Resource topics">{links}</nav>'
-            + "".join(sections) + '<p><a href="#top">↑ Back to topics</a></p></main>')
+            f'<nav class="topics" aria-label="Resource topics"><a href="#calendar">Deadline calendar</a>{links}</nav>'
+            + calendar
+            + "".join(sections) + '</main>')
     page = html_doc("NTD resources | NTD Research Atlas", body).replace("</head>", style + "</head>")
     (DOCS / "resources.html").write_text(page, encoding="utf-8")
 

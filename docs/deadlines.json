@@ -1,0 +1,124 @@
+{
+  "scrp": {
+    "name": "GHIT Screening",
+    "url": "https://www.ghitfund.org/applyforfunding/scrp",
+    "checked": "2026-12-26",
+    "stale": false,
+    "events": [
+      {
+        "id": "scrp-2026-002-application",
+        "kind": "Grant deadline",
+        "label": "GHIT Screening 2026-002 · application",
+        "start": "2027-01-08T10:00:00+09:00",
+        "end": "2027-01-08T10:00:00+09:00"
+      }
+    ],
+    "revision": 1
+  },
+  "htlp": {
+    "name": "GHIT Hit-to-Lead",
+    "url": "https://www.ghitfund.org/applyforfunding/htlp",
+    "checked": "2026-12-26",
+    "stale": false,
+    "events": [
+      {
+        "id": "htlp-2027-001-intent-to-apply",
+        "kind": "Grant deadline",
+        "label": "GHIT Hit-to-Lead 2027-001 · intent to apply",
+        "start": "2027-01-08T10:00:00+09:00",
+        "end": "2027-01-08T10:00:00+09:00"
+      },
+      {
+        "id": "htlp-2027-001-full-proposal",
+        "kind": "Grant deadline",
+        "label": "GHIT Hit-to-Lead 2027-001 · full proposal",
+        "start": "2027-03-12T10:00:00+09:00",
+        "end": "2027-03-12T10:00:00+09:00"
+      }
+    ],
+    "revision": 1
+  },
+  "pdp": {
+    "name": "GHIT Product Development",
+    "url": "https://www.ghitfund.org/applyforfunding/pdp",
+    "checked": "2026-12-26",
+    "stale": false,
+    "events": [],
+    "revision": 1
+  },
+  "trp": {
+    "name": "GHIT Target Research",
+    "url": "https://www.ghitfund.org/applyforfunding/trp",
+    "checked": "2026-12-26",
+    "stale": false,
+    "events": [],
+    "revision": 1
+  },
+  "grc": {
+    "name": "Tropical Infectious Diseases GRC",
+    "url": "https://www.grc.org/tropical-infectious-diseases-conference/2027/",
+    "checked": "2026-12-26",
+    "stale": false,
+    "events": [
+      {
+        "id": "grc-apply2027",
+        "kind": "Conference deadline",
+        "label": "Tropical Infectious Diseases GRC · application",
+        "start": "2027-01-03",
+        "end": "2027-01-03"
+      },
+      {
+        "id": "grc-meeting2027",
+        "kind": "Meeting",
+        "label": "Tropical Infectious Diseases GRC",
+        "start": "2027-01-31",
+        "end": "2027-02-05"
+      },
+      {
+        "id": "grc-seminar2027",
+        "kind": "Meeting",
+        "label": "Tropical Infectious Diseases seminar",
+        "start": "2027-01-30",
+        "end": "2027-01-31"
+      }
+    ],
+    "revision": 1
+  },
+  "astmh": {
+    "name": "ASTMH",
+    "url": "https://astmh.org/annual-meeting/past-meeting",
+    "checked": "2026-12-26",
+    "stale": false,
+    "events": [
+      {
+        "id": "astmh-meeting2027",
+        "kind": "Meeting",
+        "label": "ASTMH Annual Meeting",
+        "start": "2027-11-07",
+        "end": "2027-11-11"
+      },
+      {
+        "id": "astmh-meeting2028",
+        "kind": "Meeting",
+        "label": "ASTMH Annual Meeting",
+        "start": "2028-10-18",
+        "end": "2028-10-22"
+      },
+      {
+        "id": "astmh-meeting2029",
+        "kind": "Meeting",
+        "label": "ASTMH Annual Meeting",
+        "start": "2029-11-07",
+        "end": "2029-11-11"
+      },
+      {
+        "id": "astmh-meeting2030",
+        "kind": "Meeting",
+        "label": "ASTMH Annual Meeting",
+        "start": "2030-11-20",
+        "end": "2030-11-24"
+      }
+    ],
+    "revision": 1
+  }
+}
