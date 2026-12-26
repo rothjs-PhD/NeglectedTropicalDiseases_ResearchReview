@@ -539,7 +539,8 @@ navigation = (
  '<a href="#phylogeny">Organism tree</a>'
  '<a href="#research-publications">Research review</a>'
  '<a href="researchers/index.html">Researchers</a>'
- '<a href="#directory">Directory</a></nav>'
+ '<a href="#directory">Directory</a>'
+ '<a href="resources.html">Resources</a></nav>'
 )
 html = html[:html.index('<nav>')] + navigation + html[html.index('</nav>')+6:]
 html=html.replace('</main>',script+'</main>',1)

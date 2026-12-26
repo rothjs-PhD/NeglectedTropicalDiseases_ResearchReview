@@ -96,7 +96,7 @@ button:disabled{opacity:.45;cursor:default}
 .tag{font-size:11px;background:#eef0f2;padding:3px 6px;border-radius:4px}
 @media(max-width:800px){.metrics{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:1fr}}
 </style></head><body><main>
-<nav><a href="../index.html">← Atlas home</a> · <a href="index.html">Research publications overview</a> · <a href="landscape.html">Journal research landscape</a> · <a href="../researchers/index.html">Researcher profiles</a></nav>
+<nav><a href="../index.html">← Atlas home</a> · <a href="index.html">Research publications overview</a> · <a href="landscape.html">Journal research landscape</a> · <a href="../researchers/index.html">Researcher profiles</a> · <a href="../resources.html">Resources</a></nav>
 <h1>PLOS Neglected Tropical Diseases — Article Corpus</h1>
 <p>Explore individual articles from the journal's launch in 2007 onward. The inventory comes from the PLOS publisher index. The full-text metric shows how many records have parsed publisher XML.</p>
 <div class="metrics">

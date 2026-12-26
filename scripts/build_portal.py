@@ -152,8 +152,9 @@ def navbar(root=True):
             f'<a class="brand" href="{prefix}index.html">NTD<span> Research Atlas</span></a>'
             f'<nav><a href="{prefix}index.html#phylogeny">Organism tree</a>'
             f'<a href="{prefix}index.html#capabilities">NTD Review Heatmap</a>'
-            f'<a href="{prefix}index.html#literature">Publications</a>'
-            f'<a href="{prefix}organisms/index.html">All organisms</a></nav></div></header>')
+            f'<a href="{prefix}publications/landscape.html">Publications</a>'
+            f'<a href="{prefix}organisms/index.html">All organisms</a>'
+            f'<a href="{prefix}resources.html">Resources</a></nav></div></header>')
 
 def footer(root=True):
     prefix = "" if root else "../"
@@ -427,3 +428,64 @@ organism_links=''.join(
 directory=navbar(False)+f'<main class="shell"><section class="hero"><span class="eyebrow">Species directory</span><h1>All organisms</h1><p class="lead">Browse all {len(taxa)} species and comparators. Each entry opens a dedicated research profile.</p></section><section class="card"><ul>'+organism_links+'</ul></section>'+footer(False)+'</main>'
 (PAGES/"index.html").write_text(html_doc("All organisms | NTD Research Atlas",directory),encoding="utf-8")
 print(f"Generated dashboard, clickable molecular panels, and {len(taxa)} organism pages.")
+
+def build_resource_guide():
+    entries = rows("ntd_resource_guide.csv")
+    topics = defaultdict(list)
+    seen = set()
+    for entry in entries:
+        url = entry["url"]
+        if not all(entry.values()) or not url.startswith("https://") or url in seen:
+            raise ValueError(f"Invalid resource entry: {url}")
+        seen.add(url)
+        topics[entry["topic"]].append(entry)
+    links = "".join(f'<a href="#{slug(topic)}">{E(topic)}</a>' for topic in topics)
+    sections = []
+    for i, (topic, items) in enumerate(topics.items(), 1):
+        cards = "".join(
+            f'<a class="resource" href="{E(item["url"])}" target="_blank" rel="noopener noreferrer">'
+            f'<span class="format">{E(item["format"])}<span aria-hidden="true">↗</span></span>'
+            f'<h3>{E(item["title"])}</h3><p>{E(item["description"])}</p></a>'
+            for item in items)
+        sections.append(f'<section id="{slug(topic)}"><h2><span>{i:02}</span>{E(topic)}</h2>'
+                        f'<div class="resources">{cards}</div></section>')
+    style = """<style>
+    html{scroll-padding-top:105px}
+    .topbar{position:sticky;top:0;z-index:5}
+    .topbar nav{font-size:15px}
+    a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+    .guide{padding-top:24px}
+    .guide h1{font-size:clamp(2rem,3vw,2.7rem)}
+    .guide>p{font-size:18px;color:var(--muted);max-width:75ch}
+    .topics{gap:8px;font-size:16px}
+    .topics a{border-radius:6px;border:1px solid #cdd0d5;padding:8px 13px;background:white}
+    .topics a:hover{background:var(--soft)}
+    .guide h2{display:flex;align-items:center;gap:12px;margin:32px 0 14px}
+    .guide h2 span{font-size:14px;padding:5px 9px;border-radius:6px;background:#41474f;color:white}
+    .resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .resource{background:white;border:1px solid var(--edge);border-radius:10px;padding:18px 22px;text-decoration:none;color:var(--ink)}
+    .resource:hover,.resource:focus-visible{border-color:#585f68;box-shadow:0 3px 12px #363b4114}
+    .format{display:flex;align-items:center;justify-content:space-between;color:#585f68;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+    .format span{font-size:20px}
+    .resource h3{font-size:20px;line-height:1.3;margin:4px 0 7px}
+    .resource:hover h3,.resource:focus-visible h3{text-decoration:underline}
+    .resource p{font-size:16px;margin:0;color:#41474f}
+    @media(max-width:900px){
+      html{scroll-padding-top:145px}
+      .topbar-inner{gap:6px;padding-block:8px}
+      .topbar nav{gap:6px 14px;font-size:14px}
+      .resources{grid-template-columns:1fr}
+      .guide h2{font-size:22px}
+      .topics a{font-size:15px}
+    }
+    </style>"""
+    top = navbar().replace('href="resources.html"', 'href="resources.html" aria-current="page"')
+    body = (top + '<main class="shell guide"><h1>NTD resources</h1>'
+            '<p>Try a diagnostic puzzle, follow a drug from discovery to patients, or compare where research funding goes. Each resource opens in a new tab.</p>'
+            f'<nav class="topics" aria-label="Resource topics">{links}</nav>'
+            + "".join(sections) + '<p><a href="#top">↑ Back to topics</a></p></main>')
+    page = html_doc("NTD resources | NTD Research Atlas", body).replace("</head>", style + "</head>")
+    (DOCS / "resources.html").write_text(page, encoding="utf-8")
+
+
+build_resource_guide()

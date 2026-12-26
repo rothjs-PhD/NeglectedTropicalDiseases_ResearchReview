@@ -72,7 +72,7 @@ encoded=json.dumps(series,ensure_ascii=False).replace("</","<\\/")
 options='<option value="journal">PLOS Neglected Tropical Diseases</option>'
 options+=''.join('<option value="'+E(name)+'">'+E(name)+' (cross-journal)</option>' for name in sorted(diseases))
 count=sum(int(r["count"]) for r in annual) if S else None
-body='<nav><a href="../index.html">← NTD Research Atlas</a> · <a href="../researchers/index.html">Researcher directory</a></nav>'
+body='<nav><a href="../index.html">← NTD Research Atlas</a> · <a href="../researchers/index.html">Researcher directory</a> · <a href="../resources.html">Resources</a></nav>'
 body+='<h1>NTD Research Publications</h1><p>Explore scientific publications, authors, affiliations and organism research trends from 2000 onward.</p>'
 body+='<section class="card"><h2>Complete PLOS NTD publication corpus</h2><p>Search the publisher-indexed journal census or analyze organism mentions, study methods, research objectives, and development stages.</p><p><a href="corpus.html"><strong>Explore journal articles →</strong></a> · <a href="landscape.html"><strong>Open the journal research landscape →</strong></a></p></section>'
 body+='<div class="warn"><strong>Important cohort distinction:</strong> PLOS Neglected Tropical Diseases began publication in 2007; '

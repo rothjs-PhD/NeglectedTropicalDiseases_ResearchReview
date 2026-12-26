@@ -109,6 +109,8 @@ jobs:
           taxa=[r for r in csv.DictReader(open("data/ntd_taxa.csv")) if r["include"].lower() == "yes"]
           names = {r["taxon"] for r in taxa}
           html=(root/"index.html").read_text()
+          guide = Path("docs/resources.html").read_text(encoding="utf-8")
+          assert 'href="resources.html"' in html and 'class="resource"' in guide
           assert "Interactive organism tree" in html and 'id="matrix"' in html
           assert "NTD Review Heatmap" in html
           assert 'id="research-publications"' in html
@@ -233,7 +235,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add -f outputs/*.png outputs/*.pdf docs/index.html docs/leishmania.html docs/cryptosporidium.html docs/schistosoma.html docs/genome-assemblies.html docs/figures/*.svg docs/organisms/ docs/publications/ docs/researchers/
+          git add -f outputs/*.png outputs/*.pdf docs/index.html docs/leishmania.html docs/cryptosporidium.html docs/schistosoma.html docs/genome-assemblies.html docs/resources.html docs/figures/*.svg docs/organisms/ docs/publications/ docs/researchers/
           if ! git diff --cached --quiet; then
             git commit -m "Publish NTD research dashboard and organism pages [skip ci]"
             # Branch might have advanced since checkout (e.g. a README edit).

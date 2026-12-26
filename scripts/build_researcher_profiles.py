@@ -35,7 +35,7 @@ h1{font-size:35px}.card{border:1px solid #dfe1e5;border-radius:12px;background:w
 @media(max-width:750px){.directory{grid-template-columns:1fr}}
 """
 def doc(title,body,custom_css=""):
- return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+E(title)+'</title><style>'+css+custom_css+'</style></head><body><main><nav><a href="../index.html">← Atlas</a> · <a href="../publications/index.html">NTD Publications</a> · <a href="index.html">Researchers</a></nav>'+body+'</main></body></html>'
+ return '<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+E(title)+'</title><style>'+css+custom_css+'</style></head><body><main><nav><a href="../index.html">← Atlas</a> · <a href="../publications/index.html">NTD Publications</a> · <a href="index.html">Researchers</a> · <a href="../resources.html">Resources</a></nav>'+body+'</main></body></html>'
 directory=[]
 for p in people:
  name=p["name"]
