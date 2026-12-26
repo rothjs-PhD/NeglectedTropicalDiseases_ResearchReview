@@ -113,7 +113,7 @@ jobs:
           assert "NTD Review Heatmap" in html
           assert 'id="research-publications"' in html
           assert "NTD Review Heatmap" in html
-          assert html.index('id="capabilities"') < html.index('id="research-publications"') < html.index('id="phylogeny"')
+          assert html.index('id="capabilities"') < html.index('id="heatmap-settings"') < html.index('id="phylogeny"') < html.index('id="research-publications"')
           assert html.count('data-href="organisms/')==sum("reference" not in r["disease"].lower() for r in taxa)
           assert html.count('class="who-ntd"')==sum(r["status"]=="WHO NTD" and "reference" not in r["disease"].lower() for r in taxa)
           assert "Phase II (unspecified)" in html and "Unique first or corresponding authors" in html
@@ -160,7 +160,7 @@ jobs:
           assert len(list(csv.DictReader(open("data/ntd_researcher_milestones.csv"))))>=19
           assert 'id="literature"' not in html
           assert 'id="directory"' in html
-          assert html.index('id="capabilities"') < html.index('id="research-publications"') < html.index('id="phylogeny"') < html.index('id="directory"')
+          assert html.index('id="capabilities"') < html.index('id="heatmap-settings"') < html.index('id="phylogeny"') < html.index('id="research-publications"') < html.index('id="directory"')
           assert "organisms/schistosoma-mansoni.html" in html
           assert 'class="organism-tip"' in html
           pages=list((root/"organisms").glob("*.html"))

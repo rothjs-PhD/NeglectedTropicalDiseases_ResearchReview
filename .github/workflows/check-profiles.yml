@@ -98,7 +98,7 @@ jobs:
           assert "CRISPR/Cas9" in Path("docs/researchers/rick-tarleton.html").read_text()
           assert 'id="directory"' in main
           assert 'id="literature"' not in main
-          assert main.index('id="capabilities"') < main.index('id="research-publications"') < main.index('id="phylogeny"') < main.index('id="directory"')
+          assert main.index('id="capabilities"') < main.index('id="heatmap-settings"') < main.index('id="phylogeny"') < main.index('id="research-publications"') < main.index('id="directory"')
           assert "NTD Review Heatmap" in main
           assert "Research neglect and scientific opportunity" in main
           assert main.count('data-href="organisms/') == sum(
