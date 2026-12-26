@@ -1,7 +1,7 @@
 taxon,disease,atlas_category,curated_entries,evidence_status,remaining_work,review_date
-Cryptosporidium parvum,Cryptosporidiosis,Candidate / context,10,Cross-journal pilot reviewed,Expand historical search and recheck program status and source coverage,2026-12-09
-Cryptosporidium hominis,Cryptosporidiosis,Candidate / context,5,Cross-journal pilot reviewed,Expand historical search and recheck program status and source coverage,2026-12-09
-Leishmania donovani,Leishmaniasis,WHO NTD,5,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-12
+Cryptosporidium parvum,Cryptosporidiosis,Candidate / context,11,Clinical outcomes reviewed,Shared clinical trials appear on both profiles. Species-specific outcomes require separate data.,2026-12-26
+Cryptosporidium hominis,Cryptosporidiosis,Candidate / context,6,Clinical outcomes reviewed,Shared clinical trials appear on both profiles. Species-specific outcomes require separate data.,2026-12-26
+Leishmania donovani,Leishmaniasis,WHO NTD,15,Clinical outcomes reviewed,"Separate geography, regimen and patient population. Trial outcomes and current treatment recommendations can differ.",2026-12-26
 Leishmania infantum,Leishmaniasis,WHO NTD,7,Clinical pipeline reviewed,Track visceral candidate results separately from species-specific trials.,2026-12-26
 Leishmania major,Leishmaniasis,WHO NTD,2,Clinical pipeline reviewed,Track formulation availability and separate Old World results from Americas trials.,2026-12-26
 Saccharomyces cerevisiae,Yeast reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
@@ -24,7 +24,7 @@ Mycobacterium tuberculosis,Tuberculosis,Context,41,Clinical pipeline reviewed,"T
 Ascaris lumbricoides,Soil-transmitted helminthiases,WHO NTD,11,Small-molecule evidence reviewed 25 December 2026,Human Ascaris evidence is separated from pig Ascaris studies. Trial phases include secondary ascariasis endpoints. Regional approvals and population deworming are distinguished.,2026-12-25
 Brugia malayi,Lymphatic filariasis,WHO NTD,7,Small-molecule evidence reviewed 25 December 2026,Direct B. malayi studies support the tool ratings. Clinical stages for other filarial diseases are excluded. Healthy-volunteer safety is distinguished from efficacy.,2026-12-25
 Wuchereria bancrofti,Lymphatic filariasis,WHO NTD,9,Small-molecule evidence reviewed 25 December 2026,Regimen evidence includes community use and species-specific trials. Microfilarial clearance and clinical improvement are distinct outcomes. Regional LF studies are labeled separately.,2026-12-25
-Brugia timori,Lymphatic filariasis,WHO NTD,3,Small-molecule evidence reviewed 25 December 2026,Direct evidence includes a host model and Indonesian community and treatment studies. No methods or drug candidates were inferred from B. malayi.,2026-12-25
+Brugia timori,Lymphatic filariasis,WHO NTD,3,Clinical outcomes reviewed,Distinguish population prevalence from individual response.,2026-12-26
 Necator americanus,Soil-transmitted helminthiases,WHO NTD,9,Selected small-molecule evidence reviewed 26 December 2026,"Includes hookworm endpoints across species, even when secondary. Trial phases describe the study, not Necator-specific efficacy.",2026-12-26
 Fasciola hepatica,Foodborne trematodiases,WHO NTD,3,Selected small-molecule evidence reviewed 26 December 2026,Includes human fascioliasis and species-specific animal data.,2026-12-26
 Clonorchis sinensis,Foodborne trematodiases,WHO NTD,7,Selected small-molecule evidence reviewed 26 December 2026,"Screen hits, animal studies and clinical use are counted separately by agent.",2026-12-26

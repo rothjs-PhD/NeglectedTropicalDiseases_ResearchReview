@@ -1,7 +1,7 @@
 {
   "Cryptosporidium parvum": {
     "efficacy": {
-      "summary": "A randomized Egyptian trial reported faster resolution of diarrhea and oocyst shedding with nitazoxanide than with placebo. A Zambian pediatric trial found a benefit in children without HIV, with no corresponding benefit in children with HIV.",
+      "summary": "A randomized Egyptian trial reported faster resolution of diarrhea and oocyst shedding with nitazoxanide than with placebo. A Zambian pediatric trial found a benefit in children without HIV, with no corresponding benefit in children with HIV. In adults with advanced HIV, a small randomized trial found no significant advantage for paromomycin over placebo. The study had limited statistical power.",
       "sources": [
         {
           "label": "Rossignol et al. 2001",
@@ -10,6 +10,10 @@
         {
           "label": "Amadi et al. 2002",
           "url": "https://pubmed.ncbi.nlm.nih.gov/12423984/"
+        },
+        {
+          "label": 11049793,
+          "url": "AIDS Clinical Trials Group"
         }
       ]
     },
@@ -27,7 +31,7 @@
       ]
     },
     "practice": {
-      "summary": "Immune restoration with antiretroviral therapy remains central in HIV. A phase 2a trial in adults with HIV found no reduction in shedding or diarrhea with clofazimine, which does not support substituting it for nitazoxanide.",
+      "summary": "Immune restoration with antiretroviral therapy remains central in HIV. A phase 2a trial in adults with HIV found no reduction in shedding or diarrhea with clofazimine, which does not support substituting it for nitazoxanide. Novartis reported recruitment for the EDI048 Phase II study in November 2026. C-Path funding supports continued preclinical development of BKI-1708.",
       "sources": [
         {
           "label": "NIH HIV opportunistic-infection guideline",
@@ -36,13 +40,21 @@
         {
           "label": "Iroh Tam et al. 2021",
           "url": "https://pubmed.ncbi.nlm.nih.gov/32277809/"
+        },
+        {
+          "label": "https://www.novartis.com/clinicaltrials/study/nct07249463",
+          "url": "Novartis trial record"
+        },
+        {
+          "label": "https://c-path.org/c-paths-translational-therapeutics-accelerator-awards-1-7-million-across-five-bridge-grants-in-brain-health-pediatrics-and-rare-disease/",
+          "url": "C-Path funding announcement"
         }
       ]
     }
   },
   "Cryptosporidium hominis": {
     "efficacy": {
-      "summary": "Nitazoxanide evidence generally comes from cryptosporidiosis trials without treatment effects reported separately for molecularly confirmed C. hominis. The strongest signal is in immunocompetent patients, and a C. hominis-specific cure rate cannot be inferred from those trials.",
+      "summary": "Nitazoxanide evidence generally comes from cryptosporidiosis trials without treatment effects reported separately for molecularly confirmed C. hominis. The strongest signal is in immunocompetent patients, and a C. hominis-specific cure rate cannot be inferred from those trials. In adults with advanced HIV, a small randomized trial found no significant advantage for paromomycin over placebo. The study had limited statistical power. The US nitazoxanide label specifically names C. parvum.",
       "sources": [
         {
           "label": "Amadi et al. 2002",
@@ -51,6 +63,14 @@
         {
           "label": "Clinical-trial review, 2021",
           "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC8473663/"
+        },
+        {
+          "label": 11049793,
+          "url": "AIDS Clinical Trials Group"
+        },
+        {
+          "label": "https://www.dailymed.nlm.nih.gov/dailymed/drugInfo.cfm?audience=professional&setid=e90f98d9-3c9b-4e75-ba18-5517283eadf0",
+          "url": "US prescribing information"
         }
       ]
     },
@@ -68,7 +88,7 @@
       ]
     },
     "practice": {
-      "summary": "Prolonged nitazoxanide in children with HIV and clofazimine in adults with HIV failed to show clinical benefit in controlled trials of cryptosporidiosis. These findings support caution about extrapolating efficacy to immunocompromised patients.",
+      "summary": "Prolonged nitazoxanide in children with HIV and clofazimine in adults with HIV failed to show clinical benefit in controlled trials of cryptosporidiosis. These findings support caution about extrapolating efficacy to immunocompromised patients. The EDI048 Phase II study uses C. parvum. It cannot establish a clinical response in C. hominis.",
       "sources": [
         {
           "label": "Amadi et al. 2009",
@@ -77,6 +97,10 @@
         {
           "label": "Iroh Tam et al. 2021",
           "url": "https://pubmed.ncbi.nlm.nih.gov/32277809/"
+        },
+        {
+          "label": "https://www.novartis.com/clinicaltrials/study/nct07249463",
+          "url": "Novartis trial record"
         }
       ]
     }
@@ -251,7 +275,7 @@
   },
   "Leishmania donovani": {
     "efficacy": {
-      "summary": "A multicountry eastern African randomized trial found 91.2% six-month definitive cure with paromomycin–miltefosine and 91.8% with sodium stibogluconate–paromomycin. The primary analysis narrowly missed its noninferiority margin. A separate Indian randomized trial found high six-month cure with single-dose liposomal amphotericin B, with applicability tied to regional experience.",
+      "summary": "A multicountry eastern African randomized trial found 91.2% six-month definitive cure with paromomycin–miltefosine and 91.8% with sodium stibogluconate–paromomycin. The primary analysis narrowly missed its noninferiority margin. A separate Indian randomized trial found high six-month cure with single-dose liposomal amphotericin B, with applicability tied to regional experience. In India, a single liposomal amphotericin B infusion achieved 95.7% six-month cure. A separate eastern African trial stopped early for low efficacy. The Indian result cannot be applied across regions.",
       "sources": [
         {
           "label": "Musa et al. 2023",
@@ -260,6 +284,14 @@
         {
           "label": "Sundar et al. 2010",
           "url": "https://pubmed.ncbi.nlm.nih.gov/20147716/"
+        },
+        {
+          "label": 20147716,
+          "url": "Indian randomized comparison"
+        },
+        {
+          "label": 24454970,
+          "url": "Eastern African trial"
         }
       ]
     },
@@ -2090,11 +2122,15 @@
   },
   "Brugia timori": {
     "efficacy": {
-      "summary": "In a randomized Sumba Island study, microfilariae remained detectable at 12 months in 1 of 27 participants (4%) given ivermectin, diethylcarbamazine and albendazole, versus 10 of 25 (40%) given diethylcarbamazine and albendazole.",
+      "summary": "In a randomized Sumba Island study, microfilariae remained detectable at 12 months in 1 of 27 participants (4%) given ivermectin, diethylcarbamazine and albendazole, versus 10 of 25 (40%) given diethylcarbamazine and albendazole. In a sentinel village on Alor, microfilaria prevalence fell from 26% before mass treatment to 0.17% at 34 months after the sixth round. These cross-sectional estimates measure community prevalence rather than individual cure.",
       "sources": [
         {
           "label": "Supali et al. 2021",
           "url": "https://pubmed.ncbi.nlm.nih.gov/33780481/"
+        },
+        {
+          "label": 24349595,
+          "url": "Alor Island longitudinal surveillance"
         }
       ]
     },
