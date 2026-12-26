@@ -1,0 +1,93 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><style>
+:root{--paper:#f6f7f8;--card:#fff;--ink:#24272b;--muted:#585f68;--edge:#dfe1e5;--accent:#4b515a;--soft:#eef0f2;font-family:system-ui,-apple-system,"Segoe UI",Arial,sans-serif}
+*{box-sizing:border-box}body{background:var(--paper);color:var(--ink);margin:0;line-height:1.5}
+a{color:#41474f;text-underline-offset:3px}a:hover{color:#30343a}
+.shell{max-width:1380px;margin:auto;padding:0 24px 80px}
+.topbar{background:white;border-bottom:1px solid var(--edge)}
+.topbar-inner{max-width:1380px;margin:auto;padding:16px 24px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.brand{font-weight:800;letter-spacing:-.03em;font-size:19px;text-decoration:none;color:var(--ink)}
+.brand span{color:var(--accent)}nav{display:flex;gap:18px;flex-wrap:wrap;font-size:13px}
+nav a{color:#4b515a;text-decoration:none;font-weight:650}nav a:hover{text-decoration:underline}
+.hero{padding:45px 0 26px}.eyebrow{font-size:11px;text-transform:uppercase;font-weight:800;letter-spacing:.12em;color:var(--accent)}
+h1{font-size:clamp(2rem,3.6vw,3.4rem);line-height:1.06;letter-spacing:-.045em;margin:10px 0 17px}
+h2{font-size:25px;letter-spacing:-.03em;margin:0 0 8px}h3{margin:0 0 10px;font-size:16px}
+.lead{color:var(--muted);font-size:16px;max-width:830px;margin:0 0 18px}
+.subtitle{color:var(--muted);font-size:13px}.tag{display:inline-block;background:var(--soft);border:1px solid #dfe1e5;color:#41474f;border-radius:999px;padding:4px 9px;font-size:11px;font-weight:700}
+.card{border:1px solid var(--edge);background:var(--card);border-radius:12px;padding:22px;margin:22px 0;box-shadow:0 4px 16px #363b410a}
+.card-header{display:flex;justify-content:space-between;gap:15px;align-items:center;flex-wrap:wrap;margin-bottom:13px}
+.card-header p{margin:0;font-size:13px;color:var(--muted)}
+.metrics{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:13px}
+.metric{background:#fff;border:1px solid var(--edge);border-radius:12px;padding:19px}
+.metric strong{display:block;color:#41474f;font-size:32px;line-height:1.2}.metric span{font-size:12px;color:var(--muted)}
+.toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:14px 0}
+input,select,button{font:inherit}input,select{background:white;border:1px solid #cdd0d5;border-radius:7px;padding:10px 12px;color:var(--ink)}
+input[type="search"]{flex:2;min-width:230px}select{flex:1;min-width:165px}
+button{cursor:pointer;border:1px solid #cdd0d5;border-radius:7px;padding:7px 12px;color:#41474f;background:white}
+button:hover{background:var(--soft)}
+.tree-tabs{display:flex;gap:7px;flex-wrap:wrap}
+.tree-tabs button[aria-pressed="true"]{color:white;background:#4b515a;border-color:#4b515a}
+.tree-frame{overflow:auto;border:1px solid var(--edge);border-radius:8px;background:#fff;height:min(70vh,720px);min-height:370px}
+.tree-frame svg{display:block;height:auto;width:100%;min-width:850px}
+.tree-frame svg a text{cursor:pointer;fill:#41474f;text-decoration:underline}
+.tree-frame svg a:hover text{fill:#363b41;font-weight:bold}
+.tree-frame svg a:focus{outline:2px solid #4b515a}
+.tree-note{font-size:12px;color:var(--muted);margin:12px 0 0}
+.view[hidden]{display:none!important}
+.table-wrap{overflow:auto;max-height:680px;border:1px solid var(--edge);border-radius:8px}
+table{width:100%;border-collapse:separate;border-spacing:0;font-size:12px}
+thead th{background:#f2f3f5;position:sticky;top:0;z-index:1;text-align:left;font-size:11px}
+th,td{padding:10px;border-bottom:1px solid #eef0f2;vertical-align:middle}
+tbody tr:hover{background:#fafafb}tbody th{text-align:left;font-weight:650;min-width:185px}
+tbody th small{display:block;color:var(--muted);font-weight:400}
+.matrix td.method{text-align:center;min-width:92px}
+.matrix td.yes{background:#e8eaed}
+.matrix td.yes a{display:block;font-weight:750;color:#41474f;text-decoration:none}
+.matrix td.unknown{background:#f6f7f8;color:#9ca1a8}
+.sr-only{position:absolute;width:1px;height:1px;clip:rect(0,0,0,0);white-space:nowrap;overflow:hidden}
+.papers{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.paper{background:white;border:1px solid var(--edge);border-radius:9px;padding:16px}
+.paper h3{margin:6px 0 7px;font-size:15px}.paper p{font-size:12px;color:#41474f;margin:6px 0}
+.paper small{color:var(--muted)}.paper a.doi{display:inline-block;margin-top:6px;font-size:12px;overflow-wrap:anywhere}
+.dot{display:inline-block;background:#e8eaed;padding:3px 8px;border-radius:7px;font-size:11px;color:#41474f;font-weight:700}
+.profile-header{padding:30px 0 4px}.breadcrumb{font-size:13px;color:#585f68}.breadcrumb a{color:var(--muted)}
+.profile-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.detail{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;font-size:14px}
+.detail dt{color:var(--muted)}.detail dd{margin:0;overflow-wrap:anywhere}
+.cap-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.cap{border:1px solid var(--edge);padding:13px;border-radius:8px;background:#fafafb}
+.cap strong{font-size:13px}.cap small{display:block;color:var(--muted);margin-top:5px}
+.cap.yes{border-color:#dfe1e5;background:#f2f3f5}.cap .doi{display:block;font-size:11px;margin-top:6px}
+.related{display:flex;gap:8px;flex-wrap:wrap}.related a{padding:6px 10px;border:1px solid var(--edge);border-radius:6px;font-size:12px;text-decoration:none}
+.footer{border-top:1px solid var(--edge);padding:20px 0;margin-top:32px;color:var(--muted);font-size:12px}
+@media(max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}.profile-grid{grid-template-columns:1fr}.papers{grid-template-columns:1fr}}
+@media(max-width:600px){.shell{padding:0 14px 55px}.topbar-inner{padding:14px}.hero{padding:25px 0 14px}.card{padding:15px}.cap-list{grid-template-columns:1fr}.detail{grid-template-columns:105px minmax(0,1fr)}}
+</style><title>NTD resources | NTD Research Atlas</title><style>
+    html{scroll-padding-top:105px}
+    .topbar{position:sticky;top:0;z-index:5}
+    .topbar nav{font-size:15px}
+    a[aria-current]{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:6px}
+    .guide{padding-top:24px}
+    .guide h1{font-size:clamp(2rem,3vw,2.7rem)}
+    .guide>p{font-size:18px;color:var(--muted);max-width:75ch}
+    .topics{gap:8px;font-size:16px}
+    .topics a{border-radius:6px;border:1px solid #cdd0d5;padding:8px 13px;background:white}
+    .topics a:hover{background:var(--soft)}
+    .guide h2{display:flex;align-items:center;gap:12px;margin:32px 0 14px}
+    .guide h2 span{font-size:14px;padding:5px 9px;border-radius:6px;background:#41474f;color:white}
+    .resources{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+    .resource{background:white;border:1px solid var(--edge);border-radius:10px;padding:18px 22px;text-decoration:none;color:var(--ink)}
+    .resource:hover,.resource:focus-visible{border-color:#585f68;box-shadow:0 3px 12px #363b4114}
+    .format{display:flex;align-items:center;justify-content:space-between;color:#585f68;font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase}
+    .format span{font-size:20px}
+    .resource h3{font-size:20px;line-height:1.3;margin:4px 0 7px}
+    .resource:hover h3,.resource:focus-visible h3{text-decoration:underline}
+    .resource p{font-size:16px;margin:0;color:#41474f}
+    @media(max-width:900px){
+      html{scroll-padding-top:145px}
+      .topbar-inner{gap:6px;padding-block:8px}
+      .topbar nav{gap:6px 14px;font-size:14px}
+      .resources{grid-template-columns:1fr}
+      .guide h2{font-size:22px}
+      .topics a{font-size:15px}
+    }
+    </style></head><body><header class="topbar"><div class="topbar-inner"><a class="brand" href="index.html">NTD<span> Research Atlas</span></a><nav><a href="index.html#phylogeny">Organism tree</a><a href="index.html#capabilities">NTD Review Heatmap</a><a href="publications/landscape.html">Publications</a><a href="organisms/index.html">All organisms</a><a href="resources.html" aria-current="page">Resources</a></nav></div></header><main class="shell guide"><h1>NTD resources</h1><p>Try a diagnostic puzzle, follow a drug from discovery to patients, or compare where research funding goes. Each resource opens in a new tab.</p><nav class="topics" aria-label="Resource topics"><a href="#cases-books-and-film">Cases, books and film</a><a href="#drug-development-organizations">Drug development organizations</a><a href="#from-discovery-to-access">From discovery to access</a><a href="#maps-funding-and-trials">Maps, funding and trials</a></nav><section id="cases-books-and-film"><h2><span>01</span>Cases, books and film</h2><div class="resources"><a class="resource" href="https://parasiteswithoutborders.com/books/" target="_blank" rel="noopener noreferrer"><span class="format">Free textbook<span aria-hidden="true">↗</span></span><h3>Parasites Without Borders</h3><p>Open the illustrated eighth edition of Parasitic Diseases and follow a parasite from its life cycle to the symptoms it causes.</p></a><a class="resource" href="https://www.microbe.tv/twip/" target="_blank" rel="noopener noreferrer"><span class="format">Podcast<span aria-hidden="true">↗</span></span><h3>This Week in Parasitism</h3><p>Listen to the hosts work through a clinical mystery, then try the next case before they reveal the answer in a later episode.</p></a><a class="resource" href="https://www.cdc.gov/dpdx/monthlycasestudies/2020/index.html" target="_blank" rel="noopener noreferrer"><span class="format">Image quiz<span aria-hidden="true">↗</span></span><h3>CDC DPDx case archive</h3><p>Examine the patient history and microscopy images in these 2020 cases, make your diagnosis, then open the answer to check your reasoning.</p></a><a class="resource" href="https://www.who.int/health-topics/snakebite/minutes-do-die-documentary" target="_blank" rel="noopener noreferrer"><span class="format">Documentary<span aria-hidden="true">↗</span></span><h3>Minutes to Die</h3><p>This film follows snakebite survivors and clinicians to show how distance, cost and antivenom supply shape who gets treated in time.</p></a></div></section><section id="drug-development-organizations"><h2><span>02</span>Drug development organizations</h2><div class="resources"><a class="resource" href="https://dndi.org/research-development/portfolio/" target="_blank" rel="noopener noreferrer"><span class="format">Multiple diseases<span aria-hidden="true">↗</span></span><h3>Drugs for Neglected Diseases initiative (DNDi)</h3><p>Explore projects by disease and development stage to see which treatments DNDi and its partners are pursuing for patients overlooked by commercial drug development.</p></a><a class="resource" href="https://www.mmv.org/" target="_blank" rel="noopener noreferrer"><span class="format">Malaria<span aria-hidden="true">↗</span></span><h3>Medicines for Malaria Venture (MMV)</h3><p>Explore how MMV brings researchers, industry and public health partners together to develop malaria medicines and expand access to them.</p></a><a class="resource" href="https://www.tballiance.org/our-pipeline-portfolio/" target="_blank" rel="noopener noreferrer"><span class="format">Tuberculosis<span aria-hidden="true">↗</span></span><h3>TB Alliance</h3><p>Browse the portfolio to see how new compounds and combinations fit into the search for shorter, simpler tuberculosis treatments.</p></a><a class="resource" href="https://www.ghitfund.org/investment/portfolio/en" target="_blank" rel="noopener noreferrer"><span class="format">Research funding<span aria-hidden="true">↗</span></span><h3>Global Health Innovative Technology Fund</h3><p>Search the GHIT Fund portfolio to find funded projects and the Japanese and international partners developing drugs, vaccines and diagnostics.</p></a></div></section><section id="from-discovery-to-access"><h2><span>03</span>From discovery to access</h2><div class="resources"><a class="resource" href="https://dndi.org/research-development/portfolio/fexinidazole/" target="_blank" rel="noopener noreferrer"><span class="format">Sleeping sickness<span aria-hidden="true">↗</span></span><h3>Fexinidazole and the shift to oral treatment</h3><p>Trace how DNDi and its partners revisited an older compound and brought an all-oral treatment for gambiense sleeping sickness to patients.</p></a><a class="resource" href="https://www.tballiance.org/pretomanid-bpal-regimen/" target="_blank" rel="noopener noreferrer"><span class="format">Drug-resistant TB<span aria-hidden="true">↗</span></span><h3>Pretomanid and the BPaL regimen</h3><p>Follow the development of pretomanid as part of a three-drug regimen and see why the combination matters for patients with drug-resistant TB.</p></a><a class="resource" href="https://unitaid.org/project/quality-assured-medicines-to-prevent-and-treat-malaria/" target="_blank" rel="noopener noreferrer"><span class="format">Malaria<span aria-hidden="true">↗</span></span><h3>MMV and Unitaid on access to medicines</h3><p>See how work with manufacturers helped expand the supply of quality-assured malaria medicines for children and pregnant women.</p></a><a class="resource" href="https://www.who.int/tools/target-product-profile-database" target="_blank" rel="noopener noreferrer"><span class="format">Product design<span aria-hidden="true">↗</span></span><h3>WHO target product profiles</h3><p>Compare the minimum and preferred features that developers aim for when designing new health products.</p></a></div></section><section id="maps-funding-and-trials"><h2><span>04</span>Maps, funding and trials</h2><div class="resources"><a class="resource" href="https://espen.afro.who.int/maps-data" target="_blank" rel="noopener noreferrer"><span class="format">Interactive maps<span aria-hidden="true">↗</span></span><h3>WHO Africa ESPEN portal</h3><p>Explore district-level maps of endemicity and treatment coverage for neglected tropical diseases across Africa.</p></a><a class="resource" href="https://unitingtocombatntds.org/en/neglected-tropical-diseases/progress/ntd-country-profiles/" target="_blank" rel="noopener noreferrer"><span class="format">Country comparisons<span aria-hidden="true">↗</span></span><h3>Uniting to Combat NTDs</h3><p>Use country profiles to compare how many people need treatment for NTDs and how many receive it.</p></a><a class="resource" href="https://gfinderdata.impactglobalhealth.org/" target="_blank" rel="noopener noreferrer"><span class="format">Funding database<span aria-hidden="true">↗</span></span><h3>G-FINDER</h3><p>Compare reported research investment by disease, product type and funder to see where drug development funding goes.</p></a><a class="resource" href="https://clinicaltrials.gov/" target="_blank" rel="noopener noreferrer"><span class="format">Trial registry<span aria-hidden="true">↗</span></span><h3>ClinicalTrials.gov</h3><p>Search a compound name or trial identifier to check study status, enrollment, endpoints and any posted results.</p></a></div></section><p><a href="#top">↑ Back to topics</a></p></main></body></html>
