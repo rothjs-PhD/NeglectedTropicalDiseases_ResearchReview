@@ -440,6 +440,12 @@ def build_resource_guide():
         seen.add(url)
         topics[entry["topic"]].append(entry)
     links = "".join(f'<a href="#{slug(topic)}">{E(topic)}</a>' for topic in topics)
+    notes = {
+        "Conferences": "Meeting dates and calls reviewed 25 December 2026. Check the organizer’s page for capacity and abstract deadlines.",
+        "Funding opportunities": "A directory of calls and recurring programs, reviewed 25 December 2026. Confirm the current funding round and eligibility with the sponsor.",
+        "Fellowships": "Training routes to watch across tropical medicine and clinical research. Application windows vary by program and host.",
+        "Landmark papers": "Read in pairs to compare discovery strategies and clinical outcomes. Each title opens its PubMed record. The final two papers use malaria as a comparator.",
+    }
     sections = []
     for i, (topic, items) in enumerate(topics.items(), 1):
         cards = "".join(
@@ -448,7 +454,8 @@ def build_resource_guide():
             f'<h3>{E(item["title"])}</h3><p>{E(item["description"])}</p></a>'
             for item in items)
         sections.append(f'<section id="{slug(topic)}"><h2><span>{i:02}</span>{E(topic)}</h2>'
-                        f'<div class="resources">{cards}</div></section>')
+                        + (f'<p class="topic-note">{E(notes[topic])}</p>' if topic in notes else '')
+                        + f'<div class="resources">{cards}</div></section>')
     style = """<style>
     html{scroll-padding-top:105px}
     .topbar{position:sticky;top:0;z-index:5}
@@ -457,6 +464,7 @@ def build_resource_guide():
     .guide{padding-top:24px}
     .guide h1{font-size:clamp(2rem,3vw,2.7rem)}
     .guide>p{font-size:18px;color:var(--muted);max-width:75ch}
+    .topic-note{color:var(--muted);max-width:82ch;font-size:16px}
     .topics{gap:8px;font-size:16px}
     .topics a{border-radius:6px;border:1px solid #cdd0d5;padding:8px 13px;background:white}
     .topics a:hover{background:var(--soft)}
@@ -481,7 +489,7 @@ def build_resource_guide():
     </style>"""
     top = navbar().replace('href="resources.html"', 'href="resources.html" aria-current="page"')
     body = (top + '<main class="shell guide"><h1>NTD resources</h1>'
-            '<p>Try a diagnostic puzzle, follow a drug from discovery to patients, or compare where research funding goes. Each resource opens in a new tab.</p>'
+            '<p>Explore tropical medicine, follow drugs from discovery to patients, find training and funding, or read landmark antiparasitic studies. Each resource opens in a new tab.</p>'
             f'<nav class="topics" aria-label="Resource topics">{links}</nav>'
             + "".join(sections) + '<p><a href="#top">↑ Back to topics</a></p></main>')
     page = html_doc("NTD resources | NTD Research Atlas", body).replace("</head>", style + "</head>")
