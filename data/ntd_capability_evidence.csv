@@ -90,3 +90,11 @@ Sporothrix schenckii,RNAi or CRISPRi,Demonstrated in cited study,10.3390/jof1105
 Tunga penetrans,Host infection model,Demonstrated in cited study,10.1007/s00436-004-1219-0,Published animal study of sand flea infestation.
 Yellow fever virus,Host infection model,Demonstrated in cited study,10.1172/jci.insight.191665,Animal evidence for prevention and treatment. Clinical benefit remains unconfirmed.
 Naja naja,Host infection model,Not applicable,10.1016/j.trstmh.2009.04.002,Envenoming is not an infection.
+Trichuris trichiura,Host infection model,Demonstrated in cited study,10.1017/s0022149x1500019x,Direct evidence in human whipworm. T. muris and T. suis findings were excluded.
+Onchocerca volvulus,Host infection model,Demonstrated in cited study,10.4269/ajtmh.1991.44.151,Silencing evidence is for RNA interference. Experiments restricted to O. ochengi or other filariae were excluded.
+Onchocerca volvulus,RNAi or CRISPRi,Demonstrated in cited study,10.1016/j.molbiopara.2004.08.003,Silencing evidence is for RNA interference. Experiments restricted to O. ochengi or other filariae were excluded.
+Echinococcus multilocularis,Host infection model,Demonstrated in cited study,10.1128/aac.01392-10,Transient expression is distinct from stable transformation. Diagnostic CRISPR tests were excluded. RNA interference supports the combined silencing column.
+Echinococcus multilocularis,RNAi or CRISPRi,Demonstrated in cited study,10.1016/j.parint.2010.08.010,Transient expression is distinct from stable transformation. Diagnostic CRISPR tests were excluded. RNA interference supports the combined silencing column.
+Taenia solium,Host infection model,Demonstrated in cited study,10.1016/s0304-4017(00)00369-1,Swine studies inform the host category. Findings restricted to T. crassiceps were excluded. Clinical evidence distinguishes intestinal and CNS disease.
+Sarcoptes scabiei,Host infection model,Demonstrated in cited study,10.1128/aac.02334-17,Includes a porcine infestation model and RNA interference. Animal findings are labeled separately from clinical use in people.
+Sarcoptes scabiei,RNAi or CRISPRi,Demonstrated in cited study,10.3390/ijms23020873,Includes a porcine infestation model and RNA interference. Animal findings are labeled separately from clinical use in people.

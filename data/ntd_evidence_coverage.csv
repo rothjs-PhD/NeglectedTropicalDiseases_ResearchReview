@@ -12,13 +12,8 @@ Entamoeba histolytica,Not yet assessed,0,No inference about whether methods exis
 Madurella mycetomatis,Partial evidence curated,1,Examples documented; full capability audit pending
 Fonsecaea pedrosoi,Not yet assessed,0,No inference about whether methods exist
 Saccharomyces cerevisiae,Partial evidence curated,1,Examples documented; full capability audit pending
-Echinococcus multilocularis,Not yet assessed,0,No inference about whether methods exist
-Taenia solium,Not yet assessed,0,No inference about whether methods exist
-Onchocerca volvulus,Not yet assessed,0,No inference about whether methods exist
-Trichuris trichiura,Not yet assessed,0,No inference about whether methods exist
 Strongyloides stercoralis,Partial evidence curated,1,Examples documented; full capability audit pending
 Caenorhabditis elegans,Partial evidence curated,1,Examples documented; full capability audit pending
-Sarcoptes scabiei,Not yet assessed,0,No inference about whether methods exist
 Homo sapiens,Not yet assessed,0,No inference about whether methods exist
 Mycobacterium ulcerans,Not yet assessed,0,No inference about whether methods exist
 Nocardia brasiliensis,Not yet assessed,0,No inference about whether methods exist
@@ -58,3 +53,8 @@ Sporothrix schenckii,Species review,7,Distinguish S. schenckii sensu stricto fro
 Tunga penetrans,Species review,6,The host category includes infestation. Flea viability was assessed in clinical studies. The animal treatment literature is listed separately from human use.
 Yellow fever virus,Treatment model review,5,"This review covers therapeutic studies, antibody binding and antiviral activity. The five genetic and pooled screening categories remain unassessed. Host studies are distinct from vaccine trials."
 Naja naja,Treatment model review,5,Envenoming is not an infection. Antivenom performance is recorded under assays. The genetic methods of venom-producing animals are outside this treatment review.
+Trichuris trichiura,Species review,3,Direct evidence in human whipworm. T. muris and T. suis findings were excluded.
+Onchocerca volvulus,Species review,3,Silencing evidence is for RNA interference. Experiments restricted to O. ochengi or other filariae were excluded.
+Echinococcus multilocularis,Species review,8,Transient expression is distinct from stable transformation. Diagnostic CRISPR tests were excluded. RNA interference supports the combined silencing column.
+Taenia solium,Species review,4,Swine studies inform the host category. Findings restricted to T. crassiceps were excluded. Clinical evidence distinguishes intestinal and CNS disease.
+Sarcoptes scabiei,Species review,4,Includes a porcine infestation model and RNA interference. Animal findings are labeled separately from clinical use in people.
