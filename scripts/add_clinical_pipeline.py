@@ -169,17 +169,28 @@ css="""
 .pipeline-stages{grid-template-columns:repeat(13,minmax(82px,1fr));min-width:1090px}
 .pipeline-stage.undifferentiated{background:#d9e5f1;color:#275671;border:1px dashed #5682a2}
 .pipeline-stage{font-size:10px;padding:12px 6px;white-space:normal}
-.pipeline-count-chart{margin:16px 0 10px}
-.pipeline-count-chart figcaption{font-size:13px;font-weight:700;color:#41474f}
-.pipeline-counts{grid-template-columns:repeat(14,minmax(82px,1fr));min-width:1213px;margin-top:0}
-.pipeline-count-column{display:grid;grid-template-rows:72px 1fr;gap:5px;padding-top:20px}
-.pipeline-count-track{position:relative;display:flex;justify-content:center;align-items:flex-end;
- border-bottom:1px solid #dfe1e5}
-.pipeline-count-number{position:absolute;bottom:calc(var(--bar-height) + 3px);
- font-size:11px;font-weight:750;color:#41474f}
-.pipeline-count-bar{height:var(--bar-height);width:52%;background:#41474f;border-radius:4px 4px 0 0}
-.pipeline-count-bar.approved{background:#255f89}
-.pipeline-count-column .pipeline-stage{display:grid;place-items:center}
+.pipeline-count-chart{margin:18px 0;padding:16px;border:1px solid var(--edge);border-radius:12px;background:white}
+.pipeline-count-chart figcaption{font-size:17px;font-weight:750;color:#30343a}
+.pipeline-count-chart .pipeline-counts{grid-template-columns:repeat(14,minmax(76px,1fr));min-width:1116px;margin:0;gap:4px}
+.pipeline-count-column{display:grid;grid-template-rows:76px 52px 76px;gap:0;padding:21px 0}
+.pipeline-counts:not(:has(.failure[tabindex="0"])) .pipeline-count-column{grid-template-rows:76px 52px 0;padding-bottom:2px}
+.pipeline-count-track{position:relative;display:flex;justify-content:center;align-items:flex-end;color:#572882}
+.pipeline-count-track.failure{align-items:flex-start;color:#ac5104}
+.pipeline-count-number{position:absolute;bottom:calc(var(--bar-height) + 2px);font-size:14px;line-height:18px;font-weight:750}
+.failure .pipeline-count-number{bottom:auto;top:calc(var(--bar-height) + 2px)}
+.pipeline-count-bar{height:var(--bar-height);width:54%;max-width:54px;background:#652d91;border-radius:4px 4px 0 0}
+.failure .pipeline-count-bar{background:#d96a0c;border-radius:0 0 4px 4px}
+.pipeline-count-column .pipeline-stage{display:grid;place-items:center;text-align:center;white-space:normal;overflow-wrap:anywhere;padding:4px 2px;font-size:12px;line-height:1.18;border-radius:4px;background:#eff0f3;color:#343940}
+.outcome-key{display:flex;gap:7px 15px;flex-wrap:wrap;margin:12px 0 3px;font-size:14px;font-weight:650}
+.outcome-key span{padding:5px 9px;border-radius:6px}
+.outcome-key b{margin-left:6px;font-variant-numeric:tabular-nums}
+.outcome-key .up,.pipeline-candidate [data-outcome=active]{background:#f3edfa;color:#562681}
+.outcome-key .down,.pipeline-candidate [data-outcome=failure]{background:#fff0e2;color:#994300}
+.outcome-key .other,.pipeline-candidate [data-outcome=other]{background:#eef0f2;color:#41474f}
+.pipeline-candidate .outcome-note{padding:9px 12px;border-radius:5px;border-left:4px solid currentColor;font-size:14px}
+.outcome-note a{color:inherit;text-decoration:underline}
+.pipeline-count-chart .outcome-help,.outcome-other{font-size:14px;line-height:1.5;margin:6px 0;color:#505760}
+.outcome-other summary{cursor:pointer;font-weight:650}
 .molecule-detail{display:grid;grid-template-columns:minmax(0,1fr) 220px;gap:18px;margin:14px 0}
 .molecule-structure{border:1px solid var(--edge);border-radius:9px;padding:10px;text-align:center;align-self:start;background:#fff}
 .molecule-structure img{width:100%;height:auto;max-width:190px;aspect-ratio:1;object-fit:contain}
@@ -278,30 +289,83 @@ def timeline(stage):
             +"".join(cells)+'</div></div>')
 
 
+# Only reviewed, stage-specific exceptions change the default direction.
+outcomes = {}
+for row in readcsv("ntd_pipeline_outcomes.csv"):
+    key = row["taxon"], row["molecule"]
+    if (key in outcomes or key not in extra or row["stage"] != extra[key]["stage_detail"]
+            or row["outcome"] not in {"failure", "other", "active"}
+            or not row["reason"].strip() or not row["source_url"].startswith("https://")):
+        raise ValueError(f"Review pipeline outcome for {key}")
+    outcomes[key] = row
+
+
+def outcome_for(record):
+    key = record["taxon"], record["molecule"]
+    if key in outcomes:
+        return outcomes[key]["outcome"]
+    status = extra[key]["program_status"]
+    if record["program_type"] == "Historical trial" or re.search(
+        r"\b(terminated|halted|suspended|deprioritized|on hold|discontinued|withdrawn|unverified|historical|negative)\b", status, re.I
+    ):
+        return "other"
+    return "active"
+
+
+def outcome_note(record):
+    group = outcome_for(record)
+    row = outcomes.get((record["taxon"], record["molecule"]))
+    label = {"failure":"Reported failure", "other":"Outside the bars",
+             "active":"Active or presumed active"}[group]
+    if group == "active" and record["program_type"] == "Established treatment":
+        label = "Established use or approval"
+    evidence = (f' · {E(row["reason"])} <a href="{E(row["source_url"])}">Source</a>'
+                if row else "")
+    return (f'<p class="outcome-note" data-outcome="{group}">'
+            f'<strong>{label}</strong>{evidence}</p>')
+
+
 def stage_count_chart(candidates):
-    counts = Counter(metadata["stage_detail"] for _, metadata in candidates)
-    scale_max = max(counts.values(), default=1)
+    groups = defaultdict(list)
+    for record, metadata in candidates:
+        groups[outcome_for(record), metadata["stage_detail"]].append(record["molecule"])
+    scale = max([1] + [len(v) for (group, _), v in groups.items() if group != "other"])
     stages = STAGES.copy()
     stages.insert(stages.index("Phase IIb") + 1, "Phase II")
+
+    def track(group, stage):
+        names = groups[group, stage]
+        label = "Reported failures" if group == "failure" else "Active, presumed active or established"
+        title = f'{stage} · {label} ({len(names)}) ' + ', '.join(names)
+        return (f'<div class="pipeline-count-track {group}" title="{E(title)}" '
+                f'aria-label="{E(title)}" role="img" tabindex="{0 if names else -1}" '
+                f'style="--bar-height:{100*len(names)/scale:.6g}%">'
+                f'<span class="pipeline-count-number">{len(names) or ""}</span>'
+                '<span class="pipeline-count-bar" aria-hidden="true"></span></div>')
+
     columns = []
     for stage in stages:
-        count = counts[stage]
-        height = 100 * count / scale_max
         label = "Phase II (unspecified)" if stage == "Phase II" else stage
-        bar_class = " approved" if stage == "Approved" else ""
-        columns.append(
-            '<div class="pipeline-count-column">'
-            f'<div class="pipeline-count-track" style="--bar-height:{height:.6g}%">'
-            f'<span class="pipeline-count-number">n={count}</span>'
-            f'<span class="pipeline-count-bar{bar_class}" aria-hidden="true"></span></div>'
-            f'<div class="pipeline-stage">{E(label)}</div></div>'
-        )
+        columns.append('<div class="pipeline-count-column">'+track("active",stage)
+                       +f'<div class="pipeline-stage">{E(label)}</div>'
+                       +track("failure",stage)+'</div>')
+    totals = Counter(outcome_for(record) for record, _ in candidates)
+    others = ", ".join(record["molecule"] for record, _ in candidates if outcome_for(record) == "other")
     return (
         '<figure class="pipeline-count-chart">'
-        '<figcaption id="pipeline-count-caption">Listed agents by reported stage</figcaption>'
+        f'<figcaption id="pipeline-count-caption">{len(candidates)} distinct entries by reported stage</figcaption>'
+        '<div class="outcome-key">'
+        f'<span class="up">↑ Active, presumed active or established <b>{totals["active"]}</b></span>'
+        f'<span class="down">↓ Reported failures <b>{totals["failure"]}</b></span>'
+        f'<span class="other">Other or unresolved <b>{totals["other"]}</b></span></div>'
         '<div class="pipeline-stage-scroll" tabindex="0" role="region" aria-labelledby="pipeline-count-caption">'
         '<div class="pipeline-stages pipeline-counts">'
-        + "".join(columns) + '</div></div></figure>'
+        + "".join(columns) + '</div></div>'
+        + '<p class="outcome-help">Orange marks a reported negative result or safety failure for the studied use. '
+        'A gap in reporting alone never counts as failure. Purple includes research leads whose current activity is presumed.</p>'
+        + '<details class="outcome-other"'+('' if others else ' hidden')+'>'
+        '<summary>Outside the bars · paused, historical, strategically stopped or uncertain</summary>'
+        f'<p>{E(others)}</p></details></figure>'
     )
 
 
@@ -452,6 +516,7 @@ def development(name):
                 f'<span class="pipeline-status{statusclass}">{E(status)}</span></h3>'
                 f'<span class="pipeline-pill{" established" if established else " research-lead" if r["program_type"]=="Research lead" else ""}">{pill}</span>'
                 f'<p><strong>Indication/program:</strong> {E(r["indication"])}</p>'
+                +outcome_note(r)
                 +timeline(metadata["stage_detail"])
                 +'<div class="molecule-detail"><div>'
                 '<dl class="pipeline-meta">'

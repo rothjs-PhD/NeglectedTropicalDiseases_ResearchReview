@@ -37,20 +37,42 @@ for(const el of document.querySelectorAll('[data-members]')){
 const chart=document.querySelector('.pipeline-count-chart');
 const cols=[...chart.querySelectorAll('.pipeline-count-column')];
 const stages=cols.map(c=>c.querySelector('.pipeline-stage').textContent);
-const totals=cols.map(()=>0);
+const buckets=cols.map(()=>({active:[],failure:[]}));
+const other=[];
 const agents=Array.from(document.querySelectorAll('.agent:not([hidden])'),group=>{
- const first=group.querySelector('[data-stage]:not([hidden])');
- totals[stages.indexOf(first.dataset.stage)]++;
- return {group,rank:Number(first.dataset.rank),name:group.querySelector('summary').firstChild.textContent};
+ const visible=[...group.querySelectorAll('[data-stage]:not([hidden])')];
+ const first=visible[0];
+ const name=group.querySelector('summary').firstChild.textContent;
+ const outcomes=new Set(visible.filter(x=>x.dataset.stage===first.dataset.stage)
+   .map(x=>x.querySelector('[data-outcome]').dataset.outcome));
+ const kind=outcomes.size===1?[...outcomes][0]:'other';
+ if(kind==='other')other.push(name);
+ else buckets[stages.indexOf(first.dataset.stage)][kind].push(name);
+ return {group,rank:Number(first.dataset.rank),name};
 });
 const alpha=new Intl.Collator('en',{sensitivity:'base'});
 agents.sort((a,b)=>a.rank-b.rank||alpha.compare(a.name,b.name));
 for(const {group} of agents)group.parentElement.appendChild(group);
-cols.forEach((col,i)=>{
- col.querySelector('.pipeline-count-number').textContent='n='+totals[i];
- col.querySelector('.pipeline-count-track').style.setProperty('--bar-height',100*totals[i]/Math.max(1,...totals)+'%');
-});
-chart.querySelector('figcaption').textContent=totals.reduce((a,b)=>a+b,0)+' distinct agents by reported stage';
+const scale=Math.max(1,...buckets.flatMap(b=>[b.active.length,b.failure.length]));
+for(const kind of ['active','failure']){
+ const label=kind==='active'?'Active, presumed active or established':'Reported failures';
+ let total=0;
+ cols.forEach((col,i)=>{
+  const track=col.querySelector('.pipeline-count-track.'+kind);
+  const names=buckets[i][kind];
+  total+=names.length;
+  track.querySelector('.pipeline-count-number').textContent=names.length||'';
+  track.style.setProperty('--bar-height',100*names.length/scale+'%');
+  track.title=stages[i]+' · '+label+' ('+names.length+') '+names.join(', ');
+  track.setAttribute('aria-label',track.title);
+  track.tabIndex=names.length?0:-1;
+ });
+ chart.querySelector(kind==='active'?'.up b':'.down b').textContent=total;
+}
+chart.querySelector('.other b').textContent=other.length;
+chart.querySelector('.outcome-other').hidden=!other.length;
+chart.querySelector('.outcome-other p').textContent=other.join(', ');
+chart.querySelector('figcaption').textContent=agents.length+' distinct entries by reported stage';
 chart.hidden=false;
 function jump(){
  const target=document.getElementById(location.hash.slice(1));
@@ -80,7 +102,7 @@ def pipeline(pages, reference, initial):
     original = pages[reference][7]
     chart = re.search(r'<figure class="pipeline-count-chart">.*?</figure>', original, re.S)[0]
     yield chart.replace('<figure ', '<figure hidden ')
-    yield ('<p>Each agent counts once at its furthest displayed milestone in this view. Agents appear by descending stage, then alphabetically. Unspecified Phase II follows the named subphases. '
+    yield ('<p>Each agent counts once at its furthest displayed milestone. Conflicting outcomes at that stage appear under Other. Select a species to separate them. Agents appear by descending stage, then alphabetically. Unspecified Phase II follows the named subphases. '
            'Expand an agent to compare indications, species evidence and individual stages. '
            'A program listing alone does not establish efficacy in each species.</p>')
     def stage_of(article):
