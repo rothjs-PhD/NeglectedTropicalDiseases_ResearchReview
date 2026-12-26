@@ -1,14 +1,9 @@
 taxon,disease,atlas_category,curated_entries,evidence_status,remaining_work,review_date
 Cryptosporidium parvum,Cryptosporidiosis,Candidate / context,10,Cross-journal pilot reviewed,Expand historical search and recheck program status and source coverage,2026-12-09
 Cryptosporidium hominis,Cryptosporidiosis,Candidate / context,5,Cross-journal pilot reviewed,Expand historical search and recheck program status and source coverage,2026-12-09
-Toxoplasma gondii,Toxoplasmosis,Context,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Trypanosoma cruzi,Chagas disease,WHO NTD,4,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Trypanosoma brucei,Human African trypanosomiasis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Leishmania donovani,Leishmaniasis,WHO NTD,5,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-12
 Leishmania infantum,Leishmaniasis,WHO NTD,3,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Leishmania major,Leishmaniasis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Giardia duodenalis,Giardiasis,Candidate / context,4,Cross-journal pilot reviewed,Expand historical search and recheck program status and source coverage,2026-12-09
-Madurella mycetomatis,Eumycetoma,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Saccharomyces cerevisiae,Yeast reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Strongyloides stercoralis,Soil-transmitted helminthiases,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Caenorhabditis elegans,Roundworm reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
@@ -58,3 +53,8 @@ Burkholderia pseudomallei,Melioidosis,Candidate / context,6,Clinical pipeline re
 Dengue virus,Dengue,WHO NTD,7,Clinical pipeline reviewed,Follow antiviral and antibody results separately from prevention.,2026-12-26
 Chikungunya virus,Chikungunya,WHO NTD,6,Clinical pipeline reviewed,Separate acute illness from persistent arthritis. Recheck blinded confirmation.,2026-12-26
 Rabies lyssavirus,Rabies,WHO NTD,5,Clinical pipeline reviewed,Staged entries cover post-exposure prophylaxis. No symptomatic cure established. Check country-specific access.,2026-12-26
+Trypanosoma cruzi,Chagas disease,WHO NTD,7,Clinical pipeline reviewed,Distinguish sustained response from cardiomyopathy outcomes.,2026-12-26
+Trypanosoma brucei,Human African trypanosomiasis,WHO NTD,7,Clinical pipeline reviewed,Track eligibility by subspecies and stage.,2026-12-26
+Giardia duodenalis,Giardiasis,Candidate / context,12,Clinical pipeline reviewed,Verify local availability and refractory treatment evidence.,2026-12-26
+Toxoplasma gondii,Toxoplasmosis,Context,7,Clinical pipeline reviewed,"Separate maternal, ocular and CNS indications.",2026-12-26
+Madurella mycetomatis,Eumycetoma,WHO NTD,2,Clinical pipeline reviewed,Track registration and controlled early access separately.,2026-12-26
