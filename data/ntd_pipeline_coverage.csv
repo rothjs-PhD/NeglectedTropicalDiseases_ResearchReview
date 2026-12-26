@@ -2,8 +2,8 @@ taxon,disease,atlas_category,curated_entries,evidence_status,remaining_work,revi
 Cryptosporidium parvum,Cryptosporidiosis,Candidate / context,10,Cross-journal pilot reviewed,Expand historical search and recheck program status and source coverage,2026-12-09
 Cryptosporidium hominis,Cryptosporidiosis,Candidate / context,5,Cross-journal pilot reviewed,Expand historical search and recheck program status and source coverage,2026-12-09
 Leishmania donovani,Leishmaniasis,WHO NTD,5,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-12
-Leishmania infantum,Leishmaniasis,WHO NTD,3,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
-Leishmania major,Leishmaniasis,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
+Leishmania infantum,Leishmaniasis,WHO NTD,7,Clinical pipeline reviewed,Track visceral candidate results separately from species-specific trials.,2026-12-26
+Leishmania major,Leishmaniasis,WHO NTD,2,Clinical pipeline reviewed,Track formulation availability and separate Old World results from Americas trials.,2026-12-26
 Saccharomyces cerevisiae,Yeast reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Strongyloides stercoralis,Soil-transmitted helminthiases,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Caenorhabditis elegans,Roundworm reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
@@ -11,9 +11,9 @@ Homo sapiens,Human host reference,Context,0,No named candidate curated yet,Targe
 Chlamydia trachomatis,Trachoma,WHO NTD,1,Selective source-reviewed molecules curated,Systematic expansion needed; validate completeness and trial status,2026-12-07
 Bacillus subtilis,Bacterial reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
 Escherichia coli,Bacterial reference,Context,0,No named candidate curated yet,Targeted primary literature and sponsor/registry search still needed,2026-12-07
-Leishmania mexicana,Leishmaniasis,WHO NTD,1,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
-Leishmania guyanensis,Leishmaniasis,WHO NTD,2,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
-Leishmania braziliensis,Leishmaniasis,WHO NTD,3,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
+Leishmania mexicana,Leishmaniasis,WHO NTD,1,Clinical pipeline reviewed,Seek species-stratified follow-up in mixed Central American cohorts.,2026-12-26
+Leishmania guyanensis,Leishmaniasis,WHO NTD,4,Clinical pipeline reviewed,Check for additional species-resolved clinical results in the Amazon.,2026-12-26
+Leishmania braziliensis,Leishmaniasis,WHO NTD,5,Clinical pipeline reviewed,Track mucosal outcomes separately from localized cutaneous trials.,2026-12-26
 Ancylostoma ceylanicum,Soil-transmitted helminthiases,WHO NTD,2,Selected programs and established care reviewed,Recheck species-resolved trial evidence and product status as new results become available.,2026-12-12
 Plasmodium falciparum,Malaria,Context,38,Small-molecule programs reviewed 25 December 2026,"Each distinct agent, series or regimen counts once. A trial can evaluate several regimens. Stages include protocols, historical outcomes and established treatments. The selection does not measure the number of active trials or include vaccines and antibodies.",2026-12-25
 Schistosoma mansoni,Schistosomiasis,WHO NTD,15,Small-molecule evidence reviewed 25 December 2026,Historical use and trials are included. A series is counted once. Early laboratory observations do not imply active trials.,2026-12-25

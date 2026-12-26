@@ -292,7 +292,7 @@
   },
   "Leishmania infantum": {
     "efficacy": {
-      "summary": "A multicenter Mediterranean study supports liposomal amphotericin B for visceral disease. Outcomes differ with immune status, and relapse is substantially more common in people with HIV. U.S. HIV guidance recommends a higher total amphotericin exposure and considers secondary prophylaxis.",
+      "summary": "Liposomal amphotericin B achieved 87.2% six-month cure in a Brazilian study versus 77.5% with meglumine antimoniate. The difference was not statistically significant. Investigators dropped the deoxycholate arm for toxicity. In a separate Brazilian Phase II study of miltefosine, 6/14 and 19/28 patients achieved six-month cure in the two cohorts. Immune status matters when comparing relapse rates, especially in people living with HIV.",
       "sources": [
         {
           "label": "Davidson et al. 1994",
@@ -301,11 +301,19 @@
         {
           "label": "NIH HIV opportunistic-infection guideline",
           "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/leishmaniasis"
+        },
+        {
+          "label": "Amphotericin B deoxycholate study",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/28662034/"
+        },
+        {
+          "label": "Miltefosine study",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31436148/"
         }
       ]
     },
     "resistance": {
-      "summary": "Persistent immunosuppression is a major driver of relapse. The clinical evidence reviewed does not establish how often recurrent L. infantum disease is caused by reduced amphotericin susceptibility. Guidelines emphasize distinguishing relapse and managing immune status.",
+      "summary": "Persistent immunosuppression is a major driver of relapse. The clinical evidence reviewed does not establish how often recurrent L. infantum disease is caused by reduced amphotericin susceptibility. Guidelines emphasize distinguishing relapse and managing immune status. Baseline susceptibility correlated with outcome in the Brazilian miltefosine cohorts. This association alone does not establish acquired resistance.",
       "sources": [
         {
           "label": "ASTMH/IDSA leishmaniasis guideline",
@@ -314,6 +322,10 @@
         {
           "label": "NIH HIV opportunistic-infection guideline",
           "url": "https://clinicalinfo.hiv.gov/en/guidelines/hiv-clinical-guidelines-adult-and-adolescent-opportunistic-infections/leishmaniasis"
+        },
+        {
+          "label": "Brazilian Phase II study",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/31436148/"
         }
       ]
     },
@@ -329,11 +341,23 @@
   },
   "Leishmania major": {
     "efficacy": {
-      "summary": "A phase 3 Tunisian trial reported index-lesion cure of 82% with topical paromomycin, 81% with paromomycin–gentamicin and 58% with vehicle. The high vehicle response is consistent with the potential for spontaneous healing.",
+      "summary": "A Tunisian Phase III trial found 82% index-lesion cure with topical paromomycin, 81% with added gentamicin and 58% with vehicle. A Saudi trial favored fluconazole over placebo, but a traveler series reported 12 cures among 27 patients and questioned how much healing was spontaneous.",
       "sources": [
         {
           "label": "Ben Salah et al. 2013",
           "url": "https://doi.org/10.1056/NEJMoa1202657"
+        },
+        {
+          "label": "2002 clinical comparison",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/11907288/"
+        },
+        {
+          "label": "Traveler series",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17255228/"
+        },
+        {
+          "label": "Topical paromomycin study",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/23388004/"
         }
       ]
     },
@@ -1891,7 +1915,7 @@
   },
   "Leishmania mexicana": {
     "efficacy": {
-      "summary": "Clinical evidence is smaller and more heterogeneous than the experimental literature. A placebo-controlled miltefosine study included L. mexicana among cases from Guatemala, but the country estimate also included L. braziliensis. That rate cannot be assigned to L. mexicana.",
+      "summary": "Clinical evidence is smaller and more heterogeneous than the experimental literature. A placebo-controlled miltefosine study included L. mexicana among cases from Guatemala, but the country estimate also included L. braziliensis. That rate cannot be assigned to L. mexicana. In a separate Guatemalan L. mexicana subgroup, 8/9 responded to ketoconazole and 4/7 to sodium stibogluconate. Small historical groups cannot establish current first-line therapy.",
       "sources": [
         {
           "label": "Soto et al. clinical trial",
@@ -1900,6 +1924,10 @@
         {
           "label": "PAHO guideline, 2022",
           "url": "https://www.who.int/publications/i/item/9789275125038"
+        },
+        {
+          "label": "1992 clinical comparison",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1311351/"
         }
       ]
     },
@@ -1973,7 +2001,7 @@
   },
   "Leishmania braziliensis": {
     "efficacy": {
-      "summary": "A randomized Bahia study reported 75% six-month cutaneous cure with miltefosine versus 53.3% with meglumine antimoniate. Geographic variation and lesion syndrome limit extrapolation of that estimate.",
+      "summary": "A randomized Bahia study reported 75% six-month cutaneous cure with miltefosine versus 53.3% with meglumine antimoniate. Geographic variation and lesion syndrome limit extrapolation of that estimate. In Guatemala, 7/23 responded to ketoconazole versus 24/25 to sodium stibogluconate. The species-specific contrast differed from L. mexicana. The Bahia trial found lower initial cure with fluconazole (6/27) than antimony (14/26). The investigators found no benefit for this indication.",
       "sources": [
         {
           "label": "Machado et al. 2010",
@@ -1982,6 +2010,14 @@
         {
           "label": "PAHO guideline, 2022",
           "url": "https://www.who.int/publications/i/item/9789275125038"
+        },
+        {
+          "label": "1992 clinical comparison",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/1311351/"
+        },
+        {
+          "label": "Fluconazole study",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/27803094/"
         }
       ]
     },
@@ -2088,7 +2124,7 @@
   },
   "Leishmania guyanensis": {
     "efficacy": {
-      "summary": "A Manaus randomized study reported 71.4% versus 53.6% cure with miltefosine and antimony, respectively. A second randomized study compared pentamidine, meglumine antimoniate and amphotericin B in the same syndrome.",
+      "summary": "In Manaus, cure was 71.4% with miltefosine versus 53.6% with antimony. A separate comparison found no clear difference between pentamidine (58.1%) and meglumine antimoniate (55.5%). Investigators stopped an open fluconazole study after only 5% achieved cure.",
       "sources": [
         {
           "label": "Chrusciak-Talhari et al. 2011",
@@ -2097,6 +2133,10 @@
         {
           "label": "Neves et al. 2011",
           "url": "https://pubmed.ncbi.nlm.nih.gov/22281895/"
+        },
+        {
+          "label": "Fluconazole study",
+          "url": "https://doi.org/10.1371/journal.pntd.0006225"
         }
       ]
     },

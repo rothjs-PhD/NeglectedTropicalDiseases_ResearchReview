@@ -228,3 +228,11 @@ Nocardia brasiliensis,Antimicrobial panel,Published evidence,Thirty N. brasilien
 Nocardia brasiliensis,Fluoroquinolone comparison,Published evidence,Only moxifloxacin showed a significant benefit in the accompanying animal comparison.,10.1128/aac.01023-08,2009,Primary study
 Leishmania panamensis,Reporter-based drug comparison,Published evidence,The paper compared reference drugs. It did not provide a large open compound dataset.,10.1016/j.exppara.2009.02.012,2009,Primary study
 Leishmania tropica,Topical amphotericin formulation,Published evidence,Direct L. tropica laboratory results. Animal efficacy in another species is excluded.,10.1016/j.ijpddr.2019.09.004,2019,Primary study
+Leishmania infantum,Host infection model,Comparative infection study,Comparative mouse study included both L. major and L. infantum. The two exposures served different roles.,10.1007/s00436-012-2899-5,2012,Primary study
+Leishmania major,Host infection model,Comparative infection study,Comparative mouse study included both L. major and L. infantum. The two exposures served different roles.,10.1007/s00436-012-2899-5,2012,Primary study
+Leishmania braziliensis,Host infection model,Comparative infection study,Macrophage infection studied across Viannia reference species. This is cellular evidence.,10.1645/GE-2241.1,2010,Primary study
+Leishmania guyanensis,Host infection model,Comparative infection study,Macrophage infection studied across Viannia reference species. This is cellular evidence.,10.1645/GE-2241.1,2010,Primary study
+Leishmania infantum,Stable transgenesis / transformation,Cellular study,Stable reporter expression documented in this species.,10.1007/978-1-0716-2453-1_10,2022,Methods chapter
+Leishmania major,Stable transgenesis / transformation,Cellular study,Stable reporter expression documented in this species.,10.1016/j.exppara.2015.01.008,2015,Primary study
+Leishmania mexicana,Stable transgenesis / transformation,Cellular study,Stable reporter expression documented in this species.,10.3390/pathogens15040448,2026,Primary study
+Leishmania braziliensis,Targeted editing,Cellular study,Species-specific genome editing study.,10.3389/fcimb.2021.790418,2021,Primary study
