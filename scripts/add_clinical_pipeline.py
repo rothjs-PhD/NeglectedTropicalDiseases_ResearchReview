@@ -175,6 +175,12 @@ css="""
 .pipeline-count-column{display:grid;grid-template-rows:76px 52px 76px;gap:0;padding:21px 0}
 .pipeline-counts:not(:has(.failure[tabindex="0"])) .pipeline-count-column{grid-template-rows:76px 52px 0;padding-bottom:2px}
 .pipeline-count-track{position:relative;display:flex;justify-content:center;align-items:flex-end;color:#572882}
+.pipeline-count-above{display:flex;min-width:0;align-items:stretch;justify-content:center}
+.pipeline-count-above .pipeline-count-track{flex:1;min-width:0}
+.pipeline-count-above .pipeline-count-track[tabindex="-1"]{display:none}
+.pipeline-count-track.other{color:#485461}
+.pipeline-count-track.other .pipeline-count-bar{background:#7b8794}
+.pipeline-count-track:focus-visible{outline:2px solid #384454;outline-offset:-2px}
 .pipeline-count-track.failure{align-items:flex-start;color:#ac5104}
 .pipeline-count-number{position:absolute;bottom:calc(var(--bar-height) + 2px);font-size:14px;line-height:18px;font-weight:750}
 .failure .pipeline-count-number{bottom:auto;top:calc(var(--bar-height) + 2px)}
@@ -294,6 +300,8 @@ outcomes = {}
 for row in readcsv("ntd_pipeline_outcomes.csv"):
     key = row["taxon"], row["molecule"]
     if (key in outcomes or key not in extra or row["stage"] != extra[key]["stage_detail"]
+            or row.get("stage_attained", "") not in {"", "yes", "no"}
+            or (row.get("stage_attained") == "no" and row["outcome"] != "other")
             or row["outcome"] not in {"failure", "other", "active"}
             or not row["reason"].strip() or not row["source_url"].startswith("https://")):
         raise ValueError(f"Review pipeline outcome for {key}")
@@ -312,11 +320,20 @@ def outcome_for(record):
     return "active"
 
 
+def plotted_stage(record):
+    key = record["taxon"], record["molecule"]
+    if outcomes.get(key, {}).get("stage_attained") == "no":
+        return None
+    return extra[key]["stage_detail"]
+
+
 def outcome_note(record):
     group = outcome_for(record)
     row = outcomes.get((record["taxon"], record["molecule"]))
-    label = {"failure":"Reported failure", "other":"Outside the bars",
+    label = {"failure":"Reported failure", "other":"Other or unresolved",
              "active":"Active or presumed active"}[group]
+    if plotted_stage(record) is None:
+        label = "Outside the bars"
     if group == "active" and record["program_type"] == "Established treatment":
         label = "Established use or approval"
     evidence = (f' · {E(row["reason"])} <a href="{E(row["source_url"])}">Source</a>'
@@ -327,15 +344,21 @@ def outcome_note(record):
 
 def stage_count_chart(candidates):
     groups = defaultdict(list)
-    for record, metadata in candidates:
-        groups[outcome_for(record), metadata["stage_detail"]].append(record["molecule"])
-    scale = max([1] + [len(v) for (group, _), v in groups.items() if group != "other"])
+    outside = []
+    for record, _ in candidates:
+        stage = plotted_stage(record)
+        if stage is None:
+            outside.append(record["molecule"])
+        else:
+            groups[outcome_for(record), stage].append(record["molecule"])
+    scale = max(map(len, groups.values()), default=1)
     stages = STAGES.copy()
     stages.insert(stages.index("Phase IIb") + 1, "Phase II")
 
     def track(group, stage):
         names = groups[group, stage]
-        label = "Reported failures" if group == "failure" else "Active, presumed active or established"
+        label = {"failure": "Reported failures", "other": "Other or unresolved",
+                 "active": "Active, presumed active or established"}[group]
         title = f'{stage} · {label} ({len(names)}) ' + ', '.join(names)
         return (f'<div class="pipeline-count-track {group}" title="{E(title)}" '
                 f'aria-label="{E(title)}" role="img" tabindex="{0 if names else -1}" '
@@ -346,26 +369,37 @@ def stage_count_chart(candidates):
     columns = []
     for stage in stages:
         label = "Phase II (unspecified)" if stage == "Phase II" else stage
-        columns.append('<div class="pipeline-count-column">'+track("active",stage)
+        columns.append('<div class="pipeline-count-column"><div class="pipeline-count-above">'
+                       +track("active",stage)+track("other",stage)+'</div>'
                        +f'<div class="pipeline-stage">{E(label)}</div>'
                        +track("failure",stage)+'</div>')
     totals = Counter(outcome_for(record) for record, _ in candidates)
-    others = ", ".join(record["molecule"] for record, _ in candidates if outcome_for(record) == "other")
+    gray = totals["other"] - len(outside)
+    assert sum(map(len, groups.values())) + len(outside) == len(candidates)
+    gray_list = "".join(
+        f'<li><strong>{E(stage)}</strong> · {E(", ".join(groups["other", stage]))}</li>'
+        for stage in reversed(stages) if groups["other", stage]
+    )
+    details = (f'<details class="outcome-other"><summary>Other or unresolved by stage ({gray})</summary>'
+               f'<ul>{gray_list}</ul></details>' if gray else "")
+    if outside:
+        details += (f'<details class="outcome-other"><summary>Outside the bars ({len(outside)})</summary>'
+                    f'<p>No attained stage verified for {E(", ".join(outside))}.</p></details>')
     return (
         '<figure class="pipeline-count-chart">'
-        f'<figcaption id="pipeline-count-caption">{len(candidates)} distinct entries by reported stage</figcaption>'
+        f'<figcaption id="pipeline-count-caption">{len(candidates) - len(outside)} distinct entries by highest documented stage</figcaption>'
         '<div class="outcome-key">'
         f'<span class="up">↑ Active, presumed active or established <b>{totals["active"]}</b></span>'
         f'<span class="down">↓ Reported failures <b>{totals["failure"]}</b></span>'
-        f'<span class="other">Other or unresolved <b>{totals["other"]}</b></span></div>'
+        f'<span class="other">↑ Other or unresolved <b>{gray}</b></span></div>'
         '<div class="pipeline-stage-scroll" tabindex="0" role="region" aria-labelledby="pipeline-count-caption">'
         '<div class="pipeline-stages pipeline-counts">'
         + "".join(columns) + '</div></div>'
-        + '<p class="outcome-help">Orange marks a reported negative result or safety failure for the studied use. '
-        'A gap in reporting alone never counts as failure. Purple includes research leads whose current activity is presumed.</p>'
-        + '<details class="outcome-other"'+('' if others else ' hidden')+'>'
-        '<summary>Outside the bars · paused, historical, strategically stopped or uncertain</summary>'
-        f'<p>{E(others)}</p></details></figure>'
+        + '<p class="outcome-help">Purple shows active, presumed active or established entries. '
+        'Gray shows the last documented stage of paused, discontinued, historical or uncertain programs. '
+        'Orange marks a reported negative result or safety failure for the studied use. '
+        'A gap in reporting alone never counts as failure.</p>'
+        + details + '</figure>'
     )
 
 
@@ -494,7 +528,8 @@ def milestone_history(name,molecule):
 
 def development(name):
     candidates = [(row, extra[(name, row["molecule"])]) for row in pipeline_by.get(name, [])]
-    candidates.sort(key=lambda item: pipeline_key(item[1]["stage_detail"], item[0]["molecule"]))
+    candidates.sort(key=lambda item: (plotted_stage(item[0]) is None,
+                     pipeline_key(item[1]["stage_detail"], item[0]["molecule"])))
     if not candidates:
         content=(
             '<div class="clinical-empty">No pipeline molecules have been curated for this organism yet. '
@@ -517,7 +552,8 @@ def development(name):
                 f'<span class="pipeline-pill{" established" if established else " research-lead" if r["program_type"]=="Research lead" else ""}">{pill}</span>'
                 f'<p><strong>Indication/program:</strong> {E(r["indication"])}</p>'
                 +outcome_note(r)
-                +timeline(metadata["stage_detail"])
+                +(timeline(plotted_stage(r)) if plotted_stage(r) else
+                  f'<div class="stage-note">Planned stage only: {E(metadata["stage_detail"])}</div>')
                 +'<div class="molecule-detail"><div>'
                 '<dl class="pipeline-meta">'
                 f'<dt>Trial IDs</dt><dd>{clinical_trials(metadata)}</dd>'
