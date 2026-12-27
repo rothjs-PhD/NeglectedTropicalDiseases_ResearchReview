@@ -187,8 +187,17 @@ css="""
 .pipeline-count-bar{height:var(--bar-height);width:54%;max-width:54px;background:#652d91;border-radius:4px 4px 0 0}
 .failure .pipeline-count-bar{background:#d96a0c;border-radius:0 0 4px 4px}
 .pipeline-count-column .pipeline-stage{display:grid;place-items:center;text-align:center;white-space:normal;overflow-wrap:anywhere;padding:4px 2px;font-size:12px;line-height:1.18;border-radius:4px;background:#eff0f3;color:#343940}
-.outcome-key{display:flex;gap:7px 15px;flex-wrap:wrap;margin:12px 0 3px;font-size:14px;font-weight:650}
-.outcome-key span{padding:5px 9px;border-radius:6px}
+.outcome-key{display:grid;grid-template-columns:minmax(0,1.45fr) repeat(2,minmax(0,1fr));gap:14px;margin:14px 0;font-size:14px;line-height:1.4}
+.outcome-key .therapy-heading{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:6px;font-weight:650}
+.outcome-key .therapy-list{list-style:none;padding:0;margin:3px 0 0}
+.outcome-key .therapy-list li{margin:0;padding:0;border-bottom:1px solid #e7e9ec}
+.therapy-list a{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 6px;color:#292d33;text-decoration:none}
+.therapy-list span{overflow-wrap:anywhere;font-weight:550}
+.therapy-list small{flex:none;font-size:12px;color:#535960}
+.therapy-list a:hover,.therapy-list a:focus-visible{background:#f5f6f8;text-decoration:underline}
+.pipeline-candidate[id]{scroll-margin-top:110px}
+.pipeline-candidate:target{outline:2px solid #725093;outline-offset:3px}
+@media(max-width:850px){.outcome-key{grid-template-columns:1fr;gap:9px}}
 .outcome-key b{margin-left:6px;font-variant-numeric:tabular-nums}
 .outcome-key .up,.pipeline-candidate [data-outcome=active]{background:#f3edfa;color:#562681}
 .outcome-key .down,.pipeline-candidate [data-outcome=failure]{background:#fff0e2;color:#994300}
@@ -373,26 +382,34 @@ def stage_count_chart(candidates):
                        +track("active",stage)+track("other",stage)+'</div>'
                        +f'<div class="pipeline-stage">{E(label)}</div>'
                        +track("failure",stage)+'</div>')
-    totals = Counter(outcome_for(record) for record, _ in candidates)
-    gray = totals["other"] - len(outside)
     assert sum(map(len, groups.values())) + len(outside) == len(candidates)
-    gray_list = "".join(
-        f'<li><strong>{E(stage)}</strong> · {E(", ".join(groups["other", stage]))}</li>'
-        for stage in reversed(stages) if groups["other", stage]
-    )
-    details = (f'<details class="outcome-other"><summary>Other or unresolved by stage ({gray})</summary>'
-               f'<ul>{gray_list}</ul></details>' if gray else "")
-    if outside:
-        details += (f'<details class="outcome-other"><summary>Outside the bars ({len(outside)})</summary>'
-                    f'<p>No attained stage verified for {E(", ".join(outside))}.</p></details>')
+    items = defaultdict(list)
+    for index, (record, _) in enumerate(candidates, 1):
+        stage = plotted_stage(record)
+        key = outcome_for(record) if stage else "outside"
+        items[key].append(
+            f'<li><a href="#therapy-{index}"><span>{E(record["molecule"])}</span>'
+            f'<small>{E(stage or "Stage unverified")}</small></a></li>'
+        )
+
+    def summary(key, color, label):
+        entries = items[key]
+        listing = '<ul class="therapy-list">' + ''.join(entries) + '</ul>' if entries else ''
+        return (f'<div class="therapy-group" data-group="{key}">'
+                f'<div class="therapy-heading {color}">{label} <b>{len(entries)}</b></div>'
+                f'{listing}</div>')
+
+    details = ('<div class="outcome-other">Outside the bars (' + str(len(outside)) + ')'
+               '<ul class="therapy-list">' + ''.join(items["outside"]) + '</ul></div>' if outside else '')
     return (
         '<figure class="pipeline-count-chart">'
         f'<figcaption id="pipeline-count-caption">{len(candidates) - len(outside)} distinct entries by highest documented stage</figcaption>'
         '<div class="outcome-key">'
-        f'<span class="up">↑ Active, presumed active or established <b>{totals["active"]}</b></span>'
-        f'<span class="down">↓ Reported failures <b>{totals["failure"]}</b></span>'
-        f'<span class="other">↑ Other or unresolved <b>{gray}</b></span></div>'
-        '<div class="pipeline-stage-scroll" tabindex="0" role="region" aria-labelledby="pipeline-count-caption">'
+        + summary("active", "up", "↑ Active, presumed active or established")
+        + summary("failure", "down", "↓ Reported failures")
+        + summary("other", "other", "↑ Other or unresolved")
+        + '</div>'
+        + '<div class="pipeline-stage-scroll" tabindex="0" role="region" aria-labelledby="pipeline-count-caption">'
         '<div class="pipeline-stages pipeline-counts">'
         + "".join(columns) + '</div></div>'
         + '<p class="outcome-help">Purple shows active, presumed active or established entries. '
@@ -537,7 +554,7 @@ def development(name):
         )
     else:
         content=''
-        for r, metadata in candidates:
+        for index, (r, metadata) in enumerate(candidates, 1):
             established=r["program_type"]=="Established treatment"
             status=metadata["program_status"]
             pill=("Established treatment" if established else
@@ -546,7 +563,7 @@ def development(name):
                   if r["program_type"]=="Research lead" else "Investigational program")
             statusclass=" terminated" if status.casefold()=="terminated" else ""
             content+=(
-                '<article class="pipeline-candidate">'
+                f'<article class="pipeline-candidate" id="therapy-{index}">'
                 f'<h3>{E(r["molecule"])} '
                 f'<span class="pipeline-status{statusclass}">{E(status)}</span></h3>'
                 f'<span class="pipeline-pill{" established" if established else " research-lead" if r["program_type"]=="Research lead" else ""}">{pill}</span>'
