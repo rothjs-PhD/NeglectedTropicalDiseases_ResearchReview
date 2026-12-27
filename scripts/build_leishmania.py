@@ -264,9 +264,12 @@ def build_genus(root, genus, reference, heading):
         # Heatmap links must work without a redirect or client-side chart reconstruction.
         anchor = '<div class="profile-header">'
         links = [f'<a href="../{slug}.html?all">All species</a>']
+        version = '?view=static-v2' if slug == 'cryptosporidium' else ''
         for species in pages:
             current = ' aria-current="page"' if key == species else ''
-            links.append(f'<a href="{slug}-{species}.html"{current}><em>{initial}. {species}</em></a>')
+            links.append(f'<a href="{slug}-{species}.html{version}"{current}><em>{initial}. {species}</em></a>')
+        count = html.count('class="pipeline-candidate"')
+        links.append(f'<a href="#development-pipeline">Drug pipeline ({count}) ↓</a>')
         nav = (f'<!-- genus --><nav class="filters" aria-label="{genus} species">'
                + ''.join(links) + '</nav><!-- /genus -->')
         style = ('<!-- genus --><style>.filters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}'
