@@ -50,6 +50,7 @@ def unphased_html(name):
 milestones=defaultdict(list)
 for row in readcsv("ntd_therapeutic_milestones.csv"):
     assert row["source_url"].startswith("https://") and row["year"].isdigit()
+    assert row.get("advancement_basis", "") in {"", "event", "report"}
     milestones[(row["taxon"],row["molecule"])].append(row)
 molecular_by={(r["taxon"],r["molecule"]):r for r in molecular}
 assert len(molecular_by)==len(molecular)==len(enrichment)
@@ -192,8 +193,9 @@ css="""
 .outcome-key .therapy-list{list-style:none;padding:0;margin:3px 0 0}
 .outcome-key .therapy-list li{margin:0;padding:0;border-bottom:1px solid #e7e9ec}
 .therapy-list a{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 6px;color:#292d33;text-decoration:none}
-.therapy-list span{overflow-wrap:anywhere;font-weight:550}
-.therapy-list small{flex:none;font-size:12px;color:#535960}
+.therapy-list span{min-width:0;overflow-wrap:anywhere;font-weight:550}
+.therapy-list .therapy-year{font-size:13px;min-width:5ch;text-align:right;font-variant-numeric:tabular-nums}
+.therapy-list small{margin-left:auto;flex:none;font-size:12px;color:#535960}
 .therapy-list a:hover,.therapy-list a:focus-visible{background:#f5f6f8;text-decoration:underline}
 .pipeline-candidate[id]{scroll-margin-top:110px}
 .pipeline-candidate:target{outline:2px solid #725093;outline-offset:3px}
@@ -351,6 +353,20 @@ def outcome_note(record):
             f'<strong>{label}</strong>{evidence}</p>')
 
 
+def advancement(record):
+    history = milestones.get((record["taxon"], record["molecule"]), ())
+    return max((r for r in history if r.get("advancement_basis")),
+               key=lambda r: (int(r["year"]), r["advancement_basis"] == "event"),
+               default=None)
+
+
+def advancement_label(row):
+    if not row:
+        return "—"
+    suffix = "*" if row["advancement_basis"] == "report" else ""
+    return E(row["year"]) + suffix
+
+
 def stage_count_chart(candidates):
     groups = defaultdict(list)
     outside = []
@@ -387,9 +403,12 @@ def stage_count_chart(candidates):
     for index, (record, _) in enumerate(candidates, 1):
         stage = plotted_stage(record)
         key = outcome_for(record) if stage else "outside"
+        latest = advancement(record) if stage else None
+        hint = latest["evidence"] if latest else "No verified advancement year in the Atlas"
         items[key].append(
             f'<li><a href="#therapy-{index}"><span>{E(record["molecule"])}</span>'
-            f'<small>{E(stage or "Stage unverified")}</small></a></li>'
+            f'<small>{E(stage or "Stage unverified")}</small>'
+            f'<strong class="therapy-year" title="{E(hint)}">{advancement_label(latest)}</strong></a></li>'
         )
 
     def summary(key, color, label):
@@ -404,6 +423,9 @@ def stage_count_chart(candidates):
     return (
         '<figure class="pipeline-count-chart">'
         f'<figcaption id="pipeline-count-caption">{len(candidates) - len(outside)} distinct entries by highest documented stage</figcaption>'
+        '<p class="outcome-help">Year of latest documented progress for this organism and therapy. '
+        '* marks the year results were reported when the event date is unknown. '
+        'A dash means no year is verified. The year may differ from when the highest stage was first reached.</p>'
         '<div class="outcome-key">'
         + summary("active", "up", "↑ Active, presumed active or established")
         + summary("failure", "down", "↓ Reported failures")
@@ -555,6 +577,13 @@ def development(name):
     else:
         content=''
         for index, (r, metadata) in enumerate(candidates, 1):
+            latest = advancement(r) if plotted_stage(r) else None
+            progress = (
+                f'<p><strong>Latest documented progress · {E(latest["year"])}</strong> '
+                f'({"report year" if latest["advancement_basis"] == "report" else "event year"}) · '
+                f'<a href="{E(latest["source_url"])}">{E(latest["evidence"])}</a></p>'
+                if latest else '<p>Advancement year unverified for this organism and therapy.</p>'
+            )
             established=r["program_type"]=="Established treatment"
             status=metadata["program_status"]
             pill=("Established treatment" if established else
@@ -568,7 +597,7 @@ def development(name):
                 f'<span class="pipeline-status{statusclass}">{E(status)}</span></h3>'
                 f'<span class="pipeline-pill{" established" if established else " research-lead" if r["program_type"]=="Research lead" else ""}">{pill}</span>'
                 f'<p><strong>Indication/program:</strong> {E(r["indication"])}</p>'
-                +outcome_note(r)
+                +progress+outcome_note(r)
                 +(timeline(plotted_stage(r)) if plotted_stage(r) else
                   f'<div class="stage-note">Planned stage only: {E(metadata["stage_detail"])}</div>')
                 +'<div class="molecule-detail"><div>'
