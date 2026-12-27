@@ -152,8 +152,17 @@ tbody th small{display:block;color:var(--muted);font-weight:400}
 .pipeline-count-bar{height:var(--bar-height);width:54%;max-width:54px;background:#652d91;border-radius:4px 4px 0 0}
 .failure .pipeline-count-bar{background:#d96a0c;border-radius:0 0 4px 4px}
 .pipeline-count-column .pipeline-stage{display:grid;place-items:center;text-align:center;white-space:normal;overflow-wrap:anywhere;padding:4px 2px;font-size:12px;line-height:1.18;border-radius:4px;background:#eff0f3;color:#343940}
-.outcome-key{display:flex;gap:7px 15px;flex-wrap:wrap;margin:12px 0 3px;font-size:14px;font-weight:650}
-.outcome-key span{padding:5px 9px;border-radius:6px}
+.outcome-key{display:grid;grid-template-columns:minmax(0,1.45fr) repeat(2,minmax(0,1fr));gap:14px;margin:14px 0;font-size:14px;line-height:1.4}
+.outcome-key .therapy-heading{display:flex;justify-content:space-between;align-items:center;padding:7px 10px;border-radius:6px;font-weight:650}
+.outcome-key .therapy-list{list-style:none;padding:0;margin:3px 0 0}
+.outcome-key .therapy-list li{margin:0;padding:0;border-bottom:1px solid #e7e9ec}
+.therapy-list a{display:flex;align-items:baseline;justify-content:space-between;gap:10px;padding:7px 6px;color:#292d33;text-decoration:none}
+.therapy-list span{overflow-wrap:anywhere;font-weight:550}
+.therapy-list small{flex:none;font-size:12px;color:#535960}
+.therapy-list a:hover,.therapy-list a:focus-visible{background:#f5f6f8;text-decoration:underline}
+.pipeline-candidate[id]{scroll-margin-top:110px}
+.pipeline-candidate:target{outline:2px solid #725093;outline-offset:3px}
+@media(max-width:850px){.outcome-key{grid-template-columns:1fr;gap:9px}}
 .outcome-key b{margin-left:6px;font-variant-numeric:tabular-nums}
 .outcome-key .up,.pipeline-candidate [data-outcome=active]{background:#f3edfa;color:#562681}
 .outcome-key .down,.pipeline-candidate [data-outcome=failure]{background:#fff0e2;color:#994300}
