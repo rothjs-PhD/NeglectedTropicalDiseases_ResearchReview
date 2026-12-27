@@ -2,25 +2,25 @@ taxon,review_status,curated_primary_studies,interpretation
 Cryptosporidium parvum,All capability categories reviewed,4,Five categories supported including exogenous RNA silencing. Genome-wide host screening excluded.
 Cryptosporidium hominis,All capability categories reviewed,2,Three categories supported. Evidence restricted to the studied isolates.
 Toxoplasma gondii,All capability categories reviewed,3,Direct evidence documented for all six categories.
-Trypanosoma cruzi,Partial evidence curated,1,Examples documented; full capability audit pending
+Trypanosoma cruzi,Species review,3,Stable transformation and mouse infection are documented. Host-cell screens do not establish a parasite genetic screen.
 Trypanosoma brucei,All capability categories reviewed,4,Direct evidence documented for all six categories.
 Leishmania donovani,All capability categories reviewed,9,Five capabilities directly demonstrated. Native RNAi and species-specific CRISPRi reviewed separately from related knockdown methods.
 Leishmania infantum,Species review,3,Genome-wide and pooled evidence overlap. Cas13 RNA targeting is distinct from conventional RNAi and CRISPR interference.
-Leishmania major,Species review,3,Stable reporters and targeted editing have direct support. Screens of chemical libraries do not establish pooled genetic screening.
-Giardia duodenalis,Partial evidence curated,1,Examples documented; full capability audit pending
-Madurella mycetomatis,Partial evidence curated,1,Examples documented; full capability audit pending
+Leishmania major,Species review,4,A pooled genomic library supports pooled screening. Genome-scale coverage remains unverified.
+Giardia duodenalis,Species review,4,Evidence includes G. lamblia and G. intestinalis. Individual knockdowns and compound libraries do not establish pooled genetic screening.
+Madurella mycetomatis,Species review,2,Infected larvae support the host model category. Fungal susceptibility tests are recorded separately.
 Saccharomyces cerevisiae,Partial evidence curated,1,Examples documented; full capability audit pending
 Strongyloides stercoralis,Species review,3,"Species-specific publications support targeted editing, stable transformation and an animal model. Results confined to S. ratti do not establish a capability here."
 Caenorhabditis elegans,Partial evidence curated,1,Examples documented; full capability audit pending
 Homo sapiens,Not yet assessed,0,No inference about whether methods exist
-Mycobacterium ulcerans,Not yet assessed,0,No inference about whether methods exist
-Chlamydia trachomatis,Partial evidence curated,1,Examples documented; full capability audit pending
-Burkholderia pseudomallei,Not yet assessed,0,No inference about whether methods exist
+Mycobacterium ulcerans,Treatment model review,1,The cited treatment study supports the infection model. Other unassessed categories remain open.
+Chlamydia trachomatis,Treatment model review,2,The cited treatment study supports the infection model. Other unassessed categories remain open.
+Burkholderia pseudomallei,Treatment model review,1,The cited treatment study supports the infection model. Other unassessed categories remain open.
 Bacillus subtilis,Not yet assessed,0,No inference about whether methods exist
 Escherichia coli,Not yet assessed,0,No inference about whether methods exist
-Dengue virus,Not yet assessed,0,No inference about whether methods exist
-Chikungunya virus,Not yet assessed,0,No inference about whether methods exist
-Rabies lyssavirus,Not yet assessed,0,No inference about whether methods exist
+Dengue virus,Treatment model review,1,The cited treatment study supports the infection model. Other unassessed categories remain open.
+Chikungunya virus,Treatment model review,1,The cited treatment study supports the infection model. Other unassessed categories remain open.
+Rabies lyssavirus,Treatment model review,1,The cited treatment study supports the infection model. Other unassessed categories remain open.
 Ancylostoma ceylanicum,Species review,6,Heritable transformation and an infection model have direct evidence. Chemical screens and population sequencing do not establish pooled genetic screening.
 Leishmania mexicana,Species review,4,The kinase collection supports pooled screening. A focused gene family does not establish genome-wide coverage.
 Leishmania braziliensis,Species review,7,RNA interference and targeted editing have separate evidence. Focused phenotyping alone does not demonstrate genome-wide coverage.

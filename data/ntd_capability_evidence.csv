@@ -133,3 +133,16 @@ Toxoplasma gondii,Targeted editing,Demonstrated in cited study,10.1126/science.8
 Toxoplasma gondii,Stable transgenesis / transformation,Demonstrated in cited study,10.1126/science.8235614,Stable transformation documented in tachyzoites.
 Toxoplasma gondii,RNAi or CRISPRi,Demonstrated in cited study,10.1128/mSphere.00474-21,CRISPRi demonstrated with stronger repression of a reporter than at the native locus.
 Toxoplasma gondii,Host infection model,Demonstrated in cited study,10.1016/j.cell.2016.08.019,Human fibroblast infection model in the genome-wide screen.
+Trypanosoma cruzi,Stable transgenesis / transformation,Demonstrated in cited study,10.1016/0166-6851(93)90240-x,Stable genetic transformation was reported in T. cruzi.
+Trypanosoma cruzi,Host infection model,Demonstrated in cited study,10.1371/journal.pntd.0007717,The study measured protection following treatment of experimental Chagas disease.
+Giardia duodenalis,Targeted editing,Demonstrated in cited study,10.1098/rsob.210361,Targeted editing was demonstrated under the synonym Giardia intestinalis.
+Giardia duodenalis,Stable transgenesis / transformation,Demonstrated in cited study,10.1016/s0166-6851(97)00239-9,Stable DNA transfection was demonstrated under the synonym Giardia lamblia.
+Giardia duodenalis,Host infection model,Demonstrated in cited study,10.1016/j.diagmicrobio.2012.11.001,Metronidazole analogues were evaluated in experimental giardiasis.
+Madurella mycetomatis,Host infection model,Demonstrated in cited study,10.1111/tmi.12871,The study assessed survival in infected larvae. This is an invertebrate model.
+Mycobacterium ulcerans,Host infection model,Demonstrated in cited study,10.1038/s41467-018-07804-8,Antibacterial activity was assessed in mice with M. ulcerans infection.
+Chlamydia trachomatis,Host infection model,Demonstrated in cited study,10.1093/jac/36.6.951,The study assessed infection in cultured human cells. This is not an ocular efficacy study.
+Burkholderia pseudomallei,Host infection model,Demonstrated in cited study,10.1021/acs.molpharmaceut.7b00938,The study evaluated ceftazidime in experimental melioidosis.
+Dengue virus,Host infection model,Demonstrated in cited study,10.1371/journal.ppat.1010469,Antibody protection was assessed in mice with dengue virus infection.
+Chikungunya virus,Host infection model,Demonstrated in cited study,10.1016/j.antiviral.2022.105295,The study evaluated antibody treatment in experimental chikungunya.
+Rabies lyssavirus,Host infection model,Demonstrated in cited study,10.1089/hyb.1991.10.547,The study evaluated protection against rabies in mice.
+Leishmania major,Pooled screening,Demonstrated in cited study,10.1074/jbc.274.53.37723,A pooled genomic library was screened. The paper does not establish comprehensive gene coverage.

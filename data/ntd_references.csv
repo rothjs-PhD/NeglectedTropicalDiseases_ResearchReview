@@ -243,3 +243,16 @@ Trypanosoma brucei,Pooled RNAi screen,Bloodstream forms,Genome-wide screening us
 Trypanosoma brucei,Host infection study,Mouse infection,In vivo study documented infection outcomes,10.1016/j.molbiopara.2017.12.005,2018,Primary publication reviewed
 Toxoplasma gondii,Gene replacement,Tachyzoites,Stable transformation and targeted gene disruption demonstrated,10.1126/science.8235614,1993,Primary publication reviewed
 Toxoplasma gondii,CRISPR interference,Cultured parasites,Reporter repression demonstrated with more modest effects at the native locus,10.1128/mSphere.00474-21,2021,Primary publication reviewed
+Trypanosoma cruzi,Stable transformation,T. cruzi,Stable genetic transformation was reported in T. cruzi.,10.1016/0166-6851(93)90240-x,1993,Primary publication reviewed
+Trypanosoma cruzi,Benznidazole treatment study,Mouse infection,The study measured protection following treatment of experimental Chagas disease.,10.1371/journal.pntd.0007717,2020,Primary publication reviewed
+Giardia duodenalis,Targeted editing,G. intestinalis,Targeted editing was demonstrated under the synonym Giardia intestinalis.,10.1098/rsob.210361,2022,Primary publication reviewed
+Giardia duodenalis,Stable transfection,G. lamblia,Stable DNA transfection was demonstrated under the synonym Giardia lamblia.,10.1016/s0166-6851(97)00239-9,1998,Primary publication reviewed
+Giardia duodenalis,Antigiardial treatment study,Gerbil infection,Metronidazole analogues were evaluated in experimental giardiasis.,10.1016/j.diagmicrobio.2012.11.001,2013,Primary publication reviewed
+Madurella mycetomatis,Antifungal combination study,Galleria mellonella,The study assessed survival in infected larvae. This is an invertebrate model.,10.1111/tmi.12871,2017,Primary publication reviewed
+Mycobacterium ulcerans,Buruli ulcer treatment study,Mouse infection,Antibacterial activity was assessed in mice with M. ulcerans infection.,10.1038/s41467-018-07804-8,2018,Primary publication reviewed
+Chlamydia trachomatis,Azithromycin study,Human epithelial cells,The study assessed infection in cultured human cells. This is not an ocular efficacy study.,10.1093/jac/36.6.951,1995,Primary publication reviewed
+Burkholderia pseudomallei,Ceftazidime treatment,Mouse infection,The study evaluated ceftazidime in experimental melioidosis.,10.1021/acs.molpharmaceut.7b00938,2018,Primary publication reviewed
+Dengue virus,Antibody efficacy study,Mouse infection,Antibody protection was assessed in mice with dengue virus infection.,10.1371/journal.ppat.1010469,2022,Primary publication reviewed
+Chikungunya virus,Antibody efficacy study,Mouse infection,The study evaluated antibody treatment in experimental chikungunya.,10.1016/j.antiviral.2022.105295,2022,Primary publication reviewed
+Rabies lyssavirus,Antibody protection study,Mouse infection,The study evaluated protection against rabies in mice.,10.1089/hyb.1991.10.547,1991,Primary publication reviewed
+Leishmania major,Genomic library screen,L. major,A pooled genomic library was screened. The paper does not establish comprehensive gene coverage.,10.1074/jbc.274.53.37723,1999,Primary publication reviewed
