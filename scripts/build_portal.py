@@ -58,7 +58,7 @@ assert all(note["source_url"].startswith("https://") and note["summary"].strip()
            for notes in related_notes.values() for note in notes)
 assert all(r["taxon"] in taxon_index for r in papers + methods)
 assert {r["capability"] for r in methods}.issubset({c[0] for c in CATEGORIES})
-assert {r["assessment"] for r in methods} <= {"Not applicable", "Demonstrated in cited study", "Reviewed; direct evidence unverified"}
+assert {r["assessment"] for r in methods} <= {"Verified negative", "Not applicable", "Demonstrated in cited study", "Reviewed; direct evidence unverified"}
 for r in methods:
     assert any(p["taxon"] == r["taxon"] and p["doi"].casefold() == r["doi"].casefold() for p in papers)
 
@@ -136,9 +136,9 @@ tbody th small{display:block;color:var(--muted);font-weight:400}
 .detail{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;font-size:14px}
 .detail dt{color:var(--muted)}.detail dd{margin:0;overflow-wrap:anywhere}
 .cap-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.cap{border:1px solid var(--edge);padding:13px;border-radius:8px;background:#fafafb}
+.cap{border:1px solid var(--edge);padding:13px;border-radius:8px;background:#f2f3f5}
 .cap strong{font-size:13px}.cap small{display:block;color:var(--muted);margin-top:5px}
-.cap.yes{border-color:#dfe1e5;background:#f2f3f5}.cap .doi{display:block;font-size:11px;margin-top:6px}
+.cap-list .cap.yes{border-color:#d5bdea;background:#f2e9fc}.cap-list .cap.no{border-color:#efc295;background:#ffedd9}.cap-list .cap:not(.yes):not(.no){background:#f2f3f5}.cap .doi{display:block;font-size:11px;margin-top:6px}
 .related{display:flex;gap:8px;flex-wrap:wrap}.related a{padding:6px 10px;border:1px solid var(--edge);border-radius:6px;font-size:12px;text-decoration:none}
 .footer{border-top:1px solid var(--edge);padding:20px 0;margin-top:32px;color:var(--muted);font-size:12px}
 @media(max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}.profile-grid{grid-template-columns:1fr}.papers{grid-template-columns:1fr}}
@@ -176,7 +176,7 @@ def evidence_section(name):
     for capability, short in CATEGORIES:
         e = groups.get(capability, [])
         if e and all(row["assessment"] == "Not applicable" for row in e):
-            cells.append(f'<div class="cap"><strong>{E(short)}</strong><small>Not applicable</small><small>{E(e[0]["evidence_note"])}</small></div>')
+            cells.append(f'<div class="cap no"><strong>{E(short)}</strong><small>Not applicable</small><small>{E(e[0]["evidence_note"])}</small></div>')
         elif not e and name in species_reviews:
             cells.append(f'<div class="cap"><strong>{E(short)}</strong><small>Reviewed · direct demonstration unverified</small></div>')
         elif not e:
@@ -184,6 +184,9 @@ def evidence_section(name):
         else:
             proven = any(row["assessment"] == "Demonstrated in cited study" for row in e)
             status = "Demonstrated in catalogued study" if proven else "Reviewed · direct evidence unverified"
+            negative = all(row["assessment"] == "Verified negative" for row in e)
+            if negative:
+                status = "Verified negative in cited evidence"
             links = []
             for row in e:
                 if name in reviewed_capabilities or name in species_reviews:
@@ -194,7 +197,7 @@ def evidence_section(name):
                     f'<a class="doi" href="https://doi.org/{E(row["doi"])}" '
                     f'target="_blank" rel="noopener noreferrer">{label}: {E(row["doi"])}</a>'
                 )
-            css_class = "cap yes" if proven else "cap"
+            css_class = "cap yes" if proven else ("cap no" if negative else "cap")
             cells.append(f'<div class="{css_class}"><strong>{E(short)}</strong><small>{status}</small>'
                          + "".join(links) + '</div>')
     note = f'<p>{E(audit_notes[name])}</p>' if name in audit_notes else ''

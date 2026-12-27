@@ -61,6 +61,7 @@ intro = (
  '<div class="heatmap-jumps" aria-label="Jump to heatmap columns">'
  + "".join(f'<button type="button" data-column-jump="{E(columns[0])}">{E(label)}</button>'
            for label, columns in COLUMN_GROUPS)
+ + '<details id="row-picker"><summary>Filter rows</summary><div class="row-tools"><input type="search" id="row-query" placeholder="Organism or disease" aria-label="Filter rows by organism or disease"><button type="button" id="row-all">Select all</button><button type="button" id="row-none">Clear selection</button><button type="button" id="row-show">Show all rows</button></div><div id="row-options" role="group" aria-label="Organisms"></div></details>'
  + '<details id="column-picker"><summary>Choose columns</summary>'
  '<div id="column-options"></div><button type="button" id="show-columns">Show all columns</button></details>'
  '<p id="matrix-count" class="subtitle" aria-live="polite"></p></div>'
@@ -166,7 +167,7 @@ css=r"""
 #capabilities .matrix .angled-heading{
  position:absolute;left:50%;bottom:.8rem;z-index:1;text-align:left;
  width:max-content;max-width:9rem;line-height:1.15;
- transform:translateY(50%) rotate(-60deg);transform-origin:left center
+ transform:translateY(50%) rotate(-90deg);transform-origin:left center
 }
 #capabilities .matrix th:has(.angled-heading)::after{position:absolute;right:.2rem;bottom:.15rem}
 #capabilities .matrix td small{display:block;font-size:.68rem;opacity:.85}
@@ -196,7 +197,18 @@ css=r"""
 #capabilities .matrix [hidden]{display:none!important}
 #capabilities .matrix thead{background:#f2f3f5;will-change:transform}
 #capabilities .matrix .heatmap-groups th{overflow-wrap:anywhere}
-#capabilities .matrix .heatmap-columns th:has(.angled-heading):not(:has(~ th:not([hidden]))){min-width:11rem}
+#row-picker summary{cursor:pointer;padding:.4rem .65rem;font-weight:650;border-radius:6px;border:1px solid #cdd0d5}
+#row-picker[open]{flex-basis:100%;grid-column:1/-1;min-width:0}
+.row-tools{display:flex;flex-wrap:wrap;gap:.5rem;margin:.75rem 0}
+#row-query{min-width:0;flex:1 1 14rem;padding:.5rem;border:1px solid #adb3bf;border-radius:6px;font:inherit}
+#row-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(235px,100%),1fr));max-height:15rem;overflow:auto;gap:.35rem .75rem}
+#row-options label{display:flex;align-items:center;gap:.45rem;padding:.3rem;cursor:pointer}
+#row-options label[hidden],#capabilities .matrix tbody tr[hidden]{display:none}
+#row-options input{accent-color:#623d81;width:1rem;height:1rem;flex:none}
+#row-options label:hover{background:#f2e9fc}
+#capabilities .matrix th:has(.angled-heading){min-width:2.45rem}
+#capabilities .matrix .angled-heading{white-space:normal;overflow-wrap:normal;font-size:.81rem;max-width:9rem}
+
 #column-picker summary{cursor:pointer;padding:.4rem .65rem;font-weight:650;border-radius:6px;border:1px solid #cdd0d5}
 #column-picker[open]{flex-basis:100%}
 #column-options{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(245px,100%),1fr));gap:12px;margin:12px 0}
@@ -290,6 +302,29 @@ const sort=document.getElementById('sort-matrix'),counter=document.getElementByI
 const method=document.getElementById('min-method'),pl=document.getElementById('min-method-label');
 const minPipeline=document.getElementById('min-pipeline'),stage=document.getElementById('research-stage-filter');
 const rows=[...tbody.rows];
+const rowQuery=document.getElementById('row-query'), rowOptions=document.getElementById('row-options');
+const rowChecks=new Map();
+for(const row of [...rows].sort((a,b)=>a.dataset.name.localeCompare(b.dataset.name))){
+ const label=document.createElement('label'),box=document.createElement('input');
+ box.type='checkbox';box.checked=true;
+ label.append(box,row.cells[0].querySelector('a').textContent.trim());
+ rowOptions.append(label);
+ rowChecks.set(row,{box,label,text:row.cells[0].textContent.toLowerCase()});
+ box.addEventListener('change',update);
+}
+function resetRows(){
+ rowQuery.value='';
+ for(const item of rowChecks.values()){item.box.checked=true;item.label.hidden=false}
+}
+rowQuery.addEventListener('input',update);
+for(const id of ['row-all','row-none','row-show']){
+ document.getElementById(id).addEventListener('click',()=>{
+  if(id==='row-show')resetRows();
+  else for(const item of rowChecks.values())if(!item.label.hidden)item.box.checked=id==='row-all';
+  update();
+ });
+}
+
 const colFilter=document.getElementById('heatmap-column-filter'),
  stateFilter=document.getElementById('heatmap-value-state'),
  lowFilter=document.getElementById('heatmap-value-min'),
@@ -414,7 +449,9 @@ function update(){
  });
  let shown=0;
  for(const r of sorted){
-  const ok=(!term||r.textContent.toLowerCase().includes(term))&&(!g||r.dataset.group===g)
+  const item=rowChecks.get(r);
+  item.label.hidden=!item.text.includes(rowQuery.value.trim().toLowerCase());
+  const ok=item.box.checked&&!item.label.hidden&&(!term||r.textContent.toLowerCase().includes(term))&&(!g||r.dataset.group===g)
    &&Number(r.dataset.score)>=minM&&Number(r.dataset.pipeline)>=minP
    &&(!special||(special==='active'&&r.dataset.hasActive==='1')
    ||(special==='screen'&&r.dataset.hasScreen==='1')
@@ -437,7 +474,7 @@ for(const input of [search,group,sort,method,minPipeline,stage,colFilter,stateFi
  input.addEventListener('input',update);input.addEventListener('change',update)
 }
 document.getElementById('clear-heatmap-filters').addEventListener('click',()=>{
- search.value='';group.value='';sort.value='neglect';method.value='0';minPipeline.value='0';stage.value='';
+ resetRows();search.value='';group.value='';sort.value='neglect';method.value='0';minPipeline.value='0';stage.value='';
  colFilter.value='';stateFilter.value='all';lowFilter.value='';highFilter.value='';headerSort=null;
  headings.forEach(h=>h.setAttribute('aria-sort','none'));update();
 });
