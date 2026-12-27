@@ -105,6 +105,16 @@ pipeline_by=defaultdict(list)
 for r in pipeline:
     pipeline_by[r["taxon"]].append(r)
 
+audit_rows = readcsv("ntd_drug_audit.csv")
+drug_audit = {row["molecule"]: row for row in audit_rows}
+assert len(drug_audit) == len(audit_rows)
+assert all(row["display_name"] and (row["display_name"] == row["molecule"] or
+           row["name_source"].startswith("https://")) for row in audit_rows)
+
+def display_name(record):
+    key = record["molecule"]
+    return drug_audit.get(key, {}).get("display_name", key)
+
 structures_by_molecule = defaultdict(list)
 published_structures = {}
 structure_keys = set()
@@ -215,7 +225,15 @@ css="""
 .molecule-structure img.published-structure{aspect-ratio:auto;margin:6px 0}
 .molecule-structure a{font-size:11px;overflow-wrap:anywhere}
 .molecule-structure small{font-size:10px;display:block;color:var(--muted)}
-.molecule-structure > div + div{border-top:1px solid var(--edge);margin-top:10px;padding-top:10px}
+.molecule-structure summary{cursor:pointer;font-size:12px;font-weight:650}
+.ingredient-grid{display:grid;gap:10px;margin-top:8px}
+.ingredient-grid>div+div{border-top:1px solid var(--edge);padding-top:10px}
+.ingredient-grid small:first-child{font-size:12px;font-weight:650;color:#333}
+@media(min-width:950px){
+ .molecule-detail:has(.ingredient-grid){grid-template-columns:minmax(0,1fr) min(40%,390px)}
+ .ingredient-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .ingredient-grid>div+div{border:0;padding:0}
+}
 .pipeline-meta{display:grid;grid-template-columns:110px 1fr;gap:7px;font-size:12px;line-height:1.55}
 .pipeline-meta dt{font-weight:700;color:var(--muted)}.pipeline-meta dd{margin:0;overflow-wrap:anywhere}
 .pipeline-status{display:inline-block;font-size:11px;border-radius:20px;padding:3px 9px;margin-left:7px}
@@ -374,9 +392,9 @@ def stage_count_chart(candidates):
     for record, _ in candidates:
         stage = plotted_stage(record)
         if stage is None:
-            outside.append(record["molecule"])
+            outside.append(display_name(record))
         else:
-            groups[outcome_for(record), stage].append(record["molecule"])
+            groups[outcome_for(record), stage].append(display_name(record))
     scale = max(map(len, groups.values()), default=1)
     stages = STAGES.copy()
     stages.insert(stages.index("Phase IIb") + 1, "Phase II")
@@ -407,7 +425,7 @@ def stage_count_chart(candidates):
         latest = advancement(record) if stage else None
         hint = latest["evidence"] if latest else "No verified advancement year in the Atlas"
         items[key].append(
-            f'<li><a href="#therapy-{index}"><span>{E(record["molecule"])}</span>'
+            f'<li><a href="#therapy-{index}"><span>{E(display_name(record))}</span>'
             f'<small>{E(stage or "Stage unverified")}</small>'
             f'<strong class="therapy-year" title="{E(hint)}">{advancement_label(latest)}</strong></a></li>'
         )
@@ -444,6 +462,7 @@ def stage_count_chart(candidates):
 
 
 def chemical_card(record):
+    note = drug_audit.get(record["molecule"], {}).get("structure_note", "")
     structures = structures_by_molecule.get(record["molecule"], [])
     if not structures and record["pubchem_cid"]:
         structures = [{"pubchem_cid": record["pubchem_cid"], "component": "",
@@ -466,8 +485,11 @@ def chemical_card(record):
                     f'<a href="{E(published["structure_source_url"])}" target="_blank" rel="noopener noreferrer">'
                     f'{E(published["source_locator"])}</a>'
                     '</div>')
-        return ('<div class="molecule-structure"><small>Public chemical structure not '
-                'yet independently verified for this development code.</small></div>')
+        message = note or "Chemical structure not yet verified."
+        source = ""
+        if drug_audit.get(record["molecule"], {}).get("structure_review") == "Unresolved":
+            source = f'<a href="{E(record["evidence_source"])}" target="_blank" rel="noopener noreferrer">Review source</a>'
+        return f'<div class="molecule-structure"><small>{E(message)}</small>{source}</div>'
     depictions = []
     for structure in structures:
         cid = E(structure["pubchem_cid"])
@@ -490,7 +512,12 @@ def chemical_card(record):
             f'<a href="{compound_url}" target="_blank" rel="noopener noreferrer">'
             f'View verified PubChem compound CID {cid}</a>' + form_label + source_link + '</div>'
         )
-    return '<div class="molecule-structure">' + "".join(depictions) + '</div>'
+    message = f'<small>{E(note)}</small>' if note else ""
+    if len(depictions) > 1:
+        return (f'<div class="molecule-structure">{message}<details open>'
+                f'<summary>{len(depictions)} ingredient structures</summary>'
+                '<div class="ingredient-grid">' + "".join(depictions) + '</div></details></div>')
+    return '<div class="molecule-structure">' + message + "".join(depictions) + '</div>'
 
 
 def clinical_trials(record):
@@ -587,13 +614,16 @@ def development(name):
             )
             established=r["program_type"]=="Established treatment"
             status=metadata["program_status"]
+            name_url = drug_audit.get(r["molecule"], {}).get("name_source")
+            name_link = (f' · <a href="{E(name_url)}" target="_blank" rel="noopener noreferrer">Name source</a>'
+                         if name_url else "")
             pill=("Established treatment" if established else
                   "Historical clinical trial" if r["program_type"]=="Historical trial" else
                   "Laboratory / research lead (not a clinical program)"
                   if r["program_type"]=="Research lead" else "Investigational program")
             content+=(
                 f'<article class="pipeline-candidate" id="therapy-{index}" data-tone="{outcome_for(r)}">'
-                f'<h3>{E(r["molecule"])} '
+                f'<h3>{E(display_name(r))} '
                 f'<span class="pipeline-status">{E(status)}</span></h3>'
                 f'<span class="pipeline-pill{" established" if established else " research-lead" if r["program_type"]=="Research lead" else ""}">{pill}</span>'
                 f'<p><strong>Indication/program:</strong> {E(r["indication"])}</p>'
@@ -614,7 +644,7 @@ def development(name):
                 f'<p class="source"><a href="{E(metadata["evidence_source"])}" target="_blank" '
                 'rel="noopener noreferrer">Program stage and trial source</a>'
                 ' · <a href="'+E(r["source_url"])+'" target="_blank" rel="noopener noreferrer">'
-                'Original program record</a></p>'
+                'Original program record</a>' + name_link + '</p>'
                 '</div>'+chemical_card(metadata)+'</div>'
                 '</article>'
             )
