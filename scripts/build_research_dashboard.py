@@ -413,7 +413,7 @@ headings.forEach((h,i)=>{
  h.addEventListener('click',activate);
  h.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();activate()}});
 });
-function openRow(row){if(row?.dataset.href)window.location.href=row.dataset.href}
+function openRow(row){if(row?.dataset.href)window.location.href=row.querySelector("th a[href]")?.href || row.dataset.href}
 tbody.addEventListener('click',e=>{const row=e.target.closest('tr[data-href]');if(!row)return;
  e.preventDefault();e.stopImmediatePropagation();openRow(row)},true);
 tbody.addEventListener('keydown',e=>{

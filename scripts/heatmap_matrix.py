@@ -271,7 +271,7 @@ def render_matrix(matrix, taxa, data_dir, active, assay_counts, screen_counts, a
             values["Organism"] = values["Organism"].replace(
                 f'href="{href[1]}"', f'href="{profile}"', 1)
         prefix = (f'<tr tabindex="0" role="link" aria-label="Open {escape_text(name)} research profile" '
-                  f'data-href="{profile}" data-has-assay="{int(assay_counts[name]>0)}" '
+                  f'data-href="{href[1]}" data-has-assay="{int(assay_counts[name]>0)}" '
                   f'data-has-screen="{int(screen_counts[name]>0)}" data-has-active="{int(active[name]>0)}" ')
         return prefix + attributes + ">" + "".join(values[label] for label in COLUMNS) + "</tr>"
 
