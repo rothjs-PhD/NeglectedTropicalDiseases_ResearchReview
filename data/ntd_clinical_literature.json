@@ -107,7 +107,7 @@
   },
   "Plasmodium falciparum": {
     "efficacy": {
-      "summary": "Artemisinin combinations remain highly effective in many settings, but therapeutic efficacy varies by site and partner drug. A Ugandan phase 4 trial in children found PCR-corrected artemether–lumefantrine efficacy below 90% at two sites. Its findings apply to the combinations and sites studied.",
+      "summary": "Artemisinin combinations remain highly effective in many settings, but therapeutic efficacy varies by site and partner drug. A Ugandan phase 4 trial in children found PCR-corrected artemether–lumefantrine efficacy below 90% at two sites. Its findings apply to the combinations and sites studied. A pediatric azithromycin–chloroquine trial missed noninferiority to artemether–lumefantrine. Its modified intention-to-treat analysis reported 89% versus 98% corrected clearance.",
       "sources": [
         {
           "label": "Uganda phase 4 trial, Lancet Infectious Diseases",
@@ -116,6 +116,10 @@
         {
           "label": "WHO World Malaria Report 2026",
           "url": "https://www.who.int/publications/i/item/9789240127111"
+        },
+        {
+          "label": "Pediatric randomized comparison",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25881046/"
         }
       ]
     },
@@ -133,7 +137,7 @@
       ]
     },
     "practice": {
-      "summary": "The Ugandan trial supports monitoring alternative combinations and using local therapeutic-efficacy data when choosing uncomplicated-malaria regimens. Severe malaria is a separate indication. In AQUAMAT, parenteral artesunate reduced mortality versus quinine in African children.",
+      "summary": "The Ugandan trial supports monitoring alternative combinations and using local therapeutic-efficacy data when choosing uncomplicated-malaria regimens. Severe malaria is a separate indication. In AQUAMAT, parenteral artesunate reduced mortality versus quinine in African children. TRACII reported a marked benefit from adding mefloquine to dihydroartemisinin–piperaquine at selected Southeast Asian sites. The comparison is geographically specific.",
       "sources": [
         {
           "label": "Uganda phase 4 trial, Lancet Infectious Diseases",
@@ -142,6 +146,10 @@
         {
           "label": "Dondorp et al., AQUAMAT, 2010",
           "url": "https://pubmed.ncbi.nlm.nih.gov/21062666/"
+        },
+        {
+          "label": "TRACII",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/32171078/"
         }
       ]
     }
@@ -640,11 +648,15 @@
   },
   "Schistosoma mansoni": {
     "efficacy": {
-      "summary": "A meta-analysis estimated about 77% short-term parasitological cure with standard single-dose praziquantel and a larger reduction in egg output than the cure proportion suggests. Baseline burden, timing and sampling affect apparent cure.",
+      "summary": "A meta-analysis estimated about 77% short-term parasitological cure with standard single-dose praziquantel and a larger reduction in egg output than the cure proportion suggests. Baseline burden, timing and sampling affect apparent cure. In Kenyan children, two of four combination arms met noninferiority to praziquantel alone. The study did not establish that adding an antimalarial was superior.",
       "sources": [
         {
           "label": "Zwang and Olliaro 2014",
           "url": "https://pubmed.ncbi.nlm.nih.gov/25412105/"
+        },
+        {
+          "label": "SCHISTOACT",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/39699212/"
         }
       ]
     },
@@ -673,11 +685,15 @@
   },
   "Schistosoma haematobium": {
     "efficacy": {
-      "summary": "A meta-analysis estimated about 77% short-term urine egg clearance with standard single-dose praziquantel and a high egg reduction rate. Egg clearance and resolution of chronic urinary tract injury are different outcomes.",
+      "summary": "A meta-analysis estimated about 77% short-term urine egg clearance with standard single-dose praziquantel and a high egg reduction rate. Egg clearance and resolution of chronic urinary tract injury are different outcomes. An exploratory study found no added benefit from mefloquine with or without artesunate when added to praziquantel. Praziquantel alone was better tolerated.",
       "sources": [
         {
           "label": "Zwang and Olliaro 2014",
           "url": "https://pubmed.ncbi.nlm.nih.gov/25412105/"
+        },
+        {
+          "label": "Three-arm trial",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/25033291/"
         }
       ]
     },
@@ -891,7 +907,7 @@
   },
   "Brugia malayi": {
     "efficacy": {
-      "summary": "Diethylcarbamazine has microfilaricidal activity and is the standard for individual treatment. A species-specific placebo-controlled adjunct study documented microfilaremia changes after diethylcarbamazine–albendazole and a larger, sustained effect with prior doxycycline.",
+      "summary": "Diethylcarbamazine has microfilaricidal activity and is the standard for individual treatment. A species-specific placebo-controlled adjunct study documented microfilaremia changes after diethylcarbamazine–albendazole and a larger, sustained effect with prior doxycycline. An Indonesian trial reported a 77% reduction in microfilaremia prevalence after doxycycline alone at one year. A relative reduction in prevalence is distinct from the proportion cured.",
       "sources": [
         {
           "label": "CDC lymphatic filariasis clinical care",
@@ -928,11 +944,15 @@
   },
   "Wuchereria bancrofti": {
     "efficacy": {
-      "summary": "In a randomized Papua New Guinea trial, a single ivermectin–diethylcarbamazine–albendazole dose cleared microfilaremia at 24 months in 96% versus 56% after a single diethylcarbamazine–albendazole dose. The endpoint was parasite clearance from blood, with separate management for chronic lymphedema.",
+      "summary": "In a randomized Papua New Guinea trial, a single ivermectin–diethylcarbamazine–albendazole dose cleared microfilaremia at 24 months in 96% versus 56% after a single diethylcarbamazine–albendazole dose. The endpoint was parasite clearance from blood, with separate management for chronic lymphedema. A separate doxycycline trial detected adult worms by ultrasound in 6/27 treated participants versus 24/27 controls at 14 months.",
       "sources": [
         {
           "label": "King et al. 2018",
           "url": "https://doi.org/10.1056/NEJMoa1706854"
+        },
+        {
+          "label": "Ultrasound follow-up",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/15964448/"
         }
       ]
     },
@@ -950,7 +970,7 @@
       ]
     },
     "practice": {
-      "summary": "The triple-drug evidence informs elimination programs in eligible areas. Individual diethylcarbamazine use depends on co-endemic infections, particularly onchocerciasis and high-burden loiasis. The mass-administration results do not define regimens for those settings.",
+      "summary": "The triple-drug evidence informs elimination programs in eligible areas. Individual diethylcarbamazine use depends on co-endemic infections, particularly onchocerciasis and high-burden loiasis. The mass-administration results do not define regimens for those settings. A Ghanaian pilot found an earlier decline in circulating antigen with rifampicin plus albendazole. The surrogate endpoint and small groups limit inference about clinical benefit.",
       "sources": [
         {
           "label": "King et al. 2018",
@@ -959,6 +979,10 @@
         {
           "label": "CDC lymphatic filariasis clinical care",
           "url": "https://www.cdc.gov/filarial-worms/hcp/clinical-care/index.html"
+        },
+        {
+          "label": "Phase II pilot",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/41754426/"
         }
       ]
     }
@@ -1043,7 +1067,7 @@
   },
   "Ascaris lumbricoides": {
     "efficacy": {
-      "summary": "Randomized-trial meta-analysis found high single-dose egg clearance with albendazole and mebendazole in uncomplicated ascariasis. Pooled parasitological outcomes should not be extrapolated to obstruction or migration-related complications.",
+      "summary": "Randomized-trial meta-analysis found high single-dose egg clearance with albendazole and mebendazole in uncomplicated ascariasis. Pooled parasitological outcomes should not be extrapolated to obstruction or migration-related complications. A pediatric chewable mebendazole trial reported cure in 72/86 children versus 9/81 with placebo.",
       "sources": [
         {
           "label": "Moser et al. 2017",
@@ -1052,6 +1076,10 @@
         {
           "label": "CDC soil-transmitted helminth care",
           "url": "https://www.cdc.gov/sth/hcp/clinical-care/index.html"
+        },
+        {
+          "label": "Randomized pediatric comparison",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/29016336/"
         }
       ]
     },
@@ -1069,7 +1097,7 @@
       ]
     },
     "practice": {
-      "summary": "Recent albendazole–ivermectin trials primarily address improving whipworm and hookworm outcomes in co-endemic settings. The strong existing monotherapy response for uncomplicated ascariasis leaves less scope for incremental benefit.",
+      "summary": "Recent albendazole–ivermectin trials primarily address improving whipworm and hookworm outcomes in co-endemic settings. The strong existing monotherapy response for uncomplicated ascariasis leaves less scope for incremental benefit. In 2026, the European review confirmed a rare serious neurological risk with levamisole and endorsed withdrawal of human medicines containing it.",
       "sources": [
         {
           "label": "Krolewiecki et al. 2025",
@@ -1078,6 +1106,10 @@
         {
           "label": "Moser et al. 2017",
           "url": "https://doi.org/10.1136/bmj.j4307"
+        },
+        {
+          "label": "EMA safety review",
+          "url": "https://www.ema.europa.eu/en/medicines/human/referrals/levamisole-containing-medicinal-products"
         }
       ]
     }
@@ -1897,7 +1929,7 @@
   },
   "Schistosoma japonicum": {
     "efficacy": {
-      "summary": "The Philippines arm of a multicountry randomized study enrolled patients with S. japonicum. The pooled study found no significant efficacy advantage for 60 over 40 mg/kg single-dose treatment and more early adverse effects with the higher dose. CDC individual guidance uses a divided regimen.",
+      "summary": "The Philippines arm of a multicountry randomized study enrolled patients with S. japonicum. The pooled study found no significant efficacy advantage for 60 over 40 mg/kg single-dose treatment and more early adverse effects with the higher dose. CDC individual guidance uses a divided regimen. A Chinese acute-disease trial found no gain in parasitological efficacy from adding artemether to praziquantel.",
       "sources": [
         {
           "label": "Olliaro et al. 2011",
@@ -1906,6 +1938,10 @@
         {
           "label": "CDC clinical care",
           "url": "https://www.cdc.gov/schistosomiasis/hcp/treatment/"
+        },
+        {
+          "label": "Acute disease trial",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/18949216/"
         }
       ]
     },
@@ -1923,7 +1959,7 @@
       ]
     },
     "practice": {
-      "summary": "Local endemic-program outcomes and CDC individual guidance should be read in their respective settings. A 2025 parasite RNAi screen identified candidate vulnerabilities, and a 2026 single-cell and spatial study refined stage-specific biology. These are target-discovery resources and precede drug efficacy studies.",
+      "summary": "Local endemic-program outcomes and CDC individual guidance should be read in their respective settings. A 2025 parasite RNAi screen identified candidate vulnerabilities, and a 2026 single-cell and spatial study refined stage-specific biology. These are target-discovery resources and precede drug efficacy studies. A separate field trial evaluated artemether for prevention. Its infection endpoint cannot establish treatment efficacy for existing disease.",
       "sources": [
         {
           "label": "CDC clinical care",
@@ -1936,6 +1972,10 @@
         {
           "label": "Single-cell and spatial atlas, 2026",
           "url": "https://pubmed.ncbi.nlm.nih.gov/42435768/"
+        },
+        {
+          "label": "Prevention study",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/16112071/"
         }
       ]
     }
@@ -2185,7 +2225,7 @@
       ]
     },
     "practice": {
-      "summary": "The trial included frequent O. viverrini coinfection, for which dose effects differed. Endemic-program results should be interpreted separately for each species and should not be applied directly to the CDC individual regimen.",
+      "summary": "The trial included frequent O. viverrini coinfection, for which dose effects differed. Endemic-program results should be interpreted separately for each species and should not be applied directly to the CDC individual regimen. A Cambodian program documented control with repeated mass treatment in two endemic provinces. Coverage was 62–86% over eight years. These figures measure participation, not individual cure.",
       "sources": [
         {
           "label": "Sayasone et al. 2012",
@@ -2194,6 +2234,10 @@
         {
           "label": "CDC clinical care",
           "url": "https://www.cdc.gov/schistosomiasis/hcp/treatment/"
+        },
+        {
+          "label": "Cambodian program follow-up",
+          "url": "https://pubmed.ncbi.nlm.nih.gov/17028047/"
         }
       ]
     }
