@@ -261,8 +261,23 @@ def build_genus(root, genus, reference, heading):
     result = re.sub(r'(href|src)="([^"]+)"', lambda m: relocate(m, slug), ''.join(out))
     (docs / f'{slug}.html').write_text(result)
     for key, (path, html) in originals.items():
-        redirect = (f'<!-- genus --><script>location.replace("../{slug}.html?species={key}"+location.hash)</script><!-- /genus -->')
-        path.write_text(html.replace('</head>', redirect + '</head>'))
+        # Heatmap links must work without a redirect or client-side chart reconstruction.
+        anchor = '<div class="profile-header">'
+        links = [f'<a href="../{slug}.html?all">All species</a>']
+        for species in pages:
+            current = ' aria-current="page"' if key == species else ''
+            links.append(f'<a href="{slug}-{species}.html"{current}><em>{initial}. {species}</em></a>')
+        nav = (f'<!-- genus --><nav class="filters" aria-label="{genus} species">'
+               + ''.join(links) + '</nav><!-- /genus -->')
+        style = ('<!-- genus --><style>.filters{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}'
+                 '.filters a{padding:5px 9px;border-radius:6px;background:var(--soft);font-size:14px}'
+                 '.filters a[aria-current],.filters a:hover{background:#363b41;color:white}'
+                 '</style><!-- /genus -->')
+        if anchor not in html or '<figure class="pipeline-count-chart">' not in html:
+            raise ValueError(f'Missing static species pipeline in {path}')
+        html = html.replace('</head>', style + '</head>', 1)
+        html = html.replace(anchor, anchor + nav, 1)
+        path.write_text(html)
 
 
 if __name__ == '__main__':
