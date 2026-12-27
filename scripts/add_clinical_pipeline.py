@@ -152,9 +152,11 @@ css="""
 .pipeline-stages{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin:14px 0 6px}
 .pipeline-stage{min-width:0;padding:11px 3px;text-align:center;font-size:11px;font-weight:650;
  background:#f2f3f5;color:#585f68;border:1px solid #e8eaed;border-radius:5px}
-.pipeline-stage.current{background:#41474f;color:#fff;border-color:#41474f;
- box-shadow:0 0 0 2px #e8eaed;font-weight:800}
-.pipeline-stage.approved.current{background:#255f89;border-color:#255f89}
+.pipeline-candidate{--tone:#41474f;--tint:#eef0f2}
+.pipeline-candidate[data-tone=active]{--tone:#562681;--tint:#f3edfa}
+.pipeline-candidate[data-tone=failure]{--tone:#994300;--tint:#fff0e2}
+.pipeline-stage.current,.pipeline-status{background:var(--tone);color:#fff;border-color:var(--tone)}
+.pipeline-stage.current{box-shadow:0 0 0 2px var(--tint);font-weight:800}
 .pipeline-candidate{padding:18px 0;border-bottom:1px solid var(--edge)}
 .pipeline-candidate:last-child{border-bottom:0}
 .pipeline-candidate h3{margin:0 0 5px;font-size:18px}
@@ -162,13 +164,12 @@ css="""
 .pipeline-candidate .stage-note{font-size:12px;color:var(--muted)}
 .pipeline-pill{font-size:11px;font-weight:750;padding:4px 9px;border-radius:20px;
  background:#eef0f2;color:#41474f;display:inline-block}
-.pipeline-pill.established{background:#e5edf4;color:#315a7c}
-.pipeline-pill.research-lead{background:#f5ebd8;color:#665324}
+.pipeline-candidate .pipeline-pill{background:var(--tint);color:var(--tone)}
 .pipeline-scope{font-size:12px;background:#f6f7f8;border-radius:6px;padding:10px;margin:9px 0}
 .pipeline-legend{font-size:12px;color:var(--muted)}
 .pipeline-stage-scroll{overflow-x:auto;max-width:100%;padding:5px 0}
 .pipeline-stages{grid-template-columns:repeat(13,minmax(82px,1fr));min-width:1090px}
-.pipeline-stage.undifferentiated{background:#d9e5f1;color:#275671;border:1px dashed #5682a2}
+.pipeline-stage.undifferentiated{background:var(--tint);color:var(--tone);border:1px dashed var(--tone)}
 .pipeline-stage{font-size:10px;padding:12px 6px;white-space:normal}
 .pipeline-count-chart{margin:18px 0;padding:16px;border:1px solid var(--edge);border-radius:12px;background:white}
 .pipeline-count-chart figcaption{font-size:17px;font-weight:750;color:#30343a}
@@ -198,7 +199,7 @@ css="""
 .therapy-list small{margin-left:auto;flex:none;font-size:12px;color:#535960}
 .therapy-list a:hover,.therapy-list a:focus-visible{background:#f5f6f8;text-decoration:underline}
 .pipeline-candidate[id]{scroll-margin-top:110px}
-.pipeline-candidate:target{outline:2px solid #725093;outline-offset:3px}
+.pipeline-candidate:target{outline:2px solid var(--tone);outline-offset:3px}
 @media(max-width:850px){.outcome-key{grid-template-columns:1fr;gap:9px}}
 .outcome-key b{margin-left:6px;font-variant-numeric:tabular-nums}
 .outcome-key .up,.pipeline-candidate [data-outcome=active]{background:#f3edfa;color:#562681}
@@ -217,8 +218,8 @@ css="""
 .molecule-structure > div + div{border-top:1px solid var(--edge);margin-top:10px;padding-top:10px}
 .pipeline-meta{display:grid;grid-template-columns:110px 1fr;gap:7px;font-size:12px;line-height:1.55}
 .pipeline-meta dt{font-weight:700;color:var(--muted)}.pipeline-meta dd{margin:0;overflow-wrap:anywhere}
-.pipeline-status{display:inline-block;font-size:11px;background:#eef0f2;border-radius:20px;padding:3px 9px;margin-left:7px}
-.pipeline-status.terminated{background:#fae5e3;color:#883a31}
+.pipeline-status{display:inline-block;font-size:11px;border-radius:20px;padding:3px 9px;margin-left:7px}
+.pipeline-meta .program-status{color:var(--tone);font-weight:700}
 .experimental-assays{border-top:1px solid var(--edge);margin-top:18px;padding-top:18px}
 .experimental-assays h3{font-size:17px;margin:14px 0 10px}
 .experimental-assays .assay{padding:12px;background:#fafafb;border:1px solid var(--edge);border-radius:8px;margin:9px 0}
@@ -590,11 +591,10 @@ def development(name):
                   "Historical clinical trial" if r["program_type"]=="Historical trial" else
                   "Laboratory / research lead (not a clinical program)"
                   if r["program_type"]=="Research lead" else "Investigational program")
-            statusclass=" terminated" if status.casefold()=="terminated" else ""
             content+=(
-                f'<article class="pipeline-candidate" id="therapy-{index}">'
+                f'<article class="pipeline-candidate" id="therapy-{index}" data-tone="{outcome_for(r)}">'
                 f'<h3>{E(r["molecule"])} '
-                f'<span class="pipeline-status{statusclass}">{E(status)}</span></h3>'
+                f'<span class="pipeline-status">{E(status)}</span></h3>'
                 f'<span class="pipeline-pill{" established" if established else " research-lead" if r["program_type"]=="Research lead" else ""}">{pill}</span>'
                 f'<p><strong>Indication/program:</strong> {E(r["indication"])}</p>'
                 +progress+outcome_note(r)
@@ -604,7 +604,7 @@ def development(name):
                 '<dl class="pipeline-meta">'
                 f'<dt>Trial IDs</dt><dd>{clinical_trials(metadata)}</dd>'
                 f'<dt>Target / MOA</dt><dd>{E(metadata["mechanism"])}</dd>'
-                f'<dt>Program status</dt><dd>{E(status)}</dd>'
+                f'<dt>Program status</dt><dd class="program-status">{E(status)}</dd>'
                 f'<dt>Reviewed</dt><dd>{E(metadata["checked_on"])}</dd>'
                 '</dl>'
                 +milestone_history(name,r["molecule"])
