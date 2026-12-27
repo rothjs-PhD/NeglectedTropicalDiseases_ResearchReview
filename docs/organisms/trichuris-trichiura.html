@@ -54,9 +54,9 @@ tbody th small{display:block;color:var(--muted);font-weight:400}
 .detail{display:grid;grid-template-columns:130px minmax(0,1fr);gap:10px;font-size:14px}
 .detail dt{color:var(--muted)}.detail dd{margin:0;overflow-wrap:anywhere}
 .cap-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
-.cap{border:1px solid var(--edge);padding:13px;border-radius:8px;background:#fafafb}
+.cap{border:1px solid var(--edge);padding:13px;border-radius:8px;background:#f2f3f5}
 .cap strong{font-size:13px}.cap small{display:block;color:var(--muted);margin-top:5px}
-.cap.yes{border-color:#dfe1e5;background:#f2f3f5}.cap .doi{display:block;font-size:11px;margin-top:6px}
+.cap-list .cap.yes{border-color:#d5bdea;background:#f2e9fc}.cap-list .cap.no{border-color:#efc295;background:#ffedd9}.cap-list .cap:not(.yes):not(.no){background:#f2f3f5}.cap .doi{display:block;font-size:11px;margin-top:6px}
 .related{display:flex;gap:8px;flex-wrap:wrap}.related a{padding:6px 10px;border:1px solid var(--edge);border-radius:6px;font-size:12px;text-decoration:none}
 .footer{border-top:1px solid var(--edge);padding:20px 0;margin-top:32px;color:var(--muted);font-size:12px}
 @media(max-width:900px){.metrics{grid-template-columns:repeat(2,1fr)}.profile-grid{grid-template-columns:1fr}.papers{grid-template-columns:1fr}}
