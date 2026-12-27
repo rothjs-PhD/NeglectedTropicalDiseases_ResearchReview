@@ -17,7 +17,7 @@ STYLE = """<style>
 .matrix .positive{background:var(--soft);color:#363b41;font-weight:bold}
 .joined [hidden]{display:none!important}
 .joined article{margin-bottom:16px}
-#clinical-literature{scroll-margin-top:155px}
+#clinical-literature,.agent[id],#development-pipeline{scroll-margin-top:155px}
 </style>"""
 
 SCRIPT = """<script>
@@ -37,8 +37,7 @@ for(const el of document.querySelectorAll('[data-members]')){
 const chart=document.querySelector('.pipeline-count-chart');
 const cols=[...chart.querySelectorAll('.pipeline-count-column')];
 const stages=cols.map(c=>c.querySelector('.pipeline-stage').textContent);
-const buckets=cols.map(()=>({active:[],failure:[]}));
-const other=[];
+const buckets=cols.map(()=>({active:[],failure:[],other:[]}));
 const agents=Array.from(document.querySelectorAll('.agent:not([hidden])'),group=>{
  const visible=[...group.querySelectorAll('[data-stage]:not([hidden])')];
  const first=visible[0];
@@ -46,16 +45,38 @@ const agents=Array.from(document.querySelectorAll('.agent:not([hidden])'),group=
  const outcomes=new Set(visible.filter(x=>x.dataset.stage===first.dataset.stage)
    .map(x=>x.querySelector('[data-outcome]').dataset.outcome));
  const kind=outcomes.size===1?[...outcomes][0]:'other';
- if(kind==='other')other.push(name);
- else buckets[stages.indexOf(first.dataset.stage)][kind].push(name);
- return {group,rank:Number(first.dataset.rank),name};
+ const stage=first.dataset.stage;
+ buckets[stages.indexOf(stage)][kind].push(name);
+ const dates=visible.filter(x=>x.dataset.stage===stage).map(x=>
+   x.textContent.match(/Latest documented progress · ([0-9]{4}) [(](report|event) year[)]/))
+   .filter(Boolean).sort((a,b)=>Number(b[1])-Number(a[1])||a[2].localeCompare(b[2]));
+ const year=dates.length?dates[0][1]+(dates[0][2]==='report'?'*':''):'—';
+ return {group,rank:Number(first.dataset.rank),name,stage,kind,year};
 });
 const alpha=new Intl.Collator('en',{sensitivity:'base'});
 agents.sort((a,b)=>a.rank-b.rank||alpha.compare(a.name,b.name));
 for(const {group} of agents)group.parentElement.appendChild(group);
-const scale=Math.max(1,...buckets.flatMap(b=>[b.active.length,b.failure.length]));
-for(const kind of ['active','failure']){
- const label=kind==='active'?'Active, presumed active or established':'Reported failures';
+const scale=Math.max(1,...buckets.flatMap(b=>Object.values(b).map(items=>items.length)));
+for(const section of chart.querySelectorAll('.therapy-group')){
+ const kind=section.dataset.group;
+ const label=section.querySelector('.therapy-heading').firstChild.textContent.slice(2).trim();
+ section.querySelector('.therapy-list')?.remove();
+ const list=document.createElement('ul');
+ list.className='therapy-list';
+ for(const agent of agents.filter(a=>a.kind===kind)){
+  const li=document.createElement('li'),link=document.createElement('a');
+  link.href='#'+agent.group.id;
+  link.addEventListener('click',()=>{agent.group.open=true;});
+  for(const [tag,value] of [['span',agent.name],['small',agent.stage],['strong',agent.year]]){
+   const el=document.createElement(tag);
+   el.textContent=value;
+   if(tag==='strong')el.className='therapy-year';
+   link.append(el);
+  }
+  li.append(link);
+  list.append(li);
+ }
+ if(list.childElementCount)section.append(list);
  let total=0;
  cols.forEach((col,i)=>{
   const track=col.querySelector('.pipeline-count-track.'+kind);
@@ -67,17 +88,21 @@ for(const kind of ['active','failure']){
   track.setAttribute('aria-label',track.title);
   track.tabIndex=names.length?0:-1;
  });
- chart.querySelector(kind==='active'?'.up b':'.down b').textContent=total;
+ section.querySelector('b').textContent=total;
 }
-chart.querySelector('.other b').textContent=other.length;
-chart.querySelector('.outcome-other').hidden=!other.length;
-chart.querySelector('.outcome-other p').textContent=other.join(', ');
-chart.querySelector('figcaption').textContent=agents.length+' distinct entries by reported stage';
+chart.querySelector('figcaption').textContent=agents.length+' distinct entries by highest documented stage';
+if(!focusSpecies)chart.querySelector('.outcome-help').textContent='Each therapy shows the latest dated progress among species at its highest stage. * indicates a report year. A dash means the year is unverified. Select a species for its own dates and outcomes.';
 chart.hidden=false;
 function jump(){
- const target=document.getElementById(location.hash.slice(1));
- if(target)target.scrollIntoView();
+ const hash=location.hash.slice(1);
+ const target=document.getElementById(focusSpecies && hash.startsWith('therapy-')?focusSpecies+'-'+hash:hash);
+ if(target){
+  const agent=target.closest('.agent');
+  if(agent)agent.open=true;
+  target.scrollIntoView();
+ }
 }
+window.addEventListener('hashchange',jump);
 window.addEventListener('load',jump);
 </script>"""
 
@@ -93,10 +118,18 @@ def group(items):
     return result.items()
 
 
+def candidates(section):
+    cards = re.findall(r'<article\b[^>]*class="pipeline-candidate"[^>]*>.*?</article>', section, re.S)
+    expected = re.search(r'([0-9]+) distinct entries', section)
+    if expected and len(cards) != int(expected[1]):
+        raise ValueError("Genus pipeline card count differs from the species summary")
+    return cards
+
+
 def pipeline(pages, reference, initial):
     agents = {}
     for key, sections in pages.items():
-        for article in re.findall(r'<article class="pipeline-candidate">.*?</article>', sections[7], re.S):
+        for article in candidates(sections[7]):
             name = re.search(r'<h3>(.*?) <span', article)[1]
             agents.setdefault(name, []).append((key, article))
     original = pages[reference][7]
@@ -119,11 +152,12 @@ def pipeline(pages, reference, initial):
         name, items = entry
         return min(pipeline_key(stage_of(article), unescape(name)) for _, article in items)
 
-    for name, items in sorted(agents.items(), key=agent_key):
+    for number, (name, items) in enumerate(sorted(agents.items(), key=agent_key), 1):
         items.sort(key=lambda item: STAGE_ORDER[stage_of(item[1])])
         keys = [k for k, _ in items]
-        yield f'<details class="agent" data-members="{" ".join(keys)}"><summary>{name}{labels(keys, initial)}</summary>'
+        yield f'<details class="agent" id="agent-{number}" data-members="{" ".join(keys)}"><summary>{name}{labels(keys, initial)}</summary>'
         for article, members in group(items):
+            article = re.sub(r' id="therapy-([0-9]+)"', rf' id="{members[0]}-therapy-\1"', article)
             stage = stage_of(article)
             rank = STAGE_ORDER[stage]
             if stage == 'Phase II':
@@ -148,7 +182,7 @@ def matrix(pages, reference, initial):
         yield f'<tr><th><a href="?species={key}#experimental-capabilities"><em>{initial}. {key}</em></a></th>'
         for yes, _, status in caps:
             yield '<td class="positive">Yes</td>' if yes else f'<td>{status}</td>'
-        count = sections[7].count('<article class="pipeline-candidate">')
+        count = len(candidates(sections[7]))
         yield f'<td><a href="?species={key}#development-pipeline">{count}</a></td></tr>'
     yield '</tbody></table></div>'
 
