@@ -238,3 +238,8 @@ Leishmania mexicana,Stable transgenesis / transformation,Cellular study,Stable r
 Leishmania braziliensis,Targeted editing,Cellular study,Species-specific genome editing study.,10.3389/fcimb.2021.790418,2021,Primary study
 Strongyloides stercoralis,Targeted editing,Species-specific study,The study documents a targeted genetic change in S. stercoralis. Its scope is narrower than a genome-wide screen.,10.1371/journal.ppat.1006675,2017,Primary study
 Strongyloides stercoralis,Host infection model,Species-specific study,A published animal study represents both uncomplicated and severe strongyloidiasis.,10.1093/infdis/168.6.1479,1993,Primary study
+Trypanosoma brucei,Targeted integration,Cultured trypanosomes,Stable transformants with targeted chromosomal insertion,10.1038/348174a0,1990,Primary publication reviewed
+Trypanosoma brucei,Pooled RNAi screen,Bloodstream forms,Genome-wide screening used a pooled RNAi library,10.1016/j.molbiopara.2010.09.002,2011,Primary publication reviewed
+Trypanosoma brucei,Host infection study,Mouse infection,In vivo study documented infection outcomes,10.1016/j.molbiopara.2017.12.005,2018,Primary publication reviewed
+Toxoplasma gondii,Gene replacement,Tachyzoites,Stable transformation and targeted gene disruption demonstrated,10.1126/science.8235614,1993,Primary publication reviewed
+Toxoplasma gondii,CRISPR interference,Cultured parasites,Reporter repression demonstrated with more modest effects at the native locus,10.1128/mSphere.00474-21,2021,Primary publication reviewed

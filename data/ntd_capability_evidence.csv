@@ -123,3 +123,13 @@ Leishmania infantum,Targeted editing,Demonstrated in cited study,10.1128/mbio.00
 Leishmania infantum,Pooled screening,Demonstrated in cited study,10.1128/mbio.00477-24,The same library study supports multiple categories. It is counted once as a publication.
 Strongyloides stercoralis,Targeted editing,Demonstrated in cited study,10.1371/journal.ppat.1006675,The study documents a targeted genetic change in S. stercoralis. Its scope is narrower than a genome-wide screen.
 Strongyloides stercoralis,Host infection model,Demonstrated in cited study,10.1093/infdis/168.6.1479,A published animal study represents both uncomplicated and severe strongyloidiasis.
+Trypanosoma brucei,Targeted editing,Demonstrated in cited study,10.1038/348174a0,Targeted chromosomal insertion demonstrated.
+Trypanosoma brucei,Stable transgenesis / transformation,Demonstrated in cited study,10.1038/348174a0,Long-term stable transformants documented.
+Trypanosoma brucei,RNAi or CRISPRi,Demonstrated in cited study,10.1016/j.molbiopara.2010.09.002,RNA interference demonstrated in bloodstream forms.
+Trypanosoma brucei,Pooled screening,Demonstrated in cited study,10.1016/j.molbiopara.2010.09.002,A pooled RNAi library was screened.
+Trypanosoma brucei,Genome-scale screening,Demonstrated in cited study,10.1016/j.molbiopara.2010.09.002,Independent genome-wide RNAi study.
+Trypanosoma brucei,Host infection model,Demonstrated in cited study,10.1016/j.molbiopara.2017.12.005,Mouse infection model documented for T. brucei.
+Toxoplasma gondii,Targeted editing,Demonstrated in cited study,10.1126/science.8235614,Targeted gene replacement demonstrated.
+Toxoplasma gondii,Stable transgenesis / transformation,Demonstrated in cited study,10.1126/science.8235614,Stable transformation documented in tachyzoites.
+Toxoplasma gondii,RNAi or CRISPRi,Demonstrated in cited study,10.1128/mSphere.00474-21,CRISPRi demonstrated with stronger repression of a reporter than at the native locus.
+Toxoplasma gondii,Host infection model,Demonstrated in cited study,10.1016/j.cell.2016.08.019,Human fibroblast infection model in the genome-wide screen.
