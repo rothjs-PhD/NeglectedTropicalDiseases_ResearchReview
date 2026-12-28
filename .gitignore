@@ -1,0 +1,13 @@
+outputs/
+.Rproj.user/
+.Rhistory
+.RData
+*_cache/
+.DS_Store
+
+# Publisher XML and canonical publication database are too large for Git
+*.sqlite
+*.sqlite-shm
+*.sqlite-wal
+allofplos_xml/
+data/publications/plos_corpus_export.json

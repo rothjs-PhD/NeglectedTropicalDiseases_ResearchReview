@@ -1,0 +1,48 @@
+---
+title: "NTD Research Atlas — Open Tree phylogenies"
+subtitle: "Auditable synthetic phylogenetic topology with ggtree and ggtreeExtra"
+output:
+  html_document:
+    toc: true
+    toc_depth: 2
+---
+
+## Scientific interpretation
+
+The eukaryotic and bacterial panels are **induced subtrees from the Open Tree of Life's synthetic phylogeny**, retrieved using exact scientific-name matches. These relationships are not reconstructed from aligned molecular sequences and their branch lengths do not imply divergence time. Viruses are shown separately as a classification diagram, and noninfectious NTD conditions are discussed as exceptions.
+
+## Generate Open Tree trees and outputs
+
+```{r build, echo=TRUE}
+source("scripts/check_data.R")
+source("scripts/build_opentree.R")
+```
+
+## Eukaryotic pathogens and reference organisms
+
+```{r euk, echo=FALSE, out.width="100%"}
+knitr::include_graphics("outputs/ntd_eukaryota_opentree.png")
+```
+
+## Bacterial pathogens and reference organisms
+
+```{r bac, echo=FALSE, out.width="100%"}
+knitr::include_graphics("outputs/ntd_bacteria_opentree.png")
+```
+
+## Curated literature and experimental annotations
+
+```{r evidence, echo=FALSE}
+refs <- readr::read_csv("data/ntd_references.csv", show_col_types=FALSE)
+knitr::kable(refs)
+```
+
+Genetic-tool and experimental-model maturity categories in `data/ntd_taxa.csv` remain preliminary, and are **not equivalent** to the linked evidence records.
+
+## Exact-match resolution and provenance
+
+```{r provenance}
+knitr::kable(readr::read_csv("outputs/opentree_inclusion_eukaryota.csv", show_col_types=FALSE))
+cat(readLines("outputs/opentree_provenance.txt"), sep="\n")
+sessionInfo()
+```

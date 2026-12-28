@@ -1,0 +1,45 @@
+atlas_taxon,label,marker,accession,interval_zero_based_half_open,record_url
+Cryptosporidium parvum,Cryptosporidium parvum,18S rRNA,PZ944843.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/PZ944843.1
+Cryptosporidium hominis,Cryptosporidium hominis,18S rRNA,PQ834956.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/PQ834956.1
+Plasmodium falciparum,Plasmodium falciparum,18S rRNA,M19172.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/M19172.1
+Toxoplasma gondii,Toxoplasma gondii,18S rRNA,PZ112992.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/PZ112992.1
+Trypanosoma cruzi,Trypanosoma cruzi,18S rRNA,QB015199.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/QB015199.1
+Trypanosoma brucei,Trypanosoma brucei,18S rRNA,AJ009142.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/AJ009142.1
+Leishmania donovani,Leishmania donovani,18S rRNA,GQ332356.1,[0:2127](+),https://www.ncbi.nlm.nih.gov/nuccore/GQ332356.1
+Leishmania infantum,Leishmania infantum,18S rRNA,GQ332359.1,[0:2127](+),https://www.ncbi.nlm.nih.gov/nuccore/GQ332359.1
+Leishmania major,Leishmania major,18S rRNA,X53915.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/X53915.1
+Giardia duodenalis,Giardia duodenalis,18S rRNA,AF473852.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/AF473852.1
+Entamoeba histolytica,Entamoeba histolytica,18S rRNA,OP808371.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/OP808371.1
+Madurella mycetomatis,Madurella mycetomatis,18S rRNA,AF527811.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/AF527811.1
+Fonsecaea pedrosoi,Fonsecaea pedrosoi,18S rRNA,AY554290.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/AY554290.1
+Sporothrix schenckii,Sporothrix schenckii,18S rRNA,XR_001677158.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/XR_001677158.1
+Saccharomyces cerevisiae,Saccharomyces cerevisiae,18S rRNA,NR_132213.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/NR_132213.1
+Schistosoma mansoni,Schistosoma mansoni,18S rRNA,X53047.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/X53047.1
+Schistosoma haematobium,Schistosoma haematobium,18S rRNA,Z11976.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/Z11976.1
+Fasciola hepatica,Fasciola hepatica,18S rRNA,ON661086.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/ON661086.1
+Clonorchis sinensis,Clonorchis sinensis,18S rRNA,MF077353.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/MF077353.1
+Echinococcus granulosus,Echinococcus granulosus,18S rRNA,U27015.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/U27015.1
+Echinococcus multilocularis,Echinococcus multilocularis,18S rRNA,AB731634.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/AB731634.1
+Taenia solium,Taenia solium,18S rRNA,GQ260091.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/GQ260091.1
+Brugia malayi,Brugia malayi,18S rRNA,AF036588.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/AF036588.1
+Wuchereria bancrofti,Wuchereria bancrofti,18S rRNA,AY843438.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/AY843438.1
+Dracunculus medinensis,Dracunculus medinensis,18S rRNA,MK163617.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/MK163617.1
+Ascaris lumbricoides,Ascaris lumbricoides,18S rRNA,U94366.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/U94366.1
+Trichuris trichiura,Trichuris trichiura,18S rRNA,LC800304.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/LC800304.1
+Necator americanus,Necator americanus,18S rRNA,AJ920348.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/AJ920348.1
+Strongyloides stercoralis,Strongyloides stercoralis,18S rRNA,M84229.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/M84229.1
+Caenorhabditis elegans,Caenorhabditis elegans,18S rRNA,NR_000054.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/NR_000054.1
+Tunga penetrans,Tunga penetrans,18S rRNA,EU336115.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/EU336115.1
+Homo sapiens,Homo sapiens,18S rRNA,NR_003286.4,full record,https://www.ncbi.nlm.nih.gov/nuccore/NR_003286.4
+Schistosoma japonicum,Schistosoma japonicum,18S rRNA,OQ884005.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/OQ884005.1
+Leishmania mexicana,Leishmania mexicana,18S rRNA,GQ332360.1,[0:2128](+),https://www.ncbi.nlm.nih.gov/nuccore/GQ332360.1
+Leishmania panamensis,Leishmania panamensis,18S rRNA,JN003595.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/JN003595.1
+Leishmania braziliensis,Leishmania braziliensis,18S rRNA,GQ332355.1,[0:2128](+),https://www.ncbi.nlm.nih.gov/nuccore/GQ332355.1
+Schistosoma mekongi,Schistosoma mekongi,18S rRNA,AY157228.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/AY157228.1
+Leishmania guyanensis,Leishmania guyanensis,18S rRNA,X53913.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/X53913.1
+Leishmania tropica,Leishmania tropica,18S rRNA,GQ332363.1,[0:2127](+),https://www.ncbi.nlm.nih.gov/nuccore/GQ332363.1
+Ancylostoma ceylanicum,Ancylostoma ceylanicum,18S fragment too short,,,
+Brugia timori,Brugia timori,No vetted 18S record in this analysis,,,
+Naja naja,Naja naja,No vetted 18S record in this analysis,,,
+Onchocerca volvulus,Onchocerca volvulus,18S fragment too short,,,
+Sarcoptes scabiei,Sarcoptes scabiei,No vetted 18S record in this analysis,,,

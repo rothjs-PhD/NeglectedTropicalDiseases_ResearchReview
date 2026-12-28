@@ -1,0 +1,60 @@
+taxon,genomic_screen_links,host_genomic_screen_links,chemical_hts_links,curation_status,notes
+Cryptosporidium parvum,1,2,1,Selected external links reviewed,No public screen link curated does not imply no screen exists
+Cryptosporidium hominis,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Plasmodium falciparum,2,0,1,Selected external links reviewed,No public screen link curated does not imply no screen exists
+Toxoplasma gondii,4,0,2,Selected external links reviewed,No public screen link curated does not imply no screen exists
+Trypanosoma cruzi,0,0,2,Selected external links reviewed,No public screen link curated does not imply no screen exists
+Trypanosoma brucei,3,0,1,Selected external links reviewed,No public screen link curated does not imply no screen exists
+Leishmania donovani,2,0,3,Selected external links reviewed,No public screen link curated does not imply no screen exists
+Leishmania infantum,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Leishmania major,0,0,2,Selected external links reviewed,No public screen link curated does not imply no screen exists
+Giardia duodenalis,0,0,3,Selected external links reviewed,No public screen link curated does not imply no screen exists
+Madurella mycetomatis,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Sporothrix schenckii,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Saccharomyces cerevisiae,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Schistosoma mansoni,0,0,1,Selected external links reviewed,No public screen link curated does not imply no screen exists
+Schistosoma haematobium,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Brugia malayi,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Wuchereria bancrofti,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Ascaris lumbricoides,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Strongyloides stercoralis,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Caenorhabditis elegans,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Tunga penetrans,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Naja naja,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Homo sapiens,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Mycobacterium ulcerans,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Mycobacterium leprae,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Mycobacterium tuberculosis,3,0,0,Selected external links reviewed,No public screen link curated does not imply no screen exists
+Actinomadura madurae,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Chlamydia trachomatis,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Treponema pallidum,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Burkholderia pseudomallei,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Leptospira interrogans,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Bacillus subtilis,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Escherichia coli,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Dengue virus,0,2,2,Selected external links reviewed,No public screen link curated does not imply no screen exists
+Chikungunya virus,0,0,2,Selected external links reviewed,No public screen link curated does not imply no screen exists
+Rabies lyssavirus,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Yellow fever virus,0,0,0,No direct accession curated,No public screen link curated does not imply no screen exists
+Schistosoma japonicum,1,0,0,Selected external links reviewed,"Genome, transcriptome and clinical-trial archives are listed under public resources when available."
+Ancylostoma ceylanicum,0,0,2,Selected external links reviewed,"Genome, transcriptome and clinical-trial archives are listed under public resources when available."
+Leishmania mexicana,2,0,0,Selected external links reviewed,"Genome, transcriptome and clinical-trial archives are listed under public resources when available."
+Leishmania braziliensis,1,0,0,Selected external links reviewed,"Genome, transcriptome and clinical-trial archives are listed under public resources when available."
+Brugia timori,0,0,0,No direct screen dataset curated,"Genome, transcriptome and clinical-trial archives are listed under public resources when available."
+Schistosoma mekongi,0,0,0,No direct screen dataset curated,"Genome, transcriptome and clinical-trial archives are listed under public resources when available."
+Leishmania guyanensis,0,0,0,No direct screen dataset curated,"Genome, transcriptome and clinical-trial archives are listed under public resources when available."
+Necator americanus,0,0,0,No direct accession curated,A missing accession does not establish absence.
+Fasciola hepatica,0,0,0,No direct accession curated,A missing accession does not establish absence.
+Clonorchis sinensis,0,0,1,Selected external links reviewed,A missing accession does not establish absence.
+Echinococcus granulosus,0,0,1,Selected external links reviewed,A missing accession does not establish absence.
+Dracunculus medinensis,0,0,0,No direct accession curated,A missing accession does not establish absence.
+Trichuris trichiura,0,0,0,No direct accession curated,Published screen links only. A missing link does not establish absence.
+Onchocerca volvulus,0,0,0,No direct accession curated,Published screen links only. A missing link does not establish absence.
+Echinococcus multilocularis,0,0,3,Selected external links reviewed,Published screen links only. A missing link does not establish absence.
+Taenia solium,0,0,0,No direct accession curated,Published screen links only. A missing link does not establish absence.
+Sarcoptes scabiei,0,0,0,No direct accession curated,Published screen links only. A missing link does not establish absence.
+Entamoeba histolytica,2,0,3,Selected external links reviewed,Article links do not imply a complete raw data deposit.
+Fonsecaea pedrosoi,0,0,1,Selected external links reviewed,Article links do not imply a complete raw data deposit.
+Nocardia brasiliensis,0,0,0,No direct accession curated,Article links do not imply a complete raw data deposit.
+Leishmania panamensis,0,0,0,No direct accession curated,Article links do not imply a complete raw data deposit.
+Leishmania tropica,0,0,0,No direct accession curated,Article links do not imply a complete raw data deposit.

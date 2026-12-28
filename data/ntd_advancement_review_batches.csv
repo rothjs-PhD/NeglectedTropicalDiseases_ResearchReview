@@ -1,0 +1,306 @@
+batch,taxon,molecule
+1,Cryptosporidium hominis,AN7973
+1,Cryptosporidium hominis,Clofazimine
+1,Cryptosporidium hominis,EDI048
+1,Cryptosporidium hominis,KDU731
+1,Cryptosporidium hominis,Nitazoxanide
+1,Cryptosporidium hominis,Paromomycin
+1,Cryptosporidium parvum,Clofazimine
+1,Cryptosporidium parvum,EDI048
+1,Cryptosporidium parvum,KDU731
+1,Cryptosporidium parvum,MMV665917
+1,Cryptosporidium parvum,Nitazoxanide
+1,Cryptosporidium parvum,Paromomycin
+1,Leishmania braziliensis,LXE408
+1,Leishmania braziliensis,Meglumine antimoniate
+1,Leishmania donovani,DNDI-0690
+1,Leishmania donovani,DNDI-6148
+1,Leishmania donovani,DNDI-6174
+1,Leishmania donovani,Fexinidazole monotherapy
+1,Leishmania donovani,GSK245 (DDD1305143)
+1,Leishmania donovani,LXE408
+1,Leishmania donovani,Liposomal amphotericin B short regimens in eastern Africa
+1,Leishmania guyanensis,Fluconazole
+1,Leishmania infantum,Amphotericin B deoxycholate
+1,Leishmania infantum,DNDI-6174
+1,Leishmania infantum,LXE408
+1,Leishmania infantum,Liposomal amphotericin B
+1,Leishmania major,LXE408
+1,Leishmania mexicana,Miltefosine
+1,Leishmania panamensis,Meglumine antimoniate
+1,Leishmania panamensis,Miltefosine
+1,Leishmania panamensis,Topical amphotericin B cream (Anfoleish)
+1,Leishmania tropica,Liposomal amphotericin B
+1,Leishmania tropica,Meglumine antimoniate
+1,Leishmania tropica,Miltefosine
+1,Leishmania tropica,Miltefosine plus thermotherapy
+1,Leishmania tropica,Topical liposomal amphotericin B
+1,Leishmania tropica,Topical liposomal meglumine antimoniate
+1,Leishmania tropica,Topical liposomal paromomycin
+2,Mycobacterium tuberculosis,Alpibectir (BVL-GSK098)
+2,Mycobacterium tuberculosis,BDLLfxC
+2,Mycobacterium tuberculosis,BPaLM
+2,Mycobacterium tuberculosis,BTZ-043
+2,Mycobacterium tuberculosis,Bedaquiline
+2,Mycobacterium tuberculosis,Clofazimine
+2,Mycobacterium tuberculosis,Contezolid
+2,Mycobacterium tuberculosis,Delamanid
+2,Mycobacterium tuberculosis,Delpazolid
+2,Mycobacterium tuberculosis,GSK-286
+2,Mycobacterium tuberculosis,Ganfeborole (GSK-3036656)
+2,Mycobacterium tuberculosis,HARVEST high-dose rifampicin for TB meningitis
+2,Mycobacterium tuberculosis,High-dose rifampicin
+2,Mycobacterium tuberculosis,Levofloxacin
+2,Mycobacterium tuberculosis,Linezolid
+2,Mycobacterium tuberculosis,MK-7762 (TBD09)
+2,Mycobacterium tuberculosis,Moxifloxacin
+2,Mycobacterium tuberculosis,OFLOTUB four-month gatifloxacin regimen
+2,Mycobacterium tuberculosis,PanACEA SQ109-containing arms
+2,Mycobacterium tuberculosis,Pretomanid
+2,Mycobacterium tuberculosis,Pyrifazimine (TBI-166)
+2,Mycobacterium tuberculosis,Quabodepistat (OPC-167832)
+2,Mycobacterium tuberculosis,REMoxTB four-month regimens
+2,Mycobacterium tuberculosis,Rifapentine
+2,Mycobacterium tuberculosis,Sanfetrinem cilexetil
+2,Mycobacterium tuberculosis,Sitafloxacin-containing ultrashort regimen
+2,Mycobacterium tuberculosis,Sorfequiline (TBAJ-876)
+2,Mycobacterium tuberculosis,Standard six-month regimen (2HRZE/4HR)
+2,Mycobacterium tuberculosis,Study 31 four-month rifapentine regimen without moxifloxacin
+2,Mycobacterium tuberculosis,Sudapyridine (WX-081)
+2,Mycobacterium tuberculosis,Sutezolid
+2,Mycobacterium tuberculosis,TBA-7371
+2,Mycobacterium tuberculosis,TBAJ-587
+2,Mycobacterium tuberculosis,TBD11
+2,Mycobacterium tuberculosis,TBI-223
+2,Mycobacterium tuberculosis,Tedizolid
+3,Plasmodium falciparum,Artefenomel + piperaquine
+3,Plasmodium falciparum,Artesunate (intravenous)
+3,Plasmodium falciparum,Artesunate + amodiaquine
+3,Plasmodium falciparum,Artesunate + mefloquine
+3,Plasmodium falciparum,Artesunate + mefloquine + piperaquine
+3,Plasmodium falciparum,Atovaquone plus proguanil
+3,Plasmodium falciparum,Azithromycin plus chloroquine
+3,Plasmodium falciparum,Cabamiquine + pyronaridine
+3,Plasmodium falciparum,Cipargamin
+3,Plasmodium falciparum,DSM1465
+3,Plasmodium falciparum,DSM421
+3,Plasmodium falciparum,Dihydroartemisinin + piperaquine
+3,Plasmodium falciparum,ELQ-300 / ELQ-331
+3,Plasmodium falciparum,Ferroquine + artefenomel
+3,Plasmodium falciparum,Fosmidomycin + piperaquine
+3,Plasmodium falciparum,INE963
+3,Plasmodium falciparum,MMV055
+3,Plasmodium falciparum,MMV371
+3,Plasmodium falciparum,MMV390048
+3,Plasmodium falciparum,MMV665915
+3,Plasmodium falciparum,MMV693183
+3,Plasmodium falciparum,P218
+3,Plasmodium falciparum,Proteasome inhibitor hit families
+3,Plasmodium falciparum,Quinazolinedione series (compound 53)
+3,Plasmodium falciparum,Quinine plus doxycycline
+3,Plasmodium falciparum,SJ733
+3,Plasmodium falciparum,Spiroindoline series
+3,Plasmodium falciparum,Sutidiazine
+3,Plasmodium falciparum,ZY-19489 + ferroquine
+4,Entamoeba histolytica,Anisomycin
+4,Entamoeba histolytica,Iodoquinol
+4,Entamoeba histolytica,LY-2874455
+4,Entamoeba histolytica,Lestaurtinib
+4,Entamoeba histolytica,Metronidazole
+4,Entamoeba histolytica,Metronidazole plus diloxanide furoate
+4,Entamoeba histolytica,Nithiamide
+4,Entamoeba histolytica,Obatoclax
+4,Entamoeba histolytica,Paromomycin
+4,Entamoeba histolytica,Ponatinib
+4,Entamoeba histolytica,Prodigiosin
+4,Entamoeba histolytica,Tinidazole
+4,Giardia duodenalis,Furazolidone
+4,Giardia duodenalis,Mebendazole
+4,Giardia duodenalis,Metronidazole
+4,Giardia duodenalis,Nitazoxanide
+4,Giardia duodenalis,Paromomycin
+4,Giardia duodenalis,Tinidazole
+4,Trypanosoma brucei,Melarsoprol
+4,Trypanosoma brucei,Pafuramidine (DB289)
+4,Trypanosoma brucei,Pentamidine
+4,Trypanosoma brucei,Suramin
+4,Trypanosoma cruzi,Fexinidazole
+4,Trypanosoma cruzi,LXE408
+4,Trypanosoma cruzi,Posaconazole
+5,Schistosoma haematobium,AR102
+5,Schistosoma haematobium,Artesunate + mefloquine
+5,Schistosoma haematobium,Emodepside
+5,Schistosoma haematobium,Mefloquine plus artesunate and praziquantel
+5,Schistosoma haematobium,Mefloquine plus praziquantel
+5,Schistosoma haematobium,Moxidectin
+5,Schistosoma haematobium,Oxamniquine analogue series
+5,Schistosoma haematobium,Praziquantel
+5,Schistosoma haematobium,Synriam (arterolane + piperaquine)
+5,Schistosoma haematobium,Synriam + praziquantel
+5,Schistosoma japonicum,Histone acetyltransferase inhibitor series
+5,Schistosoma japonicum,Mefloquine
+5,Schistosoma mansoni,AR102
+5,Schistosoma mansoni,Artesunate + mefloquine
+5,Schistosoma mansoni,Artesunate + sulfamethoxypyrazine/pyrimethamine
+5,Schistosoma mansoni,Emodepside
+5,Schistosoma mansoni,M5493
+5,Schistosoma mansoni,Moxidectin
+5,Schistosoma mansoni,Oxamniquine
+5,Schistosoma mansoni,Oxamniquine analogue series
+5,Schistosoma mansoni,PBT thiazole series
+5,Schistosoma mansoni,Stem cell-focused screen hits
+5,Schistosoma mansoni,Synriam (arterolane + piperaquine)
+5,Schistosoma mansoni,Synriam + praziquantel
+5,Schistosoma mansoni,p97 inhibitor series
+5,Schistosoma mekongi,Artesunate
+6,Brugia malayi,ABBV-4083
+6,Brugia malayi,AWZ1066S
+6,Brugia malayi,AWZ1066S plus albendazole
+6,Brugia malayi,AsnRS inhibitor series
+6,Brugia malayi,Auranofin
+6,Brugia malayi,Diethylcarbamazine
+6,Brugia timori,Diethylcarbamazine
+6,Onchocerca volvulus,ABBV-4083
+6,Onchocerca volvulus,ABBV-4083 plus albendazole
+6,Onchocerca volvulus,AWZ1066S
+6,Onchocerca volvulus,Auranofin
+6,Onchocerca volvulus,Azithromycin
+6,Onchocerca volvulus,DNDI-6166
+6,Onchocerca volvulus,Doxycycline plus rifampicin
+6,Onchocerca volvulus,Ivermectin
+6,Onchocerca volvulus,Ivermectin plus albendazole
+6,Onchocerca volvulus,Ivermectin plus diethylcarbamazine plus albendazole
+6,Onchocerca volvulus,Moxidectin
+6,Onchocerca volvulus,Moxidectin plus albendazole
+6,Onchocerca volvulus,Moxidectin plus diethylcarbamazine plus albendazole
+6,Onchocerca volvulus,Rifampicin
+6,Onchocerca volvulus,Rifampicin plus albendazole
+6,Onchocerca volvulus,Rifampicin plus azithromycin
+6,Wuchereria bancrofti,AWZ1066S
+6,Wuchereria bancrofti,Bromosulphophthalein
+6,Wuchereria bancrofti,Diethylcarbamazine
+6,Wuchereria bancrofti,Oxfendazole
+7,Ancylostoma ceylanicum,Emodepside
+7,Ancylostoma ceylanicum,Mebendazole
+7,Ancylostoma ceylanicum,Pyrantel pamoate
+7,Ascaris lumbricoides,Albendazole
+7,Ascaris lumbricoides,Emodepside
+7,Ascaris lumbricoides,Ivermectin plus albendazole (fixed dose)
+7,Ascaris lumbricoides,Levamisole
+7,Ascaris lumbricoides,Moxidectin
+7,Ascaris lumbricoides,Moxidectin plus albendazole
+7,Ascaris lumbricoides,Pyrantel pamoate
+7,Ascaris lumbricoides,Tribendimidine
+7,Ascaris lumbricoides,ZP5-9676
+7,Necator americanus,Emodepside
+7,Necator americanus,Ivermectin (orally disintegrating tablet)
+7,Necator americanus,Ivermectin plus albendazole (fixed dose)
+7,Necator americanus,Moxidectin plus albendazole
+7,Necator americanus,Oxantel pamoate
+7,Necator americanus,Pyrantel pamoate
+7,Necator americanus,ZP5-9676
+7,Strongyloides stercoralis,Four-dose ivermectin schedule (Strong Treat)
+7,Trichuris trichiura,Albendazole
+7,Trichuris trichiura,Ivermectin
+7,Trichuris trichiura,Ivermectin plus albendazole (coadministered)
+7,Trichuris trichiura,Mebendazole
+7,Trichuris trichiura,Moxidectin
+7,Trichuris trichiura,Oxantel pamoate
+7,Trichuris trichiura,Oxfendazole
+8,Clonorchis sinensis,Curcumin
+8,Clonorchis sinensis,Hexachlorophene
+8,Clonorchis sinensis,Ivermectin
+8,Clonorchis sinensis,Miltefosine
+8,Clonorchis sinensis,Moxifloxacin
+8,Dracunculus medinensis,Flubendazole
+8,Echinococcus granulosus,Albendazole
+8,Echinococcus granulosus,Albendazole plus praziquantel
+8,Echinococcus granulosus,Mebendazole
+8,Echinococcus granulosus,Metformin
+8,Echinococcus granulosus,Niclosamide
+8,Echinococcus granulosus,Omaveloxolone
+8,Echinococcus granulosus,Oxfendazole
+8,Echinococcus multilocularis,Albendazole
+8,Echinococcus multilocularis,Bortezomib
+8,Echinococcus multilocularis,Buparvaquone
+8,Echinococcus multilocularis,ESI-09
+8,Echinococcus multilocularis,MMV665794
+8,Echinococcus multilocularis,MMV665807
+8,Echinococcus multilocularis,Mebendazole
+8,Echinococcus multilocularis,Mefloquine
+8,Echinococcus multilocularis,Niclosamide ethanolamine
+8,Fasciola hepatica,OZ78
+8,Fasciola hepatica,Oxfendazole
+8,Taenia solium,Albendazole
+8,Taenia solium,Compound i7
+8,Taenia solium,Niclosamide
+8,Taenia solium,Oxfendazole
+8,Taenia solium,Praziquantel
+9,Actinomadura madurae,Trimethoprim–sulfamethoxazole with Dapsone
+9,Actinomadura madurae,Trimethoprim–sulfamethoxazole with Rifampicin plus dapsone
+9,Actinomadura madurae,Trimethoprim–sulfamethoxazole with Streptomycin then ciprofloxacin
+9,Actinomadura madurae,Trimethoprim–sulfamethoxazole with Streptomycin then dapsone
+9,Fonsecaea pedrosoi,Ag-tdda-phen
+9,Fonsecaea pedrosoi,Albendazole
+9,Fonsecaea pedrosoi,Itraconazole
+9,Fonsecaea pedrosoi,Itraconazole plus terbinafine
+9,Fonsecaea pedrosoi,Mebendazole
+9,Fonsecaea pedrosoi,Posaconazole
+9,Fonsecaea pedrosoi,Terbinafine
+9,Fonsecaea pedrosoi,Thiabendazole
+9,Fonsecaea pedrosoi,Voriconazole
+9,Nocardia brasiliensis,Amoxicillin–clavulanate
+9,Nocardia brasiliensis,Ciprofloxacin
+9,Nocardia brasiliensis,DA-7218 (TR-701)
+9,Nocardia brasiliensis,DA-7218 plus trimethoprim–sulfamethoxazole
+9,Nocardia brasiliensis,DA-7867
+9,Nocardia brasiliensis,Garenoxacin (BMS-284756)
+9,Nocardia brasiliensis,Gatifloxacin
+9,Nocardia brasiliensis,Linezolid
+9,Nocardia brasiliensis,Moxifloxacin
+9,Nocardia brasiliensis,Moxifloxacin plus trimethoprim–sulfamethoxazole
+9,Nocardia brasiliensis,Trimethoprim–sulfamethoxazole
+9,Nocardia brasiliensis,Trimethoprim–sulfamethoxazole plus amikacin
+9,Nocardia brasiliensis,Trimethoprim–sulfamethoxazole plus amoxicillin–clavulanate
+9,Sporothrix schenckii,Amphotericin B
+9,Sporothrix schenckii,Cerivastatin
+9,Sporothrix schenckii,Fluconazole
+9,Sporothrix schenckii,Potassium iodide
+9,Sporothrix schenckii,Terbinafine
+9,Sporothrix schenckii,Voriconazole
+10,Burkholderia pseudomallei,ARV-1801
+10,Burkholderia pseudomallei,Amoxicillin/clavulanate
+10,Burkholderia pseudomallei,Ceftazidime
+10,Burkholderia pseudomallei,Meropenem
+10,Chikungunya virus,Methotrexate
+10,Chikungunya virus,SAR440894
+10,Chikungunya virus,SGC-NSP2PRO-1
+10,Dengue virus,AV-1
+10,Dengue virus,EYU688
+10,Dengue virus,Mosnodenvir (JNJ-1802)
+10,Leptospira interrogans,Amoxicillin
+10,Leptospira interrogans,Ampicillin
+10,Leptospira interrogans,N-acetylcysteine (adjunct)
+10,Mycobacterium leprae,Bedaquiline
+10,Mycobacterium leprae,Metformin (adjunct)
+10,Mycobacterium leprae,Rifampicin plus dapsone plus clofazimine
+10,Mycobacterium leprae,Telacebec plus rifampicin
+10,Mycobacterium ulcerans,Rifampicin + clarithromycin + amoxicillin/clavulanate
+10,Mycobacterium ulcerans,Rifampicin + streptomycin
+10,Mycobacterium ulcerans,Telacebec (Q203)
+10,Naja naja,Broadly neutralizing antibody cocktail with varespladib
+10,Naja naja,Neostigmine with atropine (adjunct)
+10,Naja naja,Regionally appropriate polyvalent antivenom
+10,Sarcoptes scabiei,Afoxolaner
+10,Sarcoptes scabiei,Benzyl benzoate
+10,Sarcoptes scabiei,Crotamiton
+10,Sarcoptes scabiei,Moxidectin
+10,Sarcoptes scabiei,Sulfur ointment
+10,Sarcoptes scabiei,Tea tree oil
+10,Treponema pallidum,Linezolid
+10,Yellow fever virus,Favipiravir plus 6-MMPr
+10,Yellow fever virus,MBL-YFV-01
+10,Yellow fever virus,N-acetylcysteine (supportive adjunct)
+10,Yellow fever virus,Ribavirin
+10,Yellow fever virus,TY014
+10,Yellow fever virus,YFV-136

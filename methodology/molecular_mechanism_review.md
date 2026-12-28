@@ -1,0 +1,59 @@
+# Molecular mechanism review · v1.4
+
+28 December 2026 · Living review. The denominator is the current [therapeutic pipeline](../data/ntd_therapeutic_pipeline.csv). Add eligible therapies as evidence is verified. Recalculate totals after each build. A dated Git revision provides historical context without restricting additions.
+
+## How to read an entry
+
+Each taxon and therapeutic name defines a review unit. The [review table](../data/ntd_molecular_mechanisms.csv) supersedes the legacy mechanism text for assessed rows. Earlier data remain available for continuity. The [bibliography](../data/ntd_mechanism_evidence.csv) uses stable keys to associate a paper with multiple rows. The scope and summary govern what that paper supports in each species. Dates in history are dated observations from the identified literature. They do not assert priority. An absent date means unverified.
+
+Evaluate three claims independently. The target field names a direct partner or explicitly qualified candidate. The mechanism field asks whether that interaction explains activity. Resistance requires evidence explaining a difference in drug susceptibility. State the biological setting and separate experimental observations, natural variation and evidence from patients. Lack of clinical benefit alone establishes none of these claims.
+
+| Grade | Display | Rule |
+|---|---|---|
+| A | ✓ Established | Independent convergent evidence supports causality for this precise claim. |
+| B | ✓ Established | Strong direct evidence justifies the stated scope. Explain residual uncertainty. When the causal link remains speculative use C for that mechanism even if binding earns B. |
+| C | ◇ Proposed | Experimental support with an unresolved causal step or credible competing explanation. |
+| D | ◇ Proposed | Indirect evidence such as class or species analogy. |
+| U | ? Unknown | Reviewed without sufficient evidence for a defensible assignment. Include disputed hypotheses in the text. |
+| NA | — Not yet assessed | Pending review. Exclude from claims about biological unknowns. |
+
+Classify only the named compound or stated series. Distinguish metabolites and combinations. Direct activity in a species does not transfer a mechanism from another species. Specify host and symbiont involvement when applicable. Keep trial outcomes and target grades independent. For a dated cessation, reconstruct knowledge from publications available by that date. A negative trial or safety report alone cannot date a program decision.
+
+## Batch 3 · Cryptosporidium
+
+Search date 28 December 2026. Search of indexed PubMed, PMC, publisher and structural records using genus, both species, compound names, series, target synonyms and terms for mechanism, binding, stage activity, resistance, clinical outcome and pharmacokinetics. Cross-check against Atlas citations and complementary studies. Include material direct evidence, contradictory studies and clinically informative or cross-species comparators. Link each material report identified, without a reference cap. Keep analog evidence separate. Prefer final papers over preprints. Deduplicate by PMID, DOI or structure identifier. Citation years use journal issue dates where available. The clofazimine trial appeared online in 2020 and in print in 2021.
+
+Search families included nitazoxanide/tizoxanide, PFOR/PNO and amixicile, EDI048/KDU731 and PI4K, MMV665917 and triazolopyridazines, BKI-1708 and CDPK1, 2093 and MetRS, CpNMT, dual-active kinase inhibitors and Giardia, AN7973/AN3661 and CPSF3, clofazimine and NDH2, and paromomycin, geneticin and ribosomes.
+
+The [log](../data/ntd_mechanism_review_log.csv) records review units and evidence keys. Access labels describe the material checked, including indexed abstracts and article excerpts. This is a single-pass literature assessment with targeted follow-up. Full texts were not uniformly accessible. No independent duplicate screening or exhaustive retrieval is implied. U means unresolved within this search. Recheck when new evidence appears.
+
+KDU731 had supporting PI4K pharmacology before the 2024 safety report. Clofazimine's 2026 activation evidence was unavailable at its initial trial report. Do not infer individual causes of trial failure from later experimental results.
+
+## Batch 1 · Leishmania donovani
+
+28 December 2026. The current pipeline has 15 records for this species, including three combinations and two regimen-specific repeat entries. The unit is a program or regimen within a taxon. Counts cannot be interpreted as independent molecules. The [review log](../data/ntd_mechanism_review_log.csv) and [bibliography](../data/ntd_mechanism_evidence.csv) link 79 publications and three structures to this batch. One paper is shared with Batch 3.
+
+Searched web-indexed PubMed, PMC, publisher, DNDi and PDB records using species, visceral leishmaniasis, agent and alias terms with target, mechanism, structure, activity, susceptibility, pharmacology and trial terms. Followed up candidate mechanisms, competing interpretations and historical trial records. Search families included LXE408/GNF6702, GSK3494245/DDD01305143, DNDI-6899/GSK3186899/DDD853651, DNDI-6174/bc1, DNDI-0690/compound 79, fexinidazole/metabolites, DNDI-6148/CPSF3, AR-12/197/lysozyme, sitamaquine/complex II, amphotericin B/sterols, paromomycin/translation, miltefosine/lipid transport and antimonials/redox. Retained the final Gurysh paper in place of the overlapping preprint. Some records were available only through indexed summaries. This is single-reviewer curation without a claim of exhaustive full-text coverage.
+
+* For a prodrug, the grade applies to the activation event named on the card. The final toxic partner may remain unidentified.
+* For combinations, grade evidence for the joint explanation. C means that component evidence and/or interaction studies support a proposal. It does not downgrade an established individual drug or establish a shared target. U for resistance means that no regimen-specific molecular explanation met the threshold.
+* For a repeated formulation, grade shared pharmacology consistently. Assess clinical outcomes separately. A laboratory resistance grade applies to the underlying drug in the indicated model. It does not explain a geographically specific patient outcome.
+* Later publications can inform today's assessment. The dates in history distinguish evidence available at program decisions from subsequent reports. Dates refer to available reports unless specifically identified as study events.
+
+## Batch 4 · Giardia duodenalis
+
+28 December 2026. Reviewed all 12 current entries against 65 primary reports, including two papers shared with Batch 3. Searched web-indexed PubMed, PMC and journal records for Giardia duodenalis, G. intestinalis and G. lamblia with drug and series names, targets, biochemical activity, susceptibility, clinical response and resistance. Follow-up topics included kinase selectivity, MetRS, nitro drug activation, protein adducts, DNA damage, PFOR, tubulin binding, ribosome structures and quinacrine localization. Indexed abstracts and article excerpts were available unevenly. This single-reviewer search may miss material studies and does not establish priority.
+
+For nitro drugs, distinguish evidence for activation from downstream injury. For kinase inhibitors, a chemical class or mammalian target alone leaves a parasite target unresolved. Clinical comparator papers and structural context are included as such. A shared bibliography entry can have different implications for each organism.
+
+## Batch 8 · Schistosoma mansoni
+
+28 December 2026. Reviewed all 15 pipeline entries using 49 journal articles and two explicitly labeled preprints. Searched web-indexed PubMed, PMC, publisher, trial and DNDi records by species, drug, series, identifier, activation, target, response and life stage. Followed evidence for praziquantel enantiomers and TRP channels, AR102 and aryl hydantoins, antimalarial combinations, macrocyclic lactones, oxamniquine derivatives and sulfotransferases, emodepside, M5493, PBT thiazoles, p97 and stem cell proliferation. Access included indexed abstracts and article excerpts. This single-reviewer assessment may miss material studies.
+
+Grades apply to the exact scope identified on the card. Distinguish prodrug activation from downstream lesions, a compound from its metabolites, and individual drug evidence from explanations for a combination. For arpraziquantel the resistance grade concerns the active molecule. Keep related chemical series distinct. Preprints provide context only. Clinical studies spanning species require species-specific interpretation.
+
+## Continuing the review
+
+Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4 and 8 have been assessed. Continue helminths in order from 9 through 16, starting with S. haematobium, S. japonicum and S. mekongi. Batches 2A, 2B and 5–7 remain pending. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
+
+For each batch verify species, source identifiers, evidence direction and mechanistic timeline. Preserve pipeline outcomes, structures and references. Rebuild individual and grouped profiles and verify filtered card counts and links before reporting publication.

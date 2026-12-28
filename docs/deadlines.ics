@@ -1,0 +1,92 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//NTD Research Atlas//Opportunities//EN
+X-WR-CALNAME:NTD Research Atlas
+BEGIN:VEVENT
+UID:scrp-2026-002-application@rothjs-phd.github.io
+DTSTAMP:20261226T040037Z
+SEQUENCE:1
+SUMMARY:GHIT Screening 2026-002 · application
+URL:https://www.ghitfund.org/applyforfunding/scrp
+DTSTART:20270108T010000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:htlp-2027-001-intent-to-apply@rothjs-phd.github.io
+DTSTAMP:20261226T040037Z
+SEQUENCE:1
+SUMMARY:GHIT Hit-to-Lead 2027-001 · intent to apply
+URL:https://www.ghitfund.org/applyforfunding/htlp
+DTSTART:20270108T010000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:htlp-2027-001-full-proposal@rothjs-phd.github.io
+DTSTAMP:20261226T040037Z
+SEQUENCE:1
+SUMMARY:GHIT Hit-to-Lead 2027-001 · full proposal
+URL:https://www.ghitfund.org/applyforfunding/htlp
+DTSTART:20270312T010000Z
+END:VEVENT
+BEGIN:VEVENT
+UID:grc-apply2027@rothjs-phd.github.io
+DTSTAMP:20261226T040037Z
+SEQUENCE:1
+SUMMARY:Tropical Infectious Diseases GRC · application
+URL:https://www.grc.org/tropical-infectious-diseases-conference/2027/
+DTSTART;VALUE=DATE:20270103
+DTEND;VALUE=DATE:20270104
+END:VEVENT
+BEGIN:VEVENT
+UID:grc-meeting2027@rothjs-phd.github.io
+DTSTAMP:20261226T040037Z
+SEQUENCE:1
+SUMMARY:Tropical Infectious Diseases GRC
+URL:https://www.grc.org/tropical-infectious-diseases-conference/2027/
+DTSTART;VALUE=DATE:20270131
+DTEND;VALUE=DATE:20270206
+END:VEVENT
+BEGIN:VEVENT
+UID:grc-seminar2027@rothjs-phd.github.io
+DTSTAMP:20261226T040037Z
+SEQUENCE:1
+SUMMARY:Tropical Infectious Diseases seminar
+URL:https://www.grc.org/tropical-infectious-diseases-conference/2027/
+DTSTART;VALUE=DATE:20270130
+DTEND;VALUE=DATE:20270201
+END:VEVENT
+BEGIN:VEVENT
+UID:astmh-meeting2027@rothjs-phd.github.io
+DTSTAMP:20261226T040037Z
+SEQUENCE:1
+SUMMARY:ASTMH Annual Meeting
+URL:https://astmh.org/annual-meeting/past-meeting
+DTSTART;VALUE=DATE:20271107
+DTEND;VALUE=DATE:20271112
+END:VEVENT
+BEGIN:VEVENT
+UID:astmh-meeting2028@rothjs-phd.github.io
+DTSTAMP:20261226T040037Z
+SEQUENCE:1
+SUMMARY:ASTMH Annual Meeting
+URL:https://astmh.org/annual-meeting/past-meeting
+DTSTART;VALUE=DATE:20281018
+DTEND;VALUE=DATE:20281023
+END:VEVENT
+BEGIN:VEVENT
+UID:astmh-meeting2029@rothjs-phd.github.io
+DTSTAMP:20261226T040037Z
+SEQUENCE:1
+SUMMARY:ASTMH Annual Meeting
+URL:https://astmh.org/annual-meeting/past-meeting
+DTSTART;VALUE=DATE:20291107
+DTEND;VALUE=DATE:20291112
+END:VEVENT
+BEGIN:VEVENT
+UID:astmh-meeting2030@rothjs-phd.github.io
+DTSTAMP:20261226T040037Z
+SEQUENCE:1
+SUMMARY:ASTMH Annual Meeting
+URL:https://astmh.org/annual-meeting/past-meeting
+DTSTART;VALUE=DATE:20301120
+DTEND;VALUE=DATE:20301125
+END:VEVENT
+END:VCALENDAR

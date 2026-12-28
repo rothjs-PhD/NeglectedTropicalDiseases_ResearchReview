@@ -1,0 +1,12 @@
+atlas_taxon,label,marker,accession,interval_zero_based_half_open,record_url
+Mycobacterium ulcerans,Mycobacterium ulcerans,16S rRNA,AB548729.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/AB548729.1
+Mycobacterium leprae,Mycobacterium leprae,16S rRNA,X53999.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/X53999.1
+Mycobacterium tuberculosis,Mycobacterium tuberculosis,16S rRNA,QB297046.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/QB297046.1
+Actinomadura madurae,Actinomadura madurae,16S rRNA,NR_026343.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/NR_026343.1
+Nocardia brasiliensis,Nocardia brasiliensis,16S rRNA,PX945055.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/PX945055.1
+Chlamydia trachomatis,Chlamydia trachomatis,16S rRNA,PQ790013.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/PQ790013.1
+Treponema pallidum,Treponema pallidum,16S rRNA,AF426102.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/AF426102.1
+Burkholderia pseudomallei,Burkholderia pseudomallei,16S rRNA,PX765487.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/PX765487.1
+Leptospira interrogans,Leptospira interrogans,16S rRNA,LC681481.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/LC681481.1
+Bacillus subtilis,Bacillus subtilis,16S rRNA,NR_112116.2,full record,https://www.ncbi.nlm.nih.gov/nuccore/NR_112116.2
+Escherichia coli,Escherichia coli,16S rRNA,QB489237.1,full record,https://www.ncbi.nlm.nih.gov/nuccore/QB489237.1

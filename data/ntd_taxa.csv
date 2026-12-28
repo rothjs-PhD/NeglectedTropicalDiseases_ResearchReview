@@ -1,0 +1,60 @@
+panel,lineage,subgroup,disease,taxon,status,genetic_tools,model_system,note,include
+Eukaryota,SAR / Alveolata,Apicomplexa,Cryptosporidiosis,Cryptosporidium parvum,Candidate / context,Developing,Partial,Not currently a WHO NTD; CRISPR and intestinal culture models exist,yes
+Eukaryota,SAR / Alveolata,Apicomplexa,Cryptosporidiosis,Cryptosporidium hominis,Candidate / context,Developing,Limited,Human-associated species,yes
+Eukaryota,SAR / Alveolata,Apicomplexa,Malaria,Plasmodium falciparum,Context,Established,Established,"Comparator: apicomplexan, not WHO NTD",yes
+Eukaryota,SAR / Alveolata,Apicomplexa,Toxoplasmosis,Toxoplasma gondii,Context,Established,Established,Comparator: apicomplexan,yes
+Eukaryota,Discoba / Euglenozoa,Kinetoplastida,Chagas disease,Trypanosoma cruzi,WHO NTD,Established,Established,,yes
+Eukaryota,Discoba / Euglenozoa,Kinetoplastida,Human African trypanosomiasis,Trypanosoma brucei,WHO NTD,Established,Established,T. b. gambiense and T. b. rhodesiense cause HAT,yes
+Eukaryota,Discoba / Euglenozoa,Kinetoplastida,Leishmaniasis,Leishmania donovani,WHO NTD,Established,Established,,yes
+Eukaryota,Discoba / Euglenozoa,Kinetoplastida,Leishmaniasis,Leishmania infantum,WHO NTD,Established,Established,,yes
+Eukaryota,Discoba / Euglenozoa,Kinetoplastida,Leishmaniasis,Leishmania major,WHO NTD,Established,Established,,yes
+Eukaryota,Metamonada,Diplomonadida,Giardiasis,Giardia duodenalis,Candidate / context,Established,Established,Outside WHO NTD portfolio,yes
+Eukaryota,Amoebozoa,Archamoebae,Amoebiasis,Entamoeba histolytica,Candidate / context,Partial,Established,Outside WHO NTD portfolio,yes
+Eukaryota,Opisthokonta / Fungi,Ascomycota,Eumycetoma,Madurella mycetomatis,WHO NTD,Developing,Established,,yes
+Eukaryota,Opisthokonta / Fungi,Ascomycota,Chromoblastomycosis,Fonsecaea pedrosoi,WHO NTD,Partial,Established,,yes
+Eukaryota,Opisthokonta / Fungi,Ascomycota,Sporotrichosis / deep mycoses,Sporothrix schenckii,WHO NTD,Established,Established,,yes
+Eukaryota,Opisthokonta / Fungi,Ascomycota,Yeast reference,Saccharomyces cerevisiae,Context,Established,Established,,yes
+Eukaryota,Opisthokonta / Animalia,Platyhelminthes / Trematoda,Schistosomiasis,Schistosoma mansoni,WHO NTD,Developing,Established,Heritable transgenesis recently reported,yes
+Eukaryota,Opisthokonta / Animalia,Platyhelminthes / Trematoda,Schistosomiasis,Schistosoma haematobium,WHO NTD,Partial,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Platyhelminthes / Trematoda,Foodborne trematodiases,Fasciola hepatica,WHO NTD,Partial,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Platyhelminthes / Trematoda,Foodborne trematodiases,Clonorchis sinensis,WHO NTD,Partial,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Platyhelminthes / Cestoda,Echinococcosis,Echinococcus granulosus,WHO NTD,Partial,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Platyhelminthes / Cestoda,Echinococcosis,Echinococcus multilocularis,WHO NTD,Partial,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Platyhelminthes / Cestoda,Taeniasis / cysticercosis,Taenia solium,WHO NTD,Limited,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Lymphatic filariasis,Brugia malayi,WHO NTD,Developing,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Lymphatic filariasis,Wuchereria bancrofti,WHO NTD,Limited,Limited,,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Onchocerciasis,Onchocerca volvulus,WHO NTD,Limited,Limited,,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Dracunculiasis,Dracunculus medinensis,WHO NTD,Limited,Limited,,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Soil-transmitted helminthiases,Ascaris lumbricoides,WHO NTD,Limited,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Soil-transmitted helminthiases,Trichuris trichiura,WHO NTD,Limited,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Soil-transmitted helminthiases,Necator americanus,WHO NTD,Limited,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Soil-transmitted helminthiases,Strongyloides stercoralis,WHO NTD,Partial,Partial,Also included within WHO STH control frameworks,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Roundworm reference,Caenorhabditis elegans,Context,Established,Established,,yes
+Eukaryota,Opisthokonta / Animalia,Arthropoda / Acari,Scabies,Sarcoptes scabiei,WHO NTD,Limited,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Arthropoda / Insecta,Tungiasis,Tunga penetrans,WHO NTD,Limited,Partial,,yes
+Eukaryota,Opisthokonta / Animalia,Chordata / Reptilia,Snakebite envenoming,Naja naja,WHO NTD,Not applicable,Established,Source of venom; not a pathogen,yes
+Eukaryota,Opisthokonta / Animalia,Chordata / Mammalia,Human host reference,Homo sapiens,Context,Established,Established,,yes
+Bacteria,Actinomycetota,Mycobacterium,Buruli ulcer,Mycobacterium ulcerans,WHO NTD,Partial,Partial,,yes
+Bacteria,Actinomycetota,Mycobacterium,Leprosy,Mycobacterium leprae,WHO NTD,Limited,Limited,No axenic growth; phage reporters exist,yes
+Bacteria,Actinomycetota,Mycobacterium,Tuberculosis,Mycobacterium tuberculosis,Context,Established,Established,,yes
+Bacteria,Actinomycetota,Actinomycetales,Actinomycetoma,Actinomadura madurae,WHO NTD,Partial,Established,,yes
+Bacteria,Actinomycetota,Actinomycetales,Actinomycetoma,Nocardia brasiliensis,WHO NTD,Partial,Established,,yes
+Bacteria,Chlamydiota,Chlamydia,Trachoma,Chlamydia trachomatis,WHO NTD,Developing,Established,,yes
+Bacteria,Spirochaetota,Treponema,Yaws,Treponema pallidum,WHO NTD,Partial,Partial,Yaws caused by subspecies pertenue; taxon listed at species for Open Tree matching,yes
+Bacteria,Pseudomonadota,Burkholderia,Melioidosis,Burkholderia pseudomallei,Candidate / context,Established,Established,,yes
+Bacteria,Spirochaetota,Leptospira,Leptospirosis,Leptospira interrogans,Candidate / context,Partial,Established,,yes
+Bacteria,Bacillota,Bacillus,Bacterial reference,Bacillus subtilis,Context,Established,Established,,yes
+Bacteria,Pseudomonadota,Escherichia,Bacterial reference,Escherichia coli,Context,Established,Established,,yes
+Viruses,Positive-sense RNA,Flaviviridae,Dengue,Dengue virus,WHO NTD,Established,Established,DENV 1–4,yes
+Viruses,Positive-sense RNA,Togaviridae,Chikungunya,Chikungunya virus,WHO NTD,Established,Established,,yes
+Viruses,Negative-sense RNA,Rhabdoviridae,Rabies,Rabies lyssavirus,WHO NTD,Established,Established,,yes
+Viruses,Positive-sense RNA,Flaviviridae,Yellow fever,Yellow fever virus,Context,Established,Established,,yes
+Eukaryota,Opisthokonta / Animalia,Platyhelminthes / Trematoda,Schistosomiasis,Schistosoma japonicum,WHO NTD,Developing,Established,Zoonotic intestinal and hepatosplenic schistosomiasis in East and Southeast Asia. Mammalian reservoirs and Oncomelania snails complicate elimination and interpretation of recurrence.,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Soil-transmitted helminthiases,Ancylostoma ceylanicum,WHO NTD,Developing,Established,"Zoonotic intestinal hookworm of humans, dogs and cats. Species-resolved molecular testing distinguishes it from other human intestinal hookworms. Hamster infection and egg, larval and adult assays support comparative drug studies.",yes
+Eukaryota,Discoba / Euglenozoa,Kinetoplastida,Leishmaniasis,Leishmania mexicana,WHO NTD,Established,Established,"New World cutaneous leishmaniasis species and a functional-genomics model. Localized, often self-limited disease and diffuse cutaneous disease have distinct treatment implications. Macrophage infection and mouse datasets connect parasite fitness to mammalian stages.",yes
+Eukaryota,Discoba / Euglenozoa,Kinetoplastida,Leishmaniasis,Leishmania panamensis,WHO NTD,Developing,Established,"A Viannia parasite causing American cutaneous leishmaniasis, with a risk of mucosal involvement. Colombian clinical isolate cohorts directly link parasite susceptibility measurements to treatment outcomes.",yes
+Eukaryota,Discoba / Euglenozoa,Kinetoplastida,Leishmaniasis,Leishmania braziliensis,WHO NTD,Established,Established,New World Viannia parasite associated with cutaneous and mucosal disease. Functional RNA interference and genomics of clinical isolates support research on geographically variable responses.,yes
+Eukaryota,Opisthokonta / Animalia,Nematoda,Lymphatic filariasis,Brugia timori,WHO NTD,Limited,Limited,A cause of lymphatic filariasis in eastern Indonesia and Timor-Leste. The species has a public draft genome and randomized clinical data. Experimental tools demonstrated in B. malayi require separate verification before being attributed to B. timori.,yes
+Eukaryota,Opisthokonta / Animalia,Platyhelminthes / Trematoda,Schistosomiasis,Schistosoma mekongi,WHO NTD,Limited,Partial,Focal intestinal schistosomiasis along the lower Mekong in Cambodia and Laos. Neotricula aperta is its snail intermediate host. A chromosome-scale assembly and adult-worm drug response studies support comparisons with other schistosomes.,yes
+Eukaryota,Discoba / Euglenozoa,Kinetoplastida,Leishmaniasis,Leishmania guyanensis,WHO NTD,Developing,Established,New World Viannia parasite associated with cutaneous disease in northern South America. Evidence includes randomized treatment studies from Manaus and a public hybrid reference assembly for an LRV1-bearing isolate.,yes
+Eukaryota,Discoba / Euglenozoa,Kinetoplastida,Leishmaniasis,Leishmania tropica,WHO NTD,Limited,Established,Old World cutaneous leishmaniasis species. A Kabul randomized trial and Iranian clinical-isolate studies provide species-specific evidence on local treatment and antimonial failure. Chromosome-level reference assemblies are public.,yes

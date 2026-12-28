@@ -1,0 +1,148 @@
+taxon,capability,assessment,doi,evidence_note
+Cryptosporidium parvum,Targeted editing,Demonstrated in cited study,10.1038/nature14651,CRISPR/Cas9 genetically modified parasite lines
+Cryptosporidium parvum,Host infection model,Demonstrated in cited study,10.1038/nature14651,In vivo propagation and selection in mouse infection
+Cryptosporidium parvum,Pooled screening,Demonstrated in cited study,10.1038/s41467-025-63012-1,Targeted pooled knockout screen recovered from infected intestine
+Brugia malayi,Targeted editing,Demonstrated in cited study,10.1371/journal.pntd.0008627,CRISPR-mediated reporter integration
+Schistosoma mansoni,Stable transgenesis / transformation,Demonstrated in cited study,10.1038/s41467-026-76465-9,Heritable targeted germline insertion
+Schistosoma mansoni,Host infection model,Demonstrated in cited study,10.1038/s41467-026-76465-9,Snail and mouse passage of transgenic parasite
+Schistosoma mansoni,RNAi or CRISPRi,Demonstrated in cited study,10.1016/S0166-6851(03)00078-1,dsRNA knockdown in primary sporocysts
+Madurella mycetomatis,Stable transgenesis / transformation,Demonstrated in cited study,10.1371/journal.pntd.0012092,Protoplast-mediated stable hygromycin-resistant transformation
+Leishmania infantum,Genome-scale screening,Demonstrated in cited study,10.1128/mbio.00477-24,CRISPR Cas9 drug resistance screen
+Leishmania donovani,Targeted editing,Demonstrated in cited study,10.1128/mBio.00861-15,CRISPR targeted gene disruption
+Leishmania major,Targeted editing,Demonstrated in cited study,10.1128/mSphere.00340-16,CRISPR editing and multi-gene family disruption
+Trypanosoma cruzi,Targeted editing,Demonstrated in cited study,10.1128/mBio.01012-15,CRISPR Cas9 gene disruption
+Trypanosoma brucei,Genome-scale screening,Demonstrated in cited study,10.1038/nature10771,Genome-scale RNAi target sequencing screen
+Toxoplasma gondii,Genome-scale screening,Demonstrated in cited study,10.1016/j.cell.2016.08.019,Pooled genome-wide CRISPR loss-of-function screen
+Toxoplasma gondii,Pooled screening,Demonstrated in cited study,10.1016/j.cell.2016.08.019,CRISPR pooled loss-of-function infection screen
+Plasmodium falciparum,Genome-scale screening,Demonstrated in cited study,10.1126/science.aap7847,Saturation mutagenesis with piggyBac
+Giardia duodenalis,RNAi or CRISPRi,Demonstrated in cited study,10.1091/mbc.E18-09-0605,Stable dCas9-based repression in Giardia
+Chlamydia trachomatis,Stable transgenesis / transformation,Demonstrated in cited study,10.1371/journal.ppat.1002258,Plasmid shuttle-vector transformation
+Caenorhabditis elegans,Genome-scale screening,Demonstrated in cited study,10.1038/nature01278,Genome-wide systematic RNAi interference screen
+Saccharomyces cerevisiae,Genome-scale screening,Demonstrated in cited study,10.1038/nature00935,Genome-scale barcoded deletion collection
+Mycobacterium tuberculosis,Genome-scale screening,Demonstrated in cited study,10.1128/mBio.02133-16,Saturating transposon insertion sequencing
+Strongyloides stercoralis,Stable transgenesis / transformation,Demonstrated in cited study,10.1016/j.ijpara.2005.12.007,Heritable transgene expression in progeny
+Schistosoma japonicum,RNAi or CRISPRi,Demonstrated in cited study,10.1371/journal.ppat.1013014,Direct functional screen of selected parasite genes with prioritized candidates for drug discovery.
+Schistosoma japonicum,Host infection model,Demonstrated in cited study,10.1007/s00436-010-2080-y,"Evaluated mefloquine alone and in combinations, providing a direct in vivo efficacy model."
+Ancylostoma ceylanicum,Host infection model,Demonstrated in cited study,10.1021/acsinfecdis.4c00327,"Multispecies campaign reports more than 30,000 screened compounds across the program; A. ceylanicum is a direct assay species."
+Leishmania mexicana,Targeted editing,Demonstrated in cited study,10.1038/s41467-021-21360-8,Barcode-resolved kinase phenotypes support stage-specific target prioritization.
+Leishmania mexicana,Pooled screening,Demonstrated in cited study,10.1038/s41467-021-21360-8,Barcode-resolved kinase phenotypes support stage-specific target prioritization.
+Leishmania mexicana,Host infection model,Demonstrated in cited study,10.1038/s41467-021-21360-8,Barcode-resolved kinase phenotypes support stage-specific target prioritization.
+Leishmania braziliensis,RNAi or CRISPRi,Demonstrated in cited study,10.3390/genes14010093,"Targeted knockdowns yield survival, growth and morphological phenotypes in a focused study."
+Leishmania braziliensis,Stable transgenesis / transformation,Demonstrated in cited study,10.3390/genes14010093,"Targeted knockdowns yield survival, growth and morphological phenotypes in a focused study."
+Leishmania guyanensis,RNAi or CRISPRi,Demonstrated in cited study,10.1371/journal.ppat.1001161,Direct functional RNAi evidence supports comparison with RNAi-deficient Leishmania lineages.
+Ancylostoma ceylanicum,Stable transgenesis / transformation,Demonstrated in cited study,10.1038/s41467-026-73447-9,Germline transmission reported in a species-specific proof of concept.
+Leishmania donovani,Targeted editing,Demonstrated in cited study,10.1371/journal.ppat.1010364,A focused study individually targeted 92 surface or secreted protein genes. The perturbation was DNA editing.
+Leishmania donovani,Stable transgenesis / transformation,Demonstrated in cited study,10.1016/s0166-6851(00)00270-x,Stable genomic integration of a luciferase reporter was demonstrated in L. donovani.
+Leishmania donovani,RNAi or CRISPRi,Reviewed; direct evidence unverified,10.1371/journal.ppat.1001161,Comparative evidence indicates loss of canonical native RNAi in L. donovani. Parasite CRISPRi in this species remains unverified.
+Leishmania donovani,RNAi or CRISPRi,Reviewed; direct evidence unverified,10.1007/s11010-011-1007-y,Transient antisense knockdown has been demonstrated in L. donovani.
+Leishmania donovani,RNAi or CRISPRi,Reviewed; direct evidence unverified,10.1016/j.ijpddr.2025.100629,The Cas13b paper reports RNA-targeted knockdown in the related species L. infantum.
+Leishmania donovani,Pooled screening,Demonstrated in cited study,10.1021/acsinfecdis.8b00226,"A pooled, barcoded genomic cosmid library was screened for drug-target deconvolution."
+Leishmania donovani,Genome-scale screening,Demonstrated in cited study,10.1021/acsinfecdis.8b00226,Gain-of-function screen with 99% gene representation. Genome-scale CRISPR loss-of-function screening was not verified in this audit.
+Leishmania donovani,Host infection model,Demonstrated in cited study,10.1371/journal.pntd.0005924,Longitudinal imaging and organ burden measurements are documented in rodent models of L. donovani infection.
+Cryptosporidium parvum,Stable transgenesis / transformation,Demonstrated in cited study,10.1038/nature14651,Stable parasite lines reported.
+Cryptosporidium parvum,RNAi or CRISPRi,Demonstrated in cited study,10.1128/iai.00196-22,RNA-guided silencing with exogenous Argonaute. This supports the RNA silencing arm only. Native RNAi and CRISPRi remain unverified.
+Cryptosporidium parvum,Genome-scale screening,Reviewed; direct evidence unverified,10.1371/journal.ppat.1010003,The genome-wide screen assessed host genes. The pooled parasite screen was targeted.
+Cryptosporidium hominis,Targeted editing,Demonstrated in cited study,10.1038/s41467-024-54995-4,Targeted editing reported in the C. hominis isolates studied.
+Cryptosporidium hominis,Stable transgenesis / transformation,Demonstrated in cited study,10.1038/s41467-024-54995-4,Stable transgenic lines reported for selected isolates. Generalizability across subtypes is uncertain.
+Cryptosporidium hominis,RNAi or CRISPRi,Reviewed; direct evidence unverified,10.1038/s41467-024-54995-4,Cas9 editing does not establish CRISPR interference. No species-specific RNAi or CRISPRi demonstration verified.
+Cryptosporidium hominis,Pooled screening,Reviewed; direct evidence unverified,10.1038/s41467-024-54995-4,Individually characterized lines do not establish a pooled parasite screen.
+Cryptosporidium hominis,Genome-scale screening,Reviewed; direct evidence unverified,10.1038/s41467-024-54995-4,Genome sequencing does not establish a genome-scale functional screen.
+Cryptosporidium hominis,Host infection model,Demonstrated in cited study,10.4269/ajtmh.2006.75.851,Human challenge study documented infection in healthy adults.
+Plasmodium falciparum,Targeted editing,Demonstrated in cited study,10.1038/nbt.2925,The authors demonstrated targeted genome editing in P. falciparum.
+Plasmodium falciparum,Stable transgenesis / transformation,Demonstrated in cited study,10.1073/pnas.93.3.1130,The study documented stable genomic integration in this species.
+Plasmodium falciparum,RNAi or CRISPRi,Demonstrated in cited study,10.1016/j.isci.2026.117704,The study demonstrated CRISPR interference in P. falciparum. The combined category is supported by CRISPRi alone.
+Plasmodium falciparum,Pooled screening,Demonstrated in cited study,10.1128/spectrum.04164-22,The authors reported a pooled mutant screen of sexual development. This is distinct from the genome-wide essentiality study.
+Plasmodium falciparum,Host infection model,Demonstrated in cited study,10.1371/journal.pone.0002252,The study documented P. falciparum infection in a humanized mouse model.
+Schistosoma mansoni,Targeted editing,Demonstrated in cited study,10.7554/eLife.41337,A species-specific study demonstrated targeted genome editing.
+Schistosoma mansoni,Targeted editing,Demonstrated in cited study,10.1126/sciadv.aeh0455,A second independent report documents editing in this species.
+Schistosoma haematobium,RNAi or CRISPRi,Demonstrated in cited study,10.1371/journal.pntd.0001348,The study documented RNA interference. The evidence supports the RNAi component of the combined category.
+Schistosoma haematobium,Host infection model,Demonstrated in cited study,10.1046/j.1365-3156.1996.d01-52.x,The study evaluated infection models specific to S. haematobium.
+Schistosoma japonicum,Targeted editing,Demonstrated in cited study,10.1096/fj.202200600RR,The authors report targeted editing in S. japonicum. Stable transmission is a separate question.
+Schistosoma mekongi,Host infection model,Demonstrated in cited study,10.1017/S0031182010000806,The study documented a murine infection model for S. mekongi.
+Mycobacterium tuberculosis,Host infection model,Demonstrated in cited study,10.1128/AAC.01793-21,A cross-study review evaluated an animal model used to compare TB regimens.
+Ascaris lumbricoides,Host infection model,Demonstrated in cited study,10.1017/S0022149X20000127,The comparative host study included human-derived Ascaris. Results from pig worms alone were excluded.
+Wuchereria bancrofti,Host infection model,Demonstrated in cited study,10.4269/ajtmh.1979.28.56,Historical experimental infection supports the model category. It does not establish routine availability.
+Brugia malayi,Stable transgenesis / transformation,Demonstrated in cited study,10.1371/journal.pntd.0006509,Stable integration was reported. This rating does not imply routine multigenerational lines.
+Brugia malayi,RNAi or CRISPRi,Demonstrated in cited study,10.1016/s0166-6851(03)00092-6,Evidence supports RNA interference only within the combined category.
+Brugia malayi,Host infection model,Demonstrated in cited study,10.1126/scitranslmed.aau2086,The ABBV-4083 program included an animal model of B. malayi infection.
+Brugia timori,Host infection model,Demonstrated in cited study,10.2307/3280019,The species description included experimentally infected jirds.
+Necator americanus,Host infection model,Demonstrated in cited study,10.1016/S2666-5247(23)00218-5,Controlled human infection is documented. Evidence from other hookworms was excluded from the species assessment.
+Necator americanus,Host infection model,Demonstrated in cited study,10.1016/j.exppara.2005.08.002,Animal study of N. americanus.
+Fasciola hepatica,RNAi or CRISPRi,Demonstrated in cited study,10.1016/j.ijpara.2007.10.007,RNA interference is documented. Diagnostic CRISPR tests do not establish parasite editing.
+Fasciola hepatica,Host infection model,Demonstrated in cited study,10.1093/jac/dkl408,Rat study of F. hepatica.
+Clonorchis sinensis,RNAi or CRISPRi,Demonstrated in cited study,10.1007/s00436-014-3785-0,The combined silencing category reflects RNA interference only. Diagnostic detection does not establish editing.
+Clonorchis sinensis,Host infection model,Demonstrated in cited study,10.1128/AAC.00452-09,Rat study of praziquantel combinations.
+Echinococcus granulosus,RNAi or CRISPRi,Demonstrated in cited study,10.1186/s13071-015-0926-y,RNA interference reported. CRISPR interference was not established by this study.
+Echinococcus granulosus,Host infection model,Demonstrated in cited study,10.1371/journal.pntd.0005370,Animal efficacy study.
+Dracunculus medinensis,Host infection model,Demonstrated in cited study,10.4269/ajtmh.21-1222,The animal study directly concerns D. medinensis. Studies restricted to D. insignis and population sequencing do not establish additional capabilities.
+Mycobacterium leprae,Host infection model,Demonstrated in cited study,10.1371/journal.pntd.0013076,Species-specific evidence only. Results for tuberculosis were excluded.
+Treponema pallidum,Host infection model,Demonstrated in cited study,10.1084/jem.41.5.673,"Restricted to yaws. Syphilis studies were excluded, including laboratory methods reported only for subsp. pallidum."
+Leptospira interrogans,Targeted editing,Demonstrated in cited study,10.1128/iai.00989-08,Pooled study documented. Genome-wide coverage was not inferred from use of sequencing.
+Leptospira interrogans,Stable transgenesis / transformation,Demonstrated in cited study,10.1128/aem.02199-10,Pooled study documented. Genome-wide coverage was not inferred from use of sequencing.
+Leptospira interrogans,RNAi or CRISPRi,Demonstrated in cited study,10.3389/fmicb.2023.1199660,Pooled study documented. Genome-wide coverage was not inferred from use of sequencing.
+Leptospira interrogans,Pooled screening,Demonstrated in cited study,10.1371/journal.pntd.0005117,Pooled study documented. Genome-wide coverage was not inferred from use of sequencing.
+Actinomadura madurae,Host infection model,Demonstrated in cited study,10.1016/j.ijmm.2025.151679,Includes a published invertebrate model. Studies of Nocardia and fungal mycetoma were excluded.
+Sporothrix schenckii,Targeted editing,Demonstrated in cited study,10.1128/spectrum.05078-22,Distinguish S. schenckii sensu stricto from older complex-level records and from S. brasiliensis.
+Sporothrix schenckii,Stable transgenesis / transformation,Demonstrated in cited study,10.1016/j.mimet.2011.01.017,Distinguish S. schenckii sensu stricto from older complex-level records and from S. brasiliensis.
+Sporothrix schenckii,Host infection model,Demonstrated in cited study,10.1111/myc.12112,Distinguish S. schenckii sensu stricto from older complex-level records and from S. brasiliensis.
+Leptospira interrogans,Host infection model,Demonstrated in cited study,10.1371/journal.pntd.0005117,Published animal study of leptospirosis.
+Sporothrix schenckii,RNAi or CRISPRi,Demonstrated in cited study,10.3390/jof11050352,Evidence for silencing by RNA interference only.
+Tunga penetrans,Host infection model,Demonstrated in cited study,10.1007/s00436-004-1219-0,Published animal study of sand flea infestation.
+Yellow fever virus,Host infection model,Demonstrated in cited study,10.1172/jci.insight.191665,Animal evidence for prevention and treatment. Clinical benefit remains unconfirmed.
+Naja naja,Host infection model,Not applicable,10.1016/j.trstmh.2009.04.002,Envenoming is not an infection.
+Trichuris trichiura,Host infection model,Demonstrated in cited study,10.1017/s0022149x1500019x,Direct evidence in human whipworm. T. muris and T. suis findings were excluded.
+Onchocerca volvulus,Host infection model,Demonstrated in cited study,10.4269/ajtmh.1991.44.151,Silencing evidence is for RNA interference. Experiments restricted to O. ochengi or other filariae were excluded.
+Onchocerca volvulus,RNAi or CRISPRi,Demonstrated in cited study,10.1016/j.molbiopara.2004.08.003,Silencing evidence is for RNA interference. Experiments restricted to O. ochengi or other filariae were excluded.
+Echinococcus multilocularis,Host infection model,Demonstrated in cited study,10.1128/aac.01392-10,Transient expression is distinct from stable transformation. Diagnostic CRISPR tests were excluded. RNA interference supports the combined silencing column.
+Echinococcus multilocularis,RNAi or CRISPRi,Demonstrated in cited study,10.1016/j.parint.2010.08.010,Transient expression is distinct from stable transformation. Diagnostic CRISPR tests were excluded. RNA interference supports the combined silencing column.
+Taenia solium,Host infection model,Demonstrated in cited study,10.1016/s0304-4017(00)00369-1,Swine studies inform the host category. Findings restricted to T. crassiceps were excluded. Clinical evidence distinguishes intestinal and CNS disease.
+Sarcoptes scabiei,Host infection model,Demonstrated in cited study,10.1128/aac.02334-17,Includes a porcine infestation model and RNA interference. Animal findings are labeled separately from clinical use in people.
+Sarcoptes scabiei,RNAi or CRISPRi,Demonstrated in cited study,10.3390/ijms23020873,Includes a porcine infestation model and RNA interference. Animal findings are labeled separately from clinical use in people.
+Entamoeba histolytica,Host infection model,Demonstrated in cited study,10.1038/nm.2758,The original study included animal outcomes in intestinal and extraintestinal disease.
+Entamoeba histolytica,Stable transgenesis / transformation,Demonstrated in cited study,10.1016/0166-6851(95)00057-8,Published evidence of stable episomal expression.
+Entamoeba histolytica,RNAi or CRISPRi,Demonstrated in cited study,10.1016/j.molbiopara.2004.07.005,Evidence supports RNA interference only.
+Entamoeba histolytica,Genome-scale screening,Demonstrated in cited study,10.1371/journal.pone.0043025,A published genome-wide study. Coverage of every gene is not implied.
+Entamoeba histolytica,Pooled screening,Demonstrated in cited study,10.1128/ec.00329-13,The study analyzed a population representing a library.
+Fonsecaea pedrosoi,Stable transgenesis / transformation,Demonstrated in cited study,10.1016/j.micres.2018.01.001,The publication documents integrated reporter expression.
+Fonsecaea pedrosoi,Targeted editing,Demonstrated in cited study,10.3390/jof9020224,Targeted deletion was reported directly in this species.
+Fonsecaea pedrosoi,Host infection model,Demonstrated in cited study,10.1128/aac.01662-10,The mouse study found different activity across four antifungals. Human case reports are presented separately.
+Nocardia brasiliensis,Host infection model,Demonstrated in cited study,10.1007/s12602-026-11139-y,The published study evaluated animal outcomes alongside laboratory activity.
+Leishmania panamensis,Host infection model,Demonstrated in cited study,10.7705/biomedica.v24i4.1289,Animal study specific to L. panamensis.
+Leishmania panamensis,Stable transgenesis / transformation,Demonstrated in cited study,10.1016/j.actatropica.2011.11.015,Stable expression reported in New World Leishmania including L. panamensis.
+Leishmania tropica,Stable transgenesis / transformation,Demonstrated in cited study,10.1017/s0031182013001777,Stable expression was validated across four species including L. tropica.
+Leishmania tropica,Host infection model,Demonstrated in cited study,10.1645/0022-3395(2001)087[1177:cliibc]2.0.co;2,Animal study of L. tropica from Turkey.
+Leishmania infantum,Host infection model,Demonstrated in cited study,10.1007/s00436-012-2899-5,Comparative mouse study included both L. major and L. infantum. The two exposures served different roles.
+Leishmania major,Host infection model,Demonstrated in cited study,10.1007/s00436-012-2899-5,Comparative mouse study included both L. major and L. infantum. The two exposures served different roles.
+Leishmania braziliensis,Host infection model,Demonstrated in cited study,10.1645/GE-2241.1,Macrophage infection studied across Viannia reference species. This is cellular evidence.
+Leishmania guyanensis,Host infection model,Demonstrated in cited study,10.1645/GE-2241.1,Macrophage infection studied across Viannia reference species. This is cellular evidence.
+Leishmania infantum,Stable transgenesis / transformation,Demonstrated in cited study,10.1007/978-1-0716-2453-1_10,Stable reporter expression documented in this species.
+Leishmania major,Stable transgenesis / transformation,Demonstrated in cited study,10.1016/j.exppara.2015.01.008,Stable reporter expression documented in this species.
+Leishmania mexicana,Stable transgenesis / transformation,Demonstrated in cited study,10.3390/pathogens15040448,Stable reporter expression documented in this species.
+Leishmania braziliensis,Targeted editing,Demonstrated in cited study,10.3389/fcimb.2021.790418,Species-specific genome editing study.
+Leishmania infantum,Targeted editing,Demonstrated in cited study,10.1128/mbio.00477-24,The same library study supports multiple categories. It is counted once as a publication.
+Leishmania infantum,Pooled screening,Demonstrated in cited study,10.1128/mbio.00477-24,The same library study supports multiple categories. It is counted once as a publication.
+Strongyloides stercoralis,Targeted editing,Demonstrated in cited study,10.1371/journal.ppat.1006675,The study documents a targeted genetic change in S. stercoralis. Its scope is narrower than a genome-wide screen.
+Strongyloides stercoralis,Host infection model,Demonstrated in cited study,10.1093/infdis/168.6.1479,A published animal study represents both uncomplicated and severe strongyloidiasis.
+Trypanosoma brucei,Targeted editing,Demonstrated in cited study,10.1038/348174a0,Targeted chromosomal insertion demonstrated.
+Trypanosoma brucei,Stable transgenesis / transformation,Demonstrated in cited study,10.1038/348174a0,Long-term stable transformants documented.
+Trypanosoma brucei,RNAi or CRISPRi,Demonstrated in cited study,10.1016/j.molbiopara.2010.09.002,RNA interference demonstrated in bloodstream forms.
+Trypanosoma brucei,Pooled screening,Demonstrated in cited study,10.1016/j.molbiopara.2010.09.002,A pooled RNAi library was screened.
+Trypanosoma brucei,Genome-scale screening,Demonstrated in cited study,10.1016/j.molbiopara.2010.09.002,Independent genome-wide RNAi study.
+Trypanosoma brucei,Host infection model,Demonstrated in cited study,10.1016/j.molbiopara.2017.12.005,Mouse infection model documented for T. brucei.
+Toxoplasma gondii,Targeted editing,Demonstrated in cited study,10.1126/science.8235614,Targeted gene replacement demonstrated.
+Toxoplasma gondii,Stable transgenesis / transformation,Demonstrated in cited study,10.1126/science.8235614,Stable transformation documented in tachyzoites.
+Toxoplasma gondii,RNAi or CRISPRi,Demonstrated in cited study,10.1128/mSphere.00474-21,CRISPRi demonstrated with stronger repression of a reporter than at the native locus.
+Toxoplasma gondii,Host infection model,Demonstrated in cited study,10.1016/j.cell.2016.08.019,Human fibroblast infection model in the genome-wide screen.
+Trypanosoma cruzi,Stable transgenesis / transformation,Demonstrated in cited study,10.1016/0166-6851(93)90240-x,Stable genetic transformation was reported in T. cruzi.
+Trypanosoma cruzi,Host infection model,Demonstrated in cited study,10.1371/journal.pntd.0007717,The study measured protection following treatment of experimental Chagas disease.
+Giardia duodenalis,Targeted editing,Demonstrated in cited study,10.1098/rsob.210361,Targeted editing was demonstrated under the synonym Giardia intestinalis.
+Giardia duodenalis,Stable transgenesis / transformation,Demonstrated in cited study,10.1016/s0166-6851(97)00239-9,Stable DNA transfection was demonstrated under the synonym Giardia lamblia.
+Giardia duodenalis,Host infection model,Demonstrated in cited study,10.1016/j.diagmicrobio.2012.11.001,Metronidazole analogues were evaluated in experimental giardiasis.
+Madurella mycetomatis,Host infection model,Demonstrated in cited study,10.1111/tmi.12871,The study assessed survival in infected larvae. This is an invertebrate model.
+Mycobacterium ulcerans,Host infection model,Demonstrated in cited study,10.1038/s41467-018-07804-8,Antibacterial activity was assessed in mice with M. ulcerans infection.
+Chlamydia trachomatis,Host infection model,Demonstrated in cited study,10.1093/jac/36.6.951,The study assessed infection in cultured human cells. This is not an ocular efficacy study.
+Burkholderia pseudomallei,Host infection model,Demonstrated in cited study,10.1021/acs.molpharmaceut.7b00938,The study evaluated ceftazidime in experimental melioidosis.
+Dengue virus,Host infection model,Demonstrated in cited study,10.1371/journal.ppat.1010469,Antibody protection was assessed in mice with dengue virus infection.
+Chikungunya virus,Host infection model,Demonstrated in cited study,10.1016/j.antiviral.2022.105295,The study evaluated antibody treatment in experimental chikungunya.
+Rabies lyssavirus,Host infection model,Demonstrated in cited study,10.1089/hyb.1991.10.547,The study evaluated protection against rabies in mice.
+Leishmania major,Pooled screening,Demonstrated in cited study,10.1074/jbc.274.53.37723,A pooled genomic library was screened. The paper does not establish comprehensive gene coverage.

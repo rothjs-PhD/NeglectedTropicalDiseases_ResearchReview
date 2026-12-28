@@ -1,0 +1,60 @@
+taxon,review_status,curated_primary_studies,interpretation
+Cryptosporidium parvum,All capability categories reviewed,4,Five categories supported including exogenous RNA silencing. Genome-wide host screening excluded.
+Cryptosporidium hominis,All capability categories reviewed,2,Three categories supported. Evidence restricted to the studied isolates.
+Toxoplasma gondii,All capability categories reviewed,3,Direct evidence documented for all six categories.
+Trypanosoma cruzi,Species review,3,Stable transformation and mouse infection are documented. Host-cell screens do not establish a parasite genetic screen.
+Trypanosoma brucei,All capability categories reviewed,4,Direct evidence documented for all six categories.
+Leishmania donovani,All capability categories reviewed,9,Five capabilities directly demonstrated. Native RNAi and species-specific CRISPRi reviewed separately from related knockdown methods.
+Leishmania infantum,Species review,3,Genome-wide and pooled evidence overlap. Cas13 RNA targeting is distinct from conventional RNAi and CRISPR interference.
+Leishmania major,Species review,4,A pooled genomic library supports pooled screening. Genome-scale coverage remains unverified.
+Giardia duodenalis,Species review,4,Evidence includes G. lamblia and G. intestinalis. Individual knockdowns and compound libraries do not establish pooled genetic screening.
+Madurella mycetomatis,Species review,2,Infected larvae support the host model category. Fungal susceptibility tests are recorded separately.
+Saccharomyces cerevisiae,Partial evidence curated,1,Examples documented; full capability audit pending
+Strongyloides stercoralis,Species review,3,"Species-specific publications support targeted editing, stable transformation and an animal model. Results confined to S. ratti do not establish a capability here."
+Caenorhabditis elegans,Partial evidence curated,1,Examples documented; full capability audit pending
+Homo sapiens,Not yet assessed,0,No inference about whether methods exist
+Mycobacterium ulcerans,Treatment model review,1,The cited treatment study supports the infection model. Other unassessed categories remain open.
+Chlamydia trachomatis,Treatment model review,2,The cited treatment study supports the infection model. Other unassessed categories remain open.
+Burkholderia pseudomallei,Treatment model review,1,The cited treatment study supports the infection model. Other unassessed categories remain open.
+Bacillus subtilis,Not yet assessed,0,No inference about whether methods exist
+Escherichia coli,Not yet assessed,0,No inference about whether methods exist
+Dengue virus,Treatment model review,1,The cited treatment study supports the infection model. Other unassessed categories remain open.
+Chikungunya virus,Treatment model review,1,The cited treatment study supports the infection model. Other unassessed categories remain open.
+Rabies lyssavirus,Treatment model review,1,The cited treatment study supports the infection model. Other unassessed categories remain open.
+Ancylostoma ceylanicum,Species review,6,Heritable transformation and an infection model have direct evidence. Chemical screens and population sequencing do not establish pooled genetic screening.
+Leishmania mexicana,Species review,4,The kinase collection supports pooled screening. A focused gene family does not establish genome-wide coverage.
+Leishmania braziliensis,Species review,7,RNA interference and targeted editing have separate evidence. Focused phenotyping alone does not demonstrate genome-wide coverage.
+Leishmania guyanensis,Species review,6,RNA interference is documented. The host evidence here is cellular. Findings in L. braziliensis were evaluated separately.
+Plasmodium falciparum,All capability categories reviewed,11,Six DOI-backed categories. CRISPRi supports the combined RNAi / CRISPRi field. Counts include distinct assay publications.
+Schistosoma mansoni,Species review,10,"The 2,216-gene study and the genome-scale computational analysis have distinct scopes. Neither alone establishes a genome-wide experimental screen."
+Schistosoma haematobium,Species review,6,RNA interference is documented. Diagnostic CRISPR tests do not establish editing of the parasite.
+Schistosoma japonicum,Species review,13,Targeted editing and selected-gene screening are documented. Heritability and genome-wide coverage require separate evidence.
+Schistosoma mekongi,Species review,6,The chromosome-scale assembly and expression studies establish genomic resources. They do not by themselves demonstrate a functional genetic screen.
+Mycobacterium tuberculosis,Treatment model review,5,This update covers published treatment models and drug assay examples. Genetic methods were not reassessed. The method count reflects Atlas coverage only.
+Ascaris lumbricoides,Species review,3,Human Ascaris evidence is separated from pig Ascaris studies. Trial phases include secondary ascariasis endpoints. Regional approvals and population deworming are distinguished.
+Brugia malayi,Species review,10,Direct B. malayi studies support the tool ratings. Clinical stages for other filarial diseases are excluded. Healthy-volunteer safety is distinguished from efficacy.
+Wuchereria bancrofti,Species review,6,Regimen evidence includes community use and species-specific trials. Microfilarial clearance and clinical improvement are distinct outcomes. Regional LF studies are labeled separately.
+Brugia timori,Species review,4,Direct evidence includes a host model and Indonesian community and treatment studies. No methods or drug candidates were inferred from B. malayi.
+Necator americanus,Species review,3,Controlled human infection is documented. Evidence from other hookworms was excluded from the species assessment.
+Fasciola hepatica,Species review,4,RNA interference is documented. Diagnostic CRISPR tests do not establish parasite editing.
+Clonorchis sinensis,Species review,5,The combined silencing category reflects RNA interference only. Diagnostic detection does not establish editing.
+Echinococcus granulosus,Species review,5,Evidence includes E. granulosus in the broad sense. Transient expression does not establish stable integration. E. multilocularis alone was excluded.
+Dracunculus medinensis,Species review,1,The animal study directly concerns D. medinensis. Studies restricted to D. insignis and population sequencing do not establish additional capabilities.
+Mycobacterium leprae,Species review,2,Species-specific evidence only. Results for tuberculosis were excluded.
+Treponema pallidum,Species review,1,"Restricted to yaws. Syphilis studies were excluded, including laboratory methods reported only for subsp. pallidum."
+Leptospira interrogans,Species review,5,Pooled study documented. Genome-wide coverage was not inferred from use of sequencing.
+Actinomadura madurae,Species review,2,Includes a published invertebrate model. Studies of Nocardia and fungal mycetoma were excluded.
+Sporothrix schenckii,Species review,7,Distinguish S. schenckii sensu stricto from older complex-level records and from S. brasiliensis.
+Tunga penetrans,Species review,6,The host category includes infestation. Flea viability was assessed in clinical studies. The animal treatment literature is listed separately from human use.
+Yellow fever virus,Treatment model review,5,"This review covers therapeutic studies, antibody binding and antiviral activity. The five genetic and pooled screening categories remain unassessed. Host studies are distinct from vaccine trials."
+Naja naja,Treatment model review,5,Envenoming is not an infection. Antivenom performance is recorded under assays. The genetic methods of venom-producing animals are outside this treatment review.
+Trichuris trichiura,Species review,3,Direct evidence in human whipworm. T. muris and T. suis findings were excluded.
+Onchocerca volvulus,Species review,3,Silencing evidence is for RNA interference. Experiments restricted to O. ochengi or other filariae were excluded.
+Echinococcus multilocularis,Species review,8,Transient expression is distinct from stable transformation. Diagnostic CRISPR tests were excluded. RNA interference supports the combined silencing column.
+Taenia solium,Species review,4,Swine studies inform the host category. Findings restricted to T. crassiceps were excluded. Clinical evidence distinguishes intestinal and CNS disease.
+Sarcoptes scabiei,Species review,4,Includes a porcine infestation model and RNA interference. Animal findings are labeled separately from clinical use in people.
+Entamoeba histolytica,Species review,8,Published screens include a pooled library and genome-wide studies. The 2026 editing report is a preprint and is flagged separately. Species-specific findings exclude other Entamoeba species.
+Fonsecaea pedrosoi,Species review,5,Direct genetic studies and treatment models were reviewed separately from observations in other melanized fungi.
+Nocardia brasiliensis,Species review,5,A fluorescent strain has been reported. Long-term stability was not independently confirmed. Evidence from other Nocardia species and from host knockouts was excluded.
+Leishmania panamensis,Species review,8,Species-specific reporter studies and animal evidence are included. Natural sequence differences do not establish targeted editing.
+Leishmania tropica,Species review,9,Reporter and animal evidence were assessed separately. Findings confined to L. major were excluded.
