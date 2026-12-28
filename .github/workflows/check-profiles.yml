@@ -132,7 +132,18 @@ jobs:
           cruzi=Path("docs/organisms/trypanosoma-cruzi.html").read_text()
           assert "TcNTR" in cruzi and "Intracellular amastigote" in cruzi
           crypt=Path("docs/organisms/cryptosporidium-parvum.html").read_text()
-          assert "Recombinant CpPI4K" in crypt and "Y705A" in crypt
+          assert "Recombinant CpPI4K" in crypt
+          assert "Biochemical sensitivity differences in isolated CpPI4K" in crypt
+          assert "pubmed.ncbi.nlm.nih.gov/39379634/" in crypt
+          mechanisms=list(csv.DictReader(open("data/ntd_molecular_mechanisms.csv")))
+          bibliography={r["id"]:r for r in csv.DictReader(open("data/ntd_mechanism_evidence.csv"))}
+          for species in ("parvum","hominis"):
+              page=Path(f"docs/organisms/cryptosporidium-{species}.html").read_text()
+              rows=[r for r in mechanisms if r["taxon"]=="Cryptosporidium "+species]
+              assert rows and page.count('class="resistance-detail mechanism-review"')==len(rows)
+              assert "Mechanism confidence" in page
+              for row in rows:
+                  assert row["sources"] and all(bibliography[k]["url"] in page for k in row["sources"].split())
           assert selected.index('id="phylogeny-context"') < selected.index('class="profile-grid"')
           assert "10.1038/s41467-026-76465-9" in selected
           assert selected.count("Return to organism tree") >= 2
