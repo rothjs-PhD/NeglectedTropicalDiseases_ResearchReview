@@ -1,4 +1,4 @@
-# Molecular mechanism review · v1.2
+# Molecular mechanism review · v1.3
 
 28 December 2026 · Living review. The denominator is the current [therapeutic pipeline](../data/ntd_therapeutic_pipeline.csv). Add eligible therapies as evidence is verified. Recalculate totals after each build. A dated Git revision provides historical context without restricting additions.
 
@@ -40,8 +40,14 @@ Searched web-indexed PubMed, PMC, publisher, DNDi and PDB records using species,
 * For a repeated formulation, grade shared pharmacology consistently. Assess clinical outcomes separately. A laboratory resistance grade applies to the underlying drug in the indicated model. It does not explain a geographically specific patient outcome.
 * Later publications can inform today's assessment. The dates in history distinguish evidence available at program decisions from subsequent reports. Dates refer to available reports unless specifically identified as study events.
 
+## Batch 4 · Giardia duodenalis
+
+28 December 2026. Reviewed all 12 current entries against 65 primary reports, including two papers shared with Batch 3. Searched web-indexed PubMed, PMC and journal records for Giardia duodenalis, G. intestinalis and G. lamblia with drug and series names, targets, biochemical activity, susceptibility, clinical response and resistance. Follow-up topics included kinase selectivity, MetRS, nitro drug activation, protein adducts, DNA damage, PFOR, tubulin binding, ribosome structures and quinacrine localization. Indexed abstracts and article excerpts were available unevenly. This single-reviewer search may miss material studies and does not establish priority.
+
+For nitro drugs, distinguish evidence for activation from downstream injury. For kinase inhibitors, a chemical class or mammalian target alone leaves a parasite target unresolved. Clinical comparator papers and structural context are included as such. A shared bibliography entry can have different implications for each organism.
+
 ## Continuing the review
 
-Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3 and 1 have been assessed. Next is 2A (L. infantum, L. major and L. tropica), followed by 2B. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
+Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1 and 4 have been assessed. Batches 2A and 2B remain pending. The next numbered batch after 4 is 5 (Entamoeba histolytica). Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
 
 For each batch verify species, source identifiers, evidence direction and mechanistic timeline. Preserve pipeline outcomes, structures and references. Rebuild individual and grouped profiles and verify filtered card counts and links before reporting publication.
