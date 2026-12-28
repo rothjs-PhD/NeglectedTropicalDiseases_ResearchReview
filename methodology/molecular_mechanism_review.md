@@ -1,4 +1,4 @@
-# Molecular mechanism review · v1.1
+# Molecular mechanism review · v1.2
 
 28 December 2026 · Living review. The denominator is the current [therapeutic pipeline](../data/ntd_therapeutic_pipeline.csv). Add eligible therapies as evidence is verified. Recalculate totals after each build. A dated Git revision provides historical context without restricting additions.
 
@@ -29,8 +29,19 @@ The [log](../data/ntd_mechanism_review_log.csv) records review units and evidenc
 
 KDU731 had supporting PI4K pharmacology before the 2024 safety report. Clofazimine's 2026 activation evidence was unavailable at its initial trial report. Do not infer individual causes of trial failure from later experimental results.
 
+## Batch 1 · Leishmania donovani
+
+28 December 2026. The current pipeline has 15 records for this species, including three combinations and two regimen-specific repeat entries. The unit is a program or regimen within a taxon. Counts cannot be interpreted as independent molecules. The [review log](../data/ntd_mechanism_review_log.csv) and [bibliography](../data/ntd_mechanism_evidence.csv) link 79 publications and three structures to this batch. One paper is shared with Batch 3.
+
+Searched web-indexed PubMed, PMC, publisher, DNDi and PDB records using species, visceral leishmaniasis, agent and alias terms with target, mechanism, structure, activity, susceptibility, pharmacology and trial terms. Followed up candidate mechanisms, competing interpretations and historical trial records. Search families included LXE408/GNF6702, GSK3494245/DDD01305143, DNDI-6899/GSK3186899/DDD853651, DNDI-6174/bc1, DNDI-0690/compound 79, fexinidazole/metabolites, DNDI-6148/CPSF3, AR-12/197/lysozyme, sitamaquine/complex II, amphotericin B/sterols, paromomycin/translation, miltefosine/lipid transport and antimonials/redox. Retained the final Gurysh paper in place of the overlapping preprint. Some records were available only through indexed summaries. This is single-reviewer curation without a claim of exhaustive full-text coverage.
+
+* For a prodrug, the grade applies to the activation event named on the card. The final toxic partner may remain unidentified.
+* For combinations, grade evidence for the joint explanation. C means that component evidence and/or interaction studies support a proposal. It does not downgrade an established individual drug or establish a shared target. U for resistance means that no regimen-specific molecular explanation met the threshold.
+* For a repeated formulation, grade shared pharmacology consistently. Assess clinical outcomes separately. A laboratory resistance grade applies to the underlying drug in the indicated model. It does not explain a geographically specific patient outcome.
+* Later publications can inform today's assessment. The dates in history distinguish evidence available at program decisions from subsequent reports. Dates refer to available reports unless specifically identified as study events.
+
 ## Continuing the review
 
-Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Next is batch 1, L. donovani, then 2A and 2B. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
+Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3 and 1 have been assessed. Next is 2A (L. infantum, L. major and L. tropica), followed by 2B. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
 
 For each batch verify species, source identifiers, evidence direction and mechanistic timeline. Preserve pipeline outcomes, structures and references. Rebuild individual and grouped profiles and verify filtered card counts and links before reporting publication.
