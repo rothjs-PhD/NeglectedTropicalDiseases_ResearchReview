@@ -251,7 +251,108 @@ html{scroll-padding-top:calc(var(--profile-height, 115px) + 10px)}
 .organism-nav a:hover,.organism-nav a:focus-visible{background:var(--soft);color:var(--ink)}
 .organism-nav a:focus-visible{outline:2px solid var(--accent);outline-offset:-2px}
 
-</style><title>Mycobacterium tuberculosis | NTD Research Atlas</title></head><body><div class="profile-navigation"><header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html">NTD<span> Research Atlas</span></a><nav><a href="../index.html#phylogeny">Organism tree</a><a href="../index.html#capabilities">NTD Review Heatmap</a><a href="../publications/landscape.html">Publications</a><a href="../organisms/index.html">All organisms</a><a href="../resources.html">Resources</a></nav></div></header><div class="shell"><nav class="organism-nav" aria-label="On this page"><a href="#phylogeny-context">Phylogeny</a><a href="#organism-overview">Overview</a><a href="#experimental-capabilities">Capabilities</a><a href="#organism-assays">Assays</a><a href="#screening-datasets">Screening datasets</a><a href="#plos-ntd-authors">PLOS NTD authors</a><a href="#public-research-resources">Research resources</a><a href="#therapy">Treatment</a><a href="#development-pipeline">Drug pipeline</a><a href="#primary-literature">Primary literature</a><a href="#related-organisms">Related organisms</a></nav></div></div><script>
+</style><title>Mycobacterium tuberculosis | NTD Research Atlas</title><style>
+#mol-nav[hidden],#mol-links[hidden]{display:none}
+#mol-nav{display:block;position:fixed;z-index:15;left:10px;top:calc(var(--profile-height,115px) + 12px);width:198px;background:white;border:1px solid var(--edge);border-radius:10px;box-shadow:0 3px 14px #18253612;overflow:hidden;font-size:14px;line-height:1.35}
+#mol-nav button{font:inherit;font-weight:700;text-align:left;display:flex;justify-content:space-between;width:100%;background:white;border:0;padding:11px;color:inherit;cursor:pointer}
+#mol-nav button::after{content:'−'}
+#mol-nav button[aria-expanded=false]::after{content:'+'}
+#mol-links{overflow:auto;max-height:calc(100dvh - var(--profile-height,115px) - 91px);padding:0 5px 6px}
+#mol-links a{font-weight:400;display:flex;align-items:baseline;gap:8px;padding:6px;border-radius:6px;color:#41474f;text-decoration:none;overflow-wrap:anywhere}
+#mol-links a::before{content:'';flex:none;width:8px;height:8px;border-radius:50%;background:currentColor}
+#mol-links a[data-kind=active]{color:#562681}
+#mol-links a[data-kind=failure]{color:#994300}
+#mol-links a:hover,#mol-links a[aria-current]{background:#f1f2f5}
+#mol-links a[aria-current]{font-weight:800}
+#mol-links a:focus-visible{outline:2px solid currentColor;outline-offset:-2px}
+@media(min-width:1050px){#development-pipeline.with-index{margin-left:var(--mol-space)}}
+@media(max-width:1049px){
+ #mol-nav{top:auto;bottom:12px;width:min(280px,90vw)}
+ #mol-nav:has(button[aria-expanded=false]){width:155px}
+ #mol-links{max-height:min(52dvh,calc(100dvh - var(--profile-height,115px) - 90px))}
+}
+</style><script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const panel=document.getElementById('development-pipeline');
+ if(!panel)return;
+ // The chart already resolves species filters and ties at the highest stage.
+ const chart=new Map([...panel.querySelectorAll('.therapy-list a')].map(a=>[a.hash.slice(1),a]));
+ const cards=[...panel.querySelectorAll('.agent:not([hidden]),:scope > .pipeline-candidate')];
+ if(!cards.length)return;
+ const nav=document.createElement('nav');
+ nav.id='mol-nav';
+ nav.hidden=true;
+ nav.setAttribute('aria-label','Pipeline molecules');
+ nav.innerHTML='<button type="button" aria-controls="mol-links">Molecules ('+cards.length+')</button><div id="mol-links"></div>';
+ document.body.append(nav);
+ const button=nav.firstElementChild,list=nav.lastElementChild;
+ const wide=matchMedia('(min-width:1050px)');
+ const labels={active:'Active, presumed active or established',failure:'Reported failure',other:'Other or unresolved'};
+ const links=cards.map(card=>{
+   const source=chart.get(card.id),a=document.createElement('a');
+   const kind=source?.closest('[data-group]')?.dataset.group||card.dataset.tone||'other';
+   a.dataset.kind=kind;
+   a.textContent=source?.querySelector('span')?.textContent||card.querySelector('summary,h3').firstChild.textContent.trim();
+   a.href='#'+card.id;
+   a.title=labels[kind];
+   a.setAttribute('aria-label',a.textContent+' · '+labels[kind]);
+   a.addEventListener('click',event=>{
+     if(event.ctrlKey||event.metaKey||event.shiftKey||event.altKey)return;
+     event.preventDefault();
+     if(card.tagName==='DETAILS')card.open=true;
+     if(!wide.matches)expand(false);
+     if(location.hash!==a.hash)history.pushState(null,'',a.hash);
+     card.tabIndex=-1;
+     card.focus({preventScroll:true});
+     window.scrollBy(0,card.getBoundingClientRect().top-topEdge()-12);
+     schedule();
+   });
+   list.append(a);
+   return a;
+ });
+ const bar=document.querySelector('.profile-navigation');
+ const topEdge=()=>bar?.getBoundingClientRect().bottom||0;
+ let current=-1,queued=false;
+ function expand(open){
+   list.hidden=!open;
+   button.setAttribute('aria-expanded',String(open));
+   if(open){current=-1;schedule();}
+ }
+ function layout(){
+   panel.classList.remove('with-index');
+   panel.style.setProperty('--mol-space',Math.max(0,222-panel.getBoundingClientRect().left)+'px');
+   panel.classList.add('with-index');
+   schedule();
+ }
+ function update(){
+   queued=false;
+   const bounds=panel.getBoundingClientRect(),top=topEdge();
+   nav.hidden=bounds.top>innerHeight*.65||bounds.bottom<=top+12;
+   if(nav.hidden)return;
+   const cursor=top+Math.max(30,(innerHeight-top)*.21);
+   let i=cards.findIndex(card=>card.getBoundingClientRect().bottom>cursor);
+   if(i>=0&&cards[i].getBoundingClientRect().top>cursor)i--;
+   if(i<0&&cards.at(-1).getBoundingClientRect().bottom<=cursor)i=cards.length-1;
+   if(i===current)return;
+   current=i;
+   links.forEach(a=>a.removeAttribute('aria-current'));
+   if(i<0)return;
+   const active=links[i];
+   active.setAttribute('aria-current','location');
+   const row=active.getBoundingClientRect(),box=list.getBoundingClientRect();
+   if(row.top<box.top||row.bottom>box.bottom)list.scrollTop+=row.top-box.top-(box.height-row.height)/2;
+ }
+ function schedule(){if(!queued){queued=true;requestAnimationFrame(update);}}
+ button.onclick=()=>expand(list.hidden);
+ nav.addEventListener('keydown',e=>{if(e.key==='Escape'){expand(false);button.focus();}});
+ wide.addEventListener('change',()=>expand(wide.matches));
+ addEventListener('resize',layout);
+ addEventListener('scroll',schedule,{passive:true});
+ new ResizeObserver(schedule).observe(panel);
+ expand(wide.matches);
+ layout();
+});
+</script></head><body><div class="profile-navigation"><header class="topbar"><div class="topbar-inner"><a class="brand" href="../index.html">NTD<span> Research Atlas</span></a><nav><a href="../index.html#phylogeny">Organism tree</a><a href="../index.html#capabilities">NTD Review Heatmap</a><a href="../publications/landscape.html">Publications</a><a href="../organisms/index.html">All organisms</a><a href="../resources.html">Resources</a></nav></div></header><div class="shell"><nav class="organism-nav" aria-label="On this page"><a href="#phylogeny-context">Phylogeny</a><a href="#organism-overview">Overview</a><a href="#experimental-capabilities">Capabilities</a><a href="#organism-assays">Assays</a><a href="#screening-datasets">Screening datasets</a><a href="#plos-ntd-authors">PLOS NTD authors</a><a href="#public-research-resources">Research resources</a><a href="#therapy">Treatment</a><a href="#development-pipeline">Drug pipeline</a><a href="#primary-literature">Primary literature</a><a href="#related-organisms">Related organisms</a></nav></div></div><script>
 (() => {
  const bar = document.querySelector('.profile-navigation');
  const measure = () => document.documentElement.style.setProperty(
