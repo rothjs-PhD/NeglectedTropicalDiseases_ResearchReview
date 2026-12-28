@@ -1,0 +1,18 @@
+batch,taxon,molecule,reviewed,search_focus,protocol,source_ids,limits
+3,Cryptosporidium parvum,Nitazoxanide,2026-12-28,Unresolved · PFOR hypothesis disputed,1.1,P9687390 P11398117 P17158936 P30297368 P36972284 P12423984 P19954529,Indexed abstracts and excerpts. See evidence for access and protocol for search scope.
+3,Cryptosporidium hominis,Nitazoxanide,2026-12-28,Unresolved,1.1,P28973041 P17158936 P30297368 P36972284 P12423984 P19954529,Indexed abstracts and excerpts. See evidence for access and protocol for search scope.
+3,Cryptosporidium parvum,EDI048,2026-12-28,Phosphatidylinositol 4-kinase (PI4K),1.1,P39379634 P28562588,Indexed abstracts and excerpts. See evidence for access and protocol for search scope.
+3,Cryptosporidium hominis,EDI048,2026-12-28,Phosphatidylinositol 4-kinase (PI4K),1.1,P39379634 P28562588,Indexed abstracts and excerpts. See evidence for access and protocol for search scope.
+3,Cryptosporidium parvum,KDU731,2026-12-28,Phosphatidylinositol 4-kinase (PI4K),1.1,P28562588 P39379634,Indexed abstracts and excerpts. See evidence for access and protocol for search scope.
+3,Cryptosporidium hominis,KDU731,2026-12-28,Phosphatidylinositol 4-kinase (PI4K),1.1,P28562588 P39379634,Indexed abstracts and excerpts. See evidence for access and protocol for search scope.
+3,Cryptosporidium parvum,MMV665917,2026-12-28,Unresolved · triazolopyridazine series,1.1,P29339392 P29309415 P31015448 P32127445 P30893435 P34342443,Indexed abstracts and excerpts. See evidence for access and protocol for search scope.
+3,Cryptosporidium parvum,BKI-1708 (CDPK1 series),2026-12-28,Calcium-dependent protein kinase 1 (CDPK1),1.1,P28329187 P32843543 P40737275 P42003133 P9NTY,Indexed abstracts and excerpts. See evidence for access and protocol for search scope.
+3,Cryptosporidium parvum,MetRS inhibitor 2093,2026-12-28,Methionyl-tRNA synthetase (MetRS),1.1,P30745384 P33753338,Indexed abstracts and excerpts. See evidence for access and protocol for search scope.
+3,Cryptosporidium parvum,N-myristoyltransferase inhibitor series,2026-12-28,N-myristoyltransferase (NMT),1.1,P37722671 P39778753,Indexed abstracts and excerpts. See evidence for access and protocol for search scope.
+3,Cryptosporidium parvum,Dual-active kinase-inhibitor series,2026-12-28,Unresolved · kinase inhibitor library,1.1,P43007017,Indexed abstracts and excerpts. See evidence for access and protocol for search scope.
+3,Cryptosporidium parvum,AN7973,2026-12-28,CPSF3 · candidate RNA-processing enzyme,1.1,P31249291 P43050483,Indexed abstracts and excerpts. See evidence for access and protocol for search scope.
+3,Cryptosporidium hominis,AN7973,2026-12-28,CPSF3 · candidate,1.1,P31249291 P43050483,Indexed abstracts and excerpts. See evidence for access and protocol for search scope.
+3,Cryptosporidium parvum,Clofazimine,2026-12-28,NDH2 · electron donor for drug activation,1.1,P28158186 P32277809 P34748385 P38164114 P41369256 P42129495,Indexed abstracts and excerpts. See evidence for access and protocol for search scope.
+3,Cryptosporidium hominis,Clofazimine,2026-12-28,NDH2 · candidate activation pathway,1.1,P28158186 P32277809 P34748385 P38164114 P41369256 P42129495,Indexed abstracts and excerpts. See evidence for access and protocol for search scope.
+3,Cryptosporidium parvum,Paromomycin,2026-12-28,Small ribosomal subunit · class hypothesis,1.1,P1552210 P7930738 P9673275 P31015448 P8035029 P11049793 P29150609 P26176919,Indexed abstracts and excerpts. See evidence for access and protocol for search scope.
+3,Cryptosporidium hominis,Paromomycin,2026-12-28,Small ribosomal subunit · class hypothesis,1.1,P8035029 P11049793 P9673275 P29150609,Indexed abstracts and excerpts. See evidence for access and protocol for search scope.

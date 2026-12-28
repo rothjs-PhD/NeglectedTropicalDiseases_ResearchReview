@@ -140,6 +140,9 @@ def pipeline(pages, reference, initial):
            'A program listing alone does not establish efficacy in each species.</p>')
     # Keep clinical reports without verified phases visible under species filters.
     for key, sections in pages.items():
+        overview = re.search(r'<div class="moa-overview">.*?</div></div>',sections[7],re.S)
+        if overview:
+            yield f'<div data-members="{key}">{overview[0]}</div>'
         report = re.search(r'<h3>Additional human studies</h3>.*?</ul>', sections[7], re.S)
         if report:
             yield f'<div data-members="{key}">{labels([key], initial)}{report[0]}</div>'

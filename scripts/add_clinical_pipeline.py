@@ -564,7 +564,65 @@ def assay_panel(name):
     return out+'</div>'
 
 
+# The current pipeline is the denominator. Legacy fields remain for unreviewed agents.
+reviews = readcsv("ntd_molecular_mechanisms.csv")
+review_by = {(r["taxon"], r["molecule"]): r for r in reviews}
+evidence = readcsv("ntd_mechanism_evidence.csv")
+papers = {r["id"]:r for r in evidence}
+assert len(review_by)==len(reviews) and review_by.keys() <= molecular_by.keys()
+assert len(papers)==len(evidence)
+assert all(r["sources"] and set(r["sources"].split()) <= papers.keys() for r in reviews)
+assert all(p["url"].startswith("https://") for p in evidence)
+labels = {"Established":("✓","#6938A5"), "Proposed":("◇","#A68AD4"),
+          "Unknown":("?","#747984"), "Not yet assessed":("—","#B8BDC6")}
+def certainty(grade):
+    return {"A":"Established","B":"Established","C":"Proposed","D":"Proposed",
+            "U":"Unknown","NA":"Not yet assessed"}[grade]
+
+def mark(label):
+    symbol,color = labels[label]
+    return f'<b aria-hidden="true" style="color:{color};font-size:1.3em">{symbol}</b> {label}'
+
+def mechanism_summary(name,candidates):
+    counts = Counter(certainty(review_by.get((name,r["molecule"]),{}).get("moa_grade","NA"))
+                     for r,_ in candidates)
+    if not candidates:
+        return ""
+    badges = "".join(f'<span>{mark(label)} <strong>{counts[label]}</strong></span>' for label in labels)
+    return (f'<div class="moa-overview"><h4>Mechanism confidence · {E(name)}</h4>'
+            f'<div style="display:flex;gap:1em;flex-wrap:wrap">{badges}</div></div>')
+
+def review_html(r):
+    def grade(key):
+        g=r[key+"_grade"]
+        return mark(certainty(g))+" · "+E(g)
+    citations=[]
+    for key in r["sources"].split():
+        p=papers[key]
+        link = f'<a href="{E(p["url"])}">{E(p["title"])}</a>'
+        doi = f'<a href="https://doi.org/{E(p["doi"])}">DOI</a>' if p["doi"] else ""
+        citations.append(f'<li><strong>{E(p["first_author"])} · {E(p["year"])}</strong> {link} '
+                         f'{E(p["journal"])} · {doi}<br>{E(p["evidence"])}<small>{E(p["access"])}</small></li>')
+    return (f'<div class="resistance-detail mechanism-review" style="overflow-wrap:anywhere"><h4>Molecular mechanism</h4>'
+            f'<p><strong>Target</strong> · {grade("target")}<br>{E(r["target"])}</p>'
+            f'<p><strong>Mechanism</strong> · {grade("moa")}<br>{E(r["summary"])}</p>'
+            f'<small>{E(r["scope"])} · Reviewed {E(r["reviewed"])}</small>'
+            f'<details><summary>Resistance · {grade("resistance")}</summary><p>{E(r["resistance"])}</p></details>'
+            f'<details><summary>Mechanistic history and sources ({len(citations)})</summary>'
+            f'<p>{E(r["history"])}</p><ol>{"".join(citations)}</ol></details>'
+            '<small>A convergent · B strong direct · C supportive · D indirect · U unresolved · '
+            '<a href="https://github.com/rothjs-PhD/NeglectedTropicalDiseases_ResearchReview/blob/main/methodology/molecular_mechanism_review.md">Review method</a></small></div>')
+
+def target_line(name,r,metadata):
+    reviewed=review_by.get((name,r["molecule"]))
+    if reviewed:
+        return mark(certainty(reviewed["moa_grade"]))+" · "+E(reviewed["target"])
+    return mark("Not yet assessed")+" · Prior annotation · "+E(metadata["mechanism"])
+
+
 def molecular_panel(name,molecule):
+    if (name,molecule) in review_by:
+        return review_html(review_by[name,molecule])
     m=molecular_by[(name,molecule)]
     out='<div class="resistance-detail"><h4>Target and drug-resistance evidence</h4>'
     for k,title in (("molecular_target","Molecular target"),("mechanism_of_action","Mechanism of action"),
@@ -633,7 +691,7 @@ def development(name):
                 +'<div class="molecule-detail"><div>'
                 '<dl class="pipeline-meta">'
                 f'<dt>Trial IDs</dt><dd>{clinical_trials(metadata)}</dd>'
-                f'<dt>Target / MOA</dt><dd>{E(metadata["mechanism"])}</dd>'
+                f'<dt>Target / MOA</dt><dd>{target_line(name,r,metadata)}</dd>'
                 f'<dt>Program status</dt><dd class="program-status">{E(status)}</dd>'
                 f'<dt>Reviewed</dt><dd>{E(metadata["checked_on"])}</dd>'
                 '</dl>'
@@ -656,7 +714,7 @@ def development(name):
         '<p class="subtitle">Most advanced stage first, then alphabetical by agent. Unspecified Phase II follows the named Phase II subphases.</p>'
         f'<p class="subtitle"><strong>{E(review["evidence_status"])}</strong> · {E(review["remaining_work"])}</p>'
         '</div></div>'
-        +stage_count_chart(candidates)+unphased_html(name)+content+
+        +stage_count_chart(candidates)+mechanism_summary(name,candidates)+unphased_html(name)+content+
         '<p class="pipeline-legend">The marker is the last documented milestone, not proof '
         'that every earlier milestone was completed. Research leads may be far from candidate nomination. Phase II without explicit IIa/IIb '
         'designation is shown across the IIa–IIb region as unspecified, not two completed '
