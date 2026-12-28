@@ -1,4 +1,4 @@
-# Molecular mechanism review · v1.4
+# Molecular mechanism review · v1.5
 
 28 December 2026 · Living review. The denominator is the current [therapeutic pipeline](../data/ntd_therapeutic_pipeline.csv). Add eligible therapies as evidence is verified. Recalculate totals after each build. A dated Git revision provides historical context without restricting additions.
 
@@ -52,8 +52,14 @@ For nitro drugs, distinguish evidence for activation from downstream injury. For
 
 Grades apply to the exact scope identified on the card. Distinguish prodrug activation from downstream lesions, a compound from its metabolites, and individual drug evidence from explanations for a combination. For arpraziquantel the resistance grade concerns the active molecule. Keep related chemical series distinct. Preprints provide context only. Clinical studies spanning species require species-specific interpretation.
 
+## Batch 9 · Schistosoma haematobium, S. japonicum and S. mekongi
+
+28 December 2026. Reviewed 11, three and two current entries respectively. The 16 entries draw on 59 distinct publications, including 40 additions to the bibliography. Reports may share cohorts. Searched web-indexed PubMed, PMC and journal records using species, drugs, synonyms, mechanisms, stage effects, susceptibility, receptor pharmacology and trial identifiers. Follow-up covered R-praziquantel, expressed TRPM channels, hydantoins, antimalarial combinations, macrocyclic lactones, oxamniquine derivatives, mefloquine and haem, SjHAT1 and DW-3-15. Single-reviewer assessment of indexed reports and available article excerpts. Full texts were not uniformly available.
+
+Use direct receptor evidence only for the species tested. Separate tissue injury from demonstrated target engagement. In combinations the grade reflects evidence for the joint explanation. Keep DW-3-15 separate from the commercial inhibitor panel. The expansion queue records potential additions pending separate pipeline review.
+
 ## Continuing the review
 
-Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4 and 8 have been assessed. Continue helminths in order from 9 through 16, starting with S. haematobium, S. japonicum and S. mekongi. Batches 2A, 2B and 5–7 remain pending. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
+Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4, 8 and 9 have been assessed. Continue helminths in order from 10 through 16, starting with Onchocerca volvulus. Batches 2A, 2B and 5–7 remain pending. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
 
 For each batch verify species, source identifiers, evidence direction and mechanistic timeline. Preserve pipeline outcomes, structures and references. Rebuild individual and grouped profiles and verify filtered card counts and links before reporting publication.
