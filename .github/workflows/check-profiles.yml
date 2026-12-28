@@ -125,7 +125,6 @@ jobs:
           assert "No direct public screen dataset curated" in Path("docs/organisms/fasciola-hepatica.html").read_text()
           assert {r["taxon"] for r in csv.DictReader(open("data/ntd_screening_coverage.csv"))} == taxa
           assert "max-height:none!important" in main
-          assert "Resistance mechanism" in selected
           assert "Original experimental publication" in selected
           assay_coverage=list(csv.DictReader(open("data/ntd_assay_coverage.csv")))
           assert {r["taxon"] for r in assay_coverage} == taxa
@@ -137,10 +136,11 @@ jobs:
           assert "pubmed.ncbi.nlm.nih.gov/39379634/" in crypt
           mechanisms=list(csv.DictReader(open("data/ntd_molecular_mechanisms.csv")))
           bibliography={r["id"]:r for r in csv.DictReader(open("data/ntd_mechanism_evidence.csv"))}
-          for species in ("parvum","hominis"):
-              page=Path(f"docs/organisms/cryptosporidium-{species}.html").read_text()
-              rows=[r for r in mechanisms if r["taxon"]=="Cryptosporidium "+species]
+          for genus,species in (("Cryptosporidium","parvum"),("Cryptosporidium","hominis"),("Schistosoma","mansoni")):
+              page=Path(f"docs/organisms/{genus.lower()}-{species}.html").read_text()
+              rows=[r for r in mechanisms if r["taxon"]==genus+" "+species]
               assert rows and page.count('class="resistance-detail mechanism-review"')==len(rows)
+              assert page.count("Resistance ·")==len(rows)
               assert "Mechanism confidence" in page
               for row in rows:
                   assert row["sources"] and all(bibliography[k]["url"] in page for k in row["sources"].split())
