@@ -1,4 +1,4 @@
-# Molecular mechanism review · v1.5
+# Molecular mechanism review · v1.6
 
 28 December 2026 · Living review. The denominator is the current [therapeutic pipeline](../data/ntd_therapeutic_pipeline.csv). Add eligible therapies as evidence is verified. Recalculate totals after each build. A dated Git revision provides historical context without restricting additions.
 
@@ -58,8 +58,16 @@ Grades apply to the exact scope identified on the card. Distinguish prodrug acti
 
 Use direct receptor evidence only for the species tested. Separate tissue injury from demonstrated target engagement. In combinations the grade reflects evidence for the joint explanation. Keep DW-3-15 separate from the commercial inhibitor panel. The expansion queue records potential additions pending separate pipeline review.
 
+## Batch 10 · Onchocerca volvulus · 28 December 2026
+
+All 19 baseline entries assessed. The cumulative table contains 94 of 444 pairs. The schedule remains keyed by taxon. Derive completion by matching the exact taxon and molecule against the current pipeline and log.
+
+Searches combined organism names, candidate codes and aliases (CC6166, flubentylosin, rifampin, DEC) with channel pharmacology, tubulin, secretion, embryogenesis, Wolbachia, autophagy, depletion, suboptimal response, resistance, trials and receptor structures. Sources included web-indexed PubMed records, article excerpts, trial records and DNDi. This is a single-reviewer assessment. Full-text coverage and historical priority are incomplete.
+
+Grade direct recombinant inhibition separately from its role in whole-worm effects. For antibiotics, a proposed bacterial binding site can accompany an established effect of symbiont depletion. Distinguish skin microfilariae from nodule adults and temporary suppression from sterilization. Interpret genotype associations as candidate explanations. A registered arm establishes design only. Separate funding decisions from experimental outcomes. Keep newly identified monotherapies and related-species combinations in the expansion queue.
+
 ## Continuing the review
 
-Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4, 8 and 9 have been assessed. Continue helminths in order from 10 through 16, starting with Onchocerca volvulus. Batches 2A, 2B and 5–7 remain pending. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
+Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4, 8, 9 and 10 have been assessed. Continue helminths in order from 11 through 16, starting with Wuchereria bancrofti, Brugia malayi and Brugia timori. Batches 2A, 2B and 5–7 remain pending. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
 
 For each batch verify species, source identifiers, evidence direction and mechanistic timeline. Preserve pipeline outcomes, structures and references. Rebuild individual and grouped profiles and verify filtered card counts and links before reporting publication.

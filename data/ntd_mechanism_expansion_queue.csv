@@ -3,3 +3,6 @@ Cryptosporidium hominis,MMV665917,https://pubmed.ncbi.nlm.nih.gov/30893435/,Dire
 Cryptosporidium parvum,AN3661,https://pubmed.ncbi.nlm.nih.gov/43050483/,Distinct benzoxaborole with independent target evidence.,Awaiting full pipeline metadata
 Schistosoma japonicum,AR102,https://pubmed.ncbi.nlm.nih.gov/39423362/,Supplementary Table S5 reports S. japonicum mouse data.,Direct evidence · awaiting full pipeline metadata
 Schistosoma japonicum,DW-3-15,https://pubmed.ncbi.nlm.nih.gov/42340953/,Separate hybrid compound with direct SjHAT1 enzyme evidence and animal studies (PMID 31053083).,Direct evidence · awaiting full pipeline metadata
+Onchocerca volvulus,Albendazole alone,https://pubmed.ncbi.nlm.nih.gov/1443350/,Venezuelan monotherapy trial and Ghana comparator arm (PMID 42585242).,Direct clinical evidence · assess separately
+Onchocerca volvulus,Diethylcarbamazine alone,https://pubmed.ncbi.nlm.nih.gov/2862370/,"Historical monotherapy comparator, distinct from modern investigational triple regimens.",Historical evidence · review separately
+Onchocerca volvulus,AWZ1066S with albendazole or oxfendazole,https://pubmed.ncbi.nlm.nih.gov/38362501/,Rodent filarial studies only. Verify species relevance before adding separate combinations.,Indirect evidence · pending review
