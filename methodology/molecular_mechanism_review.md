@@ -1,4 +1,4 @@
-# Molecular mechanism review · v1.6
+# Molecular mechanism review · v1.7
 
 28 December 2026 · Living review. The denominator is the current [therapeutic pipeline](../data/ntd_therapeutic_pipeline.csv). Add eligible therapies as evidence is verified. Recalculate totals after each build. A dated Git revision provides historical context without restricting additions.
 
@@ -66,8 +66,16 @@ Searches combined organism names, candidate codes and aliases (CC6166, flubentyl
 
 Grade direct recombinant inhibition separately from its role in whole-worm effects. For antibiotics, a proposed bacterial binding site can accompany an established effect of symbiont depletion. Distinguish skin microfilariae from nodule adults and temporary suppression from sterilization. Interpret genotype associations as candidate explanations. A registered arm establishes design only. Separate funding decisions from experimental outcomes. Keep newly identified monotherapies and related-species combinations in the expansion queue.
 
+## Batch 11 · Lymphatic filariasis · 28 December 2026
+
+Reviewed 10 Wuchereria bancrofti, seven Brugia malayi and three Brugia timori entries. Cumulative coverage is 114/444. Seven potential additions remain outside the denominator.
+
+Searched indexed PubMed records and DNDi reports by species, therapeutic names and aliases, including DEC, triple therapy, AWZ1066S, flubentylosin, BSP and AsnRS. Follow-up searches covered channel electrophysiology, host clearance, microfilarial persistence, adult imaging, Wolbachia, autophagy, enzyme inhibition, antigen decline and β-tubulin selection. Single-reviewer synthesis from available abstracts, indexed reports and excerpts. Date sequences are documented milestones, not verified priority claims.
+
+Grade experimental effects within their stated scope. Transient muscle excitation, bacterial depletion and enzyme inhibition have different evidentiary requirements from clinical cure. Separate the albendazole sulfone observation from the parent drug and related scaffolds from the original hits. Treat a protocol as study design only. A candidate allele in another regimen is indirect evidence at most. The 2025 TRP-2b report is explicitly marked as a preprint.
+
 ## Continuing the review
 
-Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4, 8, 9 and 10 have been assessed. Continue helminths in order from 11 through 16, starting with Wuchereria bancrofti, Brugia malayi and Brugia timori. Batches 2A, 2B and 5–7 remain pending. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
+Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4, 8, 9, 10 and 11 have been assessed. Continue helminths in order from 12 through 16, starting with Ascaris lumbricoides and Necator americanus. Batches 2A, 2B and 5–7 remain pending. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
 
 For each batch verify species, source identifiers, evidence direction and mechanistic timeline. Preserve pipeline outcomes, structures and references. Rebuild individual and grouped profiles and verify filtered card counts and links before reporting publication.
