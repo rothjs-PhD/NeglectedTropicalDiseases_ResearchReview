@@ -1,4 +1,4 @@
-# Molecular mechanism review · v1.14
+# Molecular mechanism review · v1.15
 
 29 December 2026 · Living review. The denominator is the current [therapeutic pipeline](../data/ntd_therapeutic_pipeline.csv). Add eligible therapies as evidence is verified. Recalculate totals after each build. A dated Git revision provides historical context without restricting additions.
 
@@ -116,8 +116,12 @@ Grade activation separately from the terminal toxic lesion and distinguish labor
 
 29 December 2026. Matched seven therapies. Searched PubMed, PMC, publisher records, DNDi, WHO and SEC by subspecies, stage, drug names, metabolites, uptake, activation, resistance, toxicity and development status. Separate parasite entry from lethal targets, component susceptibility from regimen failure and sponsor decisions from clinical guidance. See the [program decision review](hat_program_decisions.md) for scope and limitations.
 
+## Batch 2A · Old World Leishmania
+
+29 December 2026. Matched 7 infantum, 2 major and 8 tropica entries. Searched PubMed, PMC, publisher records, indexed trial summaries and DNDi by species, aliases, targets, susceptibility, clinical outcomes, delivery, discontinuation and sponsor status. Separate isolate activity from direct target evidence, veterinary observations from human outcomes and formulation effects from the active drug. Count shared trial events once. See the [program decision review](old_world_leishmania_program_decisions.md) for chronology and access limits.
+
 ## Continuing the review
 
-Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 and 16 have been assessed. The scheduled helminth reviews are complete. Batches 2A, 2B and 5 remain pending. Resume with batch 2A. Batch 17 begins the ectoparasites. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
+Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 2A, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 and 16 have been assessed. The scheduled helminth reviews are complete. Batches 2B and 5 remain pending. Resume with batch 2B. Batch 17 begins the ectoparasites. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
 
 For each batch verify species, source identifiers, evidence direction and mechanistic timeline. Preserve pipeline outcomes, structures and references. Rebuild individual and grouped profiles and verify filtered card counts and links before reporting publication.
