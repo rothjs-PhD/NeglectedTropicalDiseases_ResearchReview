@@ -1,4 +1,4 @@
-# Molecular mechanism review · v1.10
+# Molecular mechanism review · v1.11
 
 28 December 2026 · Living review. The denominator is the current [therapeutic pipeline](../data/ntd_therapeutic_pipeline.csv). Add eligible therapies as evidence is verified. Recalculate totals after each build. A dated Git revision provides historical context without restricting additions.
 
@@ -96,8 +96,14 @@ Preserve Trichuris spp. outcomes as reported. Reconsider older morphology-based 
 
 Assign B to direct activation of recombinant Cs.TRPM_PZQ and C to the causal link to worm clearance. Keep the mapped dominant triclabendazole resistance phenotype (B within the genetic study) separate from identification of its causal gene. The contribution of iron to OZ78 activation has experimental support despite an unknown molecular target. Separate the 1975 rabbit evidence for hexachlorophene from its later screen and the 2024 hamster monotherapies from rat combination therapy. Historical animal evidence informs the highest demonstrated stage without asserting ongoing development.
 
+## Batch 15 · Echinococcus
+
+28 December 2026. Compared 10 alveolar and 7 cystic disease entries against PubMed, PMC, publisher, conference and preprint records using species and drug names with aliases, benzimidazole metabolites, tubulin, germinative cells, pharmacokinetics, resistance, respiration, viability, relapse and host immunity. Retain historical E. granulosus labels at species-complex level where genotyping is unavailable. No documented program cessation was inferred from an animal result.
+
+Separate intestinal worms, protoscoleces, germinal cells, intact cysts, host imaging and recurrence. Functional inhibition or uncoupling can earn B in isolated cells without establishing a specific binding partner or explaining cure. For the combination the grade applies to the joint assignment. For albendazole in alveolar disease C for resistance denotes proposed intrinsic cellular tolerance, based partly on an explicitly flagged 2026 preprint. Regrowth alone does not establish acquired resistance. Record online year for advance publication and flag subsequent issue year. Count corrections as linked records, never independent experiments.
+
 ## Continuing the review
 
-Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4, 8, 9, 10, 11, 12, 13 and 14 have been assessed. Continue helminths in order from 15 through 16, starting with Echinococcus multilocularis and Echinococcus granulosus. Batches 2A, 2B and 5–7 remain pending. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
+Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4, 8, 9, 10, 11, 12, 13, 14 and 15 have been assessed. Continue helminths in order with batch 16, Taenia solium. Batches 2A, 2B and 5–7 remain pending. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
 
 For each batch verify species, source identifiers, evidence direction and mechanistic timeline. Preserve pipeline outcomes, structures and references. Rebuild individual and grouped profiles and verify filtered card counts and links before reporting publication.
