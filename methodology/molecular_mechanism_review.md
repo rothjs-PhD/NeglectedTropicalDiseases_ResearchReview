@@ -1,4 +1,4 @@
-# Molecular mechanism review · v1.12
+# Molecular mechanism review · v1.13
 
 29 December 2026 · Living review. The denominator is the current [therapeutic pipeline](../data/ntd_therapeutic_pipeline.csv). Add eligible therapies as evidence is verified. Recalculate totals after each build. A dated Git revision provides historical context without restricting additions.
 
@@ -106,8 +106,14 @@ Separate intestinal worms, protoscoleces, germinal cells, intact cysts, host ima
 
 29 December 2026. Matched six pipeline entries. Searched indexed PubMed, PMC, publisher and ClinicalTrials.gov records by species, compound, metabolite and combinations with taeniasis, cysticercosis, evagination, secretion, calcium, tubulin, GST kinetics, resistance, pharmacokinetics, treatment failure and clearance. Separate adult expulsion, tissue cyst viability, imaging, inflammatory outcomes and seizures. Distinguish pig muscle from brain, and clinical exposure changes from direct combination effects. Mixed Taenia cohorts and related cestode experiments require explicit qualification. Grade i7 B for biochemical target inhibition and U for the mechanism of whole-parasite activity. No verified program cessation was identified. Registry year denotes the reviewed update.
 
+## Batch 6 · Trypanosoma cruzi
+
+29 December 2026. Matched all seven baseline therapies. Searched PubMed, PMC, publisher and registry records, DNDi, Novartis and European project reports by organism, aliases, metabolites, activation, molecular targets, resistance, persistence, pharmacokinetics, relapse, trial names and development decisions. See the [program decision review](chagas_program_decisions.md) for chronology, competing explanations and additional queue candidates.
+
+Grade activation separately from the terminal toxic lesion and distinguish laboratory resistance from clinical recurrence. Use the trial-specific PCR definition and time window. Patient withdrawal, a negative endpoint, a sponsor hold and an explicit decision to stop a regimen have separate meanings. Record the first verified public report without assigning an unobserved internal date. Keep combination arms and subsequent sponsor activity distinct. Supplemental decision sources live in the evidence register and narrative without creating additional baseline entries.
+
 ## Continuing the review
 
-Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4, 8, 9, 10, 11, 12, 13, 14, 15 and 16 have been assessed. The scheduled helminth reviews are complete. Batches 2A, 2B and 5–7 remain pending, with 2A earliest in execution order. Batch 17 begins the ectoparasites. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
+Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4, 6, 8, 9, 10, 11, 12, 13, 14, 15 and 16 have been assessed. The scheduled helminth reviews are complete. Batches 2A, 2B, 5 and 7 remain pending. Batch 7 follows the prioritized Chagas review. Batch 17 begins the ectoparasites. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
 
 For each batch verify species, source identifiers, evidence direction and mechanistic timeline. Preserve pipeline outcomes, structures and references. Rebuild individual and grouped profiles and verify filtered card counts and links before reporting publication.

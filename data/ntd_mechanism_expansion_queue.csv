@@ -73,3 +73,13 @@ Echinococcus granulosus,Auranofin,https://pubmed.ncbi.nlm.nih.gov/39227942/,Prot
 Taenia solium,Triclabendazole,https://pubmed.ncbi.nlm.nih.gov/26851781/,Negative porcine cysticercosis comparator,Pending separate pipeline review
 Taenia solium,Ivermectin,https://pubmed.ncbi.nlm.nih.gov/23806569/,Porcine comparison. Separate activity against other parasites from T. solium outcomes.,Pending separate pipeline review
 Taenia solium,Oxfendazole plus nitazoxanide,https://pubmed.ncbi.nlm.nih.gov/38677580/,T. crassiceps mouse surrogate only. Verify species before considering inclusion.,Pending separate pipeline review
+Trypanosoma cruzi,K777 (K11777),https://dndi.org/research-development/portfolio/k777/,DNDi project stopped after tolerability concerns. Subsequent independent safety work requires separate adjudication. PMID 16304193.,Pending separate pipeline review
+Trypanosoma cruzi,Fenarimol series,https://dndi.org/research-development/portfolio/fenarimol-series-v15-1050/,"Series stopped after weak clinical durability of other azoles. Mouse evidence includes PMIDs 22536986, 23462713 and 24304150.",Pending separate pipeline review
+Trypanosoma cruzi,C205 series,https://dndi.org/research-development/portfolio/chagas-c205-series/,Historical hold only. Confirm Chagas-specific status.,Pending separate pipeline review
+Trypanosoma cruzi,AN2-502998 (AN15368),https://dndi.org/research-development/portfolio/oxaborole/,Distinct benzoxaborole prodrug. Healthy volunteer work and preparations for Phase II reported. PMID 36065062.,Pending separate pipeline review
+Trypanosoma cruzi,GNF6702,https://pubmed.ncbi.nlm.nih.gov/27501246/,Related proteasome inhibitor. Distinct from LXE408.,Pending separate pipeline review
+Trypanosoma cruzi,GNF6702 plus benznidazole,https://pubmed.ncbi.nlm.nih.gov/42062475/,Experimental chronic infection combination.,Pending separate pipeline review
+Trypanosoma cruzi,Benznidazole plus posaconazole,https://pubmed.ncbi.nlm.nih.gov/28231946/,STOP-CHAGAS did not show incremental benefit.,Pending separate pipeline review
+Trypanosoma cruzi,Benznidazole plus fosravuconazole,https://pubmed.ncbi.nlm.nih.gov/33836161/,BENDITA combination regimens. Distinguish from monotherapy stop.,Pending separate pipeline review
+Trypanosoma cruzi,Allopurinol,https://pubmed.ncbi.nlm.nih.gov/17255230/,Negative study alongside historical reports using different endpoints.,Pending separate pipeline review
+Trypanosoma cruzi,Itraconazole,https://pubmed.ncbi.nlm.nih.gov/9684641/,"Historical human therapy and follow-up, see also PMID 16402568.",Pending separate pipeline review
