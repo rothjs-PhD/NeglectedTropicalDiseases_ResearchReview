@@ -1,6 +1,6 @@
-# Molecular mechanism review · v1.11
+# Molecular mechanism review · v1.12
 
-28 December 2026 · Living review. The denominator is the current [therapeutic pipeline](../data/ntd_therapeutic_pipeline.csv). Add eligible therapies as evidence is verified. Recalculate totals after each build. A dated Git revision provides historical context without restricting additions.
+29 December 2026 · Living review. The denominator is the current [therapeutic pipeline](../data/ntd_therapeutic_pipeline.csv). Add eligible therapies as evidence is verified. Recalculate totals after each build. A dated Git revision provides historical context without restricting additions.
 
 ## How to read an entry
 
@@ -102,8 +102,12 @@ Assign B to direct activation of recombinant Cs.TRPM_PZQ and C to the causal lin
 
 Separate intestinal worms, protoscoleces, germinal cells, intact cysts, host imaging and recurrence. Functional inhibition or uncoupling can earn B in isolated cells without establishing a specific binding partner or explaining cure. For the combination the grade applies to the joint assignment. For albendazole in alveolar disease C for resistance denotes proposed intrinsic cellular tolerance, based partly on an explicitly flagged 2026 preprint. Regrowth alone does not establish acquired resistance. Record online year for advance publication and flag subsequent issue year. Count corrections as linked records, never independent experiments.
 
+## Batch 16 · Taenia solium
+
+29 December 2026. Matched six pipeline entries. Searched indexed PubMed, PMC, publisher and ClinicalTrials.gov records by species, compound, metabolite and combinations with taeniasis, cysticercosis, evagination, secretion, calcium, tubulin, GST kinetics, resistance, pharmacokinetics, treatment failure and clearance. Separate adult expulsion, tissue cyst viability, imaging, inflammatory outcomes and seizures. Distinguish pig muscle from brain, and clinical exposure changes from direct combination effects. Mixed Taenia cohorts and related cestode experiments require explicit qualification. Grade i7 B for biochemical target inhibition and U for the mechanism of whole-parasite activity. No verified program cessation was identified. Registry year denotes the reviewed update.
+
 ## Continuing the review
 
-Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4, 8, 9, 10, 11, 12, 13, 14 and 15 have been assessed. Continue helminths in order with batch 16, Taenia solium. Batches 2A, 2B and 5–7 remain pending. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
+Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4, 8, 9, 10, 11, 12, 13, 14, 15 and 16 have been assessed. The scheduled helminth reviews are complete. Batches 2A, 2B and 5–7 remain pending, with 2A earliest in execution order. Batch 17 begins the ectoparasites. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
 
 For each batch verify species, source identifiers, evidence direction and mechanistic timeline. Preserve pipeline outcomes, structures and references. Rebuild individual and grouped profiles and verify filtered card counts and links before reporting publication.
