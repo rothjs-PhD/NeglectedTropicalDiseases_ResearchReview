@@ -1,4 +1,4 @@
-# Molecular mechanism review · v1.7
+# Molecular mechanism review · v1.8
 
 28 December 2026 · Living review. The denominator is the current [therapeutic pipeline](../data/ntd_therapeutic_pipeline.csv). Add eligible therapies as evidence is verified. Recalculate totals after each build. A dated Git revision provides historical context without restricting additions.
 
@@ -74,8 +74,16 @@ Searched indexed PubMed records and DNDi reports by species, therapeutic names a
 
 Grade experimental effects within their stated scope. Transient muscle excitation, bacterial depletion and enzyme inhibition have different evidentiary requirements from clinical cure. Separate the albendazole sulfone observation from the parent drug and related scaffolds from the original hits. Treat a protocol as study design only. A candidate allele in another regimen is indirect evidence at most. The 2025 TRP-2b report is explicitly marked as a preprint.
 
+## Batch 12 · Intestinal nematodes · 28 December 2026
+
+Assessed 11 Ascaris lumbricoides and nine Necator americanus entries. Total 134/444. Five candidates were queued separately.
+
+Searches used indexed PubMed reports, regulatory information, sponsor material and trial records. Combined species and agent names, formulation and trial identifiers with ACR-16, cholinergic subtypes, SLO-1, chloride conductance, pharyngeal activity, tubulin, resistance, egg reduction and coadministration. Single-reviewer assessment from available reports, selected excerpts and abstracts. Historical dates identify documented observations without establishing priority.
+
+Label pig Ascaris results as extrapolations. Separate a weak receptor response from a dominant whole-worm pathway and record an inactive receptor as negative evidence. Intrinsic differences in susceptibility do not establish treatment-selected resistance. Do not assign pooled hookworm outcomes to Necator alone or infer monotherapy activity from a coadministered formulation. Registry and product records describe scope. Dates for these records refer to updates or document identifiers.
+
 ## Continuing the review
 
-Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4, 8, 9, 10 and 11 have been assessed. Continue helminths in order from 12 through 16, starting with Ascaris lumbricoides and Necator americanus. Batches 2A, 2B and 5–7 remain pending. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
+Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4, 8, 9, 10, 11 and 12 have been assessed. Continue helminths in order from 13 through 16, starting with Trichuris trichiura, Strongyloides stercoralis, Ancylostoma ceylanicum and Dracunculus medinensis. Batches 2A, 2B and 5–7 remain pending. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
 
 For each batch verify species, source identifiers, evidence direction and mechanistic timeline. Preserve pipeline outcomes, structures and references. Rebuild individual and grouped profiles and verify filtered card counts and links before reporting publication.
