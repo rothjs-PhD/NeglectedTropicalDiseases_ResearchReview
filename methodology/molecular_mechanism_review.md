@@ -1,4 +1,4 @@
-# Molecular mechanism review · v1.15
+# Molecular mechanism review · v1.16
 
 29 December 2026 · Living review. The denominator is the current [therapeutic pipeline](../data/ntd_therapeutic_pipeline.csv). Add eligible therapies as evidence is verified. Recalculate totals after each build. A dated Git revision provides historical context without restricting additions.
 
@@ -120,8 +120,14 @@ Grade activation separately from the terminal toxic lesion and distinguish labor
 
 29 December 2026. Matched 7 infantum, 2 major and 8 tropica entries. Searched PubMed, PMC, publisher records, indexed trial summaries and DNDi by species, aliases, targets, susceptibility, clinical outcomes, delivery, discontinuation and sponsor status. Separate isolate activity from direct target evidence, veterinary observations from human outcomes and formulation effects from the active drug. Count shared trial events once. See the [program decision review](old_world_leishmania_program_decisions.md) for chronology and access limits.
 
+## Batch 2B · New World Leishmania
+
+29 December 2026. Matched all 14 pipeline entries: one mexicana, four panamensis, five braziliensis and four guyanensis. Cumulative coverage is 232/444. Searched web-indexed PubMed, PMC, journals, sponsor records and indexed registry mirrors by species (including historical subspecies names), active ingredients, aliases and formulations with terms for uptake, lipid and redox metabolism, chromosomal somy, AQP1, MRPA, ABCA3, Ros3, proteasomes, ribosomes, sterols, pentamidine, clinical response and explicit trial/program discontinuation. Followed negative and competing mechanistic evidence through 2026 where located. Material reports are linked by persistent identifiers. This is a single-reviewer assessment of indexed abstracts, publisher excerpts and selected article passages, not an exhaustive or independently replicated full-text systematic search. Some publication author/DOI metadata require further verification; PMID or DOI links identify those records.
+
+Distinguish transport-dependent resistance from lethal binding targets. A for L. braziliensis miltefosine and L. guyanensis SbIII refers to convergent evidence in studied isolates or experimental lines, not universal clinical prediction. Host ABCA3 is a disposition modifier. Formulation failure is not evidence of resistance to an active molecule. Count the two-species Anfoleish program once and distinguish the terminated Bahia/Manaus registry record from the independent Manaus open trial. Do not assign later CYP5122A1 findings to the historical decision. See [New World program decisions](new_world_leishmania_program_decisions.md) and the [structured decision table](../data/ntd_new_world_leishmania_program_decisions.csv).
+
 ## Continuing the review
 
-Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 2A, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 and 16 have been assessed. The scheduled helminth reviews are complete. Batches 2B and 5 remain pending. Resume with batch 2B. Batch 17 begins the ectoparasites. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
+Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 2A, 2B, 4, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15 and 16 have been assessed. The scheduled helminth reviews are complete. All scheduled Leishmania reviews are complete. Resume with batch 5 (Entamoeba histolytica). Batch 17 begins the ectoparasites. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
 
 For each batch verify species, source identifiers, evidence direction and mechanistic timeline. Preserve pipeline outcomes, structures and references. Rebuild individual and grouped profiles and verify filtered card counts and links before reporting publication.
