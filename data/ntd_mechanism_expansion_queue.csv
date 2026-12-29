@@ -33,3 +33,20 @@ Ancylostoma ceylanicum,Ivermectin,https://pubmed.ncbi.nlm.nih.gov/8106187/,Direc
 Ancylostoma ceylanicum,Emodepside plus benzimidazoles,https://pubmed.ncbi.nlm.nih.gov/42848440/,Larval interaction only. Resolve compound-specific records before inclusion.,Pending separate pipeline review
 Trichuris trichiura,Emodepside plus albendazole,https://pubmed.ncbi.nlm.nih.gov/42848440/,Related T. muris evidence only,Pending separate pipeline review
 Strongyloides stercoralis,Emodepside plus moxidectin,https://pubmed.ncbi.nlm.nih.gov/42848440/,Related S. ratti evidence only,Pending separate pipeline review
+Fasciola hepatica,MT04,https://pubmed.ncbi.nlm.nih.gov/24011678/,Sheep efficacy despite lack of OZ78 benefit,Pending separate pipeline review
+Fasciola hepatica,Artemether,https://pubmed.ncbi.nlm.nih.gov/17905370/,Rat evidence against a triclabendazole-resistant isolate,Pending separate pipeline review
+Fasciola hepatica,Albendazole,https://pubmed.ncbi.nlm.nih.gov/20676683/,Direct isotype binding and veterinary use,Pending separate pipeline review
+Clonorchis sinensis,Curcumin plus praziquantel,https://pubmed.ncbi.nlm.nih.gov/39771529/,Rat combination and hepatobiliary outcomes,Pending separate pipeline review
+Clonorchis sinensis,Artemether,https://pubmed.ncbi.nlm.nih.gov/20416396/,Comparative tegument study. Assess individual and combination evidence separately.,Pending separate pipeline review
+Clonorchis sinensis,Artesunate,https://pubmed.ncbi.nlm.nih.gov/20416396/,Comparative tegument study. Assess individual and combination evidence separately.,Pending separate pipeline review
+Clonorchis sinensis,OZ78,https://pubmed.ncbi.nlm.nih.gov/20416396/,Comparative tegument study. Assess individual and combination evidence separately.,Pending separate pipeline review
+Clonorchis sinensis,Tribendimidine,https://pubmed.ncbi.nlm.nih.gov/20416396/,Comparative tegument study. Assess individual and combination evidence separately.,Pending separate pipeline review
+Clonorchis sinensis,Niclofolan,https://pubmed.ncbi.nlm.nih.gov/12902729/,Historical adult worm screening evidence,Pending separate pipeline review
+Clonorchis sinensis,Bithionol,https://pubmed.ncbi.nlm.nih.gov/12902729/,Historical adult worm screening evidence,Pending separate pipeline review
+Clonorchis sinensis,Dithiazanine iodide,https://pubmed.ncbi.nlm.nih.gov/12902729/,Historical adult worm screening evidence,Pending separate pipeline review
+Clonorchis sinensis,Gentian violet,https://pubmed.ncbi.nlm.nih.gov/12902729/,Historical adult worm screening evidence,Pending separate pipeline review
+Clonorchis sinensis,Disophenol,https://pubmed.ncbi.nlm.nih.gov/12913456/,Historical rabbit comparison. Verify compound and tolerability.,Pending separate pipeline review
+Clonorchis sinensis,Tremerad,https://pubmed.ncbi.nlm.nih.gov/12913456/,Historical rabbit comparison. Verify compound and tolerability.,Pending separate pipeline review
+Clonorchis sinensis,Niridazole,https://pubmed.ncbi.nlm.nih.gov/12913456/,Historical rabbit comparison. Verify compound and tolerability.,Pending separate pipeline review
+Clonorchis sinensis,Dehydroemetine,https://pubmed.ncbi.nlm.nih.gov/12913456/,Historical rabbit comparison. Verify compound and tolerability.,Pending separate pipeline review
+Clonorchis sinensis,Hetol,https://pubmed.ncbi.nlm.nih.gov/12913456/,Historical rabbit comparison. Verify compound and tolerability.,Pending separate pipeline review

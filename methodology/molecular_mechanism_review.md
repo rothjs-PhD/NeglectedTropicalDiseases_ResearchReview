@@ -1,4 +1,4 @@
-# Molecular mechanism review · v1.9
+# Molecular mechanism review · v1.10
 
 28 December 2026 · Living review. The denominator is the current [therapeutic pipeline](../data/ntd_therapeutic_pipeline.csv). Add eligible therapies as evidence is verified. Recalculate totals after each build. A dated Git revision provides historical context without restricting additions.
 
@@ -90,8 +90,14 @@ Searches combined species names, regimens, trial identifiers and source DOIs wit
 
 Preserve Trichuris spp. outcomes as reported. Reconsider older morphology-based attributions in light of T. incognita without reassigning participants retrospectively. Grade a laboratory resistance phenotype separately from evidence for its molecular cause. Treat additional ivermectin doses as a schedule hypothesis. Distinguish worm fertility, larval infectivity, adult clearance and symptom relief. Historical comparator arms and surrogate-only combinations stay outside the denominator.
 
+## Batch 14 · Liver flukes
+
+28 December 2026. Searched indexed PubMed, PMC, journal and ClinicalTrials.gov records by species, compound and metabolite with terms for tubulin, channel function, tegument, uptake, resistance, efficacy, developmental stage and animal model. Matched ten pipeline entries. Record dates as earliest located observations. Access to older reports sometimes stopped at indexed metadata. No discontinuation decision was verified.
+
+Assign B to direct activation of recombinant Cs.TRPM_PZQ and C to the causal link to worm clearance. Keep the mapped dominant triclabendazole resistance phenotype (B within the genetic study) separate from identification of its causal gene. The contribution of iron to OZ78 activation has experimental support despite an unknown molecular target. Separate the 1975 rabbit evidence for hexachlorophene from its later screen and the 2024 hamster monotherapies from rat combination therapy. Historical animal evidence informs the highest demonstrated stage without asserting ongoing development.
+
 ## Continuing the review
 
-Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4, 8, 9, 10, 11, 12 and 13 have been assessed. Continue helminths in order from 14 through 16, starting with Fasciola hepatica and Clonorchis sinensis. Batches 2A, 2B and 5–7 remain pending. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
+Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4, 8, 9, 10, 11, 12, 13 and 14 have been assessed. Continue helminths in order from 15 through 16, starting with Echinococcus multilocularis and Echinococcus granulosus. Batches 2A, 2B and 5–7 remain pending. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
 
 For each batch verify species, source identifiers, evidence direction and mechanistic timeline. Preserve pipeline outcomes, structures and references. Rebuild individual and grouped profiles and verify filtered card counts and links before reporting publication.
