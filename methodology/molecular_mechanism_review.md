@@ -1,4 +1,4 @@
-# Molecular mechanism review · v1.8
+# Molecular mechanism review · v1.9
 
 28 December 2026 · Living review. The denominator is the current [therapeutic pipeline](../data/ntd_therapeutic_pipeline.csv). Add eligible therapies as evidence is verified. Recalculate totals after each build. A dated Git revision provides historical context without restricting additions.
 
@@ -82,8 +82,16 @@ Searches used indexed PubMed reports, regulatory information, sponsor material a
 
 Label pig Ascaris results as extrapolations. Separate a weak receptor response from a dominant whole-worm pathway and record an inactive receptor as negative evidence. Intrinsic differences in susceptibility do not establish treatment-selected resistance. Do not assign pooled hookworm outcomes to Necator alone or infer monotherapy activity from a coadministered formulation. Registry and product records describe scope. Dates for these records refer to updates or document identifiers.
 
+## Batch 13 · Four nematode profiles · 28 December 2026
+
+Reviewed 10 Trichuris trichiura, five Strongyloides stercoralis, four Ancylostoma ceylanicum and one Dracunculus medinensis entries. Cumulative coverage is 154/444. The expansion queue contains additional candidates for review, including indirect model evidence.
+
+Searches combined species names, regimens, trial identifiers and source DOIs with oxantel receptors, SLO-1, GluCl, tubulin variation, larval responses, immune status, drug interactions, geographic efficacy, species identity and canine or ferret outcomes. Indexed PubMed reports and publisher excerpts were assessed by one reviewer. Access and chronology are incomplete. Dates indicate observations, not verified priority.
+
+Preserve Trichuris spp. outcomes as reported. Reconsider older morphology-based attributions in light of T. incognita without reassigning participants retrospectively. Grade a laboratory resistance phenotype separately from evidence for its molecular cause. Treat additional ivermectin doses as a schedule hypothesis. Distinguish worm fertility, larval infectivity, adult clearance and symptom relief. Historical comparator arms and surrogate-only combinations stay outside the denominator.
+
 ## Continuing the review
 
-Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4, 8, 9, 10, 11 and 12 have been assessed. Continue helminths in order from 13 through 16, starting with Trichuris trichiura, Strongyloides stercoralis, Ancylostoma ceylanicum and Dracunculus medinensis. Batches 2A, 2B and 5–7 remain pending. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
+Read the [batch schedule](../data/ntd_mechanism_batch_tracker.csv) in execution order. Compare the current pipeline against the review table by taxon and molecule. Reopen any incomplete taxon. Batches 3, 1, 4, 8, 9, 10, 11, 12 and 13 have been assessed. Continue helminths in order from 14 through 16, starting with Fasciola hepatica and Clonorchis sinensis. Batches 2A, 2B and 5–7 remain pending. Divide batches 26 and 27 into three manageable groups each at review time. The [candidate list](../data/ntd_mechanism_expansion_queue.csv) holds additional evidence pending integration. It is not an exclusion list.
 
 For each batch verify species, source identifiers, evidence direction and mechanistic timeline. Preserve pipeline outcomes, structures and references. Rebuild individual and grouped profiles and verify filtered card counts and links before reporting publication.
