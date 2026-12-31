@@ -2,7 +2,7 @@
   "scrp": {
     "name": "GHIT Screening",
     "url": "https://www.ghitfund.org/applyforfunding/scrp",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "stale": false,
     "events": [
       {
@@ -18,7 +18,7 @@
   "htlp": {
     "name": "GHIT Hit-to-Lead",
     "url": "https://www.ghitfund.org/applyforfunding/htlp",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "stale": false,
     "events": [
       {
@@ -41,7 +41,7 @@
   "pdp": {
     "name": "GHIT Product Development",
     "url": "https://www.ghitfund.org/applyforfunding/pdp",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "stale": false,
     "events": [],
     "revision": 1
@@ -49,7 +49,7 @@
   "trp": {
     "name": "GHIT Target Research",
     "url": "https://www.ghitfund.org/applyforfunding/trp",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "stale": false,
     "events": [],
     "revision": 1
@@ -57,7 +57,7 @@
   "grc": {
     "name": "Tropical Infectious Diseases GRC",
     "url": "https://www.grc.org/tropical-infectious-diseases-conference/2027/",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "stale": false,
     "events": [
       {
@@ -87,7 +87,7 @@
   "astmh": {
     "name": "ASTMH",
     "url": "https://astmh.org/annual-meeting/past-meeting",
-    "checked": "2026-12-30",
+    "checked": "2026-12-31",
     "stale": false,
     "events": [
       {
